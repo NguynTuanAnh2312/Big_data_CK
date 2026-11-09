@@ -94,6 +94,7 @@ CONFIG = {
     'expected_masked_slots': 48,
     'expected_feeders_main_seed': 89,
     'coherence_tolerance': 1e-6,
+    'scale_min_present_share': 0.95,           # khe đủ điều kiện cho mẫu số s48 của chuỗi tổng hợp
     'protocol_tag': 'v2-protocol',
     'protocol_commit': %r,
 }
@@ -461,7 +462,18 @@ require('MASK_NULL_EVERYWHERE', mask_ok == 0, mask_ok)
 CELLS.append(md(r'''
 ## 6. `dim_series` và ma trận S
 
-**Thang đo.** `s48` là MAE của seasonal naive lag 48, `q48` là MSE tương ứng. Cả hai tính trên cửa sổ thang đo, `ts_end` từ 01/03/2013 00:30 đến 01/09/2013 00:00, và chỉ dùng những cặp mà cả hai khe đều đầy đủ. Đây là mẫu số của MASE48 và RMSSE48 cho mọi mô hình về sau.
+**Thang đo.** `s48` là MAE của seasonal naive lag 48, `q48` là MSE tương ứng. Cả hai tính trên cửa sổ thang đo, `ts_end` từ 01/03/2013 00:30 đến 01/09/2013 00:00. Đây là mẫu số của MASE48 và RMSSE48 cho mọi mô hình về sau.
+
+Panel chỉ bảo đảm dữ liệu đầy đủ từ 09/2013. Trước mốc đó, chuỗi tổng hợp của hàng nghìn hộ gần như khe nào cũng thiếu vài hộ: trong lượt chạy đầu, Total chỉ đầy đủ ở 7% số khe. Nếu chỉ dùng các cặp khe đầy đủ, thang đo sẽ được ước lượng trên một mẫu nhỏ và lệch; khi đó Total/Std ra s48 lớn hơn cả Total.
+
+Vì vậy, với mỗi khe có `n_meters ≥ 95% n_expected` (gọi là khe *đủ điều kiện*), notebook tính **trung bình mỗi hộ có mặt** `ȳ = y / n_meters`. Sau đó:
+
+- `s48 = n_expected · mean|ȳ_t − ȳ_{t−48}|` trên các cặp khe cùng đủ điều kiện;
+- `q48`, tải trung bình và năng lượng 28 ngày tính theo cùng cách.
+
+Phép quy đổi này **chỉ dùng cho mẫu số**, chuỗi `y` giữ nguyên, nên tính nhất quán giữa các cấp không đổi. Ở L4, `n_expected = 1`, nên công thức trùng với định nghĩa gốc.
+
+Hộ có `s48 = 0` (tải bằng 0 suốt cửa sổ thang đo) không có MASE48. Các hộ này có `mase_eligible = false`: bị loại khỏi trung bình MASE48 cấp L4, nhưng vẫn nằm trong nMAE gộp và trong mọi chuỗi tổng hợp. Danh sách được ghi lại trong bằng chứng.
 
 **Năng lượng 28 ngày** (`energy_28d`) là tổng kWh của 28 ngày cuối trước mốc thang đo; nó là trọng số WMASE.
 
@@ -472,20 +484,24 @@ CELLS.append(md(r'''
 
 CELLS.append(code(r'''
 s0, s1 = [pd.Timestamp(x) for x in SCALE_WINDOW_TS_END]
+SCALE_MIN_PRESENT = CONFIG['scale_min_present_share']
 lag = Window.partitionBy('unique_id').orderBy('ds')
 scale = (series.filter((F.col('ds') >= ntz(s0 - pd.Timedelta(days=1))) &
                        (F.col('ds') <= ntz(s1)))
-         .withColumn('y48', F.lag('y', 48).over(lag)).withColumn('c48', F.lag('is_complete', 48).over(lag))
+         .withColumn('ok', ~F.col('is_masked') & (F.col('n_meters') >= F.ceil(F.col('n_expected') * SCALE_MIN_PRESENT)) & (F.col('n_meters') > 0))
+         .withColumn('ybar', F.when(F.col('ok'), F.col('y') / F.col('n_meters')))
+         .withColumn('ybar48', F.lag('ybar', 48).over(lag))
          .filter(F.col('ds') >= ntz(s0)))
-pair = F.col('is_complete') & F.col('c48')
+pair = F.col('ybar').isNotNull() & F.col('ybar48').isNotNull()
 d28 = s1 - pd.Timedelta(days=28)
 scale_stats = timed('J1e_scale', lambda: scale.groupBy('unique_id').agg(
-    F.avg(F.when(pair, F.abs(F.col('y') - F.col('y48')))).alias('s48_mae'),
-    F.avg(F.when(pair, (F.col('y') - F.col('y48')) ** 2)).alias('s48_mse'),
+    (F.first('n_expected') * F.avg(F.when(pair, F.abs(F.col('ybar') - F.col('ybar48'))))).alias('s48_mae'),
+    (F.first('n_expected') ** 2 * F.avg(F.when(pair, (F.col('ybar') - F.col('ybar48')) ** 2))).alias('s48_mse'),
     F.sum(pair.cast('int')).alias('s48_pairs'),
-    F.avg(F.when(F.col('is_complete'), F.col('y'))).alias('mean_load_scale'),
-    F.sum(F.when(F.col('ds') > ntz(d28), F.col('y'))).alias('energy_28d'),
-    F.avg(F.col('is_complete').cast('double')).alias('complete_share_scale')).toPandas())
+    (F.first('n_expected') * F.avg('ybar')).alias('mean_load_scale'),
+    (F.first('n_expected') * F.avg(F.when(F.col('ds') > ntz(d28), F.col('ybar'))) * 28 * 48).alias('energy_28d'),
+    F.avg(F.col('is_complete').cast('double')).alias('complete_share_scale'),
+    F.avg(F.col('ok').cast('double')).alias('eligible_share_scale')).toPandas())
 
 ds_rows = []
 ds_rows.append({'unique_id': 'Total', 'level': 0, 'parent_id': None, 'tariff': None, 'acorn_grp': None, 'feeder_id': None,
@@ -506,8 +522,18 @@ dim_series = dim_series.sort_values(['level', 'unique_id']).reset_index(drop=Tru
 dim_series.to_parquet(data / 'dim_series.parquet', index=False)
 check('SCALE_DEFINED_ALL_AGGREGATES', dim_series.loc[dim_series['level'] < 4, 's48_mae'].gt(0).all(),
       dim_series.loc[dim_series['level'] < 4, 's48_mae'].describe().to_dict())
-bad_scale = int((~dim_series.loc[dim_series['level'] == 4, 's48_mae'].gt(0)).sum())
-check('SCALE_DEFINED_L4', bad_scale == 0, f'{bad_scale} hộ không có s48 > 0 (không tính được MASE48; NB19 phải dùng thang thay thế và ghi lại)')
+dim_series['mase_eligible'] = dim_series['s48_mae'].gt(0)
+no_scale = dim_series.loc[~dim_series['mase_eligible'], ['unique_id', 'level', 's48_mae', 'mean_load_scale', 's48_pairs']]
+no_scale.to_csv(out / 'tables' / 'series_without_mase_scale.csv', index=False)
+check('SCALE_UNDEFINED_ONLY_FEW_L4', (no_scale['level'] == 4).all() and len(no_scale) <= 0.001 * len(hh),
+      f"{len(no_scale)} chuỗi không có s48 > 0 (mase_eligible = false): {no_scale['unique_id'].tolist()}")
+check('SCALE_PAIRS_AGGREGATES', dim_series.loc[dim_series['level'] < 4, 's48_pairs'].min() >= 0.5 * 48 * (s1 - s0).days,
+      dim_series.loc[dim_series['level'] < 4, ['unique_id', 's48_pairs', 'eligible_share_scale']].to_dict('records')[:11])
+dim_series.to_parquet(data / 'dim_series.parquet', index=False)
+agg_scale = dim_series[dim_series['level'] <= 2][['unique_id', 'n_households', 's48_mae', 'mean_load_scale', 's48_pairs', 'complete_share_scale', 'eligible_share_scale']]
+agg_scale = agg_scale.assign(s48_per_household=agg_scale['s48_mae'] / agg_scale['n_households'], s48_over_mean=agg_scale['s48_mae'] / agg_scale['mean_load_scale'])
+display(agg_scale)
+agg_scale.to_csv(out / 'tables' / 'scale_L0_L2.csv', index=False)
 display(dim_series.groupby('level').agg(series=('unique_id', 'size'), households_min=('n_households', 'min'),
                                         households_max=('n_households', 'max'), public=('is_public', 'sum'),
                                         s48_median=('s48_mae', 'median')))

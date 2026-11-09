@@ -210,6 +210,16 @@
     {
       "id": "D5",
       "what": "Hierarchy size differs from the design estimate: ~4,467 series (89 pseudo-feeders) instead of ~5,680 (~110). Day-ahead forecast table per model ~ 4,467 x 119 x 48 = 25.5M rows instead of 32.4M."
+    },
+    {
+      "id": "D6",
+      "date": "2026-11-09",
+      "what": "Scale denominator for aggregate series. NB18 run V2_18_HIERARCHY_20261109T111452Z computed s48 on pairs where both slots were complete; in the scale window Total was complete on only 7% of slots and Total/Std got s48 22.55 > Total 16.67. Revised (before any model is scored): on slots with n_meters >= 95% of n_expected, s48 = n_expected * mean|ybar_t - ybar_{t-48}| with ybar = y/n_meters (same for q48, mean load, energy_28d). Denominator only; y and coherence unchanged; identical to the original definition at L4."
+    },
+    {
+      "id": "D7",
+      "date": "2026-11-09",
+      "what": "Households with s48 = 0 over the scale window (MAC003627, MAC004067: zero load Mar-Aug 2013) get mase_eligible = false: excluded from the L4 mean of MASE48, kept in pooled nMAE and in every aggregate."
     }
   ],
   "nb17_result": {
