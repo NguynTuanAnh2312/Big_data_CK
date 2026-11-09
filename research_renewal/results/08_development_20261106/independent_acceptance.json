@@ -1,0 +1,401 @@
+{
+  "status": "ACCEPTED_08_ALL_NINE_RUNS_WITH_LIMITS",
+  "records": [
+    {
+      "family": "LSTM",
+      "fold": "winter",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_LSTM_winter_20261106T044433_936022Z_EVIDENCE.zip",
+      "zip_sha256": "18c40b3781b0873c5e1b4415ce760702f3a69a206416a8de8cfc8aa687ba6693",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7032769,
+      "meters": 5487,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "ResidualLSTM_H64_lr0.0003",
+          "hit_budget_cap": true,
+          "best_step": 39,
+          "steps_executed": 40
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.001",
+          "hit_budget_cap": false,
+          "best_step": 19,
+          "steps_executed": 25
+        }
+      ],
+      "elapsed_seconds": 4056.1958787619997,
+      "figures_visually_reviewed": 2,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true,
+      "native_CPU_fixture_forward_pass": true
+    },
+    {
+      "family": "LSTM",
+      "fold": "summer",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_LSTM_summer_20261106T061803_136198Z_EVIDENCE.zip",
+      "zip_sha256": "76c432c2a2ca1ccd47083f4dd20e0f70791a7f22eaa353e80e10282ba22ccd46",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7477856,
+      "meters": 5353,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "ResidualLSTM_H64_lr0.0003",
+          "hit_budget_cap": true,
+          "best_step": 37,
+          "steps_executed": 40
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.001",
+          "hit_budget_cap": true,
+          "best_step": 40,
+          "steps_executed": 40
+        }
+      ],
+      "elapsed_seconds": 4899.952808699,
+      "figures_visually_reviewed": 0,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true,
+      "native_CPU_fixture_forward_pass": true
+    },
+    {
+      "family": "LSTM",
+      "fold": "autumn",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_LSTM_autumn_20261106T080500_902005Z_EVIDENCE.zip",
+      "zip_sha256": "e72d07936c4ec95259cad67174a7c297a99d23e87f0c517bdc01dd59cccdadf6",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7380990,
+      "meters": 5208,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "ResidualLSTM_H64_lr0.0003",
+          "hit_budget_cap": true,
+          "best_step": 39,
+          "steps_executed": 40
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.001",
+          "hit_budget_cap": false,
+          "best_step": 29,
+          "steps_executed": 35
+        }
+      ],
+      "elapsed_seconds": 4534.812037917,
+      "figures_visually_reviewed": 0,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true,
+      "native_CPU_fixture_forward_pass": true
+    },
+    {
+      "family": "MLP",
+      "fold": "winter",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_MLP_winter_20261106T134342_216033Z_EVIDENCE.zip",
+      "zip_sha256": "e10f1a1f2ad9fda19a5a8e336375a67541abf88e1f6736389c2e256d42a06e4a",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7032769,
+      "meters": 5487,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.0003",
+          "hit_budget_cap": false,
+          "best_step": 32,
+          "steps_executed": 38
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.001",
+          "hit_budget_cap": false,
+          "best_step": 26,
+          "steps_executed": 32
+        }
+      ],
+      "elapsed_seconds": 3886.335826901,
+      "figures_visually_reviewed": 2,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true,
+      "native_CPU_fixture_forward_pass": true
+    },
+    {
+      "family": "MLP",
+      "fold": "summer",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_MLP_summer_20261106T151014_342216Z_EVIDENCE.zip",
+      "zip_sha256": "c4c042c91b2a8432c8a45fa0ade542549b0277d44e435a65ba49ee31727b55f7",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7477856,
+      "meters": 5353,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.0003",
+          "hit_budget_cap": false,
+          "best_step": 16,
+          "steps_executed": 22
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.001",
+          "hit_budget_cap": false,
+          "best_step": 25,
+          "steps_executed": 31
+        }
+      ],
+      "elapsed_seconds": 3114.052762735,
+      "figures_visually_reviewed": 0,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true,
+      "native_CPU_fixture_forward_pass": true
+    },
+    {
+      "family": "MLP",
+      "fold": "autumn",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_MLP_autumn_20261106T160423_432000Z_EVIDENCE.zip",
+      "zip_sha256": "6306338ada671897f3aafe06ccfde8860d39bbc1a617ac554f571c6f482843b5",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7380990,
+      "meters": 5208,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.0003",
+          "hit_budget_cap": false,
+          "best_step": 13,
+          "steps_executed": 19
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.001",
+          "hit_budget_cap": false,
+          "best_step": 10,
+          "steps_executed": 16
+        }
+      ],
+      "elapsed_seconds": 2458.1336719090014,
+      "figures_visually_reviewed": 0,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true,
+      "native_CPU_fixture_forward_pass": true
+    },
+    {
+      "family": "LightGBM",
+      "fold": "winter",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_08_LightGBM_winter_20261106T052742_153961Z_EVIDENCE.zip",
+      "zip_sha256": "6c1b65ac233808489e4539c9b70ee9a56719721a578456ca9b397bac8783aa9b",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7032769,
+      "meters": 5487,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "LightGBM_L1_L31",
+          "hit_budget_cap": true,
+          "best_step": 2000,
+          "steps_executed": 2000
+        },
+        {
+          "candidate": "LightGBM_L1_L127",
+          "hit_budget_cap": false,
+          "best_step": 897,
+          "steps_executed": 997
+        }
+      ],
+      "elapsed_seconds": 10748.109221519,
+      "figures_visually_reviewed": 2,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true
+    },
+    {
+      "family": "LightGBM",
+      "fold": "summer",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_08_LightGBM_summer_20261106T052811_655917Z_EVIDENCE.zip",
+      "zip_sha256": "316ee763ea1027feadef8c17952740242db7390e1c09201ab4e498404edd7c4e",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7477856,
+      "meters": 5353,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "LightGBM_L1_L31",
+          "hit_budget_cap": true,
+          "best_step": 2000,
+          "steps_executed": 2000
+        },
+        {
+          "candidate": "LightGBM_L1_L127",
+          "hit_budget_cap": false,
+          "best_step": 936,
+          "steps_executed": 1036
+        }
+      ],
+      "elapsed_seconds": 12938.014567297001,
+      "figures_visually_reviewed": 0,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true
+    },
+    {
+      "family": "LightGBM",
+      "fold": "autumn",
+      "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+      "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_08_LightGBM_autumn_20261106T085921_889949Z_EVIDENCE.zip",
+      "zip_sha256": "5bd617cad0c524ece217f41b52367315845791f3da1688e38bc0db0d959509bb",
+      "payload_files_verified": 51,
+      "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+      "all7worker_sources_match_after_CRLF_normalization": {
+        "candidate_development.py": true,
+        "candidate_development_results.py": true,
+        "pilot_feature_reference.py": true,
+        "pilot_runtime.py": true,
+        "real_window_loader.py": true,
+        "study_window_loader.py": true,
+        "time_data_audit.py": true
+      },
+      "train_rows": 5000000,
+      "stop_rows": 1000000,
+      "scored_rows": 7380990,
+      "meters": 5208,
+      "feature_formula_checks": 3072,
+      "trials": 2,
+      "budgets": [
+        {
+          "candidate": "LightGBM_L1_L31",
+          "hit_budget_cap": true,
+          "best_step": 2000,
+          "steps_executed": 2000
+        },
+        {
+          "candidate": "LightGBM_L1_L127",
+          "hit_budget_cap": false,
+          "best_step": 1288,
+          "steps_executed": 1388
+        }
+      ],
+      "elapsed_seconds": 12785.240055438999,
+      "figures_visually_reviewed": 0,
+      "row_prediction_NPY_not_in_ZIP": true,
+      "comparison_table_numeric_replay": true
+    }
+  ],
+  "completed_fit_trials": 18,
+  "payload_files_verified_total": 459,
+  "unique_scored_keys_over3folds": 21891615,
+  "test_metrics_computed": false,
+  "source_semantics_verified": false,
+  "source_layout_note": "All receivedZIPs are the earlier workerCLI layout. Corecode matches reviewed implementation; formatting alone does not require retraining. Native layout is not falsely claimed for these runs.",
+  "metric_replay_scope": "Micro/macroMAE reaggregated from per-meter tables. STOP/epoch/round selection, nativecheckpoint, TRAINkeys, cache/predictionmanifests, Persistence/WAPE/skill algebra checked. Actual row predictions and largeNPYcaches outsideZIP were not read locally; RMSE/bias remain saved results under auditedcode.",
+  "figures_visually_reviewed": 6,
+  "overall_method_finalized": false,
+  "visual_review_scope": "Representative winter validation and stopping figures for all3families; numerical/code/hash audits cover all9runs. Other sourceplots not individually visually certified.",
+  "all12neural_checkpoints_strict_load_and_finite_CPU_fixture_forward": true,
+  "audit_scope_note": "CPUfixture forward pass checks compatibility/finite output only; it does not replay accuracy on London histories."
+}

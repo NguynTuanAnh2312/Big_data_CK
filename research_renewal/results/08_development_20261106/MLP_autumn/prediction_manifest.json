@@ -1,0 +1,32 @@
+{
+  "candidate_order": [
+    "Persistence",
+    "ResidualMLP_D_W128_lr0.0003",
+    "ResidualMLP_D_W128_lr0.001"
+  ],
+  "rows": 7380990,
+  "ordered_key_bytes_sha256": "5e732712d9bc18710cac76db6c27a340addf6c897d6e425c804f886a9d499012",
+  "prediction_dtype": "float32",
+  "target_dtype": "float64",
+  "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+  "files": [
+    {
+      "path": "keys.npy",
+      "bytes": 59048048,
+      "sha256": "39d50dbc508b6a5cf35d5f654f0e4d1d411d7b768a3f3c3b772a3fd2abe5f78a"
+    },
+    {
+      "path": "predictions.npy",
+      "bytes": 88572008,
+      "sha256": "949dd7484e817bd5cf35310bb3607160cac0e8e85b59885bb25c4998bd50f4a0"
+    },
+    {
+      "path": "target.npy",
+      "bytes": 59048048,
+      "sha256": "8541dfeb1204ae47c9445927af4b12bea9e1026f9ce57aa2a780c5df5204869a"
+    }
+  ],
+  "seconds": 36.475658661000125,
+  "unknown_TRAIN_meters": 3,
+  "unknown_TRAIN_rows": 1630
+}

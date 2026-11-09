@@ -1,0 +1,40 @@
+{
+  "month": "2013-12",
+  "rows": 7273136,
+  "meters": 5131,
+  "model_order": [
+    "Persistence",
+    "Seasonal Naïve 48",
+    "Seasonal Naïve 336",
+    "Trung bình trượt 6",
+    "Trung bình trượt 48",
+    "Trung vị trượt 48",
+    "Ridge",
+    "Linear L1",
+    "LightGBM",
+    "LSTM gốc",
+    "MLP",
+    "LSTM attention",
+    "Trung bình đều",
+    "Phối hợp thích nghi LSTM–LightGBM"
+  ],
+  "key_sha256": "2dfb9569c3168c428952c747a9e33e4287f50706f913f69a5bdaf9813aa21f96",
+  "scoring_seconds_all_models": 477.4824426609998,
+  "files": [
+    {
+      "path": "keys.npy",
+      "bytes": 58185216,
+      "sha256": "5eb7dc82d90abb23681e4ecda90b63fc47e4c1c23caefd05808e015b5d963c4b"
+    },
+    {
+      "path": "predictions.npy",
+      "bytes": 407295744,
+      "sha256": "6ee4b0aaba13d3cf536a6084bb55c8d0cc0e9f2d7790765e4e271b70013fbff7"
+    },
+    {
+      "path": "target.npy",
+      "bytes": 58185216,
+      "sha256": "fcc3fd74fd3a93b464af802638e40cabd3a577531b448ce5bad308f510de2599"
+    }
+  ]
+}

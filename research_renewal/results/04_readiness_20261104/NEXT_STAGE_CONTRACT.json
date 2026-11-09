@@ -1,0 +1,13 @@
+{
+  "mode": "AUDIT_ONLY",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "time_semantics_accepted": false,
+  "model_data_created": false,
+  "training_authorized_by_this_run": false,
+  "remaining_gates": "AUDIT_ONLY: approve exact source-time policy before BUILD. BUILD: audit features/keys and lock actual TRAIN sampling/scalers and resource budget at NB05.",
+  "coordinate_candidate_counts_are_not_approved_forecast_keys": true,
+  "scaler_fitting_deferred_until_actual_train_sample_locked": true,
+  "missing_reason_scope": "Gaps in retained Silver; no fabricated attribution to RAW missing/conflict/DST when unavailable",
+  "history_across_boundaries": "Use already observed history from before split boundaries; no arbitrary new burn-in each split",
+  "data_path": null
+}

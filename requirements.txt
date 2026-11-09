@@ -1,0 +1,4 @@
+# Minimal numeric dependencies, aligned with the verified research/demo environment.
+# For the CPU model, install torch from the official CPU index as described in README.
+numpy==2.1.3
+pandas==2.3.3

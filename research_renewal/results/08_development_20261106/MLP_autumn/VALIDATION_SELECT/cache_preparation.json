@@ -1,0 +1,35 @@
+{
+  "seconds": 413.0477969090007,
+  "rows": 7380990,
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 1062862688,
+      "sha256": "2f8c3efa27e75906f5f3c8a83ebe92e9c7572d70d92a89269221b3b80e1e4dcb"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 9920050688,
+      "sha256": "ad19ecc54fca4729a8c190ab5dd1fe6a13e3683ff338fda697353c12e337545f"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 59048048,
+      "sha256": "39d50dbc508b6a5cf35d5f654f0e4d1d411d7b768a3f3c3b772a3fd2abe5f78a"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 59048048,
+      "sha256": "d27dc1b466f36498b1bee11203cf8bfdb46ce467e87b5016e5cf02bb0ab1cb1e"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 59048048,
+      "sha256": "8541dfeb1204ae47c9445927af4b12bea9e1026f9ce57aa2a780c5df5204869a"
+    }
+  ],
+  "cache_path": "/kaggle/working/RENEWAL_08_MLP_autumn_20261106T160423_432000Z_DATA/VALIDATION_SELECT/pilot_cache",
+  "max_history_float32_quantization_kwh": 4.959106458812812e-08,
+  "history_validation": "All selected target/index/continuity checks; independent feature formulas on deterministic sample",
+  "independent_feature_checks": 1024
+}

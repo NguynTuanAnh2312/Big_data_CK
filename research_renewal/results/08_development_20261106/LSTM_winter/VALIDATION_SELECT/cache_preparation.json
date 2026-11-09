@@ -1,0 +1,35 @@
+{
+  "seconds": 279.2951460260001,
+  "rows": 7032769,
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 1012718864,
+      "sha256": "58f17d043736839d6c7e4a2a2274e77cf6227eb65aed1fedd946e7108fa1d320"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 9452041664,
+      "sha256": "7df9ccd155f448cd76cb4836fd479c6b64ded035abfaf61126efb4c501d0ced7"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 56262280,
+      "sha256": "a91a5ec1553d31a3a2b8f67c6b83cade78de843bcbd8906226961bfae37a5405"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 56262280,
+      "sha256": "61c47349b564cf23573b531e6b9804c2364af0a2116557302a1d6f430c2bb474"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 56262280,
+      "sha256": "21c8db880931e0f1d0ae6562a4ebd2531db202cd5063b5a217b49ed772bedb16"
+    }
+  ],
+  "cache_path": "/kaggle/working/RENEWAL_08_LSTM_winter_20261106T044433_936022Z_DATA/VALIDATION_SELECT/pilot_cache",
+  "max_history_float32_quantization_kwh": 4.986572221810093e-08,
+  "history_validation": "All selected target/index/continuity checks; independent feature formulas on deterministic sample",
+  "independent_feature_checks": 1024
+}

@@ -1,0 +1,63 @@
+{
+  "id": "RENEWAL_BASELINE_BUDGET_20261105",
+  "version": 1,
+  "date": "2026-11-05",
+  "status": "LOCKED_BEFORE_RENEWAL_VALIDATION_MODEL_OUTCOMES",
+  "protocol_sha256": "5cb4ae3312fdeb17a118cea915117f4b0e025830434e7a1bdd6dd4010a1a18ae",
+  "pilot_evidence_zip_sha256": "db7a15e6c4cf892cfe5ad557e40b14fb91784120db9148eb74e4f3de597ebb60",
+  "basis": "Actual NB05 TRAIN-only T4 pilot; no renewal validation/test ranking observed. Historical London outcomes already known.",
+  "baseline_config": {
+    "train_rows": 5000000,
+    "stop_rows": 1000000,
+    "batch_rows": 512,
+    "max_epochs": 40,
+    "patience": 6,
+    "ridge_lambdas": [
+      1e-06,
+      0.0001,
+      0.01
+    ],
+    "l1_learning_rates": [
+      0.001,
+      0.01
+    ],
+    "seed": 42
+  },
+  "folds": [
+    "winter",
+    "summer",
+    "autumn"
+  ],
+  "validation_selection": "All common336 eligible VALIDATION_SELECT keys; select only after equal-fold mean microMAE across all3folds",
+  "measured": {
+    "pilot_train_windows": 1000000,
+    "cache_bytes": 1512000640,
+    "cache_preparation_seconds": 71.254349856,
+    "total_pilot_seconds": 584.410415297,
+    "neural_trials": 12,
+    "oom_trials": 0,
+    "fit_seconds_1M_2epochs_batch512": {
+      "LSTM48": 14.9785,
+      "MLP336": 13.3174
+    },
+    "tree_1M_50round_seconds": 59.87045
+  },
+  "decisions": {
+    "sampling": "5M TRAIN and1M STOP per fold, global smallest SplitMix64 key priorities, seed42; not meter-balanced sampling.",
+    "storage": "TRAIN+STOP ~9.072GB; freeze models, release owned caches, then full SELECT up to7,477,856 rows ~11.307GB plus predictions; reserve8GiB.",
+    "ridge": "Stream354-feature moments and355x355 Gram; mean squared loss+lambda L2, unpenalized intercept; three lambdas.",
+    "linear_L1": "Direct standardized354-feature linear regressor, raw target, Adam LR.001/.01, weights0,biasTRAINmean, clipgrad1. Strict STOP clipped-MAE improvement, patience6, cap40.",
+    "evaluation": "Clip negative forecasts at0; savefloat32 forecasts, compute metricsfloat64 against originalfloat64targets; historyfloat32 quantization reported.",
+    "gpu": "cuda:0 only; batch512 resource choice, not TRAINloss winner selection.",
+    "failure": "No silent sample reduction or row dropping. Preserve blocked evidence; log any revised budget before rerun."
+  },
+  "limits": [
+    "5M TRAIN and full validation not yet run; pilot is not proof of their full-scale timing/RAM.",
+    "Disk figures are array-layout estimates, with runtime free-space checks.",
+    "Ridge/LinearL1 differ from pilot prototypes, costs are measured again.",
+    "This locks NB07 candidates. NB08 search caps need a separate explicit contract before scoring that family."
+  ],
+  "source_semantics_verified": false,
+  "historically_untouched_test": false,
+  "main_model_results_available": false
+}

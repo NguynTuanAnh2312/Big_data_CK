@@ -1,0 +1,169 @@
+{
+  "stage": "TARGETED_SCALE_SCALER_TRAINING_INFERENCE_AUDIT",
+  "date": "2026-10-31",
+  "scope": "TRAIN10M+validation683726, four LSTMseed42 checkpoints; no TEST/Portugal, fitting or model selection",
+  "cache_pin": {
+    "status": "RECORDED_FROM_G0_CACHE_EVIDENCE",
+    "source_zip": "C:\\Users\\Admin\\Downloads\\ECFS_G0_PRECHECK_20261024T184352_247173Z_EVIDENCE.zip",
+    "source_zip_sha256": "739a0ec6487781b2747af02d45e8a6b08fbbbc2f36735128042a24761ecfbabc",
+    "cache_path_reported": "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1",
+    "protocol_sha256": "e432a5e37c7eaa066921aaefd726d61bf34f8d06dffbaba713dd14107ade099a",
+    "arrays": {
+      "hist": {
+        "sha256": "76cc40481067a2ef7a5193b869e3b418cadf2fa5fac44408e535849a0c1a83a1",
+        "bytes": 1920000128,
+        "shape": [
+          10000000,
+          48
+        ],
+        "dtype": "float32"
+      },
+      "feat": {
+        "sha256": "82b2fe90a87bbe8ec83d5c2d8ec98d682d6a672381a61424265e8739f05e77d4",
+        "bytes": 560000128,
+        "shape": [
+          10000000,
+          14
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "sha256": "6a4b775d6b1fcb630a953ecccb51f5d0dbd09f3e4b5a31f1f9379f4600c20299",
+        "bytes": 40000128,
+        "shape": [
+          10000000
+        ],
+        "dtype": "float32"
+      },
+      "rank": {
+        "sha256": "62299faa35535fe548fac21a64d40ee3417eb51dad63aee349d4271377a02444",
+        "bytes": 20000128,
+        "shape": [
+          10000000
+        ],
+        "dtype": "int16"
+      },
+      "ts": {
+        "sha256": "7a3bf92e74c49e52d0db8102d637b2f5e1309e888585c5ee89a8ed9c2f98de61",
+        "bytes": 80000128,
+        "shape": [
+          10000000
+        ],
+        "dtype": "int64"
+      },
+      "is2m": {
+        "sha256": "b72b3c02f3f47f6edc193079428cd0a7af57a94d8ac5020ae07f8406e605b80c",
+        "bytes": 10000128,
+        "shape": [
+          10000000
+        ],
+        "dtype": "uint8"
+      },
+      "val_hist": {
+        "sha256": "24cfd62cbb11fe562ce3f066a9fc3de267406ccf3eeeb5979a252da797c12b51",
+        "bytes": 131275520,
+        "shape": [
+          683726,
+          48
+        ],
+        "dtype": "float32"
+      },
+      "val_feat": {
+        "sha256": "4209986971872cdd6eaf713cf1d0e18c0cdcb6448d1453fc781be811d35d9a08",
+        "bytes": 38288784,
+        "shape": [
+          683726,
+          14
+        ],
+        "dtype": "float32"
+      },
+      "val_y": {
+        "sha256": "973cddd94a59b8d146a2cb3d4004eb44627e1f64db466cd839a4f51846dccd4e",
+        "bytes": 2735032,
+        "shape": [
+          683726
+        ],
+        "dtype": "float32"
+      },
+      "val_rank": {
+        "sha256": "0ef2fe5aad2926502a8bf51f6e7ffbdc9b1315b87aae888d3f5a749cb1427acb",
+        "bytes": 1367580,
+        "shape": [
+          683726
+        ],
+        "dtype": "int16"
+      },
+      "val_ts": {
+        "sha256": "f24ccf935f0b38204c7c348651f67a1313de1a2cd7a0a61925b5138df093da24",
+        "bytes": 5469936,
+        "shape": [
+          683726
+        ],
+        "dtype": "int64"
+      },
+      "val_is2m": {
+        "sha256": "23ea30734b6d3c0e06424d01f5af0d63d78200351f374ba0b06d441732426577",
+        "bytes": 683854,
+        "shape": [
+          683726
+        ],
+        "dtype": "uint8"
+      }
+    },
+    "scope": "Fingerprints from uploaded G0 execution; not independent local re-reading of remote arrays."
+  },
+  "pack_zip_sha256": "bff40f380a28251c1bebe1dea3946dd323a76a850740d4bb07e2a72b29ddeecd",
+  "pack_manifest_sha256": "3ee9404bd9df6298de63d1f650e4587694725c0244a890e7adfe3e4969d7af4e",
+  "source_files": {
+    "historical_scale_reference.py": "51e394b8892b8eeb58c9913a0c7714b650052f6fccf0a9e23abc55e68aecc48f",
+    "frozen_inference.py": "f5cda16d01130670952242d8ce7aa7a8148e07f84924c4bb0806938a920efd1b",
+    "scale_scaler_audit.py": "6274540fc153a81ebc37d8dd67a9c3bf53720277546d62b5603ad2a4629bd088"
+  },
+  "historical_source_provenance": [
+    {
+      "notebook": "06c_lstm.ipynb",
+      "notebook_sha256": "db64036ca815a318ff0dbfb31b41d6d69dd97599d505f1fe1aa9e4091bdae243",
+      "decoded_worker_sha256": "f89d6c5d81a68540d92b7f24bcb30c6710c884e2f201012011cd681467acab29",
+      "identity_scope": "Delivered historical notebook source, not a newly obtained original execution-worker artifact"
+    },
+    {
+      "notebook": "06d_lstm_seed_stability.ipynb",
+      "notebook_sha256": "74108d2a0fecdb98590b6bb85c2e2dd4e69d32b6657e45e30ca498c060fba519",
+      "decoded_worker_sha256": "08d6084b5ce5313b251ec618954c383c77c38131908c4132e420cfb85c91b0d4",
+      "identity_scope": "Delivered historical notebook source, not a newly obtained original execution-worker artifact"
+    },
+    {
+      "notebook": "07b_input_target_ablation.ipynb",
+      "notebook_sha256": "2eba42da210dfa0bfb681d32924b6b1fb541219c15100341d335ac84cc71ab04",
+      "decoded_worker_sha256": "76e62c06d14c3c0a1f102edfb35ed6f52acefd0b00bf7fcf6ad20ce88b1bca5d",
+      "identity_scope": "Delivered historical notebook source, not a newly obtained original execution-worker artifact"
+    }
+  ],
+  "parity_tolerances": {
+    "scaler_atol": 1e-10,
+    "scaler_rtol": 1e-09,
+    "prediction_atol": 1e-05,
+    "prediction_rtol": 0.0001,
+    "rolling_atol": 0.0001,
+    "rolling_rtol": 0.0001
+  },
+  "fixed_replay_models": [
+    "LSTM_Original",
+    "LSTM_SN",
+    "LSTM_InputOnly",
+    "LSTM_TargetOnly"
+  ],
+  "floor_fit": "max(1e-4,0.1*P01(positive mean48(TRAIN)))",
+  "scaler_fit": "TRAIN-only log1p inputs, scalar population mean/std; exact historical70000row reduction blocks",
+  "future_decisions": "Interpret diagnostics before designing further ablation. Near-constant features alone do not establish accuracy causation.",
+  "revision": "R2_FLOAT32_OPERATIONAL_EQUIVALENCE_20261031",
+  "revision_reason": "R1 blocked because float64 refit isclose threshold was below the float32 arithmetic precision of the frozen transformation. Original failure remains archived; exact floor, float32 parameter identity, transform identity and prediction identity are now separate mandatory gates.",
+  "scaler_acceptance": {
+    "floor": "exact float64 equality",
+    "mu_sd": "same effective float32 values, not a relaxed decimal tolerance",
+    "metadata": "10M TRAIN rows,480M history values",
+    "operational_checks": "float32 normalization dtype, stored/refit transforms equal on1024windows and6edge cases, stored/refit predictions exactly equal on1024windows",
+    "original_float64_isclose": "retained as diagnostic in scaler_comparison.csv; mismatches retained in summary",
+    "hardware_cause": "unresolved; do not claim confirmed SIMD/library cause"
+  }
+}

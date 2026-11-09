@@ -1,0 +1,5 @@
+*(2) HashAggregate(keys=[meter_id#2430], functions=[count(1), sum(energy_kwh#2432), min(source_timestamp#2431), max(source_timestamp#2431)], output=[meter_id#2430, n#2436L, energy_sum#2437, first#2438, last#2439])
++- Exchange hashpartitioning(meter_id#2430, 96), ENSURE_REQUIREMENTS, [plan_id=3693]
+   +- *(1) HashAggregate(keys=[meter_id#2430], functions=[partial_count(1), partial_sum(energy_kwh#2432), partial_min(source_timestamp#2431), partial_max(source_timestamp#2431)], output=[meter_id#2430, count#2455L, sum#2456, min#2457, max#2458])
+      +- *(1) ColumnarToRow
+         +- FileScan parquet [meter_id#2430,source_timestamp#2431,energy_kwh#2432] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/kaggle/working/RENEWAL_06_20261104T154811_475627Z_WORKLOADS/layo..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<meter_id:string,source_timestamp:timestamp_ntz,energy_kwh:double>

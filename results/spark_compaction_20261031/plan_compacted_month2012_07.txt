@@ -1,0 +1,25 @@
+== Parsed Logical Plan ==
+'Aggregate ['meter_rank AS rank#147], ['meter_rank AS rank#147, 'count(*) AS n#148, 'sum('target) AS sum_kwh#149, 'avg('target) AS mean_kwh#150]
++- Filter ((target_timestamp_ns#130L >= 1341100800000000000) AND (target_timestamp_ns#130L < 1343779200000000000))
+   +- Relation [meter_rank#129,target_timestamp_ns#130L,target#131,lag_1#132,lag_2#133,lag_48#134,lag_336#135,rolling_mean_6#136,rolling_mean_48#137,rolling_std_48#138,slot_sin#139,slot_cos#140,dow_sin#141,dow_cos#142,month_sin#143,month_cos#144,is_weekend#145] parquet
+
+== Analyzed Logical Plan ==
+rank: int, n: bigint, sum_kwh: double, mean_kwh: double
+Aggregate [meter_rank#129], [meter_rank#129 AS rank#147, count(1) AS n#148L, sum(target#131) AS sum_kwh#149, avg(target#131) AS mean_kwh#150]
++- Filter ((target_timestamp_ns#130L >= 1341100800000000000) AND (target_timestamp_ns#130L < 1343779200000000000))
+   +- Relation [meter_rank#129,target_timestamp_ns#130L,target#131,lag_1#132,lag_2#133,lag_48#134,lag_336#135,rolling_mean_6#136,rolling_mean_48#137,rolling_std_48#138,slot_sin#139,slot_cos#140,dow_sin#141,dow_cos#142,month_sin#143,month_cos#144,is_weekend#145] parquet
+
+== Optimized Logical Plan ==
+Aggregate [meter_rank#129], [meter_rank#129 AS rank#147, count(1) AS n#148L, sum(target#131) AS sum_kwh#149, avg(target#131) AS mean_kwh#150]
++- Project [meter_rank#129, target#131]
+   +- Filter (isnotnull(target_timestamp_ns#130L) AND ((target_timestamp_ns#130L >= 1341100800000000000) AND (target_timestamp_ns#130L < 1343779200000000000)))
+      +- Relation [meter_rank#129,target_timestamp_ns#130L,target#131,lag_1#132,lag_2#133,lag_48#134,lag_336#135,rolling_mean_6#136,rolling_mean_48#137,rolling_std_48#138,slot_sin#139,slot_cos#140,dow_sin#141,dow_cos#142,month_sin#143,month_cos#144,is_weekend#145] parquet
+
+== Physical Plan ==
+*(2) HashAggregate(keys=[meter_rank#129], functions=[count(1), sum(target#131), avg(target#131)], output=[rank#147, n#148L, sum_kwh#149, mean_kwh#150])
++- Exchange hashpartitioning(meter_rank#129, 8), ENSURE_REQUIREMENTS, [plan_id=366]
+   +- *(1) HashAggregate(keys=[meter_rank#129], functions=[partial_count(1), partial_sum(target#131), partial_avg(target#131)], output=[meter_rank#129, count#175L, sum#176, sum#177, count#178L])
+      +- *(1) Project [meter_rank#129, target#131]
+         +- *(1) Filter ((isnotnull(target_timestamp_ns#130L) AND (target_timestamp_ns#130L >= 1341100800000000000)) AND (target_timestamp_ns#130L < 1343779200000000000))
+            +- *(1) ColumnarToRow
+               +- FileScan parquet [meter_rank#129,target_timestamp_ns#130L,target#131] Batched: true, DataFilters: [isnotnull(target_timestamp_ns#130L), (target_timestamp_ns#130L >= 1341100800000000000), (target_..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/kaggle/working/PIPELINE_05D_COMPACTION_PROFILE_20261031T151055_7..., PartitionFilters: [], PushedFilters: [IsNotNull(target_timestamp_ns), GreaterThanOrEqual(target_timestamp_ns,1341100800000000000), Les..., ReadSchema: struct<meter_rank:int,target_timestamp_ns:bigint,target:double>

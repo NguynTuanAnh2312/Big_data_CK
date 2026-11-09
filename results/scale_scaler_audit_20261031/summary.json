@@ -1,0 +1,67 @@
+{
+  "status": "PASS_07D_SCALE_SCALER_AUDIT",
+  "limits": [
+    "Targeted audit of four seed42 LSTM checkpoints; not a replay of all seeds or LightGBM.",
+    "Historical references are extracted from the delivered training notebooks, with source hashes; checkpoint fixtures provide numerical corroboration, not proof of every historical training event.",
+    "All TRAIN and validation history/feature rows are scanned; transform and model replay use frozen1024validation windows and deterministic edge cases.",
+    "Scaler floor/mu/sd are re-estimated from pinned10M TRAIN only; validation does not enter estimation.",
+    "Float64 refit identity and effective float32 scaler equivalence are reported separately. Small discrepancies are not attributed to a specific CPU/library cause without evidence.",
+    "A nearly constant normalized feature is a representation property, not evidence that it causes any accuracy difference.",
+    "No fitting, new accuracy evaluation, performance benchmark, TEST or Portugal read, or model selection.",
+    "UTC convention and historically exposed TEST policy remain unchanged."
+  ],
+  "training_performed": false,
+  "test_or_portugal_read": false,
+  "train_rows": 10000000,
+  "validation_rows": 683726,
+  "checkpoint_variants": [
+    "Original",
+    "SN",
+    "InputOnly",
+    "TargetOnly"
+  ],
+  "scale_statistics": [
+    {
+      "split": "train",
+      "rows": 10000000,
+      "floor_active_rows": 45853,
+      "floor_boundary_rows": 0,
+      "unfloored_rows": 9954147,
+      "ratio_near_one_unfloored_rows": 9954147,
+      "max_abs_rolling48_vs_history_mean": 2.384185791015625e-07,
+      "max_abs_rolling6_vs_history_mean": 2.5828679373063324e-07,
+      "max_abs_rolling_std48_vs_history_std": 1.2500533275172643e-07,
+      "ratio_min": 0.0,
+      "ratio_max": 1.0000001192092896,
+      "floor_active_fraction": 0.0045853,
+      "near_one_fraction_among_unfloored": 1.0
+    },
+    {
+      "split": "validation",
+      "rows": 683726,
+      "floor_active_rows": 4529,
+      "floor_boundary_rows": 0,
+      "unfloored_rows": 679197,
+      "ratio_near_one_unfloored_rows": 679197,
+      "max_abs_rolling48_vs_history_mean": 1.2417634343009354e-07,
+      "max_abs_rolling6_vs_history_mean": 1.986821489552426e-07,
+      "max_abs_rolling_std48_vs_history_std": 6.314614298119636e-08,
+      "ratio_min": 0.0,
+      "ratio_max": 1.0000001192092896,
+      "floor_active_fraction": 0.00662399850232403,
+      "near_one_fraction_among_unfloored": 1.0
+    }
+  ],
+  "scaler_equality_scope": "Effective float32 equality; not asserted float64 refit identity",
+  "original_strict_scaler_mismatches": [
+    "LSTM_Original",
+    "LSTM_SN",
+    "LSTM_InputOnly",
+    "LSTM_TargetOnly"
+  ],
+  "elapsed_seconds": 48.901437990999966,
+  "checks": {
+    "PASS": 94,
+    "FAIL": 0
+  }
+}

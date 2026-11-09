@@ -1,0 +1,49 @@
+{
+  "id": "RENEWAL_YOUR_MODEL_GATED_ATTENTION_V1",
+  "status": "PROPOSAL_LOCKED_BEFORE_NEW_MODEL_TRAINING",
+  "authority": "User requests baseline→bestmodel→architectural improvement→finalevaluation; Kagglequota constraint, seed/ablation/size sweeps deferred.",
+  "parent_baseline": "ResidualLSTM_H64_lr0.001",
+  "selection": "Lowest equal-fold mean developmentMAE among08candidate families; LSTM/LightGBM difference tiny, no stable-superiority claim.",
+  "model_type": "ResidualLSTM_GatedAttention",
+  "fold": "autumn",
+  "family": "LSTM",
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "sampling_and_training_seed": 42,
+  "batch_rows": 512,
+  "learning_rate": 0.001,
+  "max_epochs": 40,
+  "patience": 6,
+  "architecture": {
+    "backbone": "Same1layerLSTM1→64 andhead70→32ReLU→1; rawlastreading+residual",
+    "change": "Additive attention64→16Tanh→1 over48past hidden states; softmax across knownhistory; contextweighted sum; pooled=last_hidden+tanh(gate)*context; gate initialized0",
+    "baseline_parameters": 19457,
+    "your_model_parameters": 20515,
+    "extra_parameters": 1058,
+    "information": "Same48history+6aux, sameTRAINglobalmu/std, no added future covariates or target scaling",
+    "initialization": "Fromscratch, same-seed backbone tensors; zero gate starts with same untrained baseline function. Trained08checkpoint used only for matched validationcomparison, not warmstart."
+  },
+  "comparison": "One newfit, sameautumnTRAIN/STOP/fullSELECT as selected08baseline. Use both re-predicted baseline andYOURMODEL in same execution. Do not compare onefoldYOURMODEL to baseline3foldaverage as if samecohort.",
+  "test": "No TEST read/scoring here. Freeze proposed and baseline checkpoints before one common laterTEST assessment. No architecture/HP changes based on TEST.",
+  "final_scope_proposal": "Quota-aware last-origin paired assessment: both models trained before2013-09-01, STOPSep, SELECTOct, TEST2013-11-01to2014-03-01. This is a declared change from earlier proposed finalrefitbeforeOct; do not claim that refit was performed.",
+  "deferred": [
+    "09Aseedconfirmation",
+    "09BMLPablation",
+    "09Cdatacurve"
+  ],
+  "limits": [
+    "Single seed andone developmentorigin for improvement; no robustness/isolated causal-module superiority claim.",
+    "40epochcap does not prove convergence; YOURMODEL may improve or worsen MAE/RMSE.",
+    "Attention weights are internal diagnostics, not causal attribution.",
+    "London historically observed; clock/endpoint interpretation conditional."
+  ],
+  "related_work": {
+    "source": "https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2023.1227979/full",
+    "authors": "Liao etal.",
+    "year": 2023,
+    "title": "Deep learning time pattern attention mechanism-based short-term load forecasting method",
+    "role": "Motivates attention withLSTM; this projectvariant is not a reproduction ofTPA or a claim of novel attention algorithm. No borrowed reported metric."
+  },
+  "protocol_sha256": "5cb4ae3312fdeb17a118cea915117f4b0e025830434e7a1bdd6dd4010a1a18ae",
+  "baseline08_evidence_sha256": "e72d07936c4ec95259cad67174a7c297a99d23e87f0c517bdc01dd59cccdadf6"
+}

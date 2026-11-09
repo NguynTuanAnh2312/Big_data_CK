@@ -1,0 +1,141 @@
+{
+  "whole": {
+    "bucket": 53,
+    "rows": 2651489,
+    "sha256": "6dc2a5c865d00f9855b449bdda620b89be51cd7f58c9de0544567c2513a17c24"
+  },
+  "splits": [
+    {
+      "bucket": 53,
+      "rows": 931647,
+      "sha256": "40b1d5152a6ecc9fafce9b33ac138af29191abf6db0eda97eebfa8c33157981e"
+    },
+    {
+      "bucket": 53,
+      "rows": 131150,
+      "sha256": "8591830da6356ea98b8a4eb206958f47a7a08318041b9d5e9cf764156d3fc1c8"
+    },
+    {
+      "bucket": 53,
+      "rows": 118008,
+      "sha256": "87b686b31847ad62773fca61f4d55ca48a5b605fd80f8f6f6d8323be960c404c"
+    },
+    {
+      "bucket": 53,
+      "rows": 1432687,
+      "sha256": "7f53f23d28165f0408b4e460b3053bbea51381d7c8f79bf149e29f246226b70e"
+    },
+    {
+      "bucket": 53,
+      "rows": 127120,
+      "sha256": "5b14336b3b329c4d3fa9d74004626281b9dc341ef84675db204c274bc4a74bf2"
+    },
+    {
+      "bucket": 53,
+      "rows": 122441,
+      "sha256": "8bf12069d36f5b7d6b1fea78197e4d2a465f8fe627c4a1a5b4232a7f20fefa55"
+    },
+    {
+      "bucket": 53,
+      "rows": 1934564,
+      "sha256": "dd0cc19b8eb68645c594b8f07f4b4bb8382bc9783c3c012bc0b07492d076703c"
+    },
+    {
+      "bucket": 53,
+      "rows": 124034,
+      "sha256": "73f5a2289ace8083bd6da2b34607ae73b16dc23244f1aa12f4ea34a37abd48dd"
+    },
+    {
+      "bucket": 53,
+      "rows": 125668,
+      "sha256": "dc2af9ec45637324298c1761c0aaef7b3cf600afa302e62999416be66de33d5c"
+    },
+    {
+      "bucket": 53,
+      "rows": 2058598,
+      "sha256": "1fcdf0a4d015b57ad9a409f55dd5601f94223e53af69e8e940d486a3e84f8632"
+    },
+    {
+      "bucket": 53,
+      "rows": 125668,
+      "sha256": "dc2af9ec45637324298c1761c0aaef7b3cf600afa302e62999416be66de33d5c"
+    },
+    {
+      "bucket": 53,
+      "rows": 467223,
+      "sha256": "52f30de52f7dcf905b1c848ab4c4c5dca16a779f07d0bccfc7d96d7d69e521bf"
+    }
+  ],
+  "samples": [
+    {
+      "meter_id": "MAC000433",
+      "source_timestamp": "2012-03-29 09:30:00",
+      "history_position": 336,
+      "target_kwh": 0.077,
+      "lag1": 0.095,
+      "lag2": 0.129,
+      "lag48": 0.103,
+      "lag336": 0.067,
+      "mean6": 0.16566666666666666,
+      "std6": 0.11802636240358433,
+      "mean48": 0.14952083333333335,
+      "std48": 0.13104849445646277,
+      "mean336": 0.18048511904761885,
+      "std336": 0.18979694605271757,
+      "zero_fraction48": 0.0,
+      "history_scale": 0.14952083333333335,
+      "log_history_scale": 0.1393451888788163,
+      "slot_sin": 0.6087614290087209,
+      "slot_cos": -0.793353340291235,
+      "weekday_sin": 0.43388373911755823,
+      "weekday_cos": -0.900968867902419,
+      "is_weekend": 0
+    },
+    {
+      "meter_id": "MAC000433",
+      "source_timestamp": "2012-03-29 10:00:00",
+      "history_position": 337,
+      "target_kwh": 0.062,
+      "lag1": 0.077,
+      "lag2": 0.095,
+      "lag48": 0.053,
+      "lag336": 0.04,
+      "mean6": 0.1658333333333333,
+      "std6": 0.11790026387681338,
+      "mean48": 0.1489791666666667,
+      "std48": 0.13129316585148504,
+      "mean336": 0.18051488095238077,
+      "std336": 0.18977993149330857,
+      "zero_fraction48": 0.0,
+      "history_scale": 0.1489791666666667,
+      "log_history_scale": 0.138873866993505,
+      "slot_sin": 0.49999999999999994,
+      "slot_cos": -0.8660254037844387,
+      "weekday_sin": 0.43388373911755823,
+      "weekday_cos": -0.900968867902419,
+      "is_weekend": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "part-00000-504a4935-1d60-454e-9419-10957dddf008-c000.zstd.parquet",
+      "bytes": 35327555,
+      "sha256": "f5848781798156cd6edc499b504e0acac99d28ac030834d079c3e17c5f66214e"
+    },
+    {
+      "path": "part-00001-504a4935-1d60-454e-9419-10957dddf008-c000.zstd.parquet",
+      "bytes": 30592906,
+      "sha256": "512aa1c801b35117b60b6daed4e3d4e430a15ee76046cec64906fd720d68908b"
+    },
+    {
+      "path": "part-00002-504a4935-1d60-454e-9419-10957dddf008-c000.zstd.parquet",
+      "bytes": 46563116,
+      "sha256": "c6b109ac46cdef3493671a33cbc87bc8c0301ea3e9d08c71a77c79d2ba1415e3"
+    },
+    {
+      "path": "part-00003-504a4935-1d60-454e-9419-10957dddf008-c000.zstd.parquet",
+      "bytes": 27487019,
+      "sha256": "4bf1879afeea68f3bb8b21bc60f7938e624b6f2e86e48de80d5c370bbbb3e477"
+    }
+  ]
+}

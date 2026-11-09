@@ -1,0 +1,42 @@
+{
+  "rule": "Equal-weight mean development-fold VALIDATION_SELECT micro-MAE, seed42. Config chosen within each family; no best-fold/best-seed/TEST selection.",
+  "selected": {
+    "LSTM": {
+      "family": "LSTM",
+      "candidate": "ResidualLSTM_H64_lr0.001",
+      "folds": 3,
+      "equal_fold_mean_micro_MAE_kwh": 0.06942465518295614,
+      "equal_fold_mean_RMSE_kwh": 0.16826126996347412,
+      "equal_fold_mean_macro_meter_MAE_kwh": 0.06938055800015432,
+      "equal_fold_mean_WAPE_percent": 33.29955787882745,
+      "equal_fold_mean_bias_kwh": -0.02701270090924956,
+      "equal_fold_mean_MAE_skill_vs_Persistence": 0.18587868702288993
+    },
+    "MLP": {
+      "family": "MLP",
+      "candidate": "ResidualMLP_D_W128_lr0.0003",
+      "folds": 3,
+      "equal_fold_mean_micro_MAE_kwh": 0.07114040499996703,
+      "equal_fold_mean_RMSE_kwh": 0.17124453833412268,
+      "equal_fold_mean_macro_meter_MAE_kwh": 0.0711161521618061,
+      "equal_fold_mean_WAPE_percent": 34.197436375552996,
+      "equal_fold_mean_bias_kwh": -0.024767451264136237,
+      "equal_fold_mean_MAE_skill_vs_Persistence": 0.16465719886650762
+    },
+    "LightGBM": {
+      "family": "LightGBM",
+      "candidate": "LightGBM_L1_L127",
+      "folds": 3,
+      "equal_fold_mean_micro_MAE_kwh": 0.06942629722557887,
+      "equal_fold_mean_RMSE_kwh": 0.1653184299066731,
+      "equal_fold_mean_macro_meter_MAE_kwh": 0.06940110974298207,
+      "equal_fold_mean_WAPE_percent": 33.297714669488236,
+      "equal_fold_mean_bias_kwh": -0.026562294208391252,
+      "equal_fold_mean_MAE_skill_vs_Persistence": 0.18589189075994597
+    }
+  },
+  "overall_method_finalized": false,
+  "adverse_results_retained": true,
+  "caps_note": "All3L31treefits and all3LSTMlr.0003fits hitcaps; selectedLSTMlr.001summer also hitscap40. No convergence or universal optimum claim.",
+  "next": "Confirm selected settings at seeds142/242 on unchanged key samples; retain seed42 results. Then controlledMLPablation with equal dimensions/updates and data-size experiments, before final lock."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED_CUDA_PREFLIGHT_BEFORE_INPUT_VERIFICATION",
+  "source_zip_sha256": "a6c548a8053b2267879ed3073ba548618f3f419ce6a21a2500d3c15b06894cff",
+  "payload_hashes_verified": 12,
+  "torch_reported": "2.11.0+cpu",
+  "cuda_available": false,
+  "input_verification_started": false,
+  "real_training_started": false,
+  "physical_GPU_presence_not_checked_with_nvidia_smi": true,
+  "no_code_change_justified_by_this_log": true
+}

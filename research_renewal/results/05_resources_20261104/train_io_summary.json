@@ -1,0 +1,8 @@
+{
+  "runs": 5,
+  "verified_parquet_files": 513,
+  "mean_seconds": 6.680278183000018,
+  "sample_sd_seconds": 2.7881487496339687,
+  "rows": 60762455,
+  "scope": "Repeated projected scan in one Spark allocation; startup/hash excluded from query timer; not cold IO, ETL or actual forecasting-window throughput"
+}

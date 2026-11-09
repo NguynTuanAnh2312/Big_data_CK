@@ -1,0 +1,52 @@
+{
+  "version": "CAUSAL_FEATURES_01",
+  "target": "energy_kwh at forecast source label t; one-step prediction using only earlier observations",
+  "history": "48 or336 observations ending at t-1; current y_t is never an input",
+  "eligibility": "Unique half-hour source coordinates plus t-t_L=L*1800seconds for L48/336, with enough prior rows. Only approved fixed-clock mapping makes this elapsed-time eligibility.",
+  "missing": "No imputation. Preserve zeros; exclude non-contiguous histories. Report warm-up and gaps as disjoint primary causes.",
+  "scale": "max(mean(last48knownvalues),0.0001kWh); floor fixed by protocol, not learned on TEST",
+  "rolling": "Mean and population std (ddof0), using rows[t-L,t-1] only for L6/48/336",
+  "lags": [
+    1,
+    2,
+    48,
+    336
+  ],
+  "rolling_lengths": [
+    6,
+    48,
+    336
+  ],
+  "calendar": [
+    "slot_sin",
+    "slot_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend"
+  ],
+  "calendar_scope": "Coordinates of target label; no local-hour interpretation until time policy established",
+  "columns": [
+    "lag1",
+    "lag2",
+    "lag48",
+    "lag336",
+    "mean6",
+    "std6",
+    "mean48",
+    "std48",
+    "mean336",
+    "std336",
+    "zero_fraction48",
+    "history_scale",
+    "log_history_scale",
+    "slot_sin",
+    "slot_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend"
+  ],
+  "mlp_ablation_restriction": "Pool is not the automatic input list. A/B:48history and common calendar only; C:those plus logscale; D:336history plus same calendar/logscale. Do not feed raw lags/rolling/scale into A/B or336summaries into48-step cells.",
+  "fitted_scalers": "No global fitted scaler here. Fit on the actual locked fold TRAIN sample after pilot/sampling design in05; validation/test never fit transforms.",
+  "storage": "No dense336history array per target. Common feature/index Parquet references immutable Silver; downstream loader reconstructs bounded histories by meter/position.",
+  "counterfactual_tests": "Changing y_t or future values must not change features at t; missing/duplicate coordinates and split-boundary history explicitly tested."
+}

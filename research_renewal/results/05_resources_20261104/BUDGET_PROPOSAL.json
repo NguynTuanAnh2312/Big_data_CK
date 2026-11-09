@@ -1,0 +1,25 @@
+{
+  "status": "RESOURCE_EVIDENCE_COLLECTED;FINAL_BUDGET_NOT_LOCKED",
+  "research_model_fit_performed": false,
+  "final_budget_locked": false,
+  "source_time_policy_accepted": false,
+  "real_window_loader_profiled": false,
+  "fitted_train_scalers_created": false,
+  "successful_neural_operating_points": 6,
+  "failed_trials": [],
+  "remaining": [
+    "Approve time policy and materialize/accept true common-key data",
+    "Profile actual TRAIN batch loading and real-model stopping/validation cost",
+    "Lock actual TRAIN sampling, scaler-fit scope, search trials, epoch/iteration caps and seeds before full comparison"
+  ],
+  "interpretation": "Synthetic-kernel timing supports hardware feasibility, not model quality or measured full London fit time. Dense payload estimates support storage design, not storage compression claims.",
+  "no_default_10m_requirement": true,
+  "no_cpu_to_t4_speed_claim": true,
+  "no_test_or_validation_based_selection": true,
+  "representative_kernels": {
+    "LSTM48_reference": "1input,48steps,H64(default),6aux,32head,float32,Adam,L1",
+    "MLP_shared_reference": "678input=336history+336mask+scale+5calendar;128/64head,float32,Adam,L1",
+    "LightGBM": "Synthetic Gaussian features/lognormal labels, L1,31leaves; not London distributions"
+  },
+  "memory_scope": "Sampled RSS of driver and descendants,100ms; may miss peaks/double-count shared pages. Tree sampling begins after array generation and does not capture its temporary peak. CUDA counters are Torch allocation/reservation counters, not full GPU/system peak."
+}

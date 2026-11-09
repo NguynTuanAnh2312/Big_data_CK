@@ -1,0 +1,52 @@
+{
+  "status": "FROZEN_LINEAR_L1_FULL_THREE_SEEDS",
+  "fit_plan_sha256": "5a7d60cf4c883f0b8926fa2240f66ce21763d376a7e31e33dacf92e8120da797",
+  "validation_key_sha256": "883649551c3e03ea6f7030ca4627930cfabda762cba17acefbff5556a8d6523d",
+  "selection": "model per seed selected on development validation MAE before retrospective run",
+  "seeds": [
+    {
+      "seed": 42,
+      "source_zip_sha256": "0813fc1e293819080b65ba4bf1c4b4bc41975b9dd7b2889d289c3a1baf8970ae",
+      "model_file": "model_seed42.npz",
+      "model_sha256": "6f01a7259e190f3d8f05b152b2a313c534d9b1efebf23faea1079145570fa11d",
+      "validation_predictions_sha256": "d8fe3959a2d599a14abc792593b9511b2ef4084f24776945047c3d9bf472fb0c",
+      "best_epoch": 2,
+      "development_metrics": {
+        "MAE": 0.06571329534805054,
+        "RMSE": 0.1476516808356218,
+        "WAPE_percent": 37.281350044575255,
+        "bias": -0.016101932090316556
+      }
+    },
+    {
+      "seed": 142,
+      "source_zip_sha256": "5c30b60694c50295f8f51413498b9be38dfb043e47fdf735e485dcc0578879cd",
+      "model_file": "model_seed142.npz",
+      "model_sha256": "35c0c5f10f7ca0f2c6b2fd52e9fb7c4da5771cff10a7f0f35540c7b868644f0e",
+      "validation_predictions_sha256": "5a8bd98d0bcfbee540fc5d13634ec661c6f8978d30c5b27ee0291923320a449b",
+      "best_epoch": 11,
+      "development_metrics": {
+        "MAE": 0.06553473169291424,
+        "RMSE": 0.1476738775399826,
+        "WAPE_percent": 37.180044911464584,
+        "bias": -0.017284505753299834
+      }
+    },
+    {
+      "seed": 242,
+      "source_zip_sha256": "59b4d6b1999c83cdbb3e539022bc9a17c58663d0101a5d601c867f221f111bfe",
+      "model_file": "model_seed242.npz",
+      "model_sha256": "61753bc158615bfca98acc9ec312f5bc3a47454bab17dda20190b48d1fd9df20",
+      "validation_predictions_sha256": "b0a84eb6357614631f5344b05ed4c375bcab6852e86259c4df7f9b10eda4386b",
+      "best_epoch": 1,
+      "development_metrics": {
+        "MAE": 0.06547481275375198,
+        "RMSE": 0.14790749874077622,
+        "WAPE_percent": 37.14605089345991,
+        "bias": -0.016586641148974048
+      }
+    }
+  ],
+  "historical_test_exposure": true,
+  "test_read_here": false
+}

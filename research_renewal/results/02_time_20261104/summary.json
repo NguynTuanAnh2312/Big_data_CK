@@ -1,0 +1,27 @@
+{
+  "status": "COLLECTED_02_DATA_CHECKS_PASS_TIME_REVIEW_REQUIRED",
+  "verified_parquet_files": 513,
+  "silver": {
+    "rows": 167811461,
+    "meters": 5561,
+    "invalid_rows": 0,
+    "candidate_source_rows": 167926914,
+    "collapsed_duplicate_rows": 115453,
+    "zero_rows": 2001552,
+    "first": "2011-11-23 09:00:00",
+    "last": "2014-02-28 00:00:00"
+  },
+  "coordinate_gaps": {
+    "gap_events": 25405,
+    "missing_coordinate_slots": 456658,
+    "definition": "Missing source-naive slots within each meter observed first/last span; not forecast-window coverage or physical-time verification"
+  },
+  "documents_acquired": 3,
+  "time_gate": "PENDING_SCIENTIFIC_SOURCE_REVIEW",
+  "training_authorized": false,
+  "windows_created": false,
+  "meaning": "Technical collection succeeded; source-time semantics are not approved automatically",
+  "input_data_read_only": true,
+  "new_canonical_data_or_models_created": false,
+  "elapsed_seconds_before_packaging": 454.562250532
+}

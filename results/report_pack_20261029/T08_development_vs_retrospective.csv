@@ -1,0 +1,13 @@
+﻿group,metric,development,retrospective,warning
+LSTM_Original,MAE,0.05780770773684265,0.07503440808430331,Different time/cohort; not causal effect or new model selection
+LSTM_Original,RMSE,0.14256198027787745,0.1775013029437895,Different time/cohort; not causal effect or new model selection
+LSTM_Original,WAPE_percent,32.79624581292082,31.69920140789149,Different time/cohort; not causal effect or new model selection
+LSTM_SN,MAE,0.05769358680145814,0.07516702396448562,Different time/cohort; not causal effect or new model selection
+LSTM_SN,RMSE,0.1441089057985158,0.1798573139505779,Different time/cohort; not causal effect or new model selection
+LSTM_SN,WAPE_percent,32.73150118982819,31.75522660490591,Different time/cohort; not causal effect or new model selection
+LightGBM_Original,MAE,0.05848587272263935,0.07582227015391736,Different time/cohort; not causal effect or new model selection
+LightGBM_Original,RMSE,0.14252456250154785,0.17788170858874996,Different time/cohort; not causal effect or new model selection
+LightGBM_Original,WAPE_percent,33.18099148865585,32.03204335419263,Different time/cohort; not causal effect or new model selection
+LightGBM_ScaleAware,MAE,0.05840673373849808,0.07562661188568744,Different time/cohort; not causal effect or new model selection
+LightGBM_ScaleAware,RMSE,0.14291215739549845,0.1778658269101621,Different time/cohort; not causal effect or new model selection
+LightGBM_ScaleAware,WAPE_percent,33.13609329637503,31.94938513098427,Different time/cohort; not causal effect or new model selection

@@ -1,0 +1,8 @@
+{
+  "cache_root": "",
+  "search_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "threads": 4,
+  "batch_rows": 8192,
+  "wall_limit_seconds": 3600
+}

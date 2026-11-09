@@ -1,0 +1,23 @@
+{
+  "status": "ACCEPTED_04_COORDINATE_READINESS_TIME_GATE_PENDING",
+  "source_zip_sha256": "c1d125a78e3d743f0c2ad30528393c0815f55cedd768cf27376e791effe2779d",
+  "payload_hashes_verified": 20,
+  "worker_sources_match": true,
+  "scope": "Local CRC/hash/source and aggregate replay; full Spark London readiness scan executed on Kaggle, not rerun locally.",
+  "coordinate_totals": {
+    "rows": 167811461,
+    "meters": 5561,
+    "nonpositive_deltas": 0,
+    "off_grid_deltas": 0,
+    "coordinate_eligible48": 166394343,
+    "coordinate_eligible336": 158779533,
+    "subset_violations": 0
+  },
+  "final_warmup336": 1868204,
+  "final_gap336": 7163724,
+  "excluded336_total": 9031928,
+  "model_data_created": false,
+  "time_policy_accepted": false,
+  "synthetic_feature_checks": "All3PASS; these are fixtures, not London forecast accuracy",
+  "allowed_next": "TRAIN-source IO and synthetic hardware/resource pilot; no real London model fitting or automatic budget lock."
+}

@@ -1,0 +1,45 @@
+{
+  "status": "PASS_08C_RETROSPECTIVE_DIAGNOSTICS",
+  "limits": [
+    "Exploratory analysis planned after observing retrospective results; not preregistered confirmation.",
+    "Historically exposed TEST remains retrospective. No tuning, seed selection or new inference.",
+    "Seed aggregation averages individual-model metrics, never predictions.",
+    "Paired percentile intervals condition on these fitted models and sampled cohort; training/selection uncertainty excluded.",
+    "Meter clustering and calendar-week clustering are separate sensitivity analyses, not joint two-way correction. Cross-week dependence remains possible.",
+    "Intervals are unadjusted across comparisons; no confirmatory p-values or universal superiority claim.",
+    "UTC labels are inherited; original clock/interval-end semantics remain unresolved. No causal winter/DST/tariff attribution.",
+    "Peak/jump thresholds use actuals in each evaluation cohort for descriptive stratification, not forecast-time features or deployment thresholds.",
+    "Load-tail strata describe observed intervals, not TRAIN-defined low/medium/high household groups.",
+    "Distribution comparison is between two sampled eligible cohorts; it does not prove population representativeness.",
+    "Persistence predictions recover the preceding observation under the frozen nonnegative-input contract; jump analysis does not use adjacent sampled timestamps.",
+    "No full-population evaluation, RAW rebuild, new benchmark, or continuous prediction trace is performed."
+  ],
+  "training_performed": false,
+  "new_inference": false,
+  "retrospective_rows": 665196,
+  "common_meter_ids": 5194,
+  "bootstrap_repeats": 2000,
+  "comparisons": [
+    [
+      "LSTM_SN",
+      "LSTM_Original"
+    ],
+    [
+      "LSTM_Original",
+      "LightGBM_Original"
+    ],
+    [
+      "LightGBM_ScaleAware",
+      "LightGBM_Original"
+    ]
+  ],
+  "source_paths": [
+    "/kaggle/input/datasets/tuananh231/08b-frozen-retrospective/PIPELINE_08B_RETROSPECTIVE_EVALUATION_20261029T131405_979999Z/MANIFEST.json",
+    "/kaggle/input/datasets/tuananh231/ecfs-08-analysis-inputs/ECFS08_INPUT_MANIFEST.json"
+  ],
+  "elapsed_seconds": 33.08031936200001,
+  "checks": {
+    "PASS": 42,
+    "FAIL": 0
+  }
+}

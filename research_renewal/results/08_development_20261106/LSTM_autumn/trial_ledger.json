@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ResidualLSTM_H64_lr0.0003",
+    "family": "LSTM",
+    "path": "/kaggle/working/RENEWAL_08_LSTM_autumn_20261106T080500_902005Z/models/ResidualLSTM_H64_lr0.0003.pt",
+    "learning_rate": 0.0003,
+    "best_step": 39,
+    "stop_MAE_kwh": 0.06233422586986282,
+    "steps_executed": 40,
+    "fit_seconds": 1891.281204075,
+    "parameters": 19457,
+    "sampled_process_tree_rss_bytes": 11551457280,
+    "peak_cuda_allocated_bytes": 712533504,
+    "peak_cuda_reserved_bytes": 809500672,
+    "roundtrip_max_abs_kwh": 0.0,
+    "status": "PASS"
+  },
+  {
+    "id": "ResidualLSTM_H64_lr0.001",
+    "family": "LSTM",
+    "path": "/kaggle/working/RENEWAL_08_LSTM_autumn_20261106T080500_902005Z/models/ResidualLSTM_H64_lr0.001.pt",
+    "learning_rate": 0.001,
+    "best_step": 29,
+    "stop_MAE_kwh": 0.061959122942187916,
+    "steps_executed": 35,
+    "fit_seconds": 1664.1296315419995,
+    "parameters": 19457,
+    "sampled_process_tree_rss_bytes": 11985629184,
+    "peak_cuda_allocated_bytes": 712533504,
+    "peak_cuda_reserved_bytes": 830472192,
+    "roundtrip_max_abs_kwh": 0.0,
+    "status": "PASS"
+  }
+]

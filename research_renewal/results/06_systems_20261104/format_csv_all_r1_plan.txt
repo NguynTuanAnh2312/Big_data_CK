@@ -1,0 +1,5 @@
+*(2) HashAggregate(keys=[meter_id#1558], functions=[count(1), sum(energy_kwh#1560), min(source_timestamp#1559), max(source_timestamp#1559)], output=[meter_id#1558, n#1564L, energy_sum#1565, first#1566, last#1567])
++- Exchange hashpartitioning(meter_id#1558, 96), ENSURE_REQUIREMENTS, [plan_id=2274]
+   +- *(1) HashAggregate(keys=[meter_id#1558], functions=[partial_count(1), partial_sum(energy_kwh#1560), partial_min(source_timestamp#1559), partial_max(source_timestamp#1559)], output=[meter_id#1558, count#1583L, sum#1584, min#1585, max#1586])
+      +- *(1) Project [meter_id#1558, source_timestamp#1559, energy_kwh#1560]
+         +- FileScan csv [meter_id#1558,source_timestamp#1559,energy_kwh#1560,year_month#1563] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/kaggle/working/RENEWAL_06_20261104T154811_475627Z_WORKLOADS/form..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<meter_id:string,source_timestamp:timestamp_ntz,energy_kwh:double>

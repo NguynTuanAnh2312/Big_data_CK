@@ -1,0 +1,328 @@
+{
+  "encoding": "Per bucket sorted [meter_id,source-naive ISOseconds] JSONlines; SHA256 of sorted bucket summaries; nonempty buckets only",
+  "buckets": 64,
+  "parts": [
+    {
+      "bucket": 0,
+      "rows": 1716001,
+      "sha256": "7cc8e53260f54b54ae45354b81487aae6f190d8ebcc99a41dbb6affbb660408d"
+    },
+    {
+      "bucket": 1,
+      "rows": 1767780,
+      "sha256": "01a744f592760c599e1eea75aef24a597d4671373e1d28725b947bbf2ef32826"
+    },
+    {
+      "bucket": 2,
+      "rows": 2005979,
+      "sha256": "e978369d5d500f9f5d7630d6a2fbcd4dec79966c62c6872e420abc7e1882aa9a"
+    },
+    {
+      "bucket": 3,
+      "rows": 1799923,
+      "sha256": "6f8003e993de15ad04f3b8f791eef392c0810005d930c54f996ddccc46ed4d19"
+    },
+    {
+      "bucket": 4,
+      "rows": 2360457,
+      "sha256": "3ca9535dd81d0dbd8f7fc789bff439c24574e37cd7f29ae99a83cdd3cf4bf308"
+    },
+    {
+      "bucket": 5,
+      "rows": 1914560,
+      "sha256": "786cbd7c2038ad6171bc3c799b1eaba662e2561c0ce0e8035f84937d762508ae"
+    },
+    {
+      "bucket": 6,
+      "rows": 1873951,
+      "sha256": "26e52e48636a789b97aeb6a0fbaf1e755659491e1ed79b06e912e94bb7a67bac"
+    },
+    {
+      "bucket": 7,
+      "rows": 1739437,
+      "sha256": "eb62515ee9d441251ad15b46e0880b95880298be9b4334693a10898a778c059d"
+    },
+    {
+      "bucket": 8,
+      "rows": 1969832,
+      "sha256": "017242c923d4904af54f782c70244c1173ca47c2dfd7837455cd1d28bfe5f7d1"
+    },
+    {
+      "bucket": 9,
+      "rows": 1667100,
+      "sha256": "d94a318edc51983643c96f6e5d33e025673554e73a5fb1a37e9381f1e8afe481"
+    },
+    {
+      "bucket": 10,
+      "rows": 2019523,
+      "sha256": "a8a94581fdab649b800ecc505b5f6481f1adff52fded02b53b3649118c5cb523"
+    },
+    {
+      "bucket": 11,
+      "rows": 2423645,
+      "sha256": "7c4be3ce90e57fb8e3b79db01c6b7b7c4d0c0ffdb51eb56611e87543cf578d7d"
+    },
+    {
+      "bucket": 12,
+      "rows": 1734303,
+      "sha256": "3c081b19aac4c798a00d2d5167c2610b9be49444031eb37c3cbcc85a77b908db"
+    },
+    {
+      "bucket": 13,
+      "rows": 2352541,
+      "sha256": "6f7bee6bdec05f26a1ac5afdc56b7e9f185a553080814a8db0d17bfe4a5abf74"
+    },
+    {
+      "bucket": 14,
+      "rows": 2020147,
+      "sha256": "9ad14a884f0c2c5bdad08a79d9dd78b87683b0a09980c767f54aaf65c73faf31"
+    },
+    {
+      "bucket": 15,
+      "rows": 1695732,
+      "sha256": "9991c28e2cac3333026e799a13f8929a533bb8aa783592fd676fac3ca0db1c72"
+    },
+    {
+      "bucket": 16,
+      "rows": 1747161,
+      "sha256": "e94ddd559b5a80562f123b6e014085071815de136fe47a5461e7d11ade534e62"
+    },
+    {
+      "bucket": 17,
+      "rows": 1737322,
+      "sha256": "14948565cbc6b946aecdc5358016202ff785027592f22480c487d60d4cd3ef58"
+    },
+    {
+      "bucket": 18,
+      "rows": 1886226,
+      "sha256": "4c828585f5014334babedb2a30440d109ce220234635ff06650e880a8cead61e"
+    },
+    {
+      "bucket": 19,
+      "rows": 1970828,
+      "sha256": "722e51122b77574501bdfc317ad4bd8178d4992477e8b4d6c760857c32a58f65"
+    },
+    {
+      "bucket": 20,
+      "rows": 1831493,
+      "sha256": "04fe63691d778347f53bd401b1a713a40019725b33a74b2e231d09c492ce7c5a"
+    },
+    {
+      "bucket": 21,
+      "rows": 1495471,
+      "sha256": "b35d8933ef82d6f851285ea5fbe0eb40840b247795683a65745e6f535fd3c483"
+    },
+    {
+      "bucket": 22,
+      "rows": 1369341,
+      "sha256": "014af428b85b2e10321b76b8d516116ffaf8b18647bf9c6e530f722c49ebd488"
+    },
+    {
+      "bucket": 23,
+      "rows": 1576754,
+      "sha256": "dba869dfec172a08c112d5a0ad4a2e21dc59729558524970a0f3e4d8a3c9e98f"
+    },
+    {
+      "bucket": 24,
+      "rows": 2077721,
+      "sha256": "06376840b4faca8d771bce0d0b58662f378f917ab43c6d4b1efd967890114b38"
+    },
+    {
+      "bucket": 25,
+      "rows": 2099093,
+      "sha256": "aa7ff94e46b8c2b771938d3f1a518cb82c5695a0942f7c65d6ed4714eeea973d"
+    },
+    {
+      "bucket": 26,
+      "rows": 1884340,
+      "sha256": "18e7a6166c3053da5bf802b076209d418a7d3bb6383500fe93790ed63b1e821c"
+    },
+    {
+      "bucket": 27,
+      "rows": 1813609,
+      "sha256": "6f6207172a7cfa51bdf1285e96c4cfab2eaff730554f5ca226c8536c5298d0ff"
+    },
+    {
+      "bucket": 28,
+      "rows": 1739685,
+      "sha256": "1fa7665532b92b699f97fc6eb3c9c04caf5e023aa34dc7c9d78da87ebdf2f1ee"
+    },
+    {
+      "bucket": 29,
+      "rows": 2050499,
+      "sha256": "cdedcdf48d5a6bae154e16157a8d590d28ca90d1ccad6952df99172cf72ff673"
+    },
+    {
+      "bucket": 30,
+      "rows": 1994915,
+      "sha256": "62729af46bebc55408c990848c1496489547284b34fb0624c1c8f02ab2805bac"
+    },
+    {
+      "bucket": 31,
+      "rows": 2066308,
+      "sha256": "e8decd2361858bf359cfdff8895120564c9a4a441cdad3c31a5db08e95f02c12"
+    },
+    {
+      "bucket": 32,
+      "rows": 1816006,
+      "sha256": "abc7a6a127465793dc571072590dc9cbfa590eaaf2a5c5da8b679de53b1ec1be"
+    },
+    {
+      "bucket": 33,
+      "rows": 2111090,
+      "sha256": "fef7cd6474e1d972d9e2a7d809ca00b5595d13337f68bcbaf75d4bdb2b27e3f7"
+    },
+    {
+      "bucket": 34,
+      "rows": 2483755,
+      "sha256": "b19c8843f4fdaa717aa7c83f481eba81970466cec138ec5c83bc0ececcf99807"
+    },
+    {
+      "bucket": 35,
+      "rows": 1943478,
+      "sha256": "1c78811b485ed1c6990f737f5c6bef1928e257f65c5a3eb2769277afafd9ad19"
+    },
+    {
+      "bucket": 36,
+      "rows": 2362522,
+      "sha256": "04bcfcc045eed902174d845be90242a7e9ee03d992a0e2e5d5dcba7d4473a6f0"
+    },
+    {
+      "bucket": 37,
+      "rows": 1708613,
+      "sha256": "6f2234de050275e727c9b295c75766683b1a996efee1bf993bcdc156180e5642"
+    },
+    {
+      "bucket": 38,
+      "rows": 1679098,
+      "sha256": "f5b4d1fd0f1a12c4cb73106e59bb4717464979fa9d8e61e392b1995e3b54068e"
+    },
+    {
+      "bucket": 39,
+      "rows": 1985662,
+      "sha256": "58413ea41399aa9559356dcc329539b684685bc375db0a07efca674167fdc993"
+    },
+    {
+      "bucket": 40,
+      "rows": 1998299,
+      "sha256": "d6137aee6e58fcdb17685301137aef0a9920304677cf97302b4d26d0fc3eb9cd"
+    },
+    {
+      "bucket": 41,
+      "rows": 2307732,
+      "sha256": "9c1c0eebc27cc07e810e17a7544eadc3d6751be69de03e391479f1980c6573dd"
+    },
+    {
+      "bucket": 42,
+      "rows": 2316394,
+      "sha256": "b757d295cf476959272c9dccaa281ba2b8a8bf588524fa1899f09bc4c28cd753"
+    },
+    {
+      "bucket": 43,
+      "rows": 1986110,
+      "sha256": "63cd912e3f05a3a88945cf27a66fd43bc4a18753cb41675e44452b4e5ab10c1d"
+    },
+    {
+      "bucket": 44,
+      "rows": 1726221,
+      "sha256": "0bbfb029fcb93d1a63c780d565b58e0a849e1a56c00b4b1beac0fa29c9a016b4"
+    },
+    {
+      "bucket": 45,
+      "rows": 2049171,
+      "sha256": "eb8555dc3aadeed24d8876adb5b86aca2600e3918d95b23f8e3e5045afb55500"
+    },
+    {
+      "bucket": 46,
+      "rows": 1672670,
+      "sha256": "b7789b3205707293d3fb9acca3e2a4fed69ea21f5df5996fb5c5a7556e978203"
+    },
+    {
+      "bucket": 47,
+      "rows": 1917529,
+      "sha256": "7ce0a5eb4cb835765a18ef1d85cbb3b048d8fe92108fee39228a6a6ccc191383"
+    },
+    {
+      "bucket": 48,
+      "rows": 1681780,
+      "sha256": "d41a0177ac13f4a5957b5c607102d61cda84d3c48665caf6eb2a1d9080477df8"
+    },
+    {
+      "bucket": 49,
+      "rows": 2062324,
+      "sha256": "ef1753485715df95783799b2f774f35a36c5c3ae3825d13cc94b87afb0aaab78"
+    },
+    {
+      "bucket": 50,
+      "rows": 1829500,
+      "sha256": "28299dd3e259a40a3ffef8e68d7f3f4e319dcfea0d42077432ed4d196a727e8e"
+    },
+    {
+      "bucket": 51,
+      "rows": 1898228,
+      "sha256": "789ca5c38fc21397a061b7c387c17aa6d1d4cfd7d9f9deb97a15acc39fd607a3"
+    },
+    {
+      "bucket": 52,
+      "rows": 2200264,
+      "sha256": "cacf55fa5d9d9f1804d4ee3b4d5eb2f28057634bc72f28eaf0c0be5941746812"
+    },
+    {
+      "bucket": 53,
+      "rows": 2058598,
+      "sha256": "1fcdf0a4d015b57ad9a409f55dd5601f94223e53af69e8e940d486a3e84f8632"
+    },
+    {
+      "bucket": 54,
+      "rows": 1977135,
+      "sha256": "2597723ee8892a1917a323afc13d26d5f0e89032b562dcbf96e6786570d25614"
+    },
+    {
+      "bucket": 55,
+      "rows": 2011545,
+      "sha256": "5999d7cdd18bda0d5ca44fe637d48ca02340033a9c0575b9686010775de9db04"
+    },
+    {
+      "bucket": 56,
+      "rows": 1827562,
+      "sha256": "c4e5148aab7b433fbd0081c485564347cfa41205498b8d491b9a30ae2e90d568"
+    },
+    {
+      "bucket": 57,
+      "rows": 1826975,
+      "sha256": "c1850d4345ef80ac05959572acefcb3f4b2acad9d5589be7918c06767f2dee4e"
+    },
+    {
+      "bucket": 58,
+      "rows": 1880949,
+      "sha256": "fc67c5f3af27e2eb68129b6990b38aa5bc6e8d8f4c6175543eaef23115a360b3"
+    },
+    {
+      "bucket": 59,
+      "rows": 2063007,
+      "sha256": "ca35bf8e8deee95a2d291c2bc91bc4361e70944454339c2539d084ee07a0443c"
+    },
+    {
+      "bucket": 60,
+      "rows": 2285307,
+      "sha256": "0392512c65ce789bdd104492f78043607620dceec0eceabb35e4a4d1f6d7a201"
+    },
+    {
+      "bucket": 61,
+      "rows": 1799366,
+      "sha256": "9c2dc57e39d602c9bc8dbdb3a99e990cba3110be41c6cdfabad0836978bcd4cb"
+    },
+    {
+      "bucket": 62,
+      "rows": 2352936,
+      "sha256": "aa79c50ac1e9a12f38d74c7d2547588083ff63ed9a4831442c421e13cd6ed76c"
+    },
+    {
+      "bucket": 63,
+      "rows": 1479442,
+      "sha256": "db264339a6dac2844896cda57bebc3c0455eb3089d4b2040e11c41533cb00735"
+    }
+  ],
+  "rows": 123700945,
+  "key_manifest_sha256": "950cc7531239a96ba6cc1d0076d7eccf134b753bd7fb2d1da17119a38e9e633f"
+}

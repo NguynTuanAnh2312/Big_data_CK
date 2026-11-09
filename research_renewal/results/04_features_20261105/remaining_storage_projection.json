@@ -1,0 +1,9 @@
+{
+  "completed_rows": 158779533,
+  "written_payload_bytes": 8214975075,
+  "projected_remaining_payload_bytes": 0.0,
+  "free_bytes": 12653273088,
+  "reserve_bytes": 2147483648,
+  "safety_multiplier": 1.2,
+  "scope": "Estimate from completed buckets; can differ with meter composition"
+}

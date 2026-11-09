@@ -1,0 +1,11 @@
+*.py text eol=lf
+*.ipynb -text
+*.json -text
+*.npz -text
+*.md text eol=lf
+*.txt text eol=lf
+# Evidence folders are hashed byte-for-byte (MANIFEST.json); never convert line endings.
+research_renewal/results/** -text
+research_renewal/V2_*/** -text
+results/** -text
+registry/** -text

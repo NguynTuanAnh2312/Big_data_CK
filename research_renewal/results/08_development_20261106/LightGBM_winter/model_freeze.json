@@ -1,0 +1,51 @@
+{
+  "models": [
+    {
+      "id": "LightGBM_L1_L31",
+      "family": "LightGBM",
+      "path": "/kaggle/working/RENEWAL_08_LightGBM_winter_20261106T052742_153961Z/models/LightGBM_L1_L31.txt",
+      "num_leaves": 31,
+      "best_step": 2000,
+      "stop_MAE_kwh": 0.08258078749256977,
+      "steps_executed": 2000,
+      "fit_seconds": 4685.647008313,
+      "parameters": null,
+      "sampled_process_tree_rss_bytes": 12632526848,
+      "peak_cuda_allocated_bytes": 0,
+      "peak_cuda_reserved_bytes": 0,
+      "roundtrip_max_abs_kwh": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "LightGBM_L1_L127",
+      "family": "LightGBM",
+      "path": "/kaggle/working/RENEWAL_08_LightGBM_winter_20261106T052742_153961Z/models/LightGBM_L1_L127.txt",
+      "num_leaves": 127,
+      "best_step": 897,
+      "stop_MAE_kwh": 0.08191256343098119,
+      "steps_executed": 997,
+      "fit_seconds": 3802.3195557139998,
+      "parameters": null,
+      "sampled_process_tree_rss_bytes": 8985440256,
+      "peak_cuda_allocated_bytes": 0,
+      "peak_cuda_reserved_bytes": 0,
+      "roundtrip_max_abs_kwh": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "this_run_models_frozen_before_this_run_SELECT_scoring": true,
+  "baseline_outcomes_already_observed": true,
+  "scope": "Other fold/family outcomes may already be observed; fixed search contract remains unchanged. Not a claim of historically unseen labels.",
+  "files": [
+    {
+      "path": "models/LightGBM_L1_L127.txt",
+      "bytes": 11230521,
+      "sha256": "7a8c4865aa46cc246edc8c2cf51e990e5fc392b094cf7e4588dab48fe176ae5c"
+    },
+    {
+      "path": "models/LightGBM_L1_L31.txt",
+      "bytes": 6421433,
+      "sha256": "abe8f7aaecbe97ba7094c770397c683e5924524a7d133920db8f6334b4335081"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS_PIPELINE_02D_PROVENANCE_PACKAGE_WITH_OPEN_SOURCE_QUESTIONS",
+  "limits": [
+    "Evidence organisation/reconciliation,not an authoritative timezone or legal determination.",
+    "RAW headers and metadata are read;rawdata rows are not re-counted. Historical167817021row count comes from accepted03A.",
+    "DefaultRAWblock hashes are not recomputed;prior03A remains the source-read evidence. Optionalfullhashing records currentfingerprints without claiming a newly verified officialoriginalmatch.",
+    "5561observed IDs are inherited from accepted02B;Silver is not rescanned in this step.",
+    "All documents supplied are inventoried byhash only;no automatic acceptance of statements inside them.",
+    "Clock,intervalboundary,exactlicenceversion and oneoriginalID remain unresolved without authoritative evidence.",
+    "No modeltraining,forecastmetrics,timezone relabel or cache rebuild."
+  ],
+  "new_main_results_accepted": false,
+  "training_performed": false,
+  "new_accuracy_evaluation": false,
+  "source_clock_verified": false,
+  "source_license_version_verified": false,
+  "source_vs_metadata_one_id_resolved": false,
+  "raw_blocks": 112,
+  "raw_bytes": 7865680019,
+  "metadata_rows": 5566,
+  "metadata_only_ids": [
+    "MAC001150",
+    "MAC005556",
+    "MAC005559",
+    "MAC005560",
+    "MAC005563"
+  ],
+  "provided_documents": 0,
+  "raw_block_hashes_recomputed": false,
+  "elapsed_seconds": 25.036947666999993,
+  "checks": {
+    "PASS": 118,
+    "FAIL": 0
+  }
+}

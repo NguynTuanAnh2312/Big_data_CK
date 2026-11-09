@@ -1,0 +1,10 @@
+{
+  "gold_root": "",
+  "gold_evidence": "",
+  "output_root": "/kaggle/working",
+  "splits": [
+    "train",
+    "validation"
+  ],
+  "wall_limit_seconds": 36000
+}

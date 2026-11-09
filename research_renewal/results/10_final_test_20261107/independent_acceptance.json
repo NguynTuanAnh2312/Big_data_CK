@@ -1,0 +1,150 @@
+{
+  "status": "ACCEPTED_FINAL_TEMPORAL_TEST_WITH_LIMITS",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_FINAL_TEST_20261107T081811_723003Z_EVIDENCE.zip",
+  "zip_sha256": "b76bfd67921a1afa2e37e89aa9a372832c60f41f02d1af6f3bc10605dcb1b0b2",
+  "payload_hashes_verified": 81,
+  "bundled_code_config_matches": true,
+  "native_functions_compared": 10,
+  "test_protocol_sha256": "f357ab890219d200d0baa2dab685aada1d9690f859d9200744a151965375fde6",
+  "rows": 27697598,
+  "meters": 5193,
+  "models": 14,
+  "months": [
+    {
+      "start": "2013-11-01",
+      "end": "2013-12-01",
+      "rows": 7172075
+    },
+    {
+      "start": "2013-12-01",
+      "end": "2014-01-01",
+      "rows": 7273136
+    },
+    {
+      "start": "2014-01-01",
+      "end": "2014-02-01",
+      "rows": 6986435
+    },
+    {
+      "start": "2014-02-01",
+      "end": "2014-03-01",
+      "rows": 6265952
+    }
+  ],
+  "feature_parity_records": 4096,
+  "test_metrics_computed": true,
+  "training_performed": false,
+  "best_MAE": "Phối hợp thích nghi LSTM–LightGBM",
+  "best_RMSE": "Phối hợp thích nghi LSTM–LightGBM",
+  "primary_comparisons": [
+    {
+      "reference": "LSTM gốc",
+      "proposed": "Phối hợp thích nghi LSTM–LightGBM",
+      "delta_MAE_kwh": "-0.0017574475993872712",
+      "reduction_pct_MAE_kwh": "2.3212658606288072",
+      "delta_RMSE_kwh": "-0.005247747043438944",
+      "reduction_pct_RMSE_kwh": "2.91388591943732"
+    },
+    {
+      "reference": "Trung bình đều",
+      "proposed": "Phối hợp thích nghi LSTM–LightGBM",
+      "delta_MAE_kwh": "-0.0004887107257988549",
+      "reduction_pct_MAE_kwh": "0.6564986086639801",
+      "delta_RMSE_kwh": "-0.001555913349196747",
+      "reduction_pct_RMSE_kwh": "0.8820239258456986"
+    }
+  ],
+  "monthly_primary_reductions_pct": [
+    {
+      "month": "2013-11",
+      "reference": "LSTM gốc",
+      "MAE_kwh": 2.2786449675458065,
+      "RMSE_kwh": 2.8007750865323144
+    },
+    {
+      "month": "2013-11",
+      "reference": "Trung bình đều",
+      "MAE_kwh": 0.678365624634425,
+      "RMSE_kwh": 0.8512793636849536
+    },
+    {
+      "month": "2013-12",
+      "reference": "LSTM gốc",
+      "MAE_kwh": 2.154788748224956,
+      "RMSE_kwh": 2.7384440954591804
+    },
+    {
+      "month": "2013-12",
+      "reference": "Trung bình đều",
+      "MAE_kwh": 0.5445643302712688,
+      "RMSE_kwh": 0.7641147783110647
+    },
+    {
+      "month": "2014-01",
+      "reference": "LSTM gốc",
+      "MAE_kwh": 2.3599661684172046,
+      "RMSE_kwh": 2.9799489899786424
+    },
+    {
+      "month": "2014-01",
+      "reference": "Trung bình đều",
+      "MAE_kwh": 0.6719505003015547,
+      "RMSE_kwh": 0.9193644720989602
+    },
+    {
+      "month": "2014-02",
+      "reference": "LSTM gốc",
+      "MAE_kwh": 2.5219581401595637,
+      "RMSE_kwh": 3.1731040749627626
+    },
+    {
+      "month": "2014-02",
+      "reference": "Trung bình đều",
+      "MAE_kwh": 0.7462553539637429,
+      "RMSE_kwh": 1.014229983459758
+    }
+  ],
+  "session_seconds": 3280.114021396,
+  "combined_scoring_seconds": 1831.7442560600002,
+  "prediction_NPY_in_evidence_zip": false,
+  "verification_scope": "Whole ZIP CRC, hashes, code/config and frozen roster, TEST monthly coverage and prediction manifests, exact model parameters, independent aggregation of MAE, RMSE, WAPE, bias and macro MAE from disjoint saved group summaries. Full London row predictions remain in Kaggle DATA and were not locally read.",
+  "limits": [
+    "Historically observed London; final evaluation under locked renewal protocol.",
+    "Source coordinate timestamp semantics remain conditional.",
+    "Group labels for load use realized demand only for error description.",
+    "Combined scoring time includes all models and is not per-model latency.",
+    "One seed/origin for the proposed model; meter bootstrap is conditional on these fitted models."
+  ],
+  "figures_visually_reviewed": [
+    "figure_01_test_mae_rmse.png",
+    "figure_02_test_monthly.png"
+  ],
+  "paired_meter_MAE_summary": {
+    "source": "test_meter_mae.csv",
+    "scope": "Descriptive paired percentile bootstrap; resample meter clusters with replacement, retaining all rows per sampled meter, MAE weighted by row count. Conditional on fixed fits and this cohort; no joint control of common time shocks or selection uncertainty.",
+    "records": [
+      {
+        "reference": "LSTM gốc",
+        "meters": 5193,
+        "replicates": 2000,
+        "seed": 42,
+        "CI95_gain_lower_pct": 2.1821299377564314,
+        "CI95_gain_upper_pct": 2.445987578426708,
+        "CI95_delta_MAE_lower_kwh": -0.0018582179181687354,
+        "CI95_delta_MAE_upper_kwh": -0.0016421650656431664,
+        "meters_improved": 4850
+      },
+      {
+        "reference": "Trung bình đều",
+        "meters": 5193,
+        "replicates": 2000,
+        "seed": 42,
+        "CI95_gain_lower_pct": 0.565317842354253,
+        "CI95_gain_upper_pct": 0.7320799466904854,
+        "CI95_delta_MAE_lower_kwh": -0.0005459051023280735,
+        "CI95_delta_MAE_upper_kwh": -0.00042074494448991344,
+        "meters_improved": 4176
+      }
+    ]
+  }
+}

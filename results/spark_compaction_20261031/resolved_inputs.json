@@ -1,0 +1,6 @@
+{
+  "gold_root": "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked",
+  "cohort_rows": 10010797,
+  "selected_files": 234,
+  "source_lineage_sha256": "fa64fff11f042c569a7e1dc3fddc266ad0b8f1e2f0c9dbeb6af5438ab0a51db9"
+}

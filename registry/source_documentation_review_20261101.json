@@ -1,0 +1,68 @@
+{
+  "checked_date": "2026-11-01",
+  "status": "SOURCE_REFERENCE_AUDIT_ACCEPTED_WITH_DISCLOSED_DIFFERENCES",
+  "original_source": {
+    "url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+    "publisher": "UK Power Networks",
+    "licence_label_observed": "Creative Commons Attribution 4.0 International",
+    "licence_version_verified": true,
+    "units": "kWh per half hour",
+    "packaging": "Full CSV or 168 CSV files; project uses a 112-block repackaging",
+    "time_zone_and_interval_boundary_specified_on_page": false,
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_evidence": "Dataset JSON-LD in London Datastore web_00.html archived by 02E R2"
+  },
+  "repackaged_input": {
+    "url": "https://www.kaggle.com/datasets/jeanmidev/smart-meters-in-london",
+    "api_url": "https://www.kaggle.com/api/v1/datasets/view/jeanmidev/smart-meters-in-london",
+    "current_version_observed": 21,
+    "project_snapshot_identical_to_current_version_verified": false,
+    "licence_label_observed": "Database: Open Database, Contents: © Original Authors",
+    "metadata_snapshot_sha256": "a13ba66a4d1f4bd40ba87f77bd0f0ad0bc3ac7963a5ec9e994ac6bf32355a789",
+    "redistribution_terms_fully_resolved": false,
+    "description_provenance": "Author identifies London Datastore refactoring and separately credits CACI and Dark Sky additions.",
+    "clock_specification_found_in_description": false
+  },
+  "related_clock_documentation": {
+    "url": "https://research.tudelft.nl/en/datasets/low-carbon-london-smart-meter-data-refactored/",
+    "scope": "4443 Standard-tariff households, year 2013 only",
+    "clock": "GMT without BST adjustment; preceding half-hour energy",
+    "applicability": "Supporting evidence for related data only; exact mapping to project 112 blocks not demonstrated"
+  },
+  "portugal": {
+    "url": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+    "doi": "10.24432/C58C86",
+    "licence_label_observed": "Creative Commons Attribution 4.0 International",
+    "time": "Portuguese clock, 96 values per day; March missing hour encoded as zero, October repeated hour aggregated",
+    "units": "kW each 15 minutes; divide by 4 for kWh",
+    "scope": "Official documentation; no rerun or new verification of historical Portugal code"
+  },
+  "unresolved": [
+    "Timezone/DST and start/end interval semantics for the exact 112-file snapshot",
+    "Cause of 115453 additional rows in the official CSV across 5560 meters",
+    "Full redistribution conditions for repackaged components; source CC BY 4.0 version is verified",
+    "Published prose 5567 versus 5566 observed IDs in both official CSV and project metadata; no lost ID between these releases found"
+  ],
+  "decision": "Retain documented UTC implementation convention and scoped calendar interpretations; no evidence justifies automatic retimestamping or retraining. Public metadata labels do not certify all redistribution rights.",
+  "project_final": false,
+  "source_reference_comparison": {
+    "status": "ACCEPTED_02E_SCOPED_SOURCE_AUDIT_WITH_DISCLOSED_DIFFERENCES",
+    "date": "2026-11-01",
+    "zip_sha256": "0c92c806a44a5be92b83b41a13b425f011c6296a799c03e1bc4497e1f6a8102e",
+    "payload_hashes_verified": 39,
+    "checks": {
+      "PASS": 133,
+      "FAIL": 0
+    },
+    "raw_scan_reused_with_112_hashes_and_probe": true,
+    "official_rows": 167932474,
+    "raw_rows": 167817021,
+    "same_meter_ids": 5566,
+    "meters_with_rowcount_and_fingerprint_differences": 5560,
+    "extra_official_rows": 115453,
+    "official_licence_version": "CC BY 4.0; explicit dataset JSON-LD licence URL",
+    "clock_and_interval_semantics_verified": false,
+    "all_component_redistribution_cleared": false,
+    "remaining": "Exact row-level causes of the 115,453-row difference; source timezone/DST and interval meaning; broader component redistribution rights. Published prose 5,567 differs from both released observed ID sets of 5,566; no missing ID attributable to repackaging was found."
+  }
+}

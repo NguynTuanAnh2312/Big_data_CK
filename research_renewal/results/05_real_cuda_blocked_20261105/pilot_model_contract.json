@@ -1,0 +1,32 @@
+{
+  "status": "PILOT_PROTOTYPES_NOT_SELECTED_RESEARCH_MODELS",
+  "task": "Predict target interval rawkWh as last known reading+network residual; no target normalization",
+  "LSTM48": {
+    "architecture": "1layer LSTM hidden64; concatenated6aux→32ReLU→1residual",
+    "history": 48,
+    "input_transform": "Global mean/std fit separately on48history-values of each sampledTRAINsize",
+    "auxiliary": [
+      "log1p(causal_history_scale)",
+      "source_slot_sin",
+      "source_slot_cos",
+      "source_weekday_sin",
+      "source_weekday_cos",
+      "source_weekend"
+    ]
+  },
+  "MLP336": {
+    "architecture": "678→128ReLU→64ReLU→1residual",
+    "input": "336history divided by causalmean48floor1e-4 +336ones availability mask +6aux",
+    "history": 336,
+    "variant": "ReferenceD; no ablation contrast or superiority claim in pilot"
+  },
+  "LightGBM": {
+    "objective": "regression_l1",
+    "input": "336raw history slots plus18causal feature columns",
+    "num_leaves": 31,
+    "round_cap": 50,
+    "cpu_only": true
+  },
+  "comparability": "Same nested TRAIN keys but input representations/history differ; costs describe these prototypes, not a fair final accuracy ranking.",
+  "loss": "Neural unweighted rawkWhL1 before output clipping; gradient norm clipped to1.0; pilot trainingloss only; no early stopping or validation selection."
+}

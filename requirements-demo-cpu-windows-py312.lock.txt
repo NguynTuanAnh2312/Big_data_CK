@@ -1,0 +1,20 @@
+# Observed Windows Python3.12.14 CPU environment; version snapshot, not full wheel-hash lock.
+# Source PRESENTATION_CPU_20261030T081911_911340Z_EVIDENCE.zip
+# Torch CPU wheels require https://download.pytorch.org/whl/cpu
+filelock==4.2.4
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+mpmath==1.3.0
+networkx==3.7
+numpy==2.1.3
+pandas==2.3.3
+pip==25.0.1
+python-dateutil==3.0.0
+pytz==2026.6
+setuptools==78.1.0
+six==1.17.0
+sympy==1.14.0
+torch==2.11.0+cpu
+typing_extensions==4.16.0
+tzdata==2026.6

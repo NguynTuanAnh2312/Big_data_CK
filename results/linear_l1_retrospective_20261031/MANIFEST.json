@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "path": "analysis_plan.json",
+      "bytes": 17961,
+      "sha256": "ac1da9fc52a91393f0148bd339056f62838eabacebafc717d56aeb62dcad5ae4"
+    },
+    {
+      "path": "checklist.csv",
+      "bytes": 2688,
+      "sha256": "af353b03862fc8b938a21dbabafb8034c18456048de2da1bbeb7ff5def5b6a64"
+    },
+    {
+      "path": "comparison_context.csv",
+      "bytes": 1764,
+      "sha256": "096c5011ed6dc7c91891241ec4f1e9d7f9a8dbddf4aa61de1d1a184d3292f457"
+    },
+    {
+      "path": "completion_common.py",
+      "bytes": 5330,
+      "sha256": "87d1991df529851feee63239912b23ab7f3de0fd6ea10feed77ff704998d928d"
+    },
+    {
+      "path": "config.json",
+      "bytes": 149,
+      "sha256": "6e3215cc937e8b4c42489725786b1e14f70d2cc11b40718e389862365be6a01a"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 460,
+      "sha256": "6809c49ceda3d93f04d7fc066597e38006c5c580f4b10fe6c8fe5ba7bff0e55d"
+    },
+    {
+      "path": "frozen_input.json",
+      "bytes": 2627,
+      "sha256": "78f9af1a8341047d712649354fca6ffe68f550f7eae7bf2d73f7c6bac9749d27"
+    },
+    {
+      "path": "linear_l1_aggregate.py",
+      "bytes": 8551,
+      "sha256": "40f680cf60ba69bed8f1207ed21e86fe12f17a9f2b3302bf4d2ccdc6ad01c5e4"
+    },
+    {
+      "path": "linear_l1_pilot.py",
+      "bytes": 8678,
+      "sha256": "4d053b9112fb984db5b45e2f26804ec095ed21de992ec5593f33d48fff21cecc"
+    },
+    {
+      "path": "linear_l1_retrospective.py",
+      "bytes": 9221,
+      "sha256": "c6cbd1ca3e9d9fa4749637b1e8069fba441f4c462544584ad887d7b547af369b"
+    },
+    {
+      "path": "resolved_inputs.json",
+      "bytes": 262,
+      "sha256": "2a45c57db690f1555f60cf55755f6c6f0727c48fd35242c5f5c254f5adb9f035"
+    },
+    {
+      "path": "retrospective_metrics.csv",
+      "bytes": 401,
+      "sha256": "1a91c4ba1f78ac55a5a094d2a1a13a6250b0adfeaa7a1f3106584c5caad7718b"
+    },
+    {
+      "path": "retrospective_predictions.npz",
+      "bytes": 12494387,
+      "sha256": "95b62a1f659f87678e95f4b7d7dae79c19120ed594a1e5313521986ee2375f82"
+    },
+    {
+      "path": "retrospective_summary.csv",
+      "bytes": 449,
+      "sha256": "1d745197906b680e1ba856b99ba9ec2a9aa4d3d6f5e77d3b94f37d6cbece7da7"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2282,
+      "sha256": "f57376691aab653fa6ba30a9fd8dea013bc6bf1e248c66bdd1e32b2f4070ce86"
+    }
+  ],
+  "self_hash_excluded": true
+}

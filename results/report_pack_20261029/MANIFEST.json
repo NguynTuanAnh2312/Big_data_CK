@@ -1,0 +1,96 @@
+{
+  "source_zip": "PIPELINE_10A_REPORT_EVIDENCE_20261029T140842_615339Z_EVIDENCE.zip",
+  "source_zip_sha256": "a6afe176bc8646558cdbad1ee0038de53ba5a5bddd9387d0f8841c53bd8e2ae1",
+  "files": [
+    {
+      "path": "evaluation_policy.json",
+      "bytes": 8347,
+      "sha256": "47a15e36372f045d789d43d41b72f010d362367f62ebb22974e04faf41378987"
+    },
+    {
+      "path": "F01_development_and_retrospective.pdf",
+      "bytes": 22558,
+      "sha256": "fc94dd1561982a4745ff3e24837748b38d43c6ecc2c080c7a02b4c1c246016c7"
+    },
+    {
+      "path": "F01_development_and_retrospective.png",
+      "bytes": 367425,
+      "sha256": "ce26fe89f9f70828d0b64bef95d6fa1007845d041e5e07c49fbb9b10e9c6b357"
+    },
+    {
+      "path": "F02_retrospective_all_baselines.pdf",
+      "bytes": 18053,
+      "sha256": "73859e375ec5c60e10a022591b2fb26d617f97cb68ddacb7a408e734710793fd"
+    },
+    {
+      "path": "F02_retrospective_all_baselines.png",
+      "bytes": 133048,
+      "sha256": "11b4a6e8cb6c1b530809241976cd293f7fa5fb7808c9121d2b4c081ed012aef5"
+    },
+    {
+      "path": "F03_factorial_development.pdf",
+      "bytes": 17100,
+      "sha256": "bc63c789489111fb9ed104fbcf1089ce47a66cc6c021ac98c735ea66f0f92e78"
+    },
+    {
+      "path": "F03_factorial_development.png",
+      "bytes": 111738,
+      "sha256": "c5648081a87da235da07fbfab0f6fa624022b424cb8cc4d1d8d23da5e4b28e18"
+    },
+    {
+      "path": "F04_big_data_workloads.pdf",
+      "bytes": 18672,
+      "sha256": "5daa2502274efe8fbedc60bfb26f37113835d788364e8b1b322fed5955ff2e9f"
+    },
+    {
+      "path": "F04_big_data_workloads.png",
+      "bytes": 222431,
+      "sha256": "6d10d1e204415dd04a4ca4aebc37bd820aff0a8d2eb539c1f4c7883cc59c110c"
+    },
+    {
+      "path": "report_limits.json",
+      "bytes": 414,
+      "sha256": "e952b5a3f67d4483504fbd9ef2b22bac5781d23dc77fda56d481bc13fb17a428"
+    },
+    {
+      "path": "T01_retrospective_each_seed.csv",
+      "bytes": 2034,
+      "sha256": "722b3b12887b4746538d42b37665e80ae7263b3c9eedfbf0b71cc0a62e0752d6"
+    },
+    {
+      "path": "T02_retrospective_mean_sampleSD.csv",
+      "bytes": 1335,
+      "sha256": "abee531528269230921e20f0e9e49d8a13152783bd448dfc70c5beb8e132d256"
+    },
+    {
+      "path": "T03_development.csv",
+      "bytes": 699,
+      "sha256": "3cbbe153784508cf8346c8fb33a934100efa151e5e33693a461935d53d37b34b"
+    },
+    {
+      "path": "T04_factorial_development.csv",
+      "bytes": 938,
+      "sha256": "9ed1708b4bb2cafb7d80c0fb143e3638ff7a5db498eaa72deb01d97c3ae91584"
+    },
+    {
+      "path": "T05_spark_trials_summary.csv",
+      "bytes": 1448,
+      "sha256": "60b97c13b58f8964e07c75cea1e0eef3ecf437184dad66b59e45eddbff6fc545"
+    },
+    {
+      "path": "T06_format_summary.csv",
+      "bytes": 683,
+      "sha256": "40b1d6cb5fb7c03ec9eac957a25e626a447c2661b501c1f8db620177c5887b2d"
+    },
+    {
+      "path": "T07_sources.csv",
+      "bytes": 1771,
+      "sha256": "6753f4eda31b1fc30cd51361ec11d334918ce3617688208540a546974a02c70b"
+    },
+    {
+      "path": "T08_development_vs_retrospective.csv",
+      "bytes": 1559,
+      "sha256": "b3f9fc1068bf027ce6d065b66586d6efef82262a597347620831ec34e70aa05b"
+    }
+  ]
+}

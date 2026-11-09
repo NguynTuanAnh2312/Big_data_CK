@@ -1,0 +1,33 @@
+{
+  "bucket": 6,
+  "spark": "4.0.4",
+  "master": "local[4]",
+  "spark_conf": {
+    "spark.hadoop.fs.s3a.vectored.read.min.seek.size": "128K",
+    "spark.executor.extraJavaOptions": "-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false -Dio.netty.tryReflectionSetAccessible=true",
+    "spark.sql.artifact.isolation.enabled": "false",
+    "spark.driver.host": "6c91531173b4",
+    "spark.sql.shuffle.partitions": "8",
+    "spark.app.id": "local-1793849822240",
+    "spark.executor.id": "driver",
+    "spark.sql.session.timeZone": "UTC",
+    "spark.submit.deployMode": "client",
+    "spark.serializer.objectStreamReset": "100",
+    "spark.driver.memory": "6g",
+    "spark.ui.showConsoleProgress": "true",
+    "spark.rdd.compress": "True",
+    "spark.app.name": "Renewal04Bucket6",
+    "spark.driver.port": "46387",
+    "spark.local.dir": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z_SCRATCH/bucket_6",
+    "spark.app.startTime": "1793849820795",
+    "spark.submit.pyFiles": "",
+    "spark.driver.extraJavaOptions": "-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false -Dio.netty.tryReflectionSetAccessible=true",
+    "spark.hadoop.fs.s3a.vectored.read.max.merged.size": "2M",
+    "spark.app.submitTime": "1793849820019",
+    "spark.sql.warehouse.dir": "file:/kaggle/working/spark-warehouse",
+    "spark.sql.adaptive.enabled": "false",
+    "spark.master": "local[4]",
+    "spark.sql.parquet.compression.codec": "zstd"
+  },
+  "status": "WROTE_REQUIRES_ARROW_VALIDATION"
+}

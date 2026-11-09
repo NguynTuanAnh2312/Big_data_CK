@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-04",
+  "authority": "User requires each notebook to be thoroughly checked, academically sound, complete for its stage and faithful to Big Data electricity forecasting; clear inline outputs remain mandatory.",
+  "applies_to": "All subsequently created or substantively updated research notebooks",
+  "requirements": [
+    "Show the current run identity, completion state and input provenance",
+    "Display tables, meaningful measurements, examples and figures appropriate to that notebook's objective",
+    "Derive displays from the same run artifacts used for evidence; do not prefill expected or historical results as new results",
+    "Show bounded table previews and provide full CSV/Parquet artifacts rather than dumping millions of records into notebook outputs",
+    "Save plots as image artifacts as well as rendering them inline",
+    "Explain units, denominators, selection rules and material limits of each display",
+    "Display available partial results and failure details on a blocked run; do not show stale results from another run",
+    "Keep notebook source below Kaggle1MB limit; data remains in external artifacts"
+  ],
+  "first_implementation": "research_renewal/01_official_london_source_rebuild_cpu.ipynb",
+  "revision": 2,
+  "delivery_review": {
+    "project_alignment": [
+      "State next30minute per-meter kWh task and the exact stage responsibility",
+      "Map purpose and outputs to the agreed roadmap and IUH report sections",
+      "Distinguish proposed design, synthetic validation, real-data execution and scientific acceptance"
+    ],
+    "scientific_methods": [
+      "Define symbols, units, key/time semantics, denominators and formulas relevant to the step",
+      "Cite primary sources for source semantics and inherited algorithms; distinguish adaptations and unverified hypotheses",
+      "Specify chronological TRAIN/VALIDATION/TEST roles; fit learned transforms only on fold TRAIN",
+      "Use identical immutable target keys for direct model comparisons; report eligibility and coverage separately",
+      "Publish all prespecified candidates, seeds and unfavorable results; no best-test or best-seed selection"
+    ],
+    "data_correctness": [
+      "Validate exact input identity/schema/version and output artifacts",
+      "Reconcile counts at global, partition and meter levels where relevant",
+      "Test zero/missing/conflicting/duplicate/boundary cases according to notebook responsibility",
+      "Separate engineering PASS from unresolved semantic or scientific approval"
+    ],
+    "big_data_methods": [
+      "Use Spark SQL/DataFrame operations for full-scale ETL, grouping, temporal processing and partitioned Parquet",
+      "Keep whole-source records out of pandas; collect only bounded aggregates or explicit samples",
+      "Explain partition/bucketing/shuffle choices, ordering and skew risks where relevant",
+      "Record real runtime configuration and timing scope; do not infer multi-node execution from local Spark",
+      "Use bounded model data loaders and pilot-measured CPU/RAM/VRAM budgets instead of assuming all windows fit memory"
+    ],
+    "verification_before_delivery": [
+      "Parse code and confirm generated notebook matches the intended worker/configuration",
+      "Exercise meaningful small-data cases and expected failure paths for nontrivial computation",
+      "Verify same-run tables/figures, packaging and source hashes",
+      "Document what was tested locally, what awaits Kaggle and what remains unverified",
+      "Never claim guaranteed correctness from syntax checks or synthetic tests alone"
+    ],
+    "reproduction": [
+      "Visible Python, stable sequential notebook IDs and explicit input/output contracts",
+      "Retain run identity, actual code/config/data hashes and environment",
+      "Preserve failed-run evidence and explain changes; avoid silent pin changes",
+      "Prepare source/config commits before execution and audited executed notebooks/artifact indexes afterward"
+    ]
+  },
+  "systems_benchmark_contract": {
+    "stage": "research_renewal notebook06; routine stage timings elsewhere are descriptive only",
+    "agreed_core": [
+      "End-to-end ETL and component timing",
+      "Spark local core settings",
+      "Equivalent CSV versus Parquet workloads and storage",
+      "File/partition layout profiling and controlled compaction"
+    ],
+    "comparability": [
+      "Same logical records, columns and query result verified",
+      "Separate setup/hash/reference scans from stated query timing",
+      "Record cache/warmup status, hardware, Spark settings and physical query plans",
+      "At least5within-session repetitions per benchmark condition unless a documented design change is agreed",
+      "Publish individual trials plus mean/sampleSD; failures and measurement limits retained"
+    ],
+    "optional_requires_explicit_design": [
+      "DuckDB/pandas engine comparison",
+      "Additional partition sweeps beyond the locked pilot design"
+    ],
+    "not_automatically_required": [
+      "Multi-machine cluster",
+      "GPU in every notebook",
+      "Running every systems experiment in every notebook"
+    ]
+  },
+  "application_rule": "Each notebook implements the methods required for its own stage; the final release audit checks coverage of all agreed methods across the full pipeline.",
+  "nb02_review": {
+    "review_date": "2026-11-04",
+    "source_and_notebook_unchanged_by_this_policy_update": true,
+    "alignment": "Full-source Spark data/time audit before splits and windows",
+    "implemented": [
+      "All513pinnedParquet hashes",
+      "Distributed Silver schema/value/count audit",
+      "Ordered per-meter key/gap checks",
+      "Daily and tariff aggregates",
+      "Duplicate multiplicity profiling",
+      "DST-hypothesis diagnostics without timezone inference",
+      "Bounded aggregate CSV previews and four same-run plots",
+      "Primary-document acquisition with applicability review",
+      "Evidence manifest and explicit technical/scientific states"
+    ],
+    "validated": "Synthetic Spark profile and negative cases; packaging/hash and inline-display checks recorded in research_renewal/status.json",
+    "pending": [
+      "Full London execution of NB02 on Kaggle",
+      "Review exact-release clock/interval and duplicate semantics",
+      "Final scientific acceptance of time/data gate"
+    ],
+    "deferred_to_correct_stage": [
+      "Causal-window and leakage boundary checks:NB04",
+      "Resource/loader pilot:NB05",
+      "Controlled Big Data benchmarks:NB06",
+      "Model fit/validation/test checks:NB07–12"
+    ]
+  }
+}

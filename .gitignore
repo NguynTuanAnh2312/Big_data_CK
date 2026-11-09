@@ -1,0 +1,12 @@
+.venv/
+.local/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+outputs/
+data/
+*.zip
+*.parquet
+*.npy
+*.npz
+*.pt

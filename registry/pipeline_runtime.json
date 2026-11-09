@@ -1,0 +1,41 @@
+{
+  "status": "PINNED_ACCEPTED_STAGE_IMPLEMENTATIONS",
+  "files": {
+    "energy_forecasting/raw_silver.py": {
+      "sha256": "72805e53b118c89b2f92bd9f0056a71cbe490adf8afc14551ebbf637cb7e037e",
+      "bytes": 19863
+    },
+    "energy_forecasting/gold.py": {
+      "sha256": "2b965f032cc2707bb19663e54c6874a09e86ed4f423eb320f66e12fb1dd9b3b3",
+      "bytes": 31740
+    },
+    "energy_forecasting/cache.py": {
+      "sha256": "d095affeeb286a337b6d5b7744298aada933d05fec9f81b319f356a822651095",
+      "bytes": 26622
+    },
+    "registry/raw_silver_sources.json": {
+      "sha256": "d921bc8134b48fc8f9ddb33d9f76122ed37a3288cd6bb2f96b7c66eb95388ebb",
+      "bytes": 6248
+    },
+    "registry/silver_gold_sources.json": {
+      "sha256": "12516cf3ea1ecf5b5955372a2842ee6ec70764b39533b013c71dc0c535699856",
+      "bytes": 4786868
+    },
+    "registry/gold_cache_sources.json": {
+      "sha256": "be3471ea9664db83cfdbe5ed75ef859805e967568be2ee158d5a2324e3977e02",
+      "bytes": 999294
+    },
+    "configs/raw_silver.json": {
+      "sha256": "909c735d4488c4fe5e75b1344eca78c16cfb2e7d38ea87f90b498c4adb9bacdb",
+      "bytes": 378
+    },
+    "configs/silver_gold.json": {
+      "sha256": "fbc806b235146a4d9597878963358092a1df89c0e15b31bce16f95b798c27572",
+      "bytes": 390
+    },
+    "configs/gold_cache.json": {
+      "sha256": "04e00ec5f607f1b44987e9f1f2e10f53f12be6560441e1cb5771a33c3c94b4e0",
+      "bytes": 160
+    }
+  }
+}

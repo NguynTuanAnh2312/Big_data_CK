@@ -1,0 +1,7 @@
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[], functions=[count(1), sum(length(meter_id#0)), min(source_timestamp#1), max(source_timestamp#1)], output=[rows#8L, meter_id_characters#9L, first#10, last#11])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=15]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(length(meter_id#0)), partial_min(source_timestamp#1), partial_max(source_timestamp#1)], output=[count#22L, sum#23L, min#24, max#25])
+         +- Project [meter_id#0, source_timestamp#1]
+            +- Filter ((isnotnull(source_timestamp#1) AND (source_timestamp#1 >= 2011-11-01 00:00:00)) AND (source_timestamp#1 < 2013-01-01 00:00:00))
+               +- FileScan parquet [meter_id#0,source_timestamp#1,year_month#5,meter_bucket#6] Batched: true, DataFilters: [isnotnull(source_timestamp#1), (source_timestamp#1 >= 2011-11-01 00:00:00), (source_timestamp#1 ..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEW..., PartitionFilters: [isnotnull(year_month#5), (year_month#5 >= 2011-11), (year_month#5 <= 2013-01)], PushedFilters: [IsNotNull(source_timestamp), GreaterThanOrEqual(source_timestamp,2011-11-01T00:00), LessThan(sou..., ReadSchema: struct<meter_id:string,source_timestamp:timestamp_ntz>

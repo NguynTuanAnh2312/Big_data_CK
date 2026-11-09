@@ -1,0 +1,18 @@
+{
+  "method": "Global smallest SplitMix64(packed_meter_and_source_seconds XOR seed), unique keys; no label magnitudes",
+  "seed": 42,
+  "selected_rows": 5000000,
+  "nested_sizes": [
+    5000000
+  ],
+  "key_encoding": "uint64: numeric MACsuffix in upper32bits, nonnegative source-coordinate epoch seconds in lower32bits",
+  "sample_key_sha256": "df1067315d124ba6664c7161b9d0ec6fb794255a3dc2146d6e41e17ac00acd7a",
+  "selection_seconds": 16.51794664299996,
+  "eligible_role_keys": 86103521,
+  "role": "TRAIN",
+  "fold": "summer",
+  "selection_uses_label_magnitudes": false,
+  "test_rows_selected": false,
+  "full_role_coverage": false,
+  "population_logical_key_sha256": "5017b11d66615f288fa9f011f783a8b4a11da18ddf76c2069f075cfda969c960"
+}

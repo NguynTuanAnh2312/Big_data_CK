@@ -1,0 +1,120 @@
+{
+  "files": [
+    {
+      "path": "SPLIT_CONTRACT.json",
+      "bytes": 4631,
+      "sha256": "be0bb28333b97dbc8c52bb637377e52bfe717fcafcc9d23ba23882ee03fd9c9e"
+    },
+    {
+      "path": "accepted_inputs.json",
+      "bytes": 139780,
+      "sha256": "657f5c2d0dc6ccd6e95a333687241068505c998713165d964f2c609aa80e8725"
+    },
+    {
+      "path": "boundary_rule_checks.csv",
+      "bytes": 1414,
+      "sha256": "f7ff57a29999da7b0ae0fb88bfffb2ae8dbef5fdaa5a4647b5ad0f51f2129ed5"
+    },
+    {
+      "path": "config.json",
+      "bytes": 230,
+      "sha256": "5553f57e39c226e55652d926aa893deb0aed25e2217c6649e8cdf7487823cb23"
+    },
+    {
+      "path": "coverage_by_meter_and_split.csv",
+      "bytes": 7473122,
+      "sha256": "716b01163bee05a9804222fec052a55c24cdae5607331ebabb86b5b024c39542"
+    },
+    {
+      "path": "coverage_query_plan.txt",
+      "bytes": 4621,
+      "sha256": "3188a91541ee210463307bd02610bf8968bbc42b8413193d22a6235808546ce7"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 2978,
+      "sha256": "e6dc6128090ffe44238fcdb5d3eb1bc93772e44ae3678c572e74f71e6fc70d43"
+    },
+    {
+      "path": "figure_01_split_timeline.png",
+      "bytes": 79698,
+      "sha256": "8d4ebaf4af4ca190a83cff9c315db258cdd61423eaf165afd35803ecc98674af"
+    },
+    {
+      "path": "figure_02_split_rows.png",
+      "bytes": 77144,
+      "sha256": "24c915d523f5fafd2215275b08bf8277d5d7ee6ee1d475f023d797aa19bd8135"
+    },
+    {
+      "path": "figure_03_coverage_denominators.png",
+      "bytes": 85516,
+      "sha256": "3169134a3bdfbec056a757538611af0afa8fc6b1f1717c19e96544b3327550b6"
+    },
+    {
+      "path": "figure_04_meter_train_exposure.png",
+      "bytes": 66393,
+      "sha256": "85045bb675db9c569280a9689f868f71c3152bbf9e7de852528eaf69fe829fed"
+    },
+    {
+      "path": "fold_row_conservation.csv",
+      "bytes": 211,
+      "sha256": "2ceac1ef6f95b94795f01b7baebdf2cde97c819426a2f517360499f773f397be"
+    },
+    {
+      "path": "input_file_verification.csv",
+      "bytes": 61321,
+      "sha256": "ecc3c9300d93be8c0ec4b841986f835838e2328de03b76663844caf7d48605b2"
+    },
+    {
+      "path": "meters_without_fold_train.csv",
+      "bytes": 493,
+      "sha256": "fcf552005975e0954cef844ce98a4e1f55e3733c12d06e7dc7a2b0636d71a6e9"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 17212,
+      "sha256": "cc3986204cf669eaf90e71b4812d71ea051ed2e9431c1125fbcd443299dfbdc7"
+    },
+    {
+      "path": "resolved_input.json",
+      "bytes": 773,
+      "sha256": "f5e0d640901b63ddb4e9aa626c8aeb461e327b0b0ac5789a16c4de8288307a23"
+    },
+    {
+      "path": "source_envelope.json",
+      "bytes": 109,
+      "sha256": "d297f8f8291d63e2627011be16a3781e5b25baedcfce757180b67c7574bb3588"
+    },
+    {
+      "path": "split_coverage_summary.csv",
+      "bytes": 2310,
+      "sha256": "c0059be698995fe1ca730fd7a3248df6cc68f62d8b1992d26f2323354f25ebf8"
+    },
+    {
+      "path": "split_intervals.csv",
+      "bytes": 641,
+      "sha256": "5c00d6187fe84c230d0d35944f0baffed8522fd9bd93e95c0b06b234843a9946"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 453,
+      "sha256": "a3c7bd58b5caea05dea8c9d925f9eb51350cad5da43622c529db7bebf20617b7"
+    },
+    {
+      "path": "temporal_protocol.py",
+      "bytes": 13059,
+      "sha256": "ebe161360869756656d4b7382d986d9c40efd4ebf22e60683d536a1d9d4c80d4"
+    },
+    {
+      "path": "temporal_protocol_results.py",
+      "bytes": 4033,
+      "sha256": "4067bb00a8a4314903ad3795623c29932f08a661b7239f5fc467f1524ee5b6d0"
+    },
+    {
+      "path": "time_data_audit.py",
+      "bytes": 16067,
+      "sha256": "b6bb27ecb645e1fe796806143d77f8137b91fc12a261d2eb3448833e26a445de"
+    }
+  ],
+  "self_excluded": true
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_07_MATCHED_BASELINES_ONE_FOLD",
+  "fold": "autumn",
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "validation_select_rows": 7380990,
+  "candidates": 11,
+  "full_validation_select": true,
+  "test_metrics_computed": false,
+  "overall_method_selected": false,
+  "data_directory": "/kaggle/working/RENEWAL_07_autumn_20261106T020318_953241Z_DATA",
+  "score_cache": "/kaggle/working/RENEWAL_07_autumn_20261106T020318_953241Z_DATA/VALIDATION_SELECT/pilot_cache",
+  "source_semantics_verified": false,
+  "next": "Complete all3folds; aggregate equal-fold validation MAE, then freeze baseline settings for candidate development. Preserve this DATA/models.",
+  "elapsed_seconds_before_packaging": 2345.207582956
+}

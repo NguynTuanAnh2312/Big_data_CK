@@ -1,0 +1,5 @@
+{
+  "pandas": "2.3.3",
+  "matplotlib": "3.10.0",
+  "scope": "Figures from same-run aggregate CSVs; no model outcomes or timezone inference"
+}

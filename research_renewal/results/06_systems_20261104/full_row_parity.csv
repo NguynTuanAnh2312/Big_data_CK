@@ -1,0 +1,5 @@
+﻿condition,exact_multiset_match,seconds
+format_csv,True,80.26418161499987
+format_parquet,True,50.49691804999998
+layout_many_files,True,50.82239369800004
+layout_compacted,True,80.96721047400001

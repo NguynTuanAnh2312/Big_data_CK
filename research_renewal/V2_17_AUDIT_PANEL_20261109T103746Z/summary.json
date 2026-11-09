@@ -1,0 +1,283 @@
+{
+  "run_id": "V2_17_AUDIT_PANEL_20261109T103746Z",
+  "notebook": "17_audit_panel_protocol_cpu.ipynb",
+  "phase": "V2 phase 0",
+  "silver_path": "/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEWAL_01_20261104T105259_961086Z_DATA/silver",
+  "inputs": {
+    "households": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/informations_households.csv",
+    "holidays": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/uk_bank_holidays.csv",
+    "weather": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/weather_hourly_darksky.csv",
+    "tariffs": "/kaggle/input/datasets/nguyentuananh2312/lcl-tariffs-2013/Tariffs.xlsx"
+  },
+  "base": {
+    "rows": "167811461",
+    "meters": "5561",
+    "first": "2011-11-23 09:00:00",
+    "last": "2014-02-28 00:00:00"
+  },
+  "verdicts": {
+    "A1_meter_days_with_46_or_50_or_over48_on_transition_days": 1,
+    "A1_share_48_on_transition_days": 0.9970542367007451,
+    "A1_share_48_on_neighbour_days": 0.9945722781996131,
+    "A2_transition_shifts": {
+      "2012-03-25": 1.89,
+      "2012-10-28": -2.08,
+      "2013-03-31": 1.27,
+      "2013-10-27": -2.24
+    },
+    "A2_control_shifts": {
+      "2012-03-25": -0.01,
+      "2012-10-28": -0.01,
+      "2013-03-31": -0.17,
+      "2013-10-27": -0.03
+    },
+    "A2_controls_flat": true,
+    "A3_labels_on_2014_02_28": [
+      "2014-02-28 00:00"
+    ],
+    "B_duplicate_keys": 0,
+    "B_grid": {
+      "off_grid": 0,
+      "negative": 0,
+      "null_kwh": 0
+    },
+    "C_ids": {
+      "households_rows": 5566,
+      "households_ids": 5566,
+      "silver_ids": 5561,
+      "only_in_households": [
+        "MAC001150",
+        "MAC005556",
+        "MAC005559",
+        "MAC005560",
+        "MAC005563"
+      ],
+      "only_in_silver": [],
+      "tariff_disagreements": 0,
+      "acorn_group_v2_counts": {
+        "Affluent": 2192,
+        "Adversity": 1813,
+        "Comfortable": 1505,
+        "Unknown": 51
+      },
+      "acorn_U_meters": 49
+    },
+    "C_tariff_switch_meters": 0,
+    "D_panel": {
+      "households_in_silver": 5561,
+      "households_with_data_in_window": 5258,
+      "panel_households": 4367,
+      "panel_rule_step": "F2",
+      "min_coverage_used": 0.9,
+      "deviation": "Panel F0 = 3931 < 4500: dùng F2 theo giao thức",
+      "system_gap_slots": 48,
+      "ladder": [
+        {
+          "step": "F0",
+          "masked_slots": 0,
+          "min_coverage": 0.95,
+          "households": 3931,
+          "excluded_only_by_eval": 1004
+        },
+        {
+          "step": "F1",
+          "masked_slots": 48,
+          "min_coverage": 0.95,
+          "households": 4367,
+          "excluded_only_by_eval": 568
+        },
+        {
+          "step": "F2",
+          "masked_slots": 48,
+          "min_coverage": 0.9,
+          "households": 4367,
+          "excluded_only_by_eval": 568
+        }
+      ],
+      "excluded_only_because_of_eval": 568,
+      "panel_slots_forward_filled": 3716,
+      "panel_forward_filled_pct": 0.009903717529345494,
+      "grid_rows_L4": 37521264,
+      "panel_by_tariff": {
+        "Std": 3478,
+        "ToU": 889
+      },
+      "panel_by_L2_cell": {
+        "Std/Adversity": 1195,
+        "Std/Affluent": 1293,
+        "Std/Comfortable": 959,
+        "Std/Unknown": 31,
+        "ToU/Adversity": 236,
+        "ToU/Affluent": 390,
+        "ToU/Comfortable": 258,
+        "ToU/Unknown": 5
+      },
+      "L2_cells_below_privacy_k": [],
+      "expected_pseudo_feeders": 89,
+      "expected_series_all_levels": 4467
+    },
+    "E_holidays_in_range": 18,
+    "E_vs_holidays_package": {
+      "only_in_file": [
+        "2012-02-01",
+        "2012-05-06",
+        "2012-07-05",
+        "2012-09-04",
+        "2013-01-04",
+        "2013-06-05"
+      ],
+      "only_in_package": [
+        "2011-12-26",
+        "2011-12-27",
+        "2012-01-02",
+        "2012-04-09",
+        "2012-05-07",
+        "2012-06-05",
+        "2013-04-01",
+        "2013-05-06"
+      ]
+    },
+    "E_holiday_file_span": [
+      "2012-02-01",
+      "2014-12-26"
+    ],
+    "F_weather": {
+      "first": "2011-11-01 00:00:00",
+      "last": "2014-03-31 22:00:00",
+      "rows": 21165,
+      "missing_hours": 2,
+      "duplicate_hours": 0,
+      "off_hour_rows": 0,
+      "missing_at_spring_0100": [],
+      "duplicate_at_autumn_0100": [],
+      "clock_verdict": "UTC_OR_FIXED_OFFSET_SUPPORTED",
+      "covers_until_2014_02_28": true
+    },
+    "G_tariffs": {
+      "time_column": "TariffDateTime",
+      "level_column": "Tariff",
+      "first": "2013-01-01 00:00:00",
+      "last": "2013-12-31 23:30:00",
+      "step": "0 days 00:30:00",
+      "levels": {
+        "Normal": 15072,
+        "Low": 1660,
+        "High": 788
+      },
+      "high_onsets": 69,
+      "rows_2013": 17520,
+      "response_onset_step": {
+        "BST": -1,
+        "GMT": 1
+      },
+      "bst_minus_gmt_steps": -2.0,
+      "reading": "Tệp giá ghi giờ địa phương, Silver ghi GMT"
+    },
+    "clock_verdict": "LOCAL_CLOCK_SUPPORTED"
+  },
+  "checks": [
+    {
+      "check": "SILVER_ROWS",
+      "status": "PASS",
+      "detail": "167811461"
+    },
+    {
+      "check": "B_OFF_GRID_ZERO",
+      "status": "PASS",
+      "detail": "{'off_grid': 0, 'negative': 0, 'null_kwh': 0}"
+    },
+    {
+      "check": "B_NO_NEGATIVE_OR_NULL",
+      "status": "PASS",
+      "detail": "{'off_grid': 0, 'negative': 0, 'null_kwh': 0}"
+    },
+    {
+      "check": "B_UNIQUE_METER_LABEL",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "C_EVERY_SILVER_METER_HAS_HOUSEHOLD_ROW",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "D_PANEL_AT_LEAST_MIN",
+      "status": "FAIL",
+      "detail": "4367"
+    },
+    {
+      "check": "E_FILE_MATCHES_HOLIDAYS_PACKAGE",
+      "status": "FAIL",
+      "detail": "{'only_in_file': ['2012-02-01', '2012-05-06', '2012-07-05', '2012-09-04', '2013-01-04', '2013-06-05'], 'only_in_package': ['2011-12-26', '2011-12-27', '2012-01-02', '2012-04-09', '2012-05-07', '2012-06-05', '2013-04-01', '2013-05-06']}"
+    },
+    {
+      "check": "E_HOLIDAYS_COVER_STUDY",
+      "status": "FAIL",
+      "detail": "['2012-02-01', '2014-12-26']"
+    },
+    {
+      "check": "G_TARIFF_2013_HAS_17520_HALF_HOURS",
+      "status": "PASS",
+      "detail": "17520"
+    },
+    {
+      "check": "CLOCK_VERDICT_NOT_INCONCLUSIVE",
+      "status": "PASS",
+      "detail": "LOCAL_CLOCK_SUPPORTED"
+    }
+  ],
+  "query_seconds": {
+    "B_rows": 39.13,
+    "A1_transition_days": 39.08,
+    "A2_2012-03-25_đổi giờ": 13.56,
+    "A2_2012-03-25_đối chứng": 9.42,
+    "A2_2012-10-28_đổi giờ": 13.87,
+    "A2_2012-10-28_đối chứng": 14.19,
+    "A2_2013-03-31_đổi giờ": 13.99,
+    "A2_2013-03-31_đối chứng": 13.11,
+    "A2_2013-10-27_đổi giờ": 12.84,
+    "A2_2013-10-27_đối chứng": 12.77,
+    "A3_last_day": 7.85,
+    "B_grid": 12.91,
+    "B_duplicates": 132.05,
+    "C_meter_summary": 63.09,
+    "D_panel": 53.22,
+    "D_slot_presence": 16.57,
+    "D_panel_masked": 53.71,
+    "G_tou_std_means": 19.75
+  },
+  "panel_rule": {
+    "window_ts_end": [
+      "2013-09-01 00:30",
+      "2014-02-28 00:00"
+    ],
+    "window_slots": 8640,
+    "sel_part_ts_end": [
+      "2013-09-01 00:30",
+      "2013-11-01 00:00"
+    ],
+    "sel_part_slots": 2928,
+    "min_coverage": 0.95,
+    "max_fill_gap_slots": 2,
+    "fill_rule": "Forward-fill at most 2 slots (rowsBetween(-2, 0)); every missing run must be at most 2 slots and have an observed predecessor (the observation may lie up to 2 slots before the window)",
+    "survivorship_measure": "Households that pass the rule on the SEL part alone but fail on the full window (excluded only because of EVAL)",
+    "rule_committed_before_counting": true,
+    "system_gap_share": 0.1,
+    "fallback_ladder": [
+      "F0 (primary): coverage >= 0.95 and every missing run <= 2 slots with an observed predecessor",
+      "F1 if F0 < 4500 households: slots missing for >= 10% of households whose data spans the window are 'system gaps' and are removed from EVERY series (common mask keeps coherence); re-evaluate F0 on the remaining slots",
+      "F2 if F1 < 4500: F1 with coverage relaxed to 0.90",
+      "Each step taken is logged as a protocol deviation; F1 is always computed and reported as a sensitivity"
+    ],
+    "note_from_local_evidence": "NB02 gap table bounds the F0 panel between 1,985 households (never a gap > 2 slots in their whole life) and 4,983 (data span covers the window); the median lifetime max gap is 14 slots, so the gap rule, not coverage, is the binding constraint"
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "spark": "4.0.4",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3",
+    "matplotlib": "3.10.0",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+  }
+}

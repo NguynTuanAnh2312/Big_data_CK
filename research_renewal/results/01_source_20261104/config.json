@@ -1,0 +1,13 @@
+{
+  "input_root": "/kaggle/input",
+  "source_path": "",
+  "download_official_if_missing": true,
+  "output_root": "/kaggle/working",
+  "sevenzip_path": "",
+  "spark_master": "local[4]",
+  "driver_memory": "6g",
+  "shuffle_partitions": 96,
+  "output_partitions": 96,
+  "minimum_free_gib": 6,
+  "result_pointer_path": "/kaggle/working/renewal01_workers/latest_result.json"
+}

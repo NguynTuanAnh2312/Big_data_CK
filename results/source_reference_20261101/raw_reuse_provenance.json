@@ -1,0 +1,8 @@
+{
+  "source_directory": "/kaggle/working/PIPELINE_02E_SOURCE_REFERENCE_20261101T121425_125315Z",
+  "manifest_sha256": "af2c68c26674c77c4741c466c912f6b17501f7e345787701e86e6eaf3ed02411",
+  "raw_reparsed_this_session": false,
+  "raw_full_file_hashes_rechecked": 112,
+  "fingerprint_compatibility_probe_complete_meters": 50,
+  "scope": "Pinned prior full-scan outputs reused after all current block byte hashes match; fullblock0 probe supports hash compatibility, not a fresh full row scan."
+}

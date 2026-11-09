@@ -1,0 +1,126 @@
+{
+  "id": "RENEWAL_YOUR_MODEL_V2_ADAPTIVE_ENSEMBLE",
+  "fold": "autumn",
+  "experts": {
+    "original": "experts/Baseline_autumn_LSTM.pt",
+    "attention": "experts/ResidualLSTM_GatedAttention_H64_A16_lr0.001.pt",
+    "tree": "experts/LightGBM_L1_L127.txt"
+  },
+  "expert_checkpoint_hashes": {
+    "original": "ddd4dc7538ee92b3a4d594041ad9138f70c3361c3815f74ca14bc688a5f29f95",
+    "attention": "9803b7eaf4dc61918bfc471918b2d3fe27ac2c738d6cc7a1b99253f60e79f420",
+    "tree": "b2a3364a43da7449e7b84af9502549b50d1e80e2cf61f4bfae5e5c6611eda131"
+  },
+  "tree_iterations": 1288,
+  "seed": 42,
+  "stop_rows": 1000000,
+  "calibration_start": "2013-09-01",
+  "calibration_boundary": "2013-09-22",
+  "calibration_end": "2013-10-01",
+  "gate_batch_rows": 4096,
+  "gate_max_epochs": 20,
+  "gate_patience": 4,
+  "learning_rate": 0.003,
+  "min_relative_MAE_gain_pct": 1.0,
+  "replay_abs_tolerance_kwh": 2e-06,
+  "reference_validation_metrics": [
+    {
+      "model": "Persistence",
+      "MAE_kwh": 0.08205371194144058,
+      "RMSE_kwh": 0.18663729667050746
+    },
+    {
+      "model": "LSTM gốc",
+      "MAE_kwh": 0.06653075579010559,
+      "RMSE_kwh": 0.1613870235095707
+    },
+    {
+      "model": "YOUR MODEL NB09",
+      "MAE_kwh": 0.06653565155080575,
+      "RMSE_kwh": 0.16096252442379996
+    },
+    {
+      "model": "LightGBM 127 lá",
+      "MAE_kwh": 0.06662897640246614,
+      "RMSE_kwh": 0.15801091172044687
+    }
+  ],
+  "calibration_cache": {
+    "status": "COMPLETE_STUDY_WINDOW_CACHE",
+    "rows": 1000000,
+    "history": 336,
+    "feature_columns": [
+      "lag1",
+      "lag2",
+      "lag48",
+      "lag336",
+      "mean6",
+      "std6",
+      "mean48",
+      "std48",
+      "mean336",
+      "std336",
+      "zero_fraction48",
+      "history_scale",
+      "log_history_scale",
+      "slot_sin",
+      "slot_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "is_weekend"
+    ],
+    "dtype_history": "float32",
+    "dtype_target_features": "float64",
+    "max_history_float32_quantization_kwh": 4.959106458812812e-08,
+    "source_interval": {
+      "fold": "autumn",
+      "role": "VALIDATION_STOP",
+      "public_role": "VALIDATION",
+      "start": "2013-09-01",
+      "end": "2013-10-01",
+      "rows": 7324413,
+      "key_manifest_sha256": "8effa8e47ee980c56619818f59a2afba8761af20db8bb6ca848f14f2080c8a2e",
+      "eligible_common336_rows": 7324413
+    },
+    "sample_key_sha256": "20f405c6e6b0f33f93311ffc931fdd87517057899e3c2917969146b0d99144f5",
+    "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+    "feature_key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+    "time_policy_sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+    "seed": 42,
+    "nested_sizes": [
+      1000000
+    ],
+    "files": [
+      {
+        "name": "features.npy",
+        "bytes": 144000128,
+        "sha256": "831af7fff461e4e207321fe7cf4273e0aaa7f0af66c6a31d3b84b588627f6e93"
+      },
+      {
+        "name": "history.npy",
+        "bytes": 1344000128,
+        "sha256": "3d1e5686fb99b4ac3a9a4551a1989d844a0cd555ba6f2faa7d2883865430ecb6"
+      },
+      {
+        "name": "keys.npy",
+        "bytes": 8000128,
+        "sha256": "3abf98cf9598e4bf114c01d7958476ba9101d30d3e3d744af3bcf523e7dc1436"
+      },
+      {
+        "name": "positions.npy",
+        "bytes": 8000128,
+        "sha256": "39e1ed3e6cca9a49079d5a82cb711c5d0fb1bdd194c71f95021067f6a63d1bea"
+      },
+      {
+        "name": "target.npy",
+        "bytes": 8000128,
+        "sha256": "be823737367f1c83c4bcbfbe4206bf6de0889e6b0e7a811943dd8faedb355edf"
+      }
+    ],
+    "scope": "VALIDATION_STOP of autumn; not TEST",
+    "full_role_coverage": false
+  },
+  "goal": "At least 1% lower MAE than the lowest-MAE same-row comparator including the equal blend; RMSE no higher than original LSTM.",
+  "scope": "Development iteration designed after NB09. Experts selected using previously observed validation, including September early stopping. The gate fits first 21 days and stops on the remainder of September; October is reused development validation and is scored after gate freeze. No TEST metrics.",
+  "inference_cost": "Uses three frozen experts; fit cost of the gate is incremental only."
+}

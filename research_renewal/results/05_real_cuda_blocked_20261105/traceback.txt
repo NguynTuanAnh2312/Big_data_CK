@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/kaggle/working/renewal05_real_workers/real_model_pilot.py", line 123, in run
+    check(config['device']!='cuda' or torch.cuda.is_available(),'Enable GPU T4: CUDA unavailable. Stopped before expensive input verification/loader work.')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/renewal05_real_workers/time_data_audit.py", line 17, in check
+    if not ok:raise ValueError(label)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Enable GPU T4: CUDA unavailable. Stopped before expensive input verification/loader work.

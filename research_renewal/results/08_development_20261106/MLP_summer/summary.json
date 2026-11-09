@@ -1,0 +1,16 @@
+{
+  "status": "PASS_08_ONE_FAMILY_ONE_FOLD",
+  "family": "MLP",
+  "fold": "summer",
+  "completed_trials": 2,
+  "train_rows": 5000000,
+  "validation_select_rows": 7477856,
+  "full_validation_select": true,
+  "test_metrics_computed": false,
+  "overall_method_selected": false,
+  "data_directory": "/kaggle/working/RENEWAL_08_MLP_summer_20261106T151014_342216Z_DATA",
+  "score_cache": "/kaggle/working/RENEWAL_08_MLP_summer_20261106T151014_342216Z_DATA/VALIDATION_SELECT/pilot_cache",
+  "source_semantics_verified": false,
+  "next": "Complete all3families x3folds (9runs), aggregate equal-fold MAE; then09controlled ablation/seed stability. Preserve every trial and DATA.",
+  "elapsed_seconds_before_packaging": 3114.052762735
+}

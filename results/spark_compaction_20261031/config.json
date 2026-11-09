@@ -1,0 +1,11 @@
+{
+  "gold_root": "",
+  "search_root": "/kaggle/input",
+  "historical_evidence_zip": "",
+  "output_root": "/kaggle/working",
+  "cores": 4,
+  "repeats": 5,
+  "seed": 20261031,
+  "target_file_bytes": 134217728,
+  "wall_limit_seconds": 7200
+}

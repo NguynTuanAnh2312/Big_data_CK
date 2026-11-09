@@ -1,0 +1,9 @@
+{
+  "seconds": 87.94550086699996,
+  "sampled_process_tree_rss_bytes": 12584636416,
+  "rows_train": 5000000,
+  "rows_stop": 1000000,
+  "columns": 354,
+  "access": "LightGBM Sequence float64 batches; native binned Dataset remains inRAM, not distributed training",
+  "shared_between_leaf_candidates": true
+}

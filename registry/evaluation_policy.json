@@ -1,0 +1,173 @@
+{
+  "policy_id": "LONDON_RETROSPECTIVE_TEMPORAL_V1",
+  "locked_date": "2026-10-28",
+  "task": "Per-meter next30min point energy forecast kWh",
+  "historical_test_exposure": true,
+  "evaluation_label": "Retrospective temporal evaluation; not untouched test",
+  "primary_metric": "MAE",
+  "secondary_metrics": [
+    "RMSE",
+    "WAPE_percent"
+  ],
+  "primary_development_choice": "SN_LSTM_H64;selected by three-seed mean development MAE;no claim of universal superiority",
+  "model_configurations": [
+    "LSTM_Original_H64",
+    "LSTM_SN_H64",
+    "LightGBM_Original_L255",
+    "LightGBM_ScaleAware_L255"
+  ],
+  "model_seeds": [
+    42,
+    142,
+    242
+  ],
+  "reported_aggregation": "Metrics for each fitted model and mean/sampleSD across seeds;no prediction ensemble;no bestseedselection",
+  "baseline_models": [
+    "Persistence",
+    "SeasonalNaive48",
+    "SeasonalNaive336",
+    "Ridge_alpha1"
+  ],
+  "baseline_source_zip": "ECFS_04_20261025T155239_944047Z_EVIDENCE.zip",
+  "baseline_source_zip_sha256": "15a3e00d6a01d5d1c49d3c8ebb63c81e7a3961998fa41041889776fb2c8784d1",
+  "test_after_exclusive": "2013-10-26T20:30:00Z",
+  "test_end_inclusive": "2014-02-28T00:00:00Z",
+  "history_rule": "48precedingGoldrows contiguous inside test split; target andfeatures finite;knownpastonly;matches existing validation eligibility",
+  "max_windows_per_meter": 128,
+  "sampling_rule": "SameSplitMix64rank/timestamp priorities and seed42 offset as development;stable ascendingpriority withinmeter;allranksascending;no metric-basedsamplechoice",
+  "test_row_count": "Must be measured by08A;not assumed equal to validation",
+  "timestamp_convention": "InheritedUTC;originalsourceclock/DSTnotverified",
+  "retuning_after_new_evaluation": "No parameter/scaler/epoch/seed/cohort tuning after viewing new evaluation. Necessary bugfixes must be documented and affectedevaluationsrerun.",
+  "ablation_scope": "InputOnly/TargetOnly remain developmentdiagnostics,not selected as new final candidates after test",
+  "frozen_models": [
+    {
+      "model_family": "LSTM",
+      "variant": "Original",
+      "seed": 42,
+      "source_zip": "ECFS_06_Original_H64_20261025T230005_931780Z_EVIDENCE.zip",
+      "source_zip_sha256": "a1404981581add9b58ce37e955ecdd9a8f9917753670588d03911b2273728c0e",
+      "model_artifact": "best_model.pt",
+      "model_sha256": "af4d8c3cc118e2789428e6f32beec8aec24564fccdc281257af2d309afe35dfc",
+      "scaler_sha256": "1f7086f97801398b54c96fa50a5a4a495c5fe44671ff0ac46a3d504d8c435fcc"
+    },
+    {
+      "model_family": "LSTM",
+      "variant": "SN",
+      "seed": 42,
+      "source_zip": "ECFS_06_SN_H64_20261025T230236_164087Z_EVIDENCE.zip",
+      "source_zip_sha256": "acc06da14f899d9d5bed5e579fe31826730de2af9fb9ef0f0e36c9adbc90b5de",
+      "model_artifact": "best_model.pt",
+      "model_sha256": "e661d4be5a0d2ee52290807a79043e98308d2db30ce5bc4024094d5af53aac61",
+      "scaler_sha256": "3a1a02c1d10bc59fc691dde7f8e2ef39b97452d4e1bc3ec2b9a7f6c1e34c8250"
+    },
+    {
+      "model_family": "LSTM",
+      "variant": "Original",
+      "seed": 142,
+      "source_zip": "ECFS_07A_Original_H64_S142_20261026T023436_574750Z_EVIDENCE.zip",
+      "source_zip_sha256": "f19a6e48c0d2e1b5b7c0b6cc049ad6177ef6fca2a4421c406b0c1d84700f4ece",
+      "model_artifact": "best_model.pt",
+      "model_sha256": "032c6822f51385894ce4c66a9e22ea46d4a1c6c551ded0d2ae613964a0d44457",
+      "scaler_sha256": "1f7086f97801398b54c96fa50a5a4a495c5fe44671ff0ac46a3d504d8c435fcc"
+    },
+    {
+      "model_family": "LSTM",
+      "variant": "Original",
+      "seed": 242,
+      "source_zip": "ECFS_07A_Original_H64_S242_20261026T023510_380735Z_EVIDENCE.zip",
+      "source_zip_sha256": "458c1d08972b9c9c04d7a3bbd4b662d719e1279be1a8009c166bc035fec2bfe9",
+      "model_artifact": "best_model.pt",
+      "model_sha256": "c686f886406298373ab9b045475288d439eeac42a7917abcf662c95c01f8e858",
+      "scaler_sha256": "1f7086f97801398b54c96fa50a5a4a495c5fe44671ff0ac46a3d504d8c435fcc"
+    },
+    {
+      "model_family": "LSTM",
+      "variant": "SN",
+      "seed": 142,
+      "source_zip": "ECFS_07A_SN_H64_S142_20261026T024752_203213Z_EVIDENCE.zip",
+      "source_zip_sha256": "ad9940a5547f56c00043d000c09910bd3ecd5956541069a507d1be204f50b77c",
+      "model_artifact": "best_model.pt",
+      "model_sha256": "9560e9564b81e075349fe7f579d17519f314370ce96c72f7d78f50020138dc9a",
+      "scaler_sha256": "3a1a02c1d10bc59fc691dde7f8e2ef39b97452d4e1bc3ec2b9a7f6c1e34c8250"
+    },
+    {
+      "model_family": "LSTM",
+      "variant": "SN",
+      "seed": 242,
+      "source_zip": "ECFS_07A_SN_H64_S242_20261026T024245_259021Z_EVIDENCE.zip",
+      "source_zip_sha256": "316fc198489edb3c995e15ccde18042a43be9655f403e4cbd2c31639c7d97231",
+      "model_artifact": "best_model.pt",
+      "model_sha256": "4d0d56b4033ec2f67b22de124b7e3c9c5e78b7cc1c5897a65310bc44cc33bd49",
+      "scaler_sha256": "3a1a02c1d10bc59fc691dde7f8e2ef39b97452d4e1bc3ec2b9a7f6c1e34c8250"
+    },
+    {
+      "model_family": "LightGBM",
+      "variant": "Original",
+      "seed": 42,
+      "source_zip": "ECFS_05_Original_20261025T183050_721744Z_EVIDENCE.zip",
+      "source_zip_sha256": "ef71f5c3f8465efbf814a728fd1e9c8a001e826797ce08751131d067361e61a8",
+      "model_artifact": "leaves_255/best_model.txt",
+      "model_sha256": "c012da45b18c9ff1804cd696ecd91d286f05abd62b25f3304b42954ba8049568",
+      "scaler_sha256": "74aaa463b7f3ba82cebf88187c9ba28896bca83daf7c1bc6890ef7d498fff58e"
+    },
+    {
+      "model_family": "LightGBM",
+      "variant": "ScaleAware",
+      "seed": 42,
+      "source_zip": "ECFS_05_ScaleAware_20261025T183030_067957Z_EVIDENCE.zip",
+      "source_zip_sha256": "08fa76b8a3684cac7c023f93b435386576ba8273393e178b6cf8af85fea1ecb7",
+      "model_artifact": "leaves_255/best_model.txt",
+      "model_sha256": "4e4810319e28b38d7a6d8be2f928c0df44ca234e9a67a50a68c53ad237225fbe",
+      "scaler_sha256": "b84db84ba344cb6e4b2a76386d9d6ae9df61f5e84493d9eca35f94b32b726f57"
+    },
+    {
+      "model_family": "LightGBM",
+      "variant": "Original",
+      "seed": 142,
+      "source_zip": "ECFS_07B_Original_L255_S142_20261026T052806_396689Z_EVIDENCE.zip",
+      "source_zip_sha256": "a685305a1cd7f1b6593e02efe696d5ba0c39ec6ff61a36d794f508cbd77039c2",
+      "model_artifact": "leaves_255/best_model.txt",
+      "model_sha256": "b9cb970736c7be44e53060fefbdf164b28e77a8e96a0aa28141d93b6b819609f",
+      "scaler_sha256": "74aaa463b7f3ba82cebf88187c9ba28896bca83daf7c1bc6890ef7d498fff58e"
+    },
+    {
+      "model_family": "LightGBM",
+      "variant": "Original",
+      "seed": 242,
+      "source_zip": "ECFS_07B_Original_L255_S242_20261026T052826_949560Z_EVIDENCE.zip",
+      "source_zip_sha256": "be17821b9e609f0dd9c785657fe0fa5060b0b1b689369facf00c5fe6e76674e5",
+      "model_artifact": "leaves_255/best_model.txt",
+      "model_sha256": "db30f694b9111ead9ea425796d52ff2c72d62fd02901e6c5bbb24bfd6a9e650b",
+      "scaler_sha256": "74aaa463b7f3ba82cebf88187c9ba28896bca83daf7c1bc6890ef7d498fff58e"
+    },
+    {
+      "model_family": "LightGBM",
+      "variant": "ScaleAware",
+      "seed": 142,
+      "source_zip": "ECFS_07B_ScaleAware_L255_S142_20261026T052916_282892Z_EVIDENCE.zip",
+      "source_zip_sha256": "a1b3c180d8b0ebffb2aa790db07cc8a7b666948a244a10d69271a3c2583df651",
+      "model_artifact": "leaves_255/best_model.txt",
+      "model_sha256": "abc2a44dfd1b33646c8765e2ee0a2f0c48e79f66fd0e4a85fd1678c6fe38bbfd",
+      "scaler_sha256": "b84db84ba344cb6e4b2a76386d9d6ae9df61f5e84493d9eca35f94b32b726f57"
+    },
+    {
+      "model_family": "LightGBM",
+      "variant": "ScaleAware",
+      "seed": 242,
+      "source_zip": "ECFS_07B_ScaleAware_L255_S242_20261026T052926_168791Z_EVIDENCE.zip",
+      "source_zip_sha256": "6c92344a77970f251b6dab2b19e4fd049fd62feedaf1f9db4486d86cc01c5da8",
+      "model_artifact": "leaves_255/best_model.txt",
+      "model_sha256": "4233ab99c02c76223911c00689f4996093c13813e77a16a7ffe2e0c091a4bfd8",
+      "scaler_sha256": "b84db84ba344cb6e4b2a76386d9d6ae9df61f5e84493d9eca35f94b32b726f57"
+    }
+  ],
+  "gold_source": "Accepted standalone03B Parquet snapshot in tuananh231/03b-silver-to-gold",
+  "scope_limits": [
+    "Historicalholdoutalreadyseen",
+    "Sampledper-metercohortnotalltestwindows",
+    "Models trained on sampled10Mwindows",
+    "One-machine execution",
+    "Clocksemanticsunverified",
+    "Finalreport/literatureacceptanceremainsseparate"
+  ]
+}

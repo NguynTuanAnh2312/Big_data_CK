@@ -1,0 +1,20 @@
+{
+  "status": "BLOCKED_07D",
+  "limits": [
+    "Targeted audit of four seed42 LSTM checkpoints; not a replay of all seeds or LightGBM.",
+    "Historical references are extracted from the delivered training notebooks, with source hashes; checkpoint fixtures provide numerical corroboration, not proof of every historical training event.",
+    "All TRAIN and validation history/feature rows are scanned; transform and model replay use frozen1024validation windows and deterministic edge cases.",
+    "Scaler floor/mu/sd are re-estimated from pinned10M TRAIN only; validation does not enter estimation.",
+    "A nearly constant normalized feature is a representation property, not evidence that it causes any accuracy difference.",
+    "No fitting, new accuracy evaluation, performance benchmark, TEST or Portugal read, or model selection.",
+    "UTC convention and historically exposed TEST policy remain unchanged."
+  ],
+  "training_performed": false,
+  "test_or_portugal_read": false,
+  "error": "ValueError('TRAIN_SCALER_LSTM_Original: ')",
+  "elapsed_seconds": 298.28156258900003,
+  "checks": {
+    "PASS": 33,
+    "FAIL": 1
+  }
+}

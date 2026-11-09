@@ -1,0 +1,27 @@
+{
+  "input_root": "/kaggle/input",
+  "silver_root": "",
+  "feature_root": "",
+  "output_root": "/kaggle/working",
+  "device": "cuda",
+  "sample_sizes": [
+    100000,
+    500000,
+    1000000
+  ],
+  "batch_sizes": [
+    256,
+    512
+  ],
+  "pilot_epochs": 2,
+  "tree_rounds": 50,
+  "lstm_hidden": 64,
+  "cpu_threads": 4,
+  "seed": 42,
+  "arrow_batch_rows": 65536,
+  "history_write_rows": 2048,
+  "parity_windows": 1024,
+  "loader_probe_batches": 32,
+  "minimum_free_gib": 8,
+  "result_pointer_path": "/kaggle/working/renewal05_real_workers/latest_result.json"
+}

@@ -1,0 +1,14 @@
+{
+  "data_root": "/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEWAL_01_20261104T105259_961086Z_DATA",
+  "marker": {
+    "status": "REBUILT_REQUIRES_CLOCK_AND_DUPLICATE_REVIEW",
+    "rows": 167811461,
+    "meters": 5561,
+    "source_manifest_sha256": "8a158937966345bf61b629c860607c73f832da88b17bbaf11134458776db0b1a",
+    "data_files_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+    "training_authorized_by_this_marker": false,
+    "independent_test_created": false,
+    "source_time_policy": "NTZ; no timezone assertion; no DST repair",
+    "duplicate_policy": "Collapse exactly equal numeric energy and tariff within key, preserve multiplicity; quarantine conflicting keys; semantics still require review"
+  }
+}

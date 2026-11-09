@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "id": "ResidualLSTM_H64_lr0.001",
+      "family": "LSTM",
+      "path": "/kaggle/working/RENEWAL_YOUR_MODEL_LSTM_autumn_20261106T185053_351051Z/models/Baseline_autumn_LSTM.pt",
+      "source": "Accepted NB08 autumn; not a new fit"
+    },
+    {
+      "id": "ResidualLSTM_GatedAttention_H64_A16_lr0.001",
+      "family": "LSTM",
+      "model_type": "ResidualLSTM_GatedAttention",
+      "path": "/kaggle/working/RENEWAL_YOUR_MODEL_LSTM_autumn_20261106T185053_351051Z/models/ResidualLSTM_GatedAttention_H64_A16_lr0.001.pt",
+      "learning_rate": 0.001,
+      "best_step": 35,
+      "stop_MAE_kwh": 0.062021982220806085,
+      "steps_executed": 40,
+      "fit_seconds": 2573.822961114,
+      "parameters": 20515,
+      "sampled_process_tree_rss_bytes": 12948164608,
+      "peak_cuda_allocated_bytes": 712558080,
+      "peak_cuda_reserved_bytes": 830472192,
+      "roundtrip_max_abs_kwh": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "this_run_models_frozen_before_this_run_SELECT_scoring": true,
+  "baseline_outcomes_already_observed": true,
+  "scope": "Other fold/family outcomes may already be observed; fixed search contract unchanged.",
+  "files": [
+    {
+      "path": "models/Baseline_autumn_LSTM.pt",
+      "bytes": 82043,
+      "sha256": "ddd4dc7538ee92b3a4d594041ad9138f70c3361c3815f74ca14bc688a5f29f95"
+    },
+    {
+      "path": "models/ResidualLSTM_GatedAttention_H64_A16_lr0.001.pt",
+      "bytes": 88168,
+      "sha256": "9803b7eaf4dc61918bfc471918b2d3fe27ac2c738d6cc7a1b99253f60e79f420"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+﻿notebook,seconds,source_zip_sha256,scope,pooling_rule
+01,2664.326981466,43c8665ef74d86f19ff5c07fa94130157f8d171344cdd6311a29c68d0ca1cd3f,Full official source rebuild with checks/hashes/figures; not pure ETL,Different allocations/scopes; do not sum as end-to-end measurement
+02,454.562250532,b47f6152b1b4d2c43c50badc8deacb1740f2d63dec6036924e12e0d5fad5494b,Silver time/data audit plus document acquisition,Different allocations/scopes; do not sum as end-to-end measurement
+03,324.436263404,6f576a16b293a22cb66bbf14a44648f66d5d12d0e5103432d02dc310709cdd6f,Coordinate split coverage audit,Different allocations/scopes; do not sum as end-to-end measurement
+04,308.59072666900005,c1d125a78e3d743f0c2ad30528393c0815f55cedd768cf27376e791effe2779d,Coordinate continuity/readiness audit; no model DATA,Different allocations/scopes; do not sum as end-to-end measurement
+05,185.05376917799998,db0348659854ca0b680c64174c4363a959ab695de0350f495378978f62f4e860,TRAIN source IO and synthetic CPU compute calibration,Different allocations/scopes; do not sum as end-to-end measurement

@@ -1,0 +1,11 @@
+{
+  "native_input_profile": "File metadata from accepted winter TRAIN source; controlled many/compact layouts are generated copies, not a claim that native input is pathological",
+  "format": "Practical ParquetSnappy versus uncompressed CSV; same schema/rows/month partitioning, not a codec-isolated comparison",
+  "layout": "Both flat Parquet layouts retain same logical fields; row-group clustering/layout may also differ; do not claim file count is the sole causal mechanism",
+  "core": "Randomized core-block order and condition order, one hardware allocation; JVM/session effects remain; not independent-machine replicates or multi-node scaling",
+  "etl": "One-off export/compaction costs measured here. NB01 source rebuild wall time inherited with its actual scope; separate allocations must not be summed as a new end-to-end measurement",
+  "pending": "RAW-to-approved-feature full end-to-end measurement awaits time policy and NB04 production BUILD; no such completion claim in06",
+  "performance_not_accuracy": true,
+  "time_policy_approved": false,
+  "final_budget_locked": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED_BUILD_DISK_EXHAUSTION;NARROW_READINESS_COUNTS_MATCH",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_04_20261104T172050_248491Z_EVIDENCE.zip",
+  "zip_sha256": "623acb9624611fa80ce7af9c807da45461d0d2ed5cf2ce0eb81be09d1a8d8329",
+  "payload_hashes_verified": 21,
+  "root_cause": "No space left on device while wide feature sort spills during Parquet write",
+  "narrow_readiness": {
+    "rows": 167811461,
+    "meters": 5561,
+    "nonpositive_deltas": 0,
+    "off_grid_deltas": 0,
+    "coordinate_eligible48": 166394343,
+    "coordinate_eligible336": 158779533,
+    "subset_violations": 0
+  },
+  "complete_feature_DATA_created": false,
+  "elapsed_seconds": 6270.373636804,
+  "recovery": "Whole-meter bounded Spark subprocess chunks; same formulas and cohort, lossless compression, scratch cleanup between processes; full London retry pending"
+}

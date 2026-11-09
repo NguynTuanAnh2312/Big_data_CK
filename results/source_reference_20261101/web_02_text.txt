@@ -1,0 +1,75 @@
+Low Carbon London smart meter data (refactored)
+      -  TU Delft Research Portal
+Skip to main navigation
+Skip to search
+Skip to main content
+TU Delft Research Portal Home
+Help & FAQ
+Link opens in a new tab
+Search content at TU Delft Research Portal
+Home
+Research units
+Researchers
+Research output
+Datasets
+Projects
+Equipment
+Press/Media
+Prizes
+Activities
+Low Carbon London smart meter data (refactored)
+Simon H. Tindemans
+(Creator)
+Intelligent Electrical Power Grids
+Dataset
+Overview
+Description
+This dataset contains half hourly smart meter measurements of 4443 households, obtained during the Low Carbon London project, during 2013.
+It is a refactored version of the data released by UK Power Networks under CC-BY license. The following filters have been applied:
+Only readings for households on the 'Std' tariff (i.e., non-time-of-use) have been retained
+'Null' readings have been dropped
+Only data pertaining to energy consumption in 2013 has been retained. The first measurement has time stamp '2013-01-01 00:30:00.0000000' and the final measurement has time stamp '2014-01-01 00:00:00.0000000'.
+Description of the data format:
+Zipped CSV file (utf-8 encoding, comma deliminator)
+First column is DateTime (GMT; no adjustment for British Summer Time)
+First row contains household labels
+Measurements are in kWh (energy consumption) for the preceding half hour. Note that to generate power profiles (with interpretation as average power in kW per half hour) requires multiplication by two.
+Note: a cleaner version of the same data set, accompanied by survey data, is available under a more restrictive license at DOI: http://doi.org/10.5255/UKDA-SN-7857-2.
+Date made available
+12 Sept 2023
+Publisher
+TU Delft - 4TU.ResearchData
+Date of data production
+2023
+-
+Geographical coverage
+London
+DOI
+10.4121/FBBE775B-48D8-469F-A39B-B64488BFD6FD
+Cite this
+DataSetCite
+Tindemans, S. (Creator) (
+12 Sept 2023
+). Low Carbon London smart meter data (refactored). TU Delft - 4TU.ResearchData.
+10.4121/FBBE775B-48D8-469F-A39B-B64488BFD6FD
+Powered by
+Pure
+Link opens in a new tab
+,
+Scopus
+Link opens in a new tab
+&
+Elsevier Fingerprint Engine™
+Link opens in a new tab
+All content on this site: Copyright © 2026 TU Delft Research Portal, its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply
+We use cookies to help provide and enhance our service and tailor content. By continuing you agree to the
+use of cookies
+Log in to Pure
+Link opens in a new tab
+TU Delft Research Portal data protection policy
+Link opens in a new tab
+About web accessibility
+Link opens in a new tab
+Report vulnerability
+Link opens in a new tab
+Contact us

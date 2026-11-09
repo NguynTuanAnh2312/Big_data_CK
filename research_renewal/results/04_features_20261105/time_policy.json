@@ -1,0 +1,38 @@
+{
+  "id": "LONDON_SOURCE_GRID_OPERATIONAL_POLICY_01",
+  "date": "2026-11-05",
+  "protocol_revision": 4,
+  "protocol_canonical_sha256": "8612801f09c54d20b351676b398c67b084f9dc9679c2f65661a735c3f341d1d8",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "source_csv_sha256": "1df23797368237f41831434b9add6540df8a68001dabf36242d52ca41807511f",
+  "approved_for_windows": true,
+  "approval_scope": "CONDITIONAL_SOURCE_COORDINATE_EXPERIMENT",
+  "clock": "SOURCE_COORDINATE_FIXED_GRID_ASSUMPTION",
+  "interval_label": "UNRESOLVED_SOURCE_LABEL",
+  "source_semantics_verified": false,
+  "source_timezone_verified": false,
+  "interval_endpoint_verified": false,
+  "known_facts": [
+    "Publisher describes half-hour kWh readings",
+    "Pinned source has naive timestamp labels",
+    "Retained Silver has unique meter/source-label keys under declared cleaning"
+  ],
+  "assumptions": [
+    "Retained source-label ordering represents observation order for this offline experiment",
+    "Consecutive30minute source labels represent consecutive forecast steps",
+    "Each preceding interval reading is available before the next target interval under idealized immediate availability"
+  ],
+  "forecast_origin": "Conceptual boundary after latest known interval and before target interval; absolute UTC/local instant unresolved",
+  "history_availability": "Only y at source labels strictly before target; no measured telemetry-delay claim",
+  "calendar_feature_clock": "Source-label slot and weekday only; not verified local civil time",
+  "duplicate_policy": "Collapse identical value+tariff within meter/source-label key; retain multiplicity; quarantine conflicts. Interpretation as repeated delivery is an operational assumption, not verified physical provenance.",
+  "missing_policy": "No imputation. Exclude windows crossing missing retained source labels; keep valid zeros and large nonnegative values.",
+  "lag_definition": "k*30minutes difference in naive source coordinates with k preceding consecutive observations; no physical-time or local-clock seasonality certification",
+  "limitations": [
+    "Original clock/DST and interval start/end unresolved",
+    "Duplicate collapsing may affect physical interpretation if original labels were repeated local times",
+    "No explicit end-to-end telemetry availability/latency evidence",
+    "Results describe offline source-coordinate forecasting under stated assumptions"
+  ],
+  "evidence_review_optional": "NB02B can strengthen or contradict this policy; it is not required to run the conditional experiment."
+}

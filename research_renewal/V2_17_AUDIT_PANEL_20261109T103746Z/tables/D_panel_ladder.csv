@@ -1,0 +1,4 @@
+step,masked_slots,min_coverage,households,excluded_only_by_eval
+F0,0,0.95,3931,1004
+F1,48,0.95,4367,568
+F2,48,0.9,4367,568

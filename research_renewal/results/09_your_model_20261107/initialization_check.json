@@ -1,0 +1,8 @@
+{
+  "same_initial_backbone_tensors": true,
+  "max_abs_prediction_difference_kwh": 0.0,
+  "baseline_parameters": 19457,
+  "your_model_parameters": 20515,
+  "initial_gate": 0.0,
+  "scope": "Same untrained initialization; no warm-start from accepted trained baseline checkpoint"
+}

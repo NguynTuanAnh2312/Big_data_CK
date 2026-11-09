@@ -1,0 +1,1876 @@
+{
+  "1000000": {
+    "target_rows": 1000000,
+    "actual_rows": 1072469,
+    "files": [
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=0/part-00011-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d2893ac0f5330c7c3ad397bfed610f48db070b1473afd477347a4a140cf59e2b",
+        "bytes": 312460,
+        "rows": 92134,
+        "year_month": "2012-03",
+        "selection_priority": "0096aea2894c7d397ec2109a5ba153c74f2a0cd6ab0959abdfa881993af27c6b"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=14/part-00070-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "018fc260a1a541def347f5693a8def380bd4a0719704d3d65840868c9b6c11f6",
+        "bytes": 1463225,
+        "rows": 468624,
+        "year_month": "2012-08",
+        "selection_priority": "011bcc70be985dbe77efc44ba3ea5fc34382e24cc6d67fbb491abf4f65b65180"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=3/part-00040-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c6ba5e4b70da5729afd720ae11af31716e69c12bdfce9b4f6331bbce4cdb01af",
+        "bytes": 1633450,
+        "rows": 511711,
+        "year_month": "2012-12",
+        "selection_priority": "02a2b4ea073a2b5f6e626efc37f26185ab501f589016d19552259845d73362d0"
+      }
+    ]
+  },
+  "10000000": {
+    "target_rows": 10000000,
+    "actual_rows": 10086797,
+    "files": [
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=0/part-00011-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d2893ac0f5330c7c3ad397bfed610f48db070b1473afd477347a4a140cf59e2b",
+        "bytes": 312460,
+        "rows": 92134,
+        "year_month": "2012-03",
+        "selection_priority": "0096aea2894c7d397ec2109a5ba153c74f2a0cd6ab0959abdfa881993af27c6b"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=14/part-00070-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "018fc260a1a541def347f5693a8def380bd4a0719704d3d65840868c9b6c11f6",
+        "bytes": 1463225,
+        "rows": 468624,
+        "year_month": "2012-08",
+        "selection_priority": "011bcc70be985dbe77efc44ba3ea5fc34382e24cc6d67fbb491abf4f65b65180"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=3/part-00040-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c6ba5e4b70da5729afd720ae11af31716e69c12bdfce9b4f6331bbce4cdb01af",
+        "bytes": 1633450,
+        "rows": 511711,
+        "year_month": "2012-12",
+        "selection_priority": "02a2b4ea073a2b5f6e626efc37f26185ab501f589016d19552259845d73362d0"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=4/part-00029-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "347ff1e2e8d3931709ae279d3d4216e9c61f7d4e70dee2a4cabf2220e341606a",
+        "bytes": 1554805,
+        "rows": 489201,
+        "year_month": "2012-07",
+        "selection_priority": "03c3909813865eb5fda581c2943ecae61163aefb1bc04eda90eaaf94461eb1da"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=3/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7087a0a3177ffd133574119f15270ac3bbf2aeb9caa026f3f3a46b7f1e7e656e",
+        "bytes": 281014,
+        "rows": 84419,
+        "year_month": "2012-03",
+        "selection_priority": "04c5895654925cab9d29d57d1227e259ba1ddf6783aaca87eb7c9c5bbb025120"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=15/part-00073-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "079fd93de3b3daa10af93048b8e4c08164fcb0039beac8c31a0be0d39dee40a4",
+        "bytes": 1438195,
+        "rows": 450238,
+        "year_month": "2012-10",
+        "selection_priority": "052ed73e46eb3a0c88bbd3d56568788e9bf7454b1d2f340a3a88c5d960235d43"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=4/part-00028-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "cd7178f9cdb40bac2d2706e15ca60a5db62ac91dc31dae823c2bea4491fb6c09",
+        "bytes": 511121,
+        "rows": 159452,
+        "year_month": "2012-04",
+        "selection_priority": "05b4c69281f53caa251396a49400f44ac498c146864e8d74bf5a1515703dcfaa"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=12/part-00084-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c9af21cdef2badc7d0ba294dae857aaae414fb03dbef96789c04084d5e7eea8d",
+        "bytes": 1547589,
+        "rows": 482968,
+        "year_month": "2012-10",
+        "selection_priority": "05c3b26091799d0713f0710d31af8eac75e00d593bf2ccc5d592a9f64e681e96"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=6/part-00033-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "def80f4e979e8bd45b210ba2bec9936846018b6031117e79e3be44a5354cc7d0",
+        "bytes": 1403094,
+        "rows": 437303,
+        "year_month": "2012-10",
+        "selection_priority": "06840d8de1cbc234af836c21ea6dab37d39d0e6542716e40be4b1f1adf69adab"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=15/part-00070-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e561971c76c27ff7aaac18e900c1517f1d216e56e3c00d4cb452dfa1d0d21950",
+        "bytes": 85677,
+        "rows": 21864,
+        "year_month": "2011-12",
+        "selection_priority": "0806e5163cb3cbbae21a0c74e8d784733458645c9cfd7ae99d22ca170d0a12d8"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=7/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9a0d0ac7b3c97a99ab0190f2ac921c36690b55eff1623f14a75f27eac704be5b",
+        "bytes": 95008,
+        "rows": 25096,
+        "year_month": "2011-12",
+        "selection_priority": "08db681ae0cc3983a11dcf0aa4c3f7908ec7ccafc5b946688b1c9dcc9ac554a8"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=5/part-00063-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "008916d5ff88373d1bf11360c68926e5bd9c78a75a1820da098aed191f8ad2cd",
+        "bytes": 1014493,
+        "rows": 325803,
+        "year_month": "2012-06",
+        "selection_priority": "0a2207bf8a1219dcfd888f940568dc0aa3b36c7229cefcc99e0ee5c9e71f8090"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=6/part-00075-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6cb74f24adc8bc321c26c8c309ee7002b0ac8bc7f3baf2e63f0d1f1aa9ce6446",
+        "bytes": 802085,
+        "rows": 251826,
+        "year_month": "2012-05",
+        "selection_priority": "0b1e2b5a14e409ebb6bb7d4a675af5bdb14e10e33f1f3050bffef377311a0a9b"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=2/part-00078-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d987f6a7e61a5986ab8ad8b0221c30082a312f9aa7abae8871c88515e5ac2f5d",
+        "bytes": 82593,
+        "rows": 21277,
+        "year_month": "2011-12",
+        "selection_priority": "0d9e44e9a3c20685255ed3d19e5cec0316dc7fb2e7099e77e6d97af462087914"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=6/part-00073-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "08c984a47ac6e316d04bed5e8dfbf5d5a268af12932ec081e18601074e86dbbe",
+        "bytes": 983270,
+        "rows": 312952,
+        "year_month": "2012-06",
+        "selection_priority": "0eae34f93204ef07bb0b6c71dff92db16cfe4008338d8d4273901386d106d091"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=13/part-00025-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "8f27bd7f6244f6e1147e3cbfcf29b1ab5ce692d7fd6a6d8653ab4761c9400c7e",
+        "bytes": 1757556,
+        "rows": 549959,
+        "year_month": "2012-12",
+        "selection_priority": "0ef91230082a1e548c7e72b6672734f7ed7aae7b7bf37abb845dfcc3a068ec73"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=1/part-00052-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "666cffbaa745006e2375bc22c34b72c5014ae249a6ef8142d28a181f30355e10",
+        "bytes": 813571,
+        "rows": 255454,
+        "year_month": "2012-05",
+        "selection_priority": "111b80b702e14ea6483becac253b37ce365fa860382a58dedd46152398e0ae62"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=8/part-00058-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "632247ad2ef5362f7ea687db67985695432e88945cfbeac46d0871e0b5ad70bd",
+        "bytes": 1403069,
+        "rows": 440389,
+        "year_month": "2012-09",
+        "selection_priority": "11aa3ea78c8de5eae3dd294fc1336153c3929cc24433bae7708832382677dcc8"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=6/part-00039-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d9e0968257b8f21f3353b17307f615acc2ef05a40b4a7767ef81aac442ce81ce",
+        "bytes": 230074,
+        "rows": 67245,
+        "year_month": "2012-02",
+        "selection_priority": "135a4c903397621651f663f34de66a0d091b52f9eea3ea271f8efc7cc0cab30a"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=3/part-00018-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "246c2e9d1bea90f0054b17d0534b48b40861a831eebb7ea9da1b59bc4c3a4aba",
+        "bytes": 113578,
+        "rows": 30984,
+        "year_month": "2011-12",
+        "selection_priority": "14f8b9458be47cf4f39b63a57c4e2109a37743c3f518cc62369c391e7a526354"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=10/part-00001-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "2fee9bf57a72bb65df5caa5d488137af0968b9b5f72901e966f9889e9716f0b9",
+        "bytes": 1688265,
+        "rows": 528954,
+        "year_month": "2012-12",
+        "selection_priority": "15dd05a7e4ba6cc5cfc1014430086fa24ea73a63941bc99aba9cf440edadb9c0"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=5/part-00001-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d28caaefd656294f431cfddb2df2d58df082cc68dcbae496d0e516b117a65fa4",
+        "bytes": 424730,
+        "rows": 127710,
+        "year_month": "2012-04",
+        "selection_priority": "1819c80680d99aa42894442c2ad49119839e90eb873c9430089f0082d11581d0"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=12/part-00012-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d68d56c91eb1c0a435fafc45821e0964d16d96e91478ce423a0f02669e20988b",
+        "bytes": 90257,
+        "rows": 23430,
+        "year_month": "2011-12",
+        "selection_priority": "18af6cb8bb685a24bf4262ccdeb75ed676d91f31a5edea270a5fd396a923b304"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=7/part-00046-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ed9bff28327a051bc67ddeb819d663286ba0b3e2951ee9580d84eb717e35b252",
+        "bytes": 1310107,
+        "rows": 413864,
+        "year_month": "2012-09",
+        "selection_priority": "19abc2c50369e141a7cff664bacc214da6f4d7077366f66f5ee470510ae8d32f"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=5/part-00012-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5c006379df747d1a7a7a8750579e849391a94b81178baf15ba1283518f988ab0",
+        "bytes": 1218701,
+        "rows": 389405,
+        "year_month": "2012-07",
+        "selection_priority": "1b0a5cffadd120b048f942bd5e51ab3d321ffe6f833f8c37d502a97b7d39b6e5"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=1/part-00060-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "df850563e5a878c52c3c53e747392a3d807bcb0fb4cec66063f721d8954abcc5",
+        "bytes": 1345374,
+        "rows": 426209,
+        "year_month": "2012-07",
+        "selection_priority": "1b192c0f850c8eae205a732ead2430d46b9dd6d010881f5c5ef798498d7d9a52"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=3/part-00030-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "627560469a60561e76eac4a83cd9313e2eea84987f556054bfc6ccc8e4dd1e34",
+        "bytes": 1284650,
+        "rows": 406197,
+        "year_month": "2012-07",
+        "selection_priority": "1cd1f0cd397079ab1f5d452285a3211ece8ecded5a8df8037a2acd9e71867824"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=0/part-00090-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ba2cda1ecbef2ec0069f488a8b5272b229ac29b95a13771d6e5718cd6e690a0b",
+        "bytes": 74923,
+        "rows": 18498,
+        "year_month": "2011-12",
+        "selection_priority": "1ec6f927607fbe7a1c11dbcc1ef34af9e52adedfb9cee8dc6be07224123a7d5e"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=14/part-00077-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "29b681049749f885614caba13078fe898df06f89f861690b7f0de3b4f80c9c9d",
+        "bytes": 1425700,
+        "rows": 453822,
+        "year_month": "2012-07",
+        "selection_priority": "1f0e6c8ee9e4c7ea2509a3b419021e95f1a9fd3095e0af7c7be961715d22cc9e"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=10/part-00060-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "829707168ecf628c57c2f3385e46621758e0de18652a4d3b497b788f0d539b9c",
+        "bytes": 4975,
+        "rows": 392,
+        "year_month": "2011-11",
+        "selection_priority": "1fd3400d96acfdf8d4c4fe7c24dabca2cc0e4032d688c89eb3e6bf9075c6ab9a"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=6/part-00045-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "4e087e4728fea234444693eafcbf57f1670ff3f265c8d6218c8f3e54fb70411c",
+        "bytes": 1242058,
+        "rows": 388202,
+        "year_month": "2012-09",
+        "selection_priority": "1fe943e9ff4164f726af405a69ebe9d8732473129a395b6e05e8176080218569"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=1/part-00029-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6420bd54ed1182d1ef0fac71fb9ce45c2ca44800a03dcd6b433cb3c28ee77ade",
+        "bytes": 181409,
+        "rows": 51553,
+        "year_month": "2012-02",
+        "selection_priority": "2033a3fce535b3873395bac4417a052ebf23bf8f264ae80d94ed152c6a5c3a3d"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=8/part-00086-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "a6aba09b9d7d58ba74415d2fc1008f0ff5122f19d0249dc630204dcd5c03e053",
+        "bytes": 302952,
+        "rows": 90924,
+        "year_month": "2012-03",
+        "selection_priority": "20eb8e268c3d4626a58d00d52147d90863c33ea1ad5071355319508e8111a7a0"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=7/part-00051-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c347b294d9b4a37626f71ee5c708f1d93176b7839d3b0811756e4d54270a2d08",
+        "bytes": 1486468,
+        "rows": 464738,
+        "year_month": "2012-10",
+        "selection_priority": "212acafff8648fe434bfc533202a56f7c6fc85f66ff70b12660cea015003c0ad"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=2/part-00034-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ace9ecb520a79bad09b93acff6cc878e832c913c4a39c3158a63bb42ec1cfa92",
+        "bytes": 977454,
+        "rows": 303013,
+        "year_month": "2012-05",
+        "selection_priority": "221e0e91cd82d36e37513aeed49b57e8694e6667295144021404710040cfc6a1"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=3/part-00042-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f4129075b1bba26c1f3a08475cb918530c95f6b47a42d1a56db7373909690a32",
+        "bytes": 206198,
+        "rows": 60964,
+        "year_month": "2012-02",
+        "selection_priority": "221fba84f198257c07f6c682b2b3c00c1c2b074d30ca3570faae967d99377c1e"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=10/part-00074-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "647bc6da77b1b743a3581a5151068160935985c3a8a8072f5dc447bc50ba737b",
+        "bytes": 1455659,
+        "rows": 460023,
+        "year_month": "2012-07",
+        "selection_priority": "2321ab12e13f0a0f689cb40ea783da3da83695ee57ec492f2e2d471b4bb9cafa"
+      }
+    ]
+  },
+  "50000000": {
+    "target_rows": 50000000,
+    "actual_rows": 50335301,
+    "files": [
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=0/part-00011-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d2893ac0f5330c7c3ad397bfed610f48db070b1473afd477347a4a140cf59e2b",
+        "bytes": 312460,
+        "rows": 92134,
+        "year_month": "2012-03",
+        "selection_priority": "0096aea2894c7d397ec2109a5ba153c74f2a0cd6ab0959abdfa881993af27c6b"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=14/part-00070-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "018fc260a1a541def347f5693a8def380bd4a0719704d3d65840868c9b6c11f6",
+        "bytes": 1463225,
+        "rows": 468624,
+        "year_month": "2012-08",
+        "selection_priority": "011bcc70be985dbe77efc44ba3ea5fc34382e24cc6d67fbb491abf4f65b65180"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=3/part-00040-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c6ba5e4b70da5729afd720ae11af31716e69c12bdfce9b4f6331bbce4cdb01af",
+        "bytes": 1633450,
+        "rows": 511711,
+        "year_month": "2012-12",
+        "selection_priority": "02a2b4ea073a2b5f6e626efc37f26185ab501f589016d19552259845d73362d0"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=4/part-00029-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "347ff1e2e8d3931709ae279d3d4216e9c61f7d4e70dee2a4cabf2220e341606a",
+        "bytes": 1554805,
+        "rows": 489201,
+        "year_month": "2012-07",
+        "selection_priority": "03c3909813865eb5fda581c2943ecae61163aefb1bc04eda90eaaf94461eb1da"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=3/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7087a0a3177ffd133574119f15270ac3bbf2aeb9caa026f3f3a46b7f1e7e656e",
+        "bytes": 281014,
+        "rows": 84419,
+        "year_month": "2012-03",
+        "selection_priority": "04c5895654925cab9d29d57d1227e259ba1ddf6783aaca87eb7c9c5bbb025120"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=15/part-00073-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "079fd93de3b3daa10af93048b8e4c08164fcb0039beac8c31a0be0d39dee40a4",
+        "bytes": 1438195,
+        "rows": 450238,
+        "year_month": "2012-10",
+        "selection_priority": "052ed73e46eb3a0c88bbd3d56568788e9bf7454b1d2f340a3a88c5d960235d43"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=4/part-00028-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "cd7178f9cdb40bac2d2706e15ca60a5db62ac91dc31dae823c2bea4491fb6c09",
+        "bytes": 511121,
+        "rows": 159452,
+        "year_month": "2012-04",
+        "selection_priority": "05b4c69281f53caa251396a49400f44ac498c146864e8d74bf5a1515703dcfaa"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=12/part-00084-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c9af21cdef2badc7d0ba294dae857aaae414fb03dbef96789c04084d5e7eea8d",
+        "bytes": 1547589,
+        "rows": 482968,
+        "year_month": "2012-10",
+        "selection_priority": "05c3b26091799d0713f0710d31af8eac75e00d593bf2ccc5d592a9f64e681e96"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=6/part-00033-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "def80f4e979e8bd45b210ba2bec9936846018b6031117e79e3be44a5354cc7d0",
+        "bytes": 1403094,
+        "rows": 437303,
+        "year_month": "2012-10",
+        "selection_priority": "06840d8de1cbc234af836c21ea6dab37d39d0e6542716e40be4b1f1adf69adab"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=15/part-00070-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e561971c76c27ff7aaac18e900c1517f1d216e56e3c00d4cb452dfa1d0d21950",
+        "bytes": 85677,
+        "rows": 21864,
+        "year_month": "2011-12",
+        "selection_priority": "0806e5163cb3cbbae21a0c74e8d784733458645c9cfd7ae99d22ca170d0a12d8"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=7/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9a0d0ac7b3c97a99ab0190f2ac921c36690b55eff1623f14a75f27eac704be5b",
+        "bytes": 95008,
+        "rows": 25096,
+        "year_month": "2011-12",
+        "selection_priority": "08db681ae0cc3983a11dcf0aa4c3f7908ec7ccafc5b946688b1c9dcc9ac554a8"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=5/part-00063-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "008916d5ff88373d1bf11360c68926e5bd9c78a75a1820da098aed191f8ad2cd",
+        "bytes": 1014493,
+        "rows": 325803,
+        "year_month": "2012-06",
+        "selection_priority": "0a2207bf8a1219dcfd888f940568dc0aa3b36c7229cefcc99e0ee5c9e71f8090"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=6/part-00075-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6cb74f24adc8bc321c26c8c309ee7002b0ac8bc7f3baf2e63f0d1f1aa9ce6446",
+        "bytes": 802085,
+        "rows": 251826,
+        "year_month": "2012-05",
+        "selection_priority": "0b1e2b5a14e409ebb6bb7d4a675af5bdb14e10e33f1f3050bffef377311a0a9b"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=2/part-00078-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d987f6a7e61a5986ab8ad8b0221c30082a312f9aa7abae8871c88515e5ac2f5d",
+        "bytes": 82593,
+        "rows": 21277,
+        "year_month": "2011-12",
+        "selection_priority": "0d9e44e9a3c20685255ed3d19e5cec0316dc7fb2e7099e77e6d97af462087914"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=6/part-00073-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "08c984a47ac6e316d04bed5e8dfbf5d5a268af12932ec081e18601074e86dbbe",
+        "bytes": 983270,
+        "rows": 312952,
+        "year_month": "2012-06",
+        "selection_priority": "0eae34f93204ef07bb0b6c71dff92db16cfe4008338d8d4273901386d106d091"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=13/part-00025-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "8f27bd7f6244f6e1147e3cbfcf29b1ab5ce692d7fd6a6d8653ab4761c9400c7e",
+        "bytes": 1757556,
+        "rows": 549959,
+        "year_month": "2012-12",
+        "selection_priority": "0ef91230082a1e548c7e72b6672734f7ed7aae7b7bf37abb845dfcc3a068ec73"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=1/part-00052-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "666cffbaa745006e2375bc22c34b72c5014ae249a6ef8142d28a181f30355e10",
+        "bytes": 813571,
+        "rows": 255454,
+        "year_month": "2012-05",
+        "selection_priority": "111b80b702e14ea6483becac253b37ce365fa860382a58dedd46152398e0ae62"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=8/part-00058-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "632247ad2ef5362f7ea687db67985695432e88945cfbeac46d0871e0b5ad70bd",
+        "bytes": 1403069,
+        "rows": 440389,
+        "year_month": "2012-09",
+        "selection_priority": "11aa3ea78c8de5eae3dd294fc1336153c3929cc24433bae7708832382677dcc8"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=6/part-00039-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d9e0968257b8f21f3353b17307f615acc2ef05a40b4a7767ef81aac442ce81ce",
+        "bytes": 230074,
+        "rows": 67245,
+        "year_month": "2012-02",
+        "selection_priority": "135a4c903397621651f663f34de66a0d091b52f9eea3ea271f8efc7cc0cab30a"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=3/part-00018-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "246c2e9d1bea90f0054b17d0534b48b40861a831eebb7ea9da1b59bc4c3a4aba",
+        "bytes": 113578,
+        "rows": 30984,
+        "year_month": "2011-12",
+        "selection_priority": "14f8b9458be47cf4f39b63a57c4e2109a37743c3f518cc62369c391e7a526354"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=10/part-00001-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "2fee9bf57a72bb65df5caa5d488137af0968b9b5f72901e966f9889e9716f0b9",
+        "bytes": 1688265,
+        "rows": 528954,
+        "year_month": "2012-12",
+        "selection_priority": "15dd05a7e4ba6cc5cfc1014430086fa24ea73a63941bc99aba9cf440edadb9c0"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=5/part-00001-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d28caaefd656294f431cfddb2df2d58df082cc68dcbae496d0e516b117a65fa4",
+        "bytes": 424730,
+        "rows": 127710,
+        "year_month": "2012-04",
+        "selection_priority": "1819c80680d99aa42894442c2ad49119839e90eb873c9430089f0082d11581d0"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=12/part-00012-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d68d56c91eb1c0a435fafc45821e0964d16d96e91478ce423a0f02669e20988b",
+        "bytes": 90257,
+        "rows": 23430,
+        "year_month": "2011-12",
+        "selection_priority": "18af6cb8bb685a24bf4262ccdeb75ed676d91f31a5edea270a5fd396a923b304"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=7/part-00046-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ed9bff28327a051bc67ddeb819d663286ba0b3e2951ee9580d84eb717e35b252",
+        "bytes": 1310107,
+        "rows": 413864,
+        "year_month": "2012-09",
+        "selection_priority": "19abc2c50369e141a7cff664bacc214da6f4d7077366f66f5ee470510ae8d32f"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=5/part-00012-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5c006379df747d1a7a7a8750579e849391a94b81178baf15ba1283518f988ab0",
+        "bytes": 1218701,
+        "rows": 389405,
+        "year_month": "2012-07",
+        "selection_priority": "1b0a5cffadd120b048f942bd5e51ab3d321ffe6f833f8c37d502a97b7d39b6e5"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=1/part-00060-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "df850563e5a878c52c3c53e747392a3d807bcb0fb4cec66063f721d8954abcc5",
+        "bytes": 1345374,
+        "rows": 426209,
+        "year_month": "2012-07",
+        "selection_priority": "1b192c0f850c8eae205a732ead2430d46b9dd6d010881f5c5ef798498d7d9a52"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=3/part-00030-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "627560469a60561e76eac4a83cd9313e2eea84987f556054bfc6ccc8e4dd1e34",
+        "bytes": 1284650,
+        "rows": 406197,
+        "year_month": "2012-07",
+        "selection_priority": "1cd1f0cd397079ab1f5d452285a3211ece8ecded5a8df8037a2acd9e71867824"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=0/part-00090-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ba2cda1ecbef2ec0069f488a8b5272b229ac29b95a13771d6e5718cd6e690a0b",
+        "bytes": 74923,
+        "rows": 18498,
+        "year_month": "2011-12",
+        "selection_priority": "1ec6f927607fbe7a1c11dbcc1ef34af9e52adedfb9cee8dc6be07224123a7d5e"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=14/part-00077-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "29b681049749f885614caba13078fe898df06f89f861690b7f0de3b4f80c9c9d",
+        "bytes": 1425700,
+        "rows": 453822,
+        "year_month": "2012-07",
+        "selection_priority": "1f0e6c8ee9e4c7ea2509a3b419021e95f1a9fd3095e0af7c7be961715d22cc9e"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=10/part-00060-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "829707168ecf628c57c2f3385e46621758e0de18652a4d3b497b788f0d539b9c",
+        "bytes": 4975,
+        "rows": 392,
+        "year_month": "2011-11",
+        "selection_priority": "1fd3400d96acfdf8d4c4fe7c24dabca2cc0e4032d688c89eb3e6bf9075c6ab9a"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=6/part-00045-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "4e087e4728fea234444693eafcbf57f1670ff3f265c8d6218c8f3e54fb70411c",
+        "bytes": 1242058,
+        "rows": 388202,
+        "year_month": "2012-09",
+        "selection_priority": "1fe943e9ff4164f726af405a69ebe9d8732473129a395b6e05e8176080218569"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=1/part-00029-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6420bd54ed1182d1ef0fac71fb9ce45c2ca44800a03dcd6b433cb3c28ee77ade",
+        "bytes": 181409,
+        "rows": 51553,
+        "year_month": "2012-02",
+        "selection_priority": "2033a3fce535b3873395bac4417a052ebf23bf8f264ae80d94ed152c6a5c3a3d"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=8/part-00086-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "a6aba09b9d7d58ba74415d2fc1008f0ff5122f19d0249dc630204dcd5c03e053",
+        "bytes": 302952,
+        "rows": 90924,
+        "year_month": "2012-03",
+        "selection_priority": "20eb8e268c3d4626a58d00d52147d90863c33ea1ad5071355319508e8111a7a0"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=7/part-00051-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c347b294d9b4a37626f71ee5c708f1d93176b7839d3b0811756e4d54270a2d08",
+        "bytes": 1486468,
+        "rows": 464738,
+        "year_month": "2012-10",
+        "selection_priority": "212acafff8648fe434bfc533202a56f7c6fc85f66ff70b12660cea015003c0ad"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=2/part-00034-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ace9ecb520a79bad09b93acff6cc878e832c913c4a39c3158a63bb42ec1cfa92",
+        "bytes": 977454,
+        "rows": 303013,
+        "year_month": "2012-05",
+        "selection_priority": "221e0e91cd82d36e37513aeed49b57e8694e6667295144021404710040cfc6a1"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=3/part-00042-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f4129075b1bba26c1f3a08475cb918530c95f6b47a42d1a56db7373909690a32",
+        "bytes": 206198,
+        "rows": 60964,
+        "year_month": "2012-02",
+        "selection_priority": "221fba84f198257c07f6c682b2b3c00c1c2b074d30ca3570faae967d99377c1e"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=10/part-00074-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "647bc6da77b1b743a3581a5151068160935985c3a8a8072f5dc447bc50ba737b",
+        "bytes": 1455659,
+        "rows": 460023,
+        "year_month": "2012-07",
+        "selection_priority": "2321ab12e13f0a0f689cb40ea783da3da83695ee57ec492f2e2d471b4bb9cafa"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=3/part-00037-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "2fbe95a492cef3138068976c7c0e6d568babddbefd9c771e34fd36c59a8846f1",
+        "bytes": 798437,
+        "rows": 251081,
+        "year_month": "2012-05",
+        "selection_priority": "256c75017fbbad1c7c59d5cb766d649461662417f6badd1155b4fab506ff2a3e"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=15/part-00013-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3ebfc6ce94c347a609464ee1c34d8f1dff4dac077f08de179a17bb4ca8c64820",
+        "bytes": 346801,
+        "rows": 104189,
+        "year_month": "2012-03",
+        "selection_priority": "25f38b4bf286867b72352e0c40d15f7adc05228fa30d8592987f0628c5168f0f"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=1/part-00062-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "30290fcae12336fd966b0b9e50f75c4fe398b0f62aaf7fda8f2c18dee23f89ec",
+        "bytes": 79785,
+        "rows": 20381,
+        "year_month": "2011-12",
+        "selection_priority": "25fd9efaae7de98997dc32f5f551e0f698e5fbf527fb3d6e54f8c8a35e9ba454"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=12/part-00018-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d953378c66e60e3f56d4cff288bdd82e2d1eb110bef4b6b358b69dc60be3d011",
+        "bytes": 1607191,
+        "rows": 502839,
+        "year_month": "2012-12",
+        "selection_priority": "26319fe2ee307f8b62f2b47e80d6943ef1e91cb9530eff27f399165409bdb981"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=9/part-00026-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "de43efd41b09b7fc29e745316ea346aaeb848f2acd1cc15f9875dbe37e33501f",
+        "bytes": 1579638,
+        "rows": 495682,
+        "year_month": "2012-10",
+        "selection_priority": "2734119cc33fd91b515a7a8fa96426262bfcb1e0b26ade97445ae7f142573639"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=11/part-00044-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "90a89ca2ed9ff36eaaaca278e2b9f90eba4f29a5efadac31fb7a91d75a3dfb7d",
+        "bytes": 1701031,
+        "rows": 533488,
+        "year_month": "2012-10",
+        "selection_priority": "2773a9be9a9fe8e0930eb1f2171407aca87dabdfe40eec245ad52a01850804c6"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=5/part-00049-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "fa06290052de32aaf28dc44749ee9dd8135dbebdb354f575984abc92e5336208",
+        "bytes": 1477578,
+        "rows": 460315,
+        "year_month": "2012-11",
+        "selection_priority": "284d14ae1fcf56ddb0e0837b64e1a6d3f6ed3e17e61b58bdd872fa0f3dad33e3"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=2/part-00057-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e7f043f5357191f489b80217db2a7239541f93e3a9764e756f5069359f160e39",
+        "bytes": 336318,
+        "rows": 104197,
+        "year_month": "2012-03",
+        "selection_priority": "286d5c8ad505fe20767faba845f0dd3c3d8bd3d94beb8cc5e5a95efdb94227b5"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=13/part-00089-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3dc043ba27a6c63b916e8145a3e1e4f88a640223ea742ca3c4c3dfdd3c7801b9",
+        "bytes": 1701524,
+        "rows": 531829,
+        "year_month": "2012-11",
+        "selection_priority": "28da3e145d0c40af8771480d8f27a75a51d14f416a0c2eb3a2f37dc41f34b2fb"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=14/part-00065-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e3c1b652ddfe85a29b66a133fe225a06b64542e08f95a9fc5851ba31ae1d5f46",
+        "bytes": 489002,
+        "rows": 151820,
+        "year_month": "2012-04",
+        "selection_priority": "29fdf699fe1119925a8ca4cc8d1d2f68c6b4cacb84e432ec94c93bb568bb27b3"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=8/part-00010-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "94c04ec569dc927ed9dca1f8fe1258d1a9aaac72fd7c25a5f262aab051e09a59",
+        "bytes": 1406813,
+        "rows": 446125,
+        "year_month": "2012-08",
+        "selection_priority": "2bdc856952fb51b0ed654f8b3dbf878f14f86e50cb61ac30e6acee97b714b07f"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=1/part-00039-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "69cdbd93ce939f801ad8b4883ea50883c217aae6ab7f2e0b23914ba5ee8eb9d5",
+        "bytes": 5978,
+        "rows": 459,
+        "year_month": "2011-11",
+        "selection_priority": "2c8ba34593f468da5f5c24db92bb71b22be4bf38c905b1e52cbd0145d779ffef"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=7/part-00057-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "426530a2cc166e1f1fc44c2484a902146a1a2e0e7dc538e8a9beee71b8451282",
+        "bytes": 1303378,
+        "rows": 421268,
+        "year_month": "2012-08",
+        "selection_priority": "2d9b23429f1487f6466801ce9bc3df1683a7764421734ab6715129e455dec6a2"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=2/part-00082-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f7779683641c252b91c80db1420ed1a82909a6a93ae6a63b9f6f4ef22a89336b",
+        "bytes": 1679438,
+        "rows": 526615,
+        "year_month": "2012-11",
+        "selection_priority": "2dab005be5f9917b1dae9c1e3309d96a72a73935140ccf9c5a8958c574eb9128"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=9/part-00015-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c7caecb8417bc826845e216ae1add04bfa8fe24369ad9c5ec8e459b7cf6a3e61",
+        "bytes": 95095,
+        "rows": 25195,
+        "year_month": "2011-12",
+        "selection_priority": "2f720a9a83275eac0770b5470d24f99df310a6ffbfe3024640ff87df715fa5b3"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=8/part-00021-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ae09e69ecd0231c582c991cd7308538e25deeb8de78a0704aeb564ee25c07d83",
+        "bytes": 1648124,
+        "rows": 515753,
+        "year_month": "2012-12",
+        "selection_priority": "2fa085b063d49de79bc552cbe0ebb5f0720d5f2715f67b60f8de6620c8c71b43"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=12/part-00059-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "03109c31b5bc83ac8a6c50b68c6a1194a6d59de208ef60694d26e836f524cc2c",
+        "bytes": 279713,
+        "rows": 85400,
+        "year_month": "2012-03",
+        "selection_priority": "2fac8f7ef03e3bc92875faaf27efbcc4f1a90bf798a78d759e315df923440870"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=2/part-00032-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e8418e03d89f796fa4ca1fa7885bf8be75c0240632fba5b972f4c630a0060bf3",
+        "bytes": 1720372,
+        "rows": 539763,
+        "year_month": "2012-12",
+        "selection_priority": "302c37f225c185ad0bf7d5d17680b8ff5de56c6de3521077d3db518387abb46d"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=12/part-00047-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "1b594f4c848a947dae40df0abb59ce945cc27a10d6d0e564d0f2df235b814e96",
+        "bytes": 154477,
+        "rows": 44922,
+        "year_month": "2012-01",
+        "selection_priority": "32858b0183b18b4467cddfc8a4e86a4142d4f039c982913e4525e9df16d7bdde"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=3/part-00051-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5f638199f5f53323e4dd221decf96c44b481532979bcf699b0dd3665faf64b8a",
+        "bytes": 430111,
+        "rows": 130727,
+        "year_month": "2012-04",
+        "selection_priority": "3296898b1b973e60307b1c55ab92a14faaa5bca46dac28fde8b368fdb6187442"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=3/part-00051-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3508a649cffd79a99017e0f844d629d8449abe8036463afeaf15902f5c198442",
+        "bytes": 1337763,
+        "rows": 417427,
+        "year_month": "2012-09",
+        "selection_priority": "33771a7bfda652f6b792a4c1a7b5e1683ee1f54e1f5a6f82258ac28460f0b10e"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=15/part-00045-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "eb96e76b7573946f4302257313d4bd3074d49ed164e5393d859668d8bcfbf5bd",
+        "bytes": 1026778,
+        "rows": 326417,
+        "year_month": "2012-06",
+        "selection_priority": "33ed003f1f8190f9c0be8aee929a8c67dde56d0903d51f6efe961d5113eef194"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=10/part-00031-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "2bf93e92a4358d76b6d12cdd2bb4feb0e58293dc49d239e2040f5059aad9e047",
+        "bytes": 272246,
+        "rows": 80238,
+        "year_month": "2012-02",
+        "selection_priority": "3483f7449ab02bef715aada7a007dcb8c690e9fb71c03fadd281eebaf8fffb4c"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=1/part-00081-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3d37912bffaee2a6491bd944199aef6eaa1d456f702b66ac580f333bebecd061",
+        "bytes": 1580145,
+        "rows": 493372,
+        "year_month": "2012-10",
+        "selection_priority": "35e418824151965dc8676b2806e9ee7fed81a637dd48d9de0bf1d86177f16b24"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=7/part-00020-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "cc560e252a0ad32f4dcd447b97c886be0d75c065503cabe6173c3b554b1efbcb",
+        "bytes": 145908,
+        "rows": 42206,
+        "year_month": "2012-01",
+        "selection_priority": "393805f8bfa731d0035e6f2ff67837c153817348ed6ed7f575694085005646eb"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=0/part-00094-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5f2a7b62ec496aefdc8577cf2690f1fa981f2daf58fa3fbf0536858065e177e8",
+        "bytes": 1486720,
+        "rows": 463135,
+        "year_month": "2012-12",
+        "selection_priority": "3a88a9c6f8ee5862c05a507dcf24bc9c351b4e606f3555d975f83d7739ca8696"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=10/part-00013-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "38929fabbfb8b31fcad1f9d8ca0539253b04fdc7f1bd6050f518de197f31bfce",
+        "bytes": 195517,
+        "rows": 57791,
+        "year_month": "2012-01",
+        "selection_priority": "3af327d8897bd4c04d6426bf7222c99d79437aa96dc02e1a6bd700cf7886936e"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=13/part-00020-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "58a25970bec192dcdd4c86571c63d55b77533bd64ce7d6ec3075d3de06fb6142",
+        "bytes": 102680,
+        "rows": 26959,
+        "year_month": "2011-12",
+        "selection_priority": "3c68be85a5adec6b696b1e07f87cdf2b11d9ef4dd07ae2c1ebf3e108f74e4c43"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=2/part-00052-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9b198b010c75c296464fe06a8bbe4663709bd8e2743ae9d612081d35e37f5711",
+        "bytes": 513094,
+        "rows": 161080,
+        "year_month": "2012-04",
+        "selection_priority": "3cb79389ca8c85e157fa0dc9a640d1655d4e2353b0255af02dfef92dab6b70e9"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=9/part-00050-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e7d131680e1c3efd30462e93e5e88e11fc244ca535ec4d04a2631bce5519369b",
+        "bytes": 1613625,
+        "rows": 505884,
+        "year_month": "2012-11",
+        "selection_priority": "3ccb54dcb0e0d15cd9d3e616bcea2f3e86610ad185daef92fb3a2df9891d5ec1"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=10/part-00053-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "26de89b0b3908ad115e05605132ddb648f978d8c906006633dc5352ee78575f6",
+        "bytes": 1484372,
+        "rows": 473027,
+        "year_month": "2012-08",
+        "selection_priority": "3cf073fa46737ee01bfc4a1991f4bb57edf2bc0b9bac8bd36979dd3846691d48"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=9/part-00040-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f7c7a8d69eb15db1aaad319a4db4390fd7edafa4a6064eb8ce9c779360c52311",
+        "bytes": 211933,
+        "rows": 62811,
+        "year_month": "2012-02",
+        "selection_priority": "3dbadeec35e759897bdca0963c91e8c7985659ec627b74ef14fee128ddfdba15"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=0/part-00041-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6163b1640e1cba64a52ccb60d677111a9abb4e52429dc6d119c9edbeada858c0",
+        "bytes": 229833,
+        "rows": 65682,
+        "year_month": "2012-02",
+        "selection_priority": "3ddf3608ab1c66af8d13447ab47536dc9267f86503060fceaca02e97a9571aa3"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=13/part-00039-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "055f28ee7ee8d13cc6a962fa700eaa4bef7109f00583c9ba23344531564a255a",
+        "bytes": 453194,
+        "rows": 139661,
+        "year_month": "2012-04",
+        "selection_priority": "3e8edf38eb7b305a02946bf13d683d4b801b3989e9274e44bae8659a49e635fc"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=11/part-00030-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "b09c888fb9762e297e7342a9ed63efd3e1663a6a1e21bba54f5d0d2b5df32612",
+        "bytes": 134545,
+        "rows": 37344,
+        "year_month": "2012-01",
+        "selection_priority": "3ebb28e9665ff994cf0ef4ef490b5519217f3afedc41deb794d055d35a19854b"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=1/part-00081-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e06a2fee616bec0efb7fda6a260d058fa496a19ef878aa357f2503e657f1311d",
+        "bytes": 1376444,
+        "rows": 441529,
+        "year_month": "2012-08",
+        "selection_priority": "3f6be630fbbea575562792e2a5231de907f079d180a64d41677d48bb468579f3"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=14/part-00028-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "acd5a942906d31ac6ae102f3d3761e8a3e3d8f894e000d89e1a681c988249179",
+        "bytes": 11583,
+        "rows": 1596,
+        "year_month": "2011-11",
+        "selection_priority": "3f740ef1e780327e5c4b96dc8e283bbddf490dd97340303a1d4ff0aade17645e"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=3/part-00078-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "686d29316d7ca345e71d035b1887b6f72542e37c4600c5c823fc1bb85eb19281",
+        "bytes": 1321878,
+        "rows": 419245,
+        "year_month": "2012-08",
+        "selection_priority": "420b11b4d63e3c92e0bffdf5388662413cb4a2a325e2d09ebe536c9d1cb45298"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=14/part-00048-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9360ca7720e397c6b683556107348fcfe0c4c8ce3cbc52fd3a4ddd323a3465f7",
+        "bytes": 1636520,
+        "rows": 512590,
+        "year_month": "2012-10",
+        "selection_priority": "43768eb5e3bcfe20772549db7b91de898e72eb0f9963c16eebbd31a0cc4395a1"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=5/part-00079-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "37c22f22c7179b16163901225ae8fff8d006036d679eead4b5179aa9dda7bc32",
+        "bytes": 120107,
+        "rows": 32422,
+        "year_month": "2012-01",
+        "selection_priority": "4383189acf49ad32d70ded4c56ec53d7d8aea6f302242430a9e82aa64618ebfd"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=8/part-00046-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d615f765663a33bbcdafe5eb932c91f53608f833f3d49c5e7b3d313d4ee73461",
+        "bytes": 895676,
+        "rows": 281646,
+        "year_month": "2012-05",
+        "selection_priority": "460e20a6b373595e18a4d03fb5e1882400af4b9165a882d2aae517587249bf23"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=0/part-00086-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "297b604efb75a6a7bb6120feef26e5302b1442da9d816f437c9c08d1bc48c4ff",
+        "bytes": 990841,
+        "rows": 315872,
+        "year_month": "2012-06",
+        "selection_priority": "4637559380660334e4e95b84e342be167c13985037bc2b0de79d617470b4727f"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=13/part-00090-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "a9642eceb013fba8e9baeaf04705a8dae62d8d466be50c44270ed0daedf109a5",
+        "bytes": 177287,
+        "rows": 51934,
+        "year_month": "2012-01",
+        "selection_priority": "46dcf9dab2e2659e21e03795ec994f2245aa9825e77e8f7570a902bc4130abd5"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=0/part-00041-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5eb075c3aa873fca88945a8001e9bf8df9bb66f9630e793485ec1198640ed6c8",
+        "bytes": 134926,
+        "rows": 37906,
+        "year_month": "2012-01",
+        "selection_priority": "4b08a845963867a00795d1441aaec67edb6e4fa2a2356cc942b68c6d09a6d987"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=13/part-00045-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "20a0b5c9447cc75d945c543f798e947252d61584afba3a04f3de1f8bae37d2ea",
+        "bytes": 8042,
+        "rows": 702,
+        "year_month": "2011-11",
+        "selection_priority": "4c787da697027d156f3bf5b9d67998ae19d5c8b11944021286e8f56e53686f77"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=14/part-00007-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5424b4f0b389f0af2cfecc8638b4e13f3ad96c7b1b010efc2f1439af2faea669",
+        "bytes": 1659051,
+        "rows": 518867,
+        "year_month": "2012-11",
+        "selection_priority": "4d5040a5be12751414e998ab0a4cf4cba4cedf0f4f217ecffac5d0c307804620"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=13/part-00066-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "020f70421f9fb423124e065b07c1491c23d7677e201485f6b69ffd11e563bde0",
+        "bytes": 862572,
+        "rows": 272562,
+        "year_month": "2012-05",
+        "selection_priority": "514a3d9a82ebe0d57af2293b65aba5cbae1116a39f869fd10fa72af1dfd43d32"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=0/part-00014-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "619c6928047466201621748c6f99db75abeafc938f701e6d03d98062cf7c010f",
+        "bytes": 1423171,
+        "rows": 441039,
+        "year_month": "2012-10",
+        "selection_priority": "51d51412953fc430bc38f71baacd70b20229485873a34cf0a5ce5f2f399b3d94"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=10/part-00053-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ef169b8ad00da0af832fe77b276d46ea06719583db87d02379ab3c1f161ba1d1",
+        "bytes": 1230840,
+        "rows": 385039,
+        "year_month": "2012-06",
+        "selection_priority": "5244be38ce6ac5e8fefd8c830a3a9e15b404274554dc174ab3d228056e22710e"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=6/part-00020-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "1427cfc4e1dfc9b28fe664cfac6505b5cd0bf20fb52c118ff570cbf496eae9ad",
+        "bytes": 1241387,
+        "rows": 395393,
+        "year_month": "2012-08",
+        "selection_priority": "5293ba92093403ce85016c5565ac6d0f8b840df413321ad0f2d16022312e3037"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=1/part-00089-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "133d5a559be4666d036fdad353c2de2f951777137a18cb6fae9bb4ccfe7c236f",
+        "bytes": 119911,
+        "rows": 33695,
+        "year_month": "2012-01",
+        "selection_priority": "52e9ad2d9d80567f114a965f5a1f0bcc0f82c727c6959929730d230d19e4fba8"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=0/part-00081-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3cb360d46bb2ed79b618fe0979b8508853c24bfac7aabd5b4be1d399fba0a4de",
+        "bytes": 1234314,
+        "rows": 393708,
+        "year_month": "2012-08",
+        "selection_priority": "544b3064d7404e6b8cade1e1823ae6503acf4bf65446ea5343ef504af0fc731d"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=12/part-00015-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f625e3b96d5e2ce6d04fa1c9d50114681534f7b4655db7f15ae80d313c1a3a3a",
+        "bytes": 1330656,
+        "rows": 424154,
+        "year_month": "2012-08",
+        "selection_priority": "56700c4399b430aa67ce2f65c5f504b5bc0a0d0859b8bcb0b550e0e1544631e3"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=7/part-00033-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "398d36b5d788c2c1242a9bc9097dde999f1ba1a6c00d6e8a4277d02f638b1a69",
+        "bytes": 1552447,
+        "rows": 485344,
+        "year_month": "2012-12",
+        "selection_priority": "571ca6874be2bed65f6a04649817241418623e717eb71bc4199ec9fa679444a2"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=12/part-00084-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "251d5c4c81d84f41d33603e945f25ae22302b851001ef93504c329a0cfe99bb6",
+        "bytes": 1299376,
+        "rows": 410721,
+        "year_month": "2012-07",
+        "selection_priority": "583d7f1c4d7d35921640c2dd8d8c737d2946df5eba38ac1491640fc6168b8487"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=4/part-00056-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "0c98a2834262200b7198925a03be05cd0e6bdca3dd19a837e99638e351b6c137",
+        "bytes": 1596846,
+        "rows": 506757,
+        "year_month": "2012-08",
+        "selection_priority": "59e961214bb11d4f2ce4d68207aafd3566811855dfad34721844cffea958cb3b"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=13/part-00030-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3f3718bbb5e8193f5f0329cfa7b9a6e90b43f9f86575492b3435a499abf590db",
+        "bytes": 213450,
+        "rows": 62802,
+        "year_month": "2012-02",
+        "selection_priority": "5bae73aaf5174a94e5c1b9ffb32ada90f214d80ca48f1525e76f3944466f28ec"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=5/part-00019-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6575aa101f770114e8e0d1b8b811f4c85a80c4275b80563114cd536767852fc2",
+        "bytes": 166065,
+        "rows": 45523,
+        "year_month": "2012-02",
+        "selection_priority": "5be19bd9a30d29b96d26f20aa1f55966869e280a5516d569bd590341c547e855"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=0/part-00055-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "be89f55e06f8f3b0cb21323a00c68893552bc1352800766a01f0bf33ee70bc8e",
+        "bytes": 5893,
+        "rows": 479,
+        "year_month": "2011-11",
+        "selection_priority": "5dc23ecdfc7dd480c4b69729a084a1e2cd414f3ceca8c78604f88c274eb2cfb7"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=11/part-00071-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "065228604159f904d253dd6273dbd5dc3f53fb7098393ca0fac24f5b39039154",
+        "bytes": 1157788,
+        "rows": 367004,
+        "year_month": "2012-06",
+        "selection_priority": "5e6ac8ceb492b7c6a302c466e409034b0ee966d28e82f57740a52d87752deb38"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=7/part-00058-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9dbe4cb57bacefc926bc4b82544be9159e6036b5c9b240c532ec4c884f2a076a",
+        "bytes": 8686,
+        "rows": 886,
+        "year_month": "2011-11",
+        "selection_priority": "610404d0cecdcfb0081a884a642cdbdb153092777131997c3a8fcddd1a99e738"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=0/part-00047-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "75b08637842a815b6e03fd66bae1ccb995895c7ecd26f81f7f4ca879210660d5",
+        "bytes": 1246882,
+        "rows": 388677,
+        "year_month": "2012-09",
+        "selection_priority": "6187ed967ebcc5f6443a6a6a6326c14c492ff75738f906b1b7fe6b5ab6541058"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=9/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "63c3bc953f5014f181fd4720622f496a4facd1ed866819d83ead1ea1523bfef2",
+        "bytes": 8634,
+        "rows": 1012,
+        "year_month": "2011-11",
+        "selection_priority": "636e2ac1971e2440c7d977a08dc51b249d6eb54e7916ccdc86ab1ab05e70c955"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=8/part-00092-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "b340c692e6f9700d49a92cd284bf6dd5e9f533f0d2589f9da7b9768cf33e3c5a",
+        "bytes": 193503,
+        "rows": 55862,
+        "year_month": "2012-02",
+        "selection_priority": "64202f1ee4191cf99d8aa01fe852f694ad510ed9de1fe1f79624a522c642efb1"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=3/part-00059-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3693363f229eea9d1ad540fd74355a2c03700a3c42b9dbea77db71f64425abcb",
+        "bytes": 1042929,
+        "rows": 331108,
+        "year_month": "2012-06",
+        "selection_priority": "654941c872e3c07443d2ce42c1da6d0fb89157cf45255b64d792f675d6cc1aae"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=5/part-00012-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "63c34a5ae7bb78e2b30bee2d9720e6baa948ca9ff1bde42cd176f6fcc1fbcf33",
+        "bytes": 79805,
+        "rows": 19979,
+        "year_month": "2011-12",
+        "selection_priority": "65a1b58f65737f2ac8be705e5392482a4ce02afbb853fa2de59fcf251f4a263b"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=11/part-00043-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "53892b7887b3cf87dfa9852822bec49635d6293766a7c6b9c5b55ac4f06384cc",
+        "bytes": 1491865,
+        "rows": 479963,
+        "year_month": "2012-08",
+        "selection_priority": "65b38adc690f8ec6c7ed43c808efcb745d54b65fca9f53e07799680ea4c1c1c5"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=6/part-00045-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ef2b36f7174050ec5d8e0381690e2a3b0cfcce7bbf3a9a83dcac05f1359aee67",
+        "bytes": 10055,
+        "rows": 1257,
+        "year_month": "2011-11",
+        "selection_priority": "65d0d47ede8b600f8bbc8b60bc0a9940f4ff2cfc1b06ad6869bfbd4a6c20bfc8"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=0/part-00095-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "87c8e8da87b359a1729c6364155421e390c610711da18e9dbc95187681d5a745",
+        "bytes": 1202650,
+        "rows": 379796,
+        "year_month": "2012-07",
+        "selection_priority": "67f19e98fb0fca8f33f27b114f26310d6e7a2fe0f3987fa85c9e05bd159bb96c"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=11/part-00017-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d19b45e830750537bc110eed5285fdd5e36d467944fe6751eaaaff3cc6d32f1c",
+        "bytes": 80931,
+        "rows": 20355,
+        "year_month": "2011-12",
+        "selection_priority": "68d9c4ce3ee6eda4f750a2c558ce0c40ba73405dc9b0aba7b36b6d0813928c60"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=0/part-00028-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "eb7c4359a269155659e63cd071fdb70901585aa1066ee3dde0316b70f5a87226",
+        "bytes": 1444000,
+        "rows": 449560,
+        "year_month": "2012-11",
+        "selection_priority": "6afdb035cbd9486c7efe7cefb7b6f20d7cdb775b04cc6e4ba49929d653b66048"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=11/part-00021-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e8cd4559c344fa6beda63b64c3c13f4888a6f5cc6fbc8561070a339dc36812d4",
+        "bytes": 1762620,
+        "rows": 554272,
+        "year_month": "2012-12",
+        "selection_priority": "705bcd4a24328f68d463e43e6b73bb37ce9cc46c7f76b26769ff2d330bee548a"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=8/part-00070-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "848c1a12e23079bc5482d2ce164dfec7477d3246ae42de27eac86c7ff21bb0bf",
+        "bytes": 141195,
+        "rows": 39206,
+        "year_month": "2012-01",
+        "selection_priority": "72b660ae76fd455bdbdbeef1cd3d41f6af751406394c4235082e6683e626c996"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=1/part-00074-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "1f77a5bafeccebdcce228e5a662f8c880a3704265739aab1e7048d9001e6ca37",
+        "bytes": 290369,
+        "rows": 86498,
+        "year_month": "2012-03",
+        "selection_priority": "72f36c36cd92e18ffb3913fe14e24fcf6fef77062ff19054bcd2e31fc2ff40f8"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=4/part-00068-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "1b2f634378d68bf1bfa724f9732e6e3dbc3a06fa9c42318e7bc2d080fb0f5b2e",
+        "bytes": 179460,
+        "rows": 52926,
+        "year_month": "2012-01",
+        "selection_priority": "7354fb83e4aa0a61091033a29d2ee11003ff709b3a022d82ae8ce3c96c625d47"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=11/part-00008-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "33b60a6b9c5e37f4b236a50746fbda0249d2903da9a348c6d58846ab98eec3e5",
+        "bytes": 1498917,
+        "rows": 473651,
+        "year_month": "2012-09",
+        "selection_priority": "75381df013e9e4af42b264588e0c68a5c0b2dc16d97e353c593f24fb5f2b7682"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=9/part-00035-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "b76dd0296643be5091ef833960d2c9f1972169f5b4930780134f9e14c6407ae9",
+        "bytes": 1387528,
+        "rows": 453670,
+        "year_month": "2012-08",
+        "selection_priority": "76c0c41a4d0eac7552c88d7d70ea6e3d80c117a366823593c0afc237463f9e15"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=4/part-00086-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "42819f0bf92318e37d86f840aa1187cbbacf093bba8e811e52f58694628d3b4a",
+        "bytes": 1030376,
+        "rows": 314875,
+        "year_month": "2012-05",
+        "selection_priority": "78221271b116729c697536e41e7ee9cafb6914620c2bd50bfc0310e8f2bdfa1e"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=4/part-00044-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f2ff93a57be68eec4ca51669c6e729d6d90d54086d910c863e6ff5c428189242",
+        "bytes": 1840338,
+        "rows": 578011,
+        "year_month": "2012-12",
+        "selection_priority": "7a2335349d8ca576a3e137d317111d11c332b647583a1ae1a99bec44ac6bb2ff"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=8/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "2a41aafb218ae37f368c7d8fb64d6655dc6cbfd54a732f5679e553123bae1e7a",
+        "bytes": 86396,
+        "rows": 21754,
+        "year_month": "2011-12",
+        "selection_priority": "7f7dec8ad2248063d21f4928798362b3c1afc9d5cdc597e7d1658667bebba130"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=7/part-00085-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9a8a9404a4c71b94ff4f3c9e4d3ecdfa30928f3a45ab9e82fa05ff1627ef828c",
+        "bytes": 1284462,
+        "rows": 411202,
+        "year_month": "2012-07",
+        "selection_priority": "80558e39eddef1bfae7a5ad5cd3714fb764e9d8342f1051fac49dbb7f589f13f"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=8/part-00014-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "98efcdd2722f2eab3e417409ccaabccfd4d144de3dac66c5437450f24511418f",
+        "bytes": 1596087,
+        "rows": 500261,
+        "year_month": "2012-10",
+        "selection_priority": "80bdef219db8eb42ea84a6b5f6482e1ce0869cd212ffd354f90a15becb0f96be"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=3/part-00053-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "41a6572a2f220495203a1b732b2c0ab46d297c0f67b5a1786d839cc8c839bf2a",
+        "bytes": 174247,
+        "rows": 50230,
+        "year_month": "2012-01",
+        "selection_priority": "8154699cd6c65a708e8caa88d9159a621c3e98ffcd069cf43844d14b26e0fe9e"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=3/part-00093-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "0c47db7a419732b5eb57de45bef84d52fde2d3ecf511e75800fafbd1c64f18d9",
+        "bytes": 1590645,
+        "rows": 496619,
+        "year_month": "2012-11",
+        "selection_priority": "82424ac493907f6aa2a7e563bb7d22c024995182b88cdf6d32bbf1d3c428e7de"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=9/part-00060-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6af757e8759111295882ddfb20b00c914c9d223fed7b6a72b538a79548423921",
+        "bytes": 1364109,
+        "rows": 441842,
+        "year_month": "2012-07",
+        "selection_priority": "844dcb4f986f12284e3b2ce4735a4333321b557feec7b30ca7f3551a6da369fc"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=3/part-00094-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7cc005367b7790b34e1ccddbe1e9f5241f2d3734b19055623600080d3d468cc9",
+        "bytes": 8986,
+        "rows": 1014,
+        "year_month": "2011-11",
+        "selection_priority": "854903918d60a5648fb6113a3c4049508d5bac058e2e8ca9e5b39e4558e20539"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=12/part-00013-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7c25cc55187ba58ee6fed3c045fa391c08ebba2c285ae112dc5ffec85ab623c8",
+        "bytes": 775882,
+        "rows": 244406,
+        "year_month": "2012-05",
+        "selection_priority": "866678816db2d19d5f865b93e7c639df0aaff9b773b3fb602ab12a424e2da87d"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=9/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "45334cdf350ca07e024b15c89c1d584cd0a99d193dfc88c0f42e8df05076ea27",
+        "bytes": 1182349,
+        "rows": 374607,
+        "year_month": "2012-06",
+        "selection_priority": "890abe05a34afefa1995b222bb24e8bbc1f2921e916a1886c04778c399585f97"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=7/part-00091-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f8863e7e74fb4cda8cc6662491923688b850fd8485c427048568622fca590ddd",
+        "bytes": 752817,
+        "rows": 241335,
+        "year_month": "2012-05",
+        "selection_priority": "8a8d121d10d33fd5fa36f26026644225666faf12f14ac0833da7a97d9688f32c"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=12/part-00038-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "0a9970af12fae29b15275d0ea73e8def1e980c7ae66c376813d978b27a6a2b51",
+        "bytes": 8144,
+        "rows": 832,
+        "year_month": "2011-11",
+        "selection_priority": "8bc64d2dca722c61ec5939c798f24515e8592788f3b85df3420dd3ae8045083c"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=7/part-00000-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c7535790b7c20f8eb6280a460683a81851c6da1530d16327a8c825755dc0df99",
+        "bytes": 1031293,
+        "rows": 334254,
+        "year_month": "2012-06",
+        "selection_priority": "8c55b8daa7e1aba9297bca5b043fc9cef6f94e8d820eaee41e4915252f8fd18c"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=2/part-00058-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "43c24cac6ff7d92fb54b29749da581c4fa8a26a086acac6da81b42268a95a729",
+        "bytes": 7106,
+        "rows": 579,
+        "year_month": "2011-11",
+        "selection_priority": "8f5ebb8e9768b6eb2e790d568108c01f967d21b8ca473d40aa07c034c4d47268"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=10/part-00072-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "16751569cb43baeaa8a14cf49eef81937b7cf63f9b23567bb823f1765bb920f7",
+        "bytes": 540154,
+        "rows": 167177,
+        "year_month": "2012-04",
+        "selection_priority": "8ff8d4b1e3070f92ff79dbb7270efd4f716613cddc7b65ff0e33d03389c808b5"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=13/part-00070-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "eaf5ea9fde13f68c8b9815bf82eab5ec29de472fa68d8fbe6eb78e90e7a1ae7e",
+        "bytes": 1670611,
+        "rows": 522328,
+        "year_month": "2012-10",
+        "selection_priority": "908f812b4ff3e68bc927c919005cdee69521a643a5c9232b753a6308f1861f33"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=11/part-00010-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "47ba0201015564f8a00127a08840cc47a6e4ee21f90dc920e3d14fc6c91f439f",
+        "bytes": 876609,
+        "rows": 274808,
+        "year_month": "2012-05",
+        "selection_priority": "90e33dc601b59fcbad2810a5fe91d97f1400ab1c38e4b3aea2120fa10c6aeafd"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=10/part-00019-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "fa8321fa5f5f49d335286b8118ff303a7832994d9409b40a0e31b707b9e51017",
+        "bytes": 1640180,
+        "rows": 512907,
+        "year_month": "2012-10",
+        "selection_priority": "94aea97a105a1cd09066203710685007fcf59c02c8ac3d4a0d417ca48475cf0f"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=7/part-00022-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5f38a33b5067c861fe7484668cab0dfa749f4abf72afa7f961194c92584696e5",
+        "bytes": 209935,
+        "rows": 62031,
+        "year_month": "2012-02",
+        "selection_priority": "94fffe21d2fb158088b03bc68fe2107e813d945de2ccbcfed683fd69d1383d64"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=4/part-00093-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c12171e60ebab359db74c432a59e1c8e42c11dc8aac9e577f38e87789c7cfac3",
+        "bytes": 9661,
+        "rows": 1240,
+        "year_month": "2011-11",
+        "selection_priority": "955c50eb05f5f0b783fcff0f0a5fe5cb08414bcc4801b58c49d8a71f0ff67d85"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=15/part-00008-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7409048958447cc68658fc638219e103d37e52a9cbc1c85e27badfcaee8243d5",
+        "bytes": 1296766,
+        "rows": 413281,
+        "year_month": "2012-08",
+        "selection_priority": "9621d7aaaf5ce91dbfef1404eb3b57b8b0d6d122021a0850aeb733647c99fb70"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=15/part-00095-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "0cc6ceed82df6bb3212cac39d7185ae0a53efba117815d18cebf6d2da95f2a1b",
+        "bytes": 1291909,
+        "rows": 404780,
+        "year_month": "2012-09",
+        "selection_priority": "9677b2a58454bdd2a5d0674f6bf02c6813f4820ba0b11530772d924fa8f5d646"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=12/part-00014-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3418264dd38f316d542dc9ef7858907a10829b178f5eccba49a53b5e7835de41",
+        "bytes": 1037067,
+        "rows": 331285,
+        "year_month": "2012-06",
+        "selection_priority": "96d2ac21f5ee54a165beeec2aa3c69210dd8cc323c5058ed351234ba06b5161e"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=9/part-00015-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "f588b57f881a383ea64bc42e5ebc3e9484e10885856177263936a4de7045be5c",
+        "bytes": 1393355,
+        "rows": 443726,
+        "year_month": "2012-09",
+        "selection_priority": "9718fe42267a2956b60be1921262eff5ec146346ea030a8356dd1e6665126613"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=12/part-00024-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c1f51e4b115da2cebe73eed1f8de07da44f21fd19fd69e69ea66b94e4dac6a8b",
+        "bytes": 209906,
+        "rows": 62351,
+        "year_month": "2012-02",
+        "selection_priority": "9748e35ffa48943ce8d99fc243af8e57eef0ba6e9316369611704aa2b7caec97"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=7/part-00048-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "dd47374eb53ada09b8345373ec7da97ed55783e0c6af68c089883fa68a745c3e",
+        "bytes": 287625,
+        "rows": 88710,
+        "year_month": "2012-03",
+        "selection_priority": "976c0225d8236a63aea9466d4d5d7e7a74394843ba1331aa44414cf7c116be8e"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=10/part-00089-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5b4ad0ca1c88ec0641e7c9f513698d18686b44bc6015d63ddb28dd448838c582",
+        "bytes": 1646671,
+        "rows": 514985,
+        "year_month": "2012-11",
+        "selection_priority": "987fc07b522bf66c96a599015f254a13007fe23746d833d215833a3311f740e2"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=0/part-00071-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "1ac3a5a33c27eb08b7b0e499f1b8a945cc1707b6b7a8df640b666db91879f156",
+        "bytes": 816108,
+        "rows": 255743,
+        "year_month": "2012-05",
+        "selection_priority": "99012dbba9b28169d87361725da2021b2c4b0ae653da33ce047b5dbefef5b10f"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=6/part-00068-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c65a547cefa237aa02bf8bd25978d057bbc790cd6a5b1cac293e009d02d8b183",
+        "bytes": 140536,
+        "rows": 39834,
+        "year_month": "2012-01",
+        "selection_priority": "9a7b109d783d9d94c912d9737c1d4fa56fec544a0e2fabc154a50c4e9046aaee"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=8/part-00007-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9777fa851e509526578ff703318f3f4e2625b05efc2a8f6a255c92ecbb226dcc",
+        "bytes": 486628,
+        "rows": 150566,
+        "year_month": "2012-04",
+        "selection_priority": "9b20d86f8c3ee1250ee2ac5516dcb985db280b8712c73347966a37a58bd4b30e"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=5/part-00063-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "44a4c1d1d895c5169ea8a7adc80a7d97b01ab98804114d48c376ea0b22cc2551",
+        "bytes": 1252886,
+        "rows": 394208,
+        "year_month": "2012-09",
+        "selection_priority": "9c28e74f57774f06a0550d8405fe6ff50be60360f12ed39c734180c078680481"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=9/part-00054-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "93b5fa976fd18c80875a959630865f75c9e049ab8e1167b5ee1c754f5f4d0a1e",
+        "bytes": 872628,
+        "rows": 276905,
+        "year_month": "2012-05",
+        "selection_priority": "a03999e00da66a8c26591fc354aabf461251cb576118e1c75a6fae16042f4ec6"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=12/part-00091-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "26b8beecee3c69a03dd0f542bb3a7007e0733d582a44a797178833eb50150d26",
+        "bytes": 1332304,
+        "rows": 418467,
+        "year_month": "2012-09",
+        "selection_priority": "a0746ecfa779a2d73b4c13fea0ea527471c2a1fe5dd39a5c1cc2503a378393b9"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=9/part-00063-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3b86467eba7fce0c0e7c9c42ab9fd8e0a1fd73b3dff82739c0d695b0bff2cd49",
+        "bytes": 157701,
+        "rows": 46715,
+        "year_month": "2012-01",
+        "selection_priority": "a09dfb34b106f9875b1c72b6e6734e0d4d2b188d9bd7b5353610dfcff5e891fa"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=8/part-00044-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "8e76a04a2fca31c34f24ebe31d4143aa7b16af415714b5ba8b46e039c579fe96",
+        "bytes": 1366115,
+        "rows": 434330,
+        "year_month": "2012-07",
+        "selection_priority": "a24c8bb3018f4533ee1b2630856928d64ff4cfb9de7a7b94a6a3498afcf20da4"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=10/part-00085-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "0bbe20eb590a5b68ade66b1809bdab7145a58882a952a16770f27959638ffaf5",
+        "bytes": 926282,
+        "rows": 295049,
+        "year_month": "2012-05",
+        "selection_priority": "a5f267b68e6f4a015e771bd9a89521b1fcd8b4119a354dbce87357f670f4cfe6"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=6/part-00031-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7cc8527894b1fe5f7181444ac4cbd8f1e969791f9d4f976ca5bbbc3e39ce83bd",
+        "bytes": 459443,
+        "rows": 140238,
+        "year_month": "2012-04",
+        "selection_priority": "a68155926a0a5c9fa802c0a8f5e7ad88f37d94a7d73949712cf7dce4f0d0c8ba"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=14/part-00028-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "2d35d2b5b53c767a55f94295af682f67b67db234fe18d4f8c322acfcd443a966",
+        "bytes": 329381,
+        "rows": 101851,
+        "year_month": "2012-03",
+        "selection_priority": "a68ed458784d9eff07273687b768ee396d74213c470f686729893f5ec608d0fb"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=12/part-00048-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "1440e9888b6c2fd65057d47d85862828f48f8e747dd8e73d9f94c5f93a3fd527",
+        "bytes": 412301,
+        "rows": 125873,
+        "year_month": "2012-04",
+        "selection_priority": "a70e041d46cce6c6b9b44c75856e8de773e8b73e21d91d3c026ac83768799620"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=5/part-00003-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "656c9068123887114ac15a92c7a986301302b2cd7f94fe471fc8e4513a9521f5",
+        "bytes": 1524394,
+        "rows": 475628,
+        "year_month": "2012-12",
+        "selection_priority": "a75089579364903a8daf63a4587c99ddc3957f4e27601b58f2380b5a58b52c50"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=13/part-00033-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "552b0cb1d10bcb5532e1cca1ad919e43f2ab2d8951d36939fd62c54ac39f090a",
+        "bytes": 1453882,
+        "rows": 467377,
+        "year_month": "2012-08",
+        "selection_priority": "a7873203b67d6d8d0d9d495c82f930579ade77630a8f022e1d6ceeee95ebbd41"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=15/part-00092-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "be725c378250a1e5b573769e1c785bf341814f365ab2aab9707e038cb0324807",
+        "bytes": 1445350,
+        "rows": 451738,
+        "year_month": "2012-11",
+        "selection_priority": "aa95f5160db38b44b855c4e543b9cf046d0475a7910e9f8b692e02f663cdb661"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=15/part-00011-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "df4a3c2fec34ce6ec75e8b287af1ca4838e8c974874bd3d7caa87afb6199261b",
+        "bytes": 496680,
+        "rows": 151875,
+        "year_month": "2012-04",
+        "selection_priority": "abef5377120e753e6ef35c999e39f63e5ed6069edc653daf9b31a21a30a1ec7b"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=9/part-00052-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e06e6068ab42133d49329fa4ccb18e00dd162fe3ab79dec3b3705a01287e0702",
+        "bytes": 453537,
+        "rows": 141152,
+        "year_month": "2012-04",
+        "selection_priority": "ae7b30ac07b01449ee13718c032cb0383cb15ee38eeb4030df156af049eb1e02"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=7/part-00076-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "2b55fcb3a1de03fae15da8f128c364d167447c99732daf032854bb2e3c926c4c",
+        "bytes": 402762,
+        "rows": 125646,
+        "year_month": "2012-04",
+        "selection_priority": "af940ef5a5c1274eedb2d0dc5afa54c580f948bae8a359c48db0595f7df922b9"
+      },
+      {
+        "path": "silver/year_month=2012-10/meter_bucket=3/part-00069-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ea7ade50394edd53615065b37b81dffd6b9879fb45f0cf8c867cc90ae984bede",
+        "bytes": 1563364,
+        "rows": 487388,
+        "year_month": "2012-10",
+        "selection_priority": "b0557c414e2c86ebec6e6df108a3cc4e6ea3f688f294b188632da53fd633e727"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=11/part-00027-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "436ef27ab9ceaa9eec98d558e625b0fb71a364f9233437465b0b952b07a2b7ac",
+        "bytes": 455199,
+        "rows": 140246,
+        "year_month": "2012-04",
+        "selection_priority": "b16e074892b59d87ce6eb059fa5853f0aaf273e7224d406dd6fddca70661a787"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=5/part-00091-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "9e59c25c4bf0178c25ff519618da005c44af0599a861963504656b7c08582858",
+        "bytes": 7894,
+        "rows": 743,
+        "year_month": "2011-11",
+        "selection_priority": "b3b176f775c998012502ef9b1a4a8e2627edec038d963b219d8c11ab80793d43"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=6/part-00077-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "6941d9e98f0e3ac263aeec8e5858b958349bab72045a399854cee8efdc1e5e3b",
+        "bytes": 81842,
+        "rows": 20456,
+        "year_month": "2011-12",
+        "selection_priority": "b6a61bef0d5b88de6bb4ad6ddcd4a4e50067cf32ac92b94ec414154dd8e2da3a"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=11/part-00061-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "00e7b1aef6b0abf33be3dc2d0e2d9aedb30cc9f7059661b9ac4bcc089a566173",
+        "bytes": 182922,
+        "rows": 52405,
+        "year_month": "2012-02",
+        "selection_priority": "b6cc954987e9cf4d7f685e661898084ffbea9b4aa8444f497422093c39908214"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=15/part-00048-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "739142fa06f3831a55856ab8abca15069433c55d533570efef9ffc316f282231",
+        "bytes": 1263197,
+        "rows": 398631,
+        "year_month": "2012-07",
+        "selection_priority": "b7fe59c2c2572bf834a94254ca431aa0f389a303a094efc0a2180421e2551f90"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=14/part-00080-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "dfa9becb50a8bc0e89882312c4df442e3bf7eaca2b5967f759f7349c79704cc1",
+        "bytes": 226636,
+        "rows": 67623,
+        "year_month": "2012-02",
+        "selection_priority": "b88a48f312378e0ca8a74573daa8d2157c52469508058ce40c3f1ad70f94c58d"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=2/part-00083-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c83b6feb0b1807c7175ca4cad044214f44c4d76c673235e87f42f9eaecdffce7",
+        "bytes": 211727,
+        "rows": 63876,
+        "year_month": "2012-02",
+        "selection_priority": "b8cf3738041283bb4c8779bcd127364b200dfb253ef7f58228b42728067208da"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=14/part-00033-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d07c8d1dadb2fc13651c0b6aa6bdf37a4c7071a2289c4ca6ae379091e7d02b92",
+        "bytes": 894846,
+        "rows": 283726,
+        "year_month": "2012-05",
+        "selection_priority": "ba538adadae45245cb65ab66a036eca5c1fa4739f6de7634db0c1900dedcfe9a"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=11/part-00061-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "40acfd90d797ed1135e6b4334d6d42790f18681fa664b254c57cc9738d0a50c8",
+        "bytes": 1711260,
+        "rows": 537450,
+        "year_month": "2012-11",
+        "selection_priority": "ba6d18e8b9f98e25c714cdb907e8e2b1a60a786ac761c777c75e77dbad0a9783"
+      },
+      {
+        "path": "silver/year_month=2012-05/meter_bucket=5/part-00075-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7f7e010caefd7cf186ea579f74d509274015a3b0cd4b7edd37b8dede354b3268",
+        "bytes": 772015,
+        "rows": 240763,
+        "year_month": "2012-05",
+        "selection_priority": "ba9bc342eb8dbcf092e890f617dc9359e7f7d97bee69bb3f8e91971259c137bf"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=1/part-00002-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "3c67ad26c7efea71087bb4492408ebcaee6b602c6d498416d4e34f8a6b34ba1a",
+        "bytes": 425430,
+        "rows": 128764,
+        "year_month": "2012-04",
+        "selection_priority": "bacfbdb79f85013488587754dc33e58627d13942a9aa84eb909dc0b438bc9171"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=9/part-00069-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "84c9a482d77957e6bb14dcf669a846bdf38cd303c13bf869583b1d865b074a3f",
+        "bytes": 1657029,
+        "rows": 520141,
+        "year_month": "2012-12",
+        "selection_priority": "bdc6d7972c5caedd21d76666d13e901677dc8596e6e831bc9da39cc688cd69a6"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=11/part-00023-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "4d98f551b0c7652628c60440335e16454402437e0d1677cc9816e2eadfeee1a4",
+        "bytes": 12510,
+        "rows": 1687,
+        "year_month": "2011-11",
+        "selection_priority": "c0ecbfc08e7b2e8d908ce6cacd9a7408f32d04e6dfd0812b56ede57f7ed71242"
+      },
+      {
+        "path": "silver/year_month=2012-11/meter_bucket=6/part-00094-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "be91c3caa85aba4d5b43b9ae007253ed555abecc39a0a335986c1fc1b0ab4ed6",
+        "bytes": 1414748,
+        "rows": 441297,
+        "year_month": "2012-11",
+        "selection_priority": "c1250e569c6ecd2220c72571b2297e06a526cd257911c4f7f379c5398a8b4f91"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=1/part-00004-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ea0b89d6d40fdd5bd35d8670d973bd9f544f78c13bae0248ee90ec41fbde5a46",
+        "bytes": 1060665,
+        "rows": 339900,
+        "year_month": "2012-06",
+        "selection_priority": "c187917a52211bd15c9ef2023703d10de9445e97dff18b5a6453a35bb3bc4835"
+      },
+      {
+        "path": "silver/year_month=2011-11/meter_bucket=8/part-00023-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "e9b80ebf902f59a69b97b81af67dff0c88f12740785d46c481ed4984969f310b",
+        "bytes": 9079,
+        "rows": 1182,
+        "year_month": "2011-11",
+        "selection_priority": "c1fcf108550274cb19d195d0174cfed27af20c7cada8d30452e72c4f6bda5fb1"
+      },
+      {
+        "path": "silver/year_month=2012-01/meter_bucket=2/part-00039-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d5abbdffa66e31485c09165af596b1217aa652b4de6d953fe5f766976df1a034",
+        "bytes": 132780,
+        "rows": 38188,
+        "year_month": "2012-01",
+        "selection_priority": "c23fcaf3f4817687291cbf902b52c09b5ea3a8dcf34ecc86f1c0697d25cb061d"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=5/part-00009-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "c9c7a751b6b91eb820cefda10d8ac18385ceacc6c21921d5e04a9461befca523",
+        "bytes": 273742,
+        "rows": 80310,
+        "year_month": "2012-03",
+        "selection_priority": "c2404fa1e49855b4021e9ed34b3153c47f0865fb71f13be423a0424438e16c37"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=2/part-00008-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "410e74cce03f8bdee14b85cdb9cc7cbff6e6f3a88c09c35076dee21818972b0d",
+        "bytes": 1246086,
+        "rows": 390184,
+        "year_month": "2012-06",
+        "selection_priority": "c68ca28478c79bf390a18478ef542fe65f578182700fbef42d012057298f0e90"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=1/part-00067-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "8db36da4574bd4acf12f5ee99b0ffc178b0a01fe134839a2c782ed5bea33757e",
+        "bytes": 1370307,
+        "rows": 431610,
+        "year_month": "2012-09",
+        "selection_priority": "c7b673ab61890ad6d90bf6945984322f400e2380d16cf5df857121fd3b3d095d"
+      },
+      {
+        "path": "silver/year_month=2012-03/meter_bucket=9/part-00087-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "7b26cfd090e1211d6f81008a88ddfe99b9bd2c1a9ebec0d04b3b8b9ce3200663",
+        "bytes": 317883,
+        "rows": 97722,
+        "year_month": "2012-03",
+        "selection_priority": "c93da727ad0abba804c1c3e61ad4d6f32a0add32109d4c96edd8c5ffc748b71d"
+      },
+      {
+        "path": "silver/year_month=2012-09/meter_bucket=2/part-00057-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d4a409227100cda1e7a6d6281d896ee0a3bf3a4ea3549ad20c1a905405b2bca2",
+        "bytes": 1479566,
+        "rows": 465557,
+        "year_month": "2012-09",
+        "selection_priority": "ca4920d129bbc8d7a63bf55e08273c2f34d3a88c29ac5ae632df80422c874e82"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=13/part-00033-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ccfeea9d28c4c9bfcbbe2b7e448bf485d8ea6a1b36347bb02fa75727cd00a737",
+        "bytes": 1164015,
+        "rows": 365250,
+        "year_month": "2012-06",
+        "selection_priority": "cb13b70f4d93fbc6f47879817e75a2fce636228014a4e9bd23f12525385a7e63"
+      },
+      {
+        "path": "silver/year_month=2012-04/meter_bucket=0/part-00008-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "b2ba41e0d25e691c0adfebec4775e9d3e7459f6759a85db77dcb53ce5705c972",
+        "bytes": 466050,
+        "rows": 141645,
+        "year_month": "2012-04",
+        "selection_priority": "cb5b4d52f89fa0dd12db30629112d6d9f7b11181f2de803430ebbc4ecb7701c0"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=15/part-00028-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "5235fa8295e72ae54f748fee54d0fc1f37ddc410d0d8f0f8a9686acf2010c5f6",
+        "bytes": 1490501,
+        "rows": 466598,
+        "year_month": "2012-12",
+        "selection_priority": "cbf1c30ba39b0a3b483f30c76bab99dbef458cc171ca4f593754808b65361572"
+      },
+      {
+        "path": "silver/year_month=2012-08/meter_bucket=2/part-00030-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "73656ed322e33dbf6fed73fc9b18c2c682ff29a88c210a70df832809bb112a3d",
+        "bytes": 1498213,
+        "rows": 476390,
+        "year_month": "2012-08",
+        "selection_priority": "d3bba96f97abc9ec5a38fab2b6cfc6f907f254c9c284ddc727bed972f7903d8f"
+      },
+      {
+        "path": "silver/year_month=2012-12/meter_bucket=1/part-00052-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ccf2fd97a031d37faddfbe69ed71eb8ea2ff61c7d91df9a4275013ea5b109bcf",
+        "bytes": 1639562,
+        "rows": 512507,
+        "year_month": "2012-12",
+        "selection_priority": "d4ff530be8f40d863b8e1f5da3eaf8d980cad7eefb5a904623a22c893e2cf7f8"
+      },
+      {
+        "path": "silver/year_month=2012-07/meter_bucket=6/part-00051-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "ee75b792f9c5f8b4efbb2d41c200fc62f8f85dc714fce391f0c19e0bbc708501",
+        "bytes": 1204976,
+        "rows": 380963,
+        "year_month": "2012-07",
+        "selection_priority": "d5a72779193b67e9b4a9f40252a2c25f43e114cef9c7e37f8108398ca6a8ea99"
+      },
+      {
+        "path": "silver/year_month=2011-12/meter_bucket=10/part-00017-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "72e39d3abe3d1313cb0afaddafb154c655d2267a4957f629e55e89c88e108bc3",
+        "bytes": 104935,
+        "rows": 27876,
+        "year_month": "2011-12",
+        "selection_priority": "d71e6d588343bb830d3c35c6a84b4723eb4f1c2f5f485f3bd8dfb2c5e7b8858e"
+      },
+      {
+        "path": "silver/year_month=2012-02/meter_bucket=15/part-00049-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "440734f2264b51b3ab7fd88f1480bae46cfb7aaa979786db11529811667631ef",
+        "bytes": 227763,
+        "rows": 67601,
+        "year_month": "2012-02",
+        "selection_priority": "d9672aa00542f6aa7c169b9c7d8a16f46dfb40c25ecff0a19413c8f8ca63f84b"
+      },
+      {
+        "path": "silver/year_month=2012-06/meter_bucket=4/part-00083-37660f3b-e53d-4afb-891b-1fb88d6d5ce7.c000.snappy.parquet",
+        "sha256": "d8d22c475e1b1ecbc9802c500bb61bc54e1495db400b7f33ecdda7d39ca7ddc0",
+        "bytes": 1293478,
+        "rows": 402911,
+        "year_month": "2012-06",
+        "selection_priority": "d9869dad126e52f734d0c63fe6f7e1b6035efc97a6b3eba664f6e128cec64321"
+      }
+    ]
+  }
+}

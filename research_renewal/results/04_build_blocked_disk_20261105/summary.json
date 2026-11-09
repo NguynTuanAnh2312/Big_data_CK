@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED_04",
+  "error": "Py4JJavaError('An error occurred while calling o1311.parquet.\\n', JavaObject id=o1312)",
+  "training_performed": false,
+  "elapsed_seconds_before_packaging": 6270.373636804
+}

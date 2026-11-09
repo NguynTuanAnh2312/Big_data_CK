@@ -1,0 +1,116 @@
+{
+  "decision_date": "2026-10-31",
+  "decision_source": "User clarification: complete agreed post07D baselines/LinearL1pilot/data-system followups; advanced research improvements later",
+  "task": "Per-meter next30minute point energy forecast, London; batch data pipeline on one machine",
+  "frozen_training_rows": 10000000,
+  "development_rows": 683726,
+  "retrospective_rows": 665196,
+  "main_models": [
+    "Original LSTM H64",
+    "SN-LSTM H64",
+    "Original LightGBM L255",
+    "ScaleAware LightGBM L255"
+  ],
+  "seeds": [
+    42,
+    142,
+    242
+  ],
+  "existing_baselines": [
+    "Persistence",
+    "Seasonal Naive48",
+    "Seasonal Naive336",
+    "Ridge alpha1"
+  ],
+  "metrics": [
+    "MAE",
+    "RMSE",
+    "WAPE"
+  ],
+  "existing_additional_evidence": [
+    "InputOnly/TargetOnly development factorial",
+    "08C conditional bootstrap/error diagnostics",
+    "07D scaler/feature/replay audit",
+    "05A/05B/05C systems measurements",
+    "CPU history demo and Windows fresh-venv verification"
+  ],
+  "evaluation_policy": "Historical TEST remains retrospective; no new model/seed selection from TEST",
+  "improvements_deferred": [
+    "log(scale) ablation",
+    "Isolated loss-weighting ablation",
+    "Residual LightGBM",
+    "Additional tuning/seeds",
+    "New learning curve",
+    "Full-TEST model evaluation",
+    "Portugal reruns",
+    "Weather/holidays/day-ahead",
+    "Multiple-machine deployment",
+    "New DuckDB/Polars comparisons beyond agreed Spark profiling"
+  ],
+  "new_experiments_required_for_this_delivery": false,
+  "bounded_limitations": [
+    "Source timezone/DST and interval boundary semantics not independently established; calendar interpretation restricted to inherited UTC labels",
+    "Source5567 vs repackaged metadata5566 ID discrepancy disclosed; completeness of original cohort not claimed",
+    "Sampled eligible cohort, not population-uniform; three-seed SD excludes sampling uncertainty",
+    "Conditional exploratory bootstrap; no untouched holdout or universal superiority claim",
+    "One machine; synthetic/warm-read benchmark scope disclosed; no distributed-training claim",
+    "London source licence label observed; specific version and repackaged redistribution conditions unresolved"
+  ],
+  "publication_boundary": "Prepared local academic delivery. No public redistribution of telemetry/fixtures/model bundle is certified by this record.",
+  "user_owned_submission_items": [
+    "Names/MSSV/class/contributions/meeting records/self-assessment",
+    "Repository URL or manual publication",
+    "Final submission and live presentation"
+  ],
+  "project_final": false,
+  "clarification": {
+    "date": "2026-10-31",
+    "source": "Direct user clarification: continue the agreed post07D work; defer only advanced improvements",
+    "current_completion_work": [
+      {
+        "task": "Three matched rolling baselines",
+        "status": "ACCEPTED_08D"
+      },
+      {
+        "task": "Linear L1 design and feasibility pilot",
+        "status": "ACCEPTED_06F_06G_06H_08E"
+      },
+      {
+        "task": "Source-clock/provenance and originalSpark configuration/profiling/compaction",
+        "status": "02D_AND_05D_ACCEPTED_WITH_DOCUMENTED_SOURCE_LIMITS"
+      },
+      {
+        "task": "Mechanism ablation",
+        "status": "CONDITIONAL_ON_A_SPECIFIC_UNRESOLVED_QUESTION"
+      }
+    ],
+    "main_models_splits_and_existing_results_preserved": true,
+    "github_publication_owner": "User, confirmed directly",
+    "project_final": false
+  },
+  "current_completion_work": [
+    {
+      "task": "Three matched rolling baselines",
+      "status": "ACCEPTED_08D"
+    },
+    {
+      "task": "Linear L1 design and feasibility pilot",
+      "status": "ACCEPTED_06F_06G_06H_08E"
+    },
+    {
+      "task": "Source-clock/provenance and originalSpark configuration/profiling/compaction",
+      "status": "02D_AND_05D_ACCEPTED_WITH_DOCUMENTED_SOURCE_LIMITS"
+    },
+    {
+      "task": "Mechanism ablation",
+      "status": "CONDITIONAL_ON_A_SPECIFIC_UNRESOLVED_QUESTION"
+    }
+  ],
+  "prepared_completion_notebooks": [
+    "D:\\Big_data_project\\energy_forecasting\\notebooks\\06f_linear_l1_pilot_cpu.ipynb",
+    "D:\\Big_data_project\\energy_forecasting\\notebooks\\05d_spark_compaction_profile_cpu.ipynb",
+    "D:\\Big_data_project\\energy_forecasting\\notebooks\\02d_source_provenance_package_cpu.ipynb"
+  ],
+  "applies_to": "Historical report through2026-11-01; frozen budgets are not constraints on newly authorized research",
+  "superseded_for_active_research_by": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\protocol.json"
+}

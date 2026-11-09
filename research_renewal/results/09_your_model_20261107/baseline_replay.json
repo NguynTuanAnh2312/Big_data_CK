@@ -1,0 +1,11 @@
+{
+  "Persistence_matches07": true,
+  "parent_LSTM_replay_differences": {
+    "micro_MAE_kwh": 0.0,
+    "RMSE_kwh": 0.0,
+    "bias_kwh": 0.0,
+    "macro_meter_MAE_kwh": 0.0,
+    "WAPE_percent": 0.0
+  },
+  "scope": "Baseline weights fixed; paired comparison uses same-run forecasts, allows small CPU/GPU float32 differences"
+}

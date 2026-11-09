@@ -1,0 +1,18 @@
+{
+  "status": "COLLECTED_04_COORDINATE_READINESS_TIME_GATE_PENDING",
+  "mode": "AUDIT_ONLY",
+  "verified_files": 513,
+  "coordinate_totals": {
+    "rows": 167811461,
+    "meters": 5561,
+    "nonpositive_deltas": 0,
+    "off_grid_deltas": 0,
+    "coordinate_eligible48": 166394343,
+    "coordinate_eligible336": 158779533,
+    "subset_violations": 0
+  },
+  "model_feature_rows_created": 0,
+  "training_performed": false,
+  "time_policy_accepted": false,
+  "elapsed_seconds_before_packaging": 308.59072666900005
+}

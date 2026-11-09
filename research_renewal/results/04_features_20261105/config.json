@@ -1,0 +1,18 @@
+{
+  "input_root": "/kaggle/input",
+  "data_root": "",
+  "output_root": "/kaggle/working",
+  "mode": "BUILD",
+  "time_policy_path": "/kaggle/working/renewal04_workers/time_policy.json",
+  "spark_master": "local[4]",
+  "shuffle_partitions": 96,
+  "output_partitions": 64,
+  "meter_buckets": 64,
+  "minimum_audit_free_gib": 6,
+  "minimum_build_free_gib": 12,
+  "build_shuffle_partitions": 8,
+  "build_output_partitions": 4,
+  "feature_compression": "zstd",
+  "build_reserve_free_gib": 2,
+  "result_pointer_path": "/kaggle/working/renewal04_workers/latest_result.json"
+}

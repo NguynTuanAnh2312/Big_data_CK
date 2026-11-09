@@ -1,0 +1,189 @@
+{
+  "plan_id": "POSTHOC_RETROSPECTIVE_DIAGNOSTICS_V1_20261030",
+  "analysis_label": "Exploratory, after observing retrospective metrics; no tuning",
+  "retrospective": {
+    "zip_sha256": "420cfd3a69aeb29e77c685c6aac65aab3c7646ef93d95869a68f8998424a544b",
+    "manifest_sha256": "102c6f71d8d7912ee8bf2216df64d424a80daaecf952e3fee549d503d4b7cb79",
+    "rows": 665196,
+    "key_sha256": "1f3dd13fb9b24c999fc052039e64388d1c8400c20daf36485828dc907c45dbb8"
+  },
+  "development": {
+    "zip_sha256": "5b34224367c10f0f607adeda8c32157fc7c2d61ccc41b62a249e1abd8432b948",
+    "manifest_sha256": "45a54d9f9b299803bd92438fac13b8dd77c416987afa3a7a8e582fae407b0c1d",
+    "rows": 683726,
+    "key_sha256": "883649551c3e03ea6f7030ca4627930cfabda762cba17acefbff5556a8d6523d"
+  },
+  "development_metrics": [
+    {
+      "model": "LSTM_Original_S142",
+      "MAE": 0.05780092861385153,
+      "RMSE": 0.1419946782760832,
+      "WAPE_percent": 32.79239978973954
+    },
+    {
+      "model": "LSTM_Original_S242",
+      "MAE": 0.05788741194635139,
+      "RMSE": 0.1431446713706782,
+      "WAPE_percent": 32.841464676454954
+    },
+    {
+      "model": "LSTM_SN_S142",
+      "MAE": 0.05768033773993916,
+      "RMSE": 0.1439839704487013,
+      "WAPE_percent": 32.72398455415142
+    },
+    {
+      "model": "LSTM_SN_S242",
+      "MAE": 0.057720089086740395,
+      "RMSE": 0.144111948547613,
+      "WAPE_percent": 32.74653682256211
+    },
+    {
+      "model": "LightGBM_Original_S142",
+      "MAE": 0.05848681878444924,
+      "RMSE": 0.14257016141365447,
+      "WAPE_percent": 33.181528221158935
+    },
+    {
+      "model": "LightGBM_Original_S242",
+      "MAE": 0.05847636386743549,
+      "RMSE": 0.14248431086080485,
+      "WAPE_percent": 33.17559679710217
+    },
+    {
+      "model": "LightGBM_ScaleAware_S142",
+      "MAE": 0.05840189964855505,
+      "RMSE": 0.14289288986303086,
+      "WAPE_percent": 33.13335075548801
+    },
+    {
+      "model": "LightGBM_ScaleAware_S242",
+      "MAE": 0.05842374441960291,
+      "RMSE": 0.1429170666019308,
+      "WAPE_percent": 33.14574402463949
+    },
+    {
+      "model": "LSTM_Original_S42",
+      "MAE": 0.057734782650325014,
+      "RMSE": 0.1425465911868709,
+      "WAPE_percent": 32.754872972567966
+    },
+    {
+      "model": "LSTM_SN_S42",
+      "MAE": 0.057680333577694864,
+      "RMSE": 0.1442307983992331,
+      "WAPE_percent": 32.72398219277104
+    },
+    {
+      "model": "LightGBM_Original_S42",
+      "MAE": 0.05849443551603334,
+      "RMSE": 0.14251921523018427,
+      "WAPE_percent": 33.185849447706445
+    },
+    {
+      "model": "LightGBM_ScaleAware_S42",
+      "MAE": 0.05839455714733618,
+      "RMSE": 0.14292651572153361,
+      "WAPE_percent": 33.12918510899755
+    },
+    {
+      "model": "Persistence",
+      "MAE": 0.07307876546683757,
+      "RMSE": 0.16856696422365097,
+      "WAPE_percent": 41.46002756009121
+    },
+    {
+      "model": "SeasonalNaive48",
+      "MAE": 0.10137771414541653,
+      "RMSE": 0.21805581550828315,
+      "WAPE_percent": 57.51496752302629
+    },
+    {
+      "model": "SeasonalNaive336",
+      "MAE": 0.10329562717633393,
+      "RMSE": 0.21885650750971036,
+      "WAPE_percent": 58.603063724593596
+    },
+    {
+      "model": "Ridge_alpha_1",
+      "MAE": 0.06881387926151246,
+      "RMSE": 0.14403182575742712,
+      "WAPE_percent": 39.040414988862544
+    }
+  ],
+  "model_ids": [
+    "LSTM_Original_S142",
+    "LSTM_Original_S242",
+    "LSTM_Original_S42",
+    "LSTM_SN_S142",
+    "LSTM_SN_S242",
+    "LSTM_SN_S42",
+    "LightGBM_Original_S142",
+    "LightGBM_Original_S242",
+    "LightGBM_Original_S42",
+    "LightGBM_ScaleAware_S142",
+    "LightGBM_ScaleAware_S242",
+    "LightGBM_ScaleAware_S42",
+    "Persistence",
+    "Ridge_alpha1",
+    "SeasonalNaive336",
+    "SeasonalNaive48"
+  ],
+  "groups": {
+    "LSTM_Original": [
+      "LSTM_Original_S142",
+      "LSTM_Original_S242",
+      "LSTM_Original_S42"
+    ],
+    "LSTM_SN": [
+      "LSTM_SN_S142",
+      "LSTM_SN_S242",
+      "LSTM_SN_S42"
+    ],
+    "LightGBM_Original": [
+      "LightGBM_Original_S142",
+      "LightGBM_Original_S242",
+      "LightGBM_Original_S42"
+    ],
+    "LightGBM_ScaleAware": [
+      "LightGBM_ScaleAware_S142",
+      "LightGBM_ScaleAware_S242",
+      "LightGBM_ScaleAware_S42"
+    ],
+    "Persistence": [
+      "Persistence"
+    ],
+    "SeasonalNaive48": [
+      "SeasonalNaive48"
+    ],
+    "SeasonalNaive336": [
+      "SeasonalNaive336"
+    ],
+    "Ridge_alpha1": [
+      "Ridge_alpha1"
+    ]
+  },
+  "comparisons": [
+    [
+      "LSTM_SN",
+      "LSTM_Original"
+    ],
+    [
+      "LSTM_Original",
+      "LightGBM_Original"
+    ],
+    [
+      "LightGBM_ScaleAware",
+      "LightGBM_Original"
+    ]
+  ],
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 20261030,
+  "tail_quantiles": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "infrastructure": "Existing single-machine CPU Kaggle workflow; no cluster or GPU required",
+  "test_policy": "Retrospective remains exposed; analysis does not authorize retuning or model selection"
+}

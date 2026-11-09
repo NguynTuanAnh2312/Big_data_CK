@@ -1,0 +1,26 @@
+{
+  "source_root": "/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEWAL_01_20261104T105259_961086Z_DATA",
+  "target": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z_DATA/common_features/meter_bucket=60",
+  "scratch": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z_SCRATCH/bucket_60",
+  "config": {
+    "input_root": "/kaggle/input",
+    "data_root": "",
+    "output_root": "/kaggle/working",
+    "mode": "BUILD",
+    "time_policy_path": "/kaggle/working/renewal04_workers/time_policy.json",
+    "spark_master": "local[4]",
+    "shuffle_partitions": 96,
+    "output_partitions": 64,
+    "meter_buckets": 64,
+    "minimum_audit_free_gib": 6,
+    "minimum_build_free_gib": 12,
+    "build_shuffle_partitions": 8,
+    "build_output_partitions": 4,
+    "feature_compression": "zstd",
+    "build_reserve_free_gib": 2,
+    "result_pointer_path": "/kaggle/working/renewal04_workers/latest_result.json",
+    "owned_scratch": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z_SCRATCH"
+  },
+  "bucket": 60,
+  "worker_result": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z/bucket_60_runtime.json"
+}

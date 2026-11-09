@@ -1,0 +1,120 @@
+{
+  "files": [
+    {
+      "path": "BUDGET_PROPOSAL.json",
+      "bytes": 1557,
+      "sha256": "01f947c5a096f11e3b6081341cc25881732355ecdf501cb57654e988c1fdcb64"
+    },
+    {
+      "path": "compute_component_scenarios.csv",
+      "bytes": 7141,
+      "sha256": "8e3302d8cac42e3d1dfdb884206f954bda8b0eb6990890af7d43194cd093d797"
+    },
+    {
+      "path": "config.json",
+      "bytes": 747,
+      "sha256": "324e1876c4299c3dee22d588815f97c9c8b5b113516d17c871897d4807046d10"
+    },
+    {
+      "path": "figure_01_train_source_io.png",
+      "bytes": 32516,
+      "sha256": "63437c536372c1adfc4e4ed9cdcc78b160495da9d38c8d434b5e14a4a61daa72"
+    },
+    {
+      "path": "figure_02_synthetic_neural.png",
+      "bytes": 67972,
+      "sha256": "4e5effabd8a5867e4b103aed47a82e4a2e392cc52b40d94dce9392bbdf61798e"
+    },
+    {
+      "path": "figure_03_synthetic_tree.png",
+      "bytes": 50831,
+      "sha256": "1e3a5c275cbb54fb87eb3e9b3eebce56c7f699dbc9165fbcc808e9dbc1c2f78d"
+    },
+    {
+      "path": "figure_04_storage_arithmetic.png",
+      "bytes": 77157,
+      "sha256": "c52b19915d0d09913d6c1a4e9b05ab36113f99bd83822edd0603b521f3333751"
+    },
+    {
+      "path": "hardware.json",
+      "bytes": 462,
+      "sha256": "8ab091e194ad575405a555f8fbf220f251dca4f358d4b30834a79ef6ebd90bfa"
+    },
+    {
+      "path": "input_file_verification.csv",
+      "bytes": 61321,
+      "sha256": "ecc3c9300d93be8c0ec4b841986f835838e2328de03b76663844caf7d48605b2"
+    },
+    {
+      "path": "input_pins.json",
+      "bytes": 147947,
+      "sha256": "9d1149782d985cf58f6e1d033a3a2b2e8131a08ba5e42b8d4c77bd67b17fa506"
+    },
+    {
+      "path": "neural_kernel_summary.csv",
+      "bytes": 950,
+      "sha256": "5f7ebf7c7166ad81ec952cee9b07cc830d24660d2b1f54c4d7e063f03c07c231"
+    },
+    {
+      "path": "neural_kernel_trials.csv",
+      "bytes": 4434,
+      "sha256": "6fb2538282e9162f3c4c8ffa267be3cee92f80779715ee70e970db25dbd46923"
+    },
+    {
+      "path": "resolved_input.json",
+      "bytes": 773,
+      "sha256": "f5e0d640901b63ddb4e9aa626c8aeb461e327b0b0ac5789a16c4de8288307a23"
+    },
+    {
+      "path": "resource_pilot.py",
+      "bytes": 17426,
+      "sha256": "a74ead6bc5d831fd036c84adaf83f76205c5bec02122e7c286b8ebcd7063e445"
+    },
+    {
+      "path": "resource_pilot_results.py",
+      "bytes": 3625,
+      "sha256": "3b1a786925cf3164ef5607c3d81937a3dcd8d7cc8bd704036e82e8f5c8a6a570"
+    },
+    {
+      "path": "spark_environment.json",
+      "bytes": 2847,
+      "sha256": "b7afd52ce2c17577551ace2d5138244ddb0b52621c52800b32dbfd046ffdf0f0"
+    },
+    {
+      "path": "storage_planning.csv",
+      "bytes": 1387,
+      "sha256": "fa5f29c88d420ad4339b4c094e479bd4a3d00aa21a436febef25703ce5ea2c84"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 461,
+      "sha256": "4e7d64d7f2358bb95e26dd8318318ad1d1e80546e3641838a6f11df86a3c0564"
+    },
+    {
+      "path": "time_data_audit.py",
+      "bytes": 16067,
+      "sha256": "b6bb27ecb645e1fe796806143d77f8137b91fc12a261d2eb3448833e26a445de"
+    },
+    {
+      "path": "train_io_query_plan.txt",
+      "bytes": 1333,
+      "sha256": "d2f02d58e0919a68172f20486a1e396f9ca01bd78f42801f7ac756882d47c2cb"
+    },
+    {
+      "path": "train_io_summary.json",
+      "bytes": 309,
+      "sha256": "1051213950c4d0cf10e2ef0f5634758409fdc6857d6285c3c878322f3b5e93b6"
+    },
+    {
+      "path": "train_io_trials.csv",
+      "bytes": 1138,
+      "sha256": "1d4f315eb2049e8be662d0a2f93d8695bc9169f4fa092779cfe3112c26f99730"
+    },
+    {
+      "path": "tree_kernel_trials.csv",
+      "bytes": 585,
+      "sha256": "ec0433e16715965867a4289cda3fefadfbaf78ea1186d2649240c2a1df17ccbf"
+    }
+  ],
+  "self_excluded": true
+}

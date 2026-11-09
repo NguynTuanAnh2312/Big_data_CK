@@ -1,0 +1,135 @@
+{
+  "id": "LONDON_RENEWAL_EXECUTION_ROADMAP",
+  "revision": 1,
+  "date": "2026-11-04",
+  "purpose": "Execution map for the existing protocol revision 2, compared with the user-supplied roadmap; not a new experiment result or a replacement of frozen evidence.",
+  "source_of_requirements": "User attachment 1098b0dd-fbb1-4e59-968f-4b5dc383f378/Pasted text.txt, corrected for model names, temporal evaluation roles, metrics and project scope",
+  "protocol": "protocol.json",
+  "protocol_sha256_at_review": "3f036b87ade23de994bcbd13255b871dc3ed4fd5b87f823740d56365070695d2",
+  "audit": "../.local/roadmap_audit_20261104.json",
+  "scope": "London only; per-meter next-30-minute kWh; single-machine Spark and T4; retrospective temporal evaluation with disclosed historical exposure",
+  "current_position": "Stage 1: source rebuild code validated on synthetic data; full London renewal run not found; semantic time gate remains blocked",
+  "evidence_levels": {
+    "HISTORICAL_EVIDENCE": "A saved real-data result from the previous source/cohort/protocol; not automatically a result of the renewal study",
+    "IMPLEMENTED_SYNTHETIC_ONLY": "Code exists and has controlled fixture checks, but no full London renewal result",
+    "DESIGNED_NOT_IMPLEMENTED": "Defined in protocol but no executable full stage or accepted run yet",
+    "PENDING": "Work and acceptance remain",
+    "BLOCKED": "A named dependency prevents the next scientific operation"
+  },
+  "stages": [
+    {
+      "id": "G1",
+      "name": "Official source, provisional Silver, EDA and time semantics",
+      "report_sections": ["1.4.1", "1.4.2"],
+      "status": "IMPLEMENTED_SYNTHETIC_ONLY_TIME_BLOCKED",
+      "existing": ["01_official_london_source_rebuild_cpu.ipynb", "source_rebuild.py", "notebook_results.py"],
+      "historical_evidence": ["../results/source_reference_20261101/independent_acceptance.json", "../registry/raw_silver_sources.json", "../registry/silver_gold_sources.json"],
+      "remaining": ["Run the current source notebook on the full pinned official source", "Review row conservation, zero/invalid/duplicate/conflict counts and per-meter/month coverage", "Establish release-specific clock, DST and interval-boundary evidence and approve an explicit ambiguity policy", "Review provisional duplicate collapse before accepting final source semantics"],
+      "acceptance": ["Verified source and artifact hashes", "Conservation and documented quarantine", "Approved semantic time policy", "Explicit limits and coverage denominators", "Inline tables, previews and figures from the same run"],
+      "blocked_actions": ["Window construction", "Model training"],
+      "next": "G2"
+    },
+    {
+      "id": "G2",
+      "name": "Temporal protocol, causal features and common target keys",
+      "report_sections": ["1.3", "1.4.2", "1.4.4"],
+      "status": "DESIGNED_NOT_IMPLEMENTED",
+      "depends_on": ["G1"],
+      "existing": ["protocol.json:temporal_design", "protocol.json:common_target_keys"],
+      "remaining": ["Qualify proposed dates using coverage without inspecting model scores", "Implement TRAIN / EARLY_STOP / MODEL_SCORE for each development fold", "Fit transforms only on fold TRAIN; construct online features from already observed history at each forecast origin", "Generate immutable common 336-history target keys plus separate 48-history eligibility coverage", "Implement exact approved time alignment, boundary-history checks and missing-window reason ledgers", "Finalize metric formulas, macro aggregation, selection ties and unknown-meter policy before scoring"],
+      "acceptance": ["Disjoint stage roles and fixed date ranges", "Key hashes and feature availability contract", "Causal boundary and gap checks", "No outcome-driven key dropping", "Final-period outcomes excluded from development decisions"],
+      "next": "G3"
+    },
+    {
+      "id": "G3",
+      "name": "Resource pilot and matched baseline/candidate training",
+      "report_sections": ["1.3.2", "1.4.3", "1.5"],
+      "status": "PENDING_NEW_PROTOCOL",
+      "depends_on": ["G2"],
+      "historical_evidence": ["../registry/result_evidence.json:run_records", "../results/linear_l1_retrospective_20261031", "../../archive (6).zip"],
+      "sequence": ["TRAIN-only resource pilot and numerical checks", "Lock data budgets, sample construction, search spaces and fit caps", "Persistence, SeasonalNaive48/336, Ridge and LinearL1", "LightGBM L1 and ResidualLSTM", "Reference residual MLP configuration under the same cohort contract"],
+      "remaining": ["Implement renewal data loader without assuming dense storage of every 336-step window", "Measure CPU/RAM/VRAM/time before choosing full training scale", "Run candidates across all accepted development folds", "Store model/scaler/keys/predictions/metrics and complete failed-run history"],
+      "acceptance": ["Pilot evidence precedes large training", "Identical scored keys", "Separate early-stop and model-score outputs", "All trials and resource costs recorded, not just the best trial", "No final-period selection"],
+      "next": "G4"
+    },
+    {
+      "id": "G4",
+      "name": "Development comparison, diagnostics and reference selection",
+      "report_sections": ["1.4.4", "1.5"],
+      "status": "PENDING_NEW_FOLD_RESULTS",
+      "depends_on": ["G3"],
+      "historical_evidence": ["../results/report_pack_20261029", "../results/retrospective_diagnostics_20261031", "../results/rolling_baselines_20261031"],
+      "remaining": ["Publish every development fold, not only a favorable period", "Rank using equally weighted fold micro-MAE as already specified", "Publish micro/macro errors, bias, eligibility coverage, load/time strata and cost", "Separate measured observations from mechanism hypotheses", "Choose and freeze the development reference and shared ablation architecture"],
+      "acceptance": ["Recomputed metrics from saved predictions", "All model keys align", "Explicit seed and fold aggregation", "Adverse and failed results retained"],
+      "next": "G5"
+    },
+    {
+      "id": "G5",
+      "name": "Controlled MLP ablation, confirmation seeds and data-size analysis",
+      "report_sections": ["1.3.2", "1.5"],
+      "status": "DESIGNED_NOT_IMPLEMENTED",
+      "depends_on": ["G4"],
+      "existing": ["protocol.json:mlp_ablation"],
+      "historical_evidence": ["../results/scale_scaler_audit_20261031", "../results/report_pack_20261029/T04_factorial_development.csv", "../../archive (6).zip:experiment_B_training_budgets.csv"],
+      "remaining": ["Run A/B/C/D paired contrasts using fixed raw-kWh loss/residual and common keys", "Run confirmation seeds 42/142/242 without choosing the best seed", "Measure a pilot-qualified small set of nested training sizes with the same scored keys", "Complete development selection and freeze finalists including required comparators"],
+      "acceptance": ["A/B input normalization, B/C absolute-scale information, C/D history length are separately interpretable within stated controls", "No inverse-scale target-loss change hidden in input ablation", "All trials retained even when the proposed method loses", "Search and resource budgets documented"],
+      "optional_after_core": ["Additional LSTM depths", "144/192-step histories", "Separate loss-weighting mechanism study"],
+      "next": "G6"
+    },
+    {
+      "id": "G6",
+      "name": "Final execution lock, retrospective evaluation, deployment and academic report",
+      "report_sections": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "Appendices"],
+      "status": "PENDING_NEW_MODEL_FREEZE",
+      "depends_on": ["G5"],
+      "historical_evidence": ["../../BAO_CAO_BIG_DATA_IUH_HOAN_THIEN_2026-11-01.docx", "../../ENERGY_CPU_DEMO_20261031.zip", "../../ENERGY_PROJECT_SOURCE_HOAN_THIEN_20261101.zip"],
+      "remaining": ["Lock hashes of data/time policy/keys/code/config/model/scaler/environment and retry rules", "Run prescribed later-period evaluation without retuning", "Compute prescribed error/uncertainty analyses and clear retrospective labels", "Build CPU history demo for the newly selected model and test clean-environment parity", "Write new academic results in IUH sections 1.1-1.6 with exact source-to-claim traceability", "Separate release manifests from original evidence manifests and resolve artifact availability/redistribution scope", "User fills true team fields and publishes GitHub"],
+      "acceptance": ["New scores supported by new run artifacts", "No unseen-test claim for historically explored London", "Comparable frozen baselines reported", "Reproducible demo and explicit downloadable artifact dependencies", "Report conclusions match evidence, including negative findings"],
+      "project_final": false
+    }
+  ],
+  "parallel_tracks": [
+    {
+      "name": "Big Data systems evidence",
+      "start_after": "G1 accepted canonical data",
+      "actions": ["Record ETL end-to-end and component timing with scope", "Controlled Spark local core/format/partition measurements on the renewed data", "File size and compaction evidence where relevant", "Keep warm/cold status, repeated measurements and hardware configuration explicit"],
+      "historical_sources": ["../registry/result_evidence.json:benchmark_05a", "../registry/result_evidence.json:benchmark_05b", "../results/spark_compaction_20261031"],
+      "not_in_scope": ["Required multi-node deployment", "Calling a local experiment a distributed-cluster benchmark"]
+    },
+    {
+      "name": "Literature and report drafting",
+      "start_after": "Now",
+      "actions": ["Review actual papers behind methods and distinguish adaptations from exact reproduction", "Prepare IUH 1.1-1.3 and experiment methods incrementally", "Do not insert illustrative roadmap metrics as experimental results", "Preserve historical report as historical evidence"]
+    }
+  ],
+  "roadmap_corrections": [
+    "SN in the historical implementation means Scale-Normalized Global Residual LSTM, not Seasonal Naive plus LSTM; its residual base is the most recent observed load",
+    "Development model-score folds can guide model selection; they are not independent final TEST",
+    "Learned transforms use TRAIN only; per-window lag/rolling features use all history already observed at forecast time, including across split boundaries",
+    "Seasonal baselines use explicitly defined 48/336-step time offsets, not a vague previous year",
+    "MAPE is not mandatory for zero-heavy data; MAE is primary, with RMSE/macro/WAPE/bias and clearly defined coverage",
+    "Eligibility coverage, interval coverage, and fraction within a relative tolerance are distinct concepts; no prediction intervals are implemented in the current scope",
+    "Dividing history by a causal scale is not min-max normalization into [0,1]",
+    "Spark ETL does not imply LightGBM training on Spark; current scope retains local CPU LightGBM",
+    "Keep unsuccessful model runs and evidence; exclusion from deployment is not deletion from the experiment record",
+    "Example metric tables and GPU-hour budgets in the supplied roadmap are illustrative only",
+    "No universal novelty claim, guaranteed improvement, or promised academic grade follows from this roadmap"
+  ],
+  "change_control": {
+    "frozen_now": ["Task, London-only scope and single-machine infrastructure", "Historical-test-exposure disclosure", "Stage order and required gate evidence", "Primary selection metric from protocol revision 2", "Same target keys within comparisons", "Inline output and artifact traceability requirements"],
+    "qualified_before_training": ["Exact fold dates from coverage", "Clock and interval policy from source evidence", "Data scale/search/fit limits from resource pilot", "Detailed input contract, metric formulas, tie handling and final refit recipe"],
+    "changes_require": ["Reason and evidence", "Affected stage and artifact hashes", "Whether results have already been observed", "Which outputs must be recomputed"],
+    "prohibited": ["Silent old/new cohort mixing", "Changing pins or skipping a failing check just to pass", "Repeated final evaluation used to improve selection", "Deleting unfavorable trials", "Claiming synthetic checks as London results"]
+  },
+  "calendar_targets_not_runtime_promises": {
+    "2026-11-04_to_2026-11-07": "G1 and G2 if time evidence and full source outputs are available",
+    "2026-11-08_to_2026-11-10": "Resource pilot, baseline implementation and systems measurements",
+    "2026-11-11_to_2026-11-17": "Development training, diagnostics, controlled ablation and confirmation",
+    "2026-11-18_to_2026-11-20": "Frozen retrospective evaluation, new-model demo and evidence-backed report",
+    "2026-11-21": "Target internal freeze",
+    "2026-11-22_to_2026-11-24": "Reproduction fixes and presentation preparation",
+    "2026-11-25": "User-confirmed submission deadline",
+    "if_delayed": "Revise scope and timetable explicitly; remove optional model breadth before data/causality/coverage/reproducibility gates. Do not auto-pass time semantics to meet dates."
+  },
+  "immediate_next_action": "Run and audit the existing notebook 01 on full official London; resolve semantic time policy in parallel. No new large training or old-result relabeling now."
+}

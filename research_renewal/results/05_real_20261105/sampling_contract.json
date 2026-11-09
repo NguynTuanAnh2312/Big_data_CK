@@ -1,0 +1,15 @@
+{
+  "method": "Global smallest SplitMix64(packed_meter_and_source_seconds XOR seed), unique keys; no label magnitudes",
+  "seed": 42,
+  "eligible_train_keys": 55924289,
+  "selected_rows": 1000000,
+  "nested_sizes": [
+    100000,
+    500000,
+    1000000
+  ],
+  "key_encoding": "uint64: numeric MACsuffix in upper32bits, nonnegative source-coordinate epoch seconds in lower32bits",
+  "sample_key_sha256": "9f8f4383ddf6d0b02010dc50444f2510c1ac58fe3ca2217e1535ec54453078e5",
+  "selection_seconds": 13.617443169000012,
+  "no_validation_or_test_selection": true
+}

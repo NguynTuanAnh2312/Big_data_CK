@@ -1,0 +1,28 @@
+{
+  "status": "PASS_PIPELINE_05D_COMPACTION_PROFILE",
+  "limits": [
+    "New controlled single-machine benchmark;do not pool timing trials with05A/05B or infer originalhardware from this host.",
+    "Exact10,010,797row TRAIN-derived05B cohort;all234selectedfile hashes checked. UnselectedTRAIN files have size inventory only.",
+    "Compaction compares17canonical payload fields and full rowmultisets;partition layout metadata is excluded from both payloads.",
+    "Both inputs are SnappyParquet. Repartitioning/filelayout change can change parallelism,compression and planning together. No guaranteed speedup.",
+    "Hashing,Arrowreference,write and rowparity warm caches;query trials are warm-read,not cold-cache measurements.",
+    "Five within-session repeats perlayout/query,randomized blocks;all20timings retained. No multi-machine result.",
+    "Query includesDataFrameconstruction+collect. Startup,write and parity are separate phases;driverPythonRSS snapshot is not peakJVM/systemRAM.",
+    "Compacted DATA stays outsideEVIDENCE ZIP;input datasets remain read-only.",
+    "Original05Aruntime metadata is recovered only if the exact historicalEVIDENCE ZIP is supplied;otherwise marked NOT_SUPPLIED."
+  ],
+  "new_main_results_accepted": false,
+  "training_performed": false,
+  "test_payload_read": false,
+  "source_rows": 10010797,
+  "source_files": 234,
+  "new_compacted_files": 2,
+  "trials": 20,
+  "synthetic_warmup_seconds": 0.4485415040001044,
+  "historical_runtime_recovered": false,
+  "elapsed_seconds": 967.772874781,
+  "checks": {
+    "PASS": 713,
+    "FAIL": 0
+  }
+}

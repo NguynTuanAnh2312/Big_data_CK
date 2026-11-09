@@ -1,0 +1,10 @@
+{
+  "requested_output_partitions": 2,
+  "actual_files": 2,
+  "actual_bytes": 308521128,
+  "write_seconds": 42.52211733900003,
+  "full_row_parity_seconds": 91.46457933500005,
+  "target_file_bytes": 134217728,
+  "data_path": "/kaggle/working/PIPELINE_05D_COMPACTION_PROFILE_20261031T151055_705851Z_DATA",
+  "interpretation": "Target is an approximate file size;compressedsize and writecost are measured,not assumed. Copies retained outsideEVIDENCE."
+}

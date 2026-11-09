@@ -1,0 +1,135 @@
+# Giao thức V2 — nhà máy dự báo (revision 2, đóng băng tại tag `v2-protocol`, 09/11/2026)
+
+Tệp này đi kèm `Thiết kế hệ thống dự báo.md`, và bản máy đọc là `protocol_v2.json`. Giao thức được gắn **git tag `v2-protocol` trước khi chấm bất kỳ origin EVAL nào** (≥ 01/11/2013). Repo git được khởi tạo và tag được gắn ngày 09/11/2026, sau khi NB17 đã chạy trên Kaggle và panel 4.367 hộ đã được chấp nhận.
+
+## 1. Quy tắc panel và số hộ
+
+- **Cửa sổ:** `ts_end` ∈ (01/09/2013 00:00, 28/02/2014 00:00], gồm 8.640 khe.
+- **F0 (quy tắc chính):** độ phủ ≥ 95%, và mọi đoạn thiếu dài ≤ 2 khe, có số đo đứng trước (forward-fill tối đa 2 khe).
+- **Thang dự phòng**, áp khi panel < 4.500 hộ:
+  - **F1:** những khe mà ≥ 10% số hộ cùng thiếu được bỏ khỏi *mọi* chuỗi. Vì là mặt nạ chung nên tổng các cấp vẫn khớp.
+  - **F2:** như F1 và hạ độ phủ xuống 90%.
+
+  Bậc nào được dùng thì ghi lại là một độ lệch khỏi giao thức.
+- **Thiên lệch sống sót:** báo số hộ đạt quy tắc trên phần SEL nhưng bị loại vì cửa sổ EVAL.
+- **Cảnh báo trước khi đếm:** bảng khoảng trống của NB02 cho thấy panel F0 nằm trong khoảng **1.985 đến 4.983 hộ**. Khoảng trống dài nhất ở trung vị của một hộ là 14 khe. Ràng buộc chặt là khoảng trống, không phải độ phủ. Vì vậy thang dự phòng của bản thiết kế, vốn chỉ nới độ phủ, đã được thay bằng F1/F2.
+
+## 2. Phân cấp và seed
+
+| Cấp | Nội dung |
+|---|---|
+| L0 | Tổng |
+| L1 | Tariff |
+| L2 | Tariff × nhóm ACORN: A–E Affluent, F–J Comfortable, K–Q Adversity; U, `ACORN-` và giá trị trống là Other/U |
+| L3 | Pseudo-feeder, luôn dán nhãn **proxy, không phải feeder thật** |
+| L4 | Hộ |
+
+- **Chia pseudo-feeder:** `rn = row_number() over (partition by tariff, acorn_grp order by xxhash64(LCLid, 20131101))`, `feeder = floor((rn−1)/50)`.
+  - Feeder cuối dưới 25 hộ được gộp vào feeder trước.
+  - Ô L2 dưới 5 hộ được gộp vào ô Other/U cùng tariff.
+- **Độ vững:** thêm 2 seed phụ.
+- **Riêng tư:** công khai chỉ khi `level ≤ 3 AND n_households ≥ 5`.
+
+## 3. Lịch origin
+
+- **Day-ahead:** origin là D 00:00 UTC; mục tiêu từ D 00:30 đến D+1 00:00, h = 1…48.
+- **Intraday:** origin mỗi nửa giờ, h = 1…4.
+- **SEL:** 61 origin, 01/09–31/10/2013.
+- **EVAL:** 119 origin, 01/11/2013–27/02/2014. Ngày 28/02/2014 bị bỏ vì không đủ dữ liệu.
+
+## 4. Luật tập thông tin
+
+- Mọi đặc trưng chỉ dùng dòng có `ts_end ≤ origin`.
+- Lịch, ngày lễ và mức giá dToU (báo lúc 08:00 D−1) là thông tin biết trước.
+- Thời tiết của giờ mục tiêu chỉ xuất hiện trong ablation A2, có nhãn "oracle weather".
+- Thời tiết được nối as-of lùi, không nội suy, không forward-fill.
+
+## 5. Chỉ số
+
+- **Chính:** MASE48 theo cấp và nMAE gộp, cho day-ahead.
+- **Phụ:** MAE, RMSE, CV(RMSE), RMSSE48, skill so với SN48. MAPE chỉ dùng ở L0–L2.
+- **Xác suất:** coverage 80/95, Winkler/s48, pinball/s48.
+- **Phân tầng:** ngày thường/cuối tuần, ngày lễ, 24/12–01/01, ngày sự kiện dToU, nhóm h, tháng.
+
+## 6. Cửa sổ thang đo
+
+s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm trước cả SEL lẫn EVAL.
+
+## 7. Giả thuyết
+
+- **H1:** cận trên khoảng tin cậy của p < 1, và √α₁ của day-ahead > 0.
+- **H2:** GBM global có MASE48 thấp hơn SN48 ở L4 (sign test trên các hộ).
+- **H3:** MinT-wls_struct ≤ base ở L3.
+
+## 8. Kiểm định
+
+- **L0–L2:** DM-HLN trên chênh lệch tổn thất theo ngày, HAC lag 7, so với t(n−1).
+- **L3/L4:** sign test, cộng paired bootstrap trên chuỗi với B = 2.000. L4 thêm block bootstrap theo tuần.
+- **Đa phép thử:** H1–H3 kiểm ở α = 0,05; các họ phép thử thứ cấp hiệu chỉnh bằng Holm.
+
+## 9. Chọn mô hình
+
+Áp năm quy tắc theo thứ tự:
+
+1. **R1:** chọn SN48, trừ khi ứng viên tốt nhất thắng nó ≥ 1% trên SEL.
+2. **R2:** hai ứng viên cách nhau < 0,5% thì chọn mô hình rẻ hơn.
+3. **R3:** fit lỗi thì dùng SN48; thiếu lag 48 thì dùng SN336; thiếu cả hai thì dùng SWA7.
+4. **R4:** gắn cờ review khi MAE 7 ngày của mô hình được chọn vượt SN48; không tự đổi mô hình.
+5. **R5:** biến thể "sel-online" là thứ cấp.
+
+## 10. Khoảng dự báo
+
+- **statsforecast:** khoảng giải tích.
+- **GBM và các bản reconciled:** quantile thực nghiệm của e/s48 trên SEL, gom theo (cấp × nhóm h × mô hình).
+- Không tuyên bố coverage bảo đảm; coverage được báo theo từng tháng.
+
+## 11. Benchmark
+
+- Đo các job J1–J6, mỗi job ≥ 5 lần. Báo median kèm CI95 trong ±5%, hoặc min/median/max.
+- Strong scaling `local[1/2/4]`, weak scaling và size-up.
+- Karp–Flatt với **p = 4 và p = 2**. Từ speedup V1 khoảng 2,1×: e ≈ 0,30 khi p = 4, và e ≈ −0,05 (tức gần 0) khi p = 2. Như vậy V1 chạm trần 2 lõi vật lý, không phải giới hạn của Spark.
+
+## 12. Độ lệch và khóa test
+
+- Hàm metrics từ chối origin ≥ 2013-11-01, trừ khi `PROTOCOL_TAG` trỏ tới một tag có thật. Bảng `runs` ghi lại tag đó.
+- Mọi thay đổi sau khi gắn tag được ghi kèm lý do, và kết quả được báo theo cả hai cấu hình.
+
+## Các câu hỏi đã có câu trả lời từ bằng chứng V1
+
+| Câu hỏi | Câu trả lời | Nguồn |
+|---|---|---|
+| 'Null', header lặp, timestamp lệch lưới | 5.560 dòng kWh `Null` bị loại; 0 dòng lỗi timestamp (header lặp sẽ rơi vào nhóm này); 0 dòng lệch lưới | `results/01_source_20261104/row_quality.json` |
+| 121.013 dòng từ CSV sang Silver | 5.560 `Null` cộng 115.453 dòng trùng hoàn toàn đã gộp; không có khóa xung đột | `row_conservation_table.csv` |
+| Ngày đổi giờ | Không thiếu và không gấp đôi khe 01:00–02:00 ở cả 4 ngày, phù hợp với GMT. NB17 A2 kiểm thêm bằng hành vi | `results/02_time_20261104/transition_neighbourhood_slots.csv` |
+| Ngày 28/02/2014 | Chỉ có nhãn 00:00, phù hợp với quy ước nhãn cuối khoảng | NB01 `summary.json` |
+| Scaler có rò rỉ không | Không: đặc trưng là trượt nhân quả, scaler fit trên TRAIN | `causal_features.py`, `candidate_development.py` |
+| **Checklist #17:** tuyến cũ có chạm mùa đông 2012–13 không | **Có.** Fold winter của V1 dùng 01/2013 (dừng sớm) và 02/2013 (chọn mô hình). Cửa sổ thứ cấp tùy chọn 12/2012–02/2013 **không sạch** và không được dùng như holdout. Các tháng V1 chưa dùng: trước 2013, 03–04/2013, 07–08/2013 | `results/03_splits_20261104/split_intervals.csv` |
+
+## Kết quả NB17 (lượt `V2_17_AUDIT_PANEL_20261109T103746Z`)
+
+| Câu hỏi | Kết quả |
+|---|---|
+| Đồng hồ | **GMT cố định, nhãn ở cuối khoảng.** Xem phân tích chi tiết ngay dưới bảng |
+| Tariffs.xlsx | 17.520 nửa giờ năm 2013: Normal 15.072, Low 1.660, High 788 (69 mốc bắt đầu High). **Tệp ghi giờ địa phương London**: phản ứng bắt đầu ở bước −1 trong mùa BST, so với +1 trong mùa GMT. Phải chuyển từ Europe/London sang UTC trước khi nối |
+| ID | `informations_households` có 5.566 ID, Silver có 5.561. Năm hộ không có số đo hợp lệ nào: MAC001150, MAC005556, MAC005559, MAC005560, MAC005563. Con số 5.567 là số mô tả của nhà phát hành, chưa có giải thích |
+| ACORN | Affluent 2.192, Comfortable 1.505, Adversity 1.813, Other/U 51 (gồm 49 ACORN-U và 2 `ACORN-`). Nhãn tariff khớp với Silver ở mọi hộ |
+| Panel | F0 = 3.931 → F1 = 4.367 → F2 = 4.367. **Panel là 4.367 hộ**, dưới mục tiêu 4.500. Có 568 hộ bị loại chỉ vì cửa sổ EVAL. Chỉ 0,0099% số khe phải forward-fill |
+| Sự cố toàn hệ thống | Đúng một ngày, **19/01/2014**: 48 khe, mỗi khe khoảng 11–12% hộ cùng thiếu |
+| Phân cấp dự kiến | L1: Std 3.478, ToU 889. L2 có 8 ô; ô nhỏ nhất là ToU/Other-U với **đúng 5 hộ**, vẫn đạt ngưỡng k = 5. Khoảng 89 pseudo-feeder, tổng **khoảng 4.467 chuỗi** |
+| Ngày lễ | Tệp ghi kiểu dd/mm/yyyy và bắt đầu từ 2012. Đọc đúng thì khớp hoàn toàn với gói `holidays`. Hai ngày 26–27/12/2011 lấy từ gói |
+| DarkSky | 21.165 dòng theo giờ, từ 01/11/2011 đến 31/03/2014. Thiếu 2 giờ, không giờ nào rơi vào ngày đổi giờ, nên là UTC. **Phủ đủ cửa sổ EVAL**; bản thiết kế nói dữ liệu dừng giữa tháng 2 là không đúng |
+
+**Phân tích đồng hồ:**
+
+- **A1:** trong ngày đổi giờ, chỉ 1/17.313 ngày-công tơ có 46 khe và không ngày nào có 50 khe.
+- **A2:** hồ sơ tải dịch +1,89; −2,08; +1,27; −2,24 bước ở bốn lần đổi giờ. Các cặp đối chứng dịch không quá 0,17 bước.
+- **A3:** ngày 28/02/2014 chỉ có nhãn 00:00.
+- **G:** trong mùa GMT, phản ứng bắt đầu ở bước +1, đúng như quy ước nhãn cuối khoảng.
+
+## Độ lệch giao thức
+
+1. **D1, panel dưới mục tiêu.** Thang dự phòng dừng ở 4.367 hộ. Không còn bậc nào tiếp theo, nên khoản thiếu được khai báo chứ không sửa.
+2. **D2, mặt nạ ngày 19/01/2014.** Origin EVAL ngày 19/01/2014 không còn khe nào để chấm, nên thực tế còn 118 origin. Các lag day-ahead rơi vào ngày bị che, tức của các origin từ 20 đến 26/01/2014, được coi là thiếu và không bao giờ điền.
+3. **D3, quy tắc kết luận đồng hồ được sửa sau lần chạy đầu.** Quy tắc bản 1 coi chỉ một ngày-công tơ 46 khe là đủ để kết luận "giờ địa phương", và lần chạy in ra `LOCAL_CLOCK_SUPPORTED`. Ngày-công tơ đó lại nằm đúng ngày *về* GMT, ngày mà giờ địa phương phải cho 50 khe chứ không phải 46. Các ngày lân cận cũng có 1–7 ngày-công tơ 46 khe, nên đây là dữ liệu thiếu. Quy tắc bản 2 yêu cầu: tỉ lệ ngày 46/50 khe dưới 1%, độ dịch đúng dấu và ≥ 1 bước, và các cặp đối chứng phẳng. Theo bản 2, cùng các con số trên cho kết luận GMT. Báo cáo phải nêu cả hai kết luận.
+4. **D4, ngày lễ.** Lần chạy đầu đọc tệp theo kiểu tháng trước (sai). Nguồn lịch chuyển sang gói `holidays` (England), còn tệp chỉ dùng để đối chiếu.
+5. **D5, cỡ phân cấp.** Hệ thống có khoảng 4.467 chuỗi và 89 pseudo-feeder, thay vì khoảng 5.680 chuỗi và khoảng 110 feeder như bản thiết kế. Mỗi mô hình day-ahead sinh khoảng 25,5 triệu dòng dự báo, thay vì 32,4 triệu.

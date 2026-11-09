@@ -1,0 +1,19 @@
+[
+  {
+    "id": "ResidualLSTM_GatedAttention_H64_A16_lr0.001",
+    "family": "LSTM",
+    "model_type": "ResidualLSTM_GatedAttention",
+    "path": "/kaggle/working/RENEWAL_YOUR_MODEL_LSTM_autumn_20261106T185053_351051Z/models/ResidualLSTM_GatedAttention_H64_A16_lr0.001.pt",
+    "learning_rate": 0.001,
+    "best_step": 35,
+    "stop_MAE_kwh": 0.062021982220806085,
+    "steps_executed": 40,
+    "fit_seconds": 2573.822961114,
+    "parameters": 20515,
+    "sampled_process_tree_rss_bytes": 12948164608,
+    "peak_cuda_allocated_bytes": 712558080,
+    "peak_cuda_reserved_bytes": 830472192,
+    "roundtrip_max_abs_kwh": 0.0,
+    "status": "PASS"
+  }
+]

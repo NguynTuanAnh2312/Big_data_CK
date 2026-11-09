@@ -1,0 +1,20 @@
+{
+  "completed_trials": 85,
+  "summary_rows": 17,
+  "core_block_order": [
+    2,
+    1,
+    4
+  ],
+  "source_train_files": 224,
+  "format_cohort_rows": 10086797,
+  "filter_month": "2011-11",
+  "all_trial_results_match_arrow": true,
+  "all_four_multiset_checks_pass": true,
+  "status": "PASS_06_MATCHED_TRAIN_SOURCE_BENCHMARKS",
+  "time_gate_passed": false,
+  "model_training_performed": false,
+  "full_raw_to_features_etl_measured": false,
+  "generated_workloads_retained": false,
+  "elapsed_seconds_before_packaging": 780.543910099
+}

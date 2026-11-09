@@ -1,0 +1,19 @@
+{
+  "source_zip_name": "ECFS_02B_20261025T070142_974985Z_EVIDENCE.zip",
+  "source_zip_sha256": "59e78fa905d9081a527160074b45db72adfe850cd587c262cc95cc40e43e9298",
+  "archive_root": "ECFS_02B_20261025T070142_974985Z/",
+  "files": {
+    "model.npz": {
+      "path": "demo_run_1/model.npz",
+      "bytes": 2441,
+      "sha256": "00b4e4a5975b5b4908a9d6c379f79fabb26d34171f9d5274dfcce30acec75727"
+    },
+    "inference_fixture.npz": {
+      "path": "demo_run_1/inference_fixture.npz",
+      "bytes": 5393,
+      "sha256": "035def098e9b409c9ef0e433af68d52d55fa1f83a0b9bf2accb04e3cc8e6fad2"
+    }
+  },
+  "scope": "Ridge demo trained on 20000 selected Gold windows; not the 10M main model; no new test evaluation",
+  "redistribution": "Data/artifact redistribution license not yet accepted. Keep downloaded demo artifacts under ignored .local/; do not commit."
+}

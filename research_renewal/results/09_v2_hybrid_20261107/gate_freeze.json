@@ -1,0 +1,16 @@
+{
+  "checkpoint_sha256": "b7f80e2ce0d5edb2a36883ded840c365e215b1fdec1fcfc310535318d8354792",
+  "epoch_selected": 7,
+  "epochs_executed": 11,
+  "fit_rows": 703132,
+  "stop_rows": 296868,
+  "gate_parameters": 276,
+  "gate_fit_seconds_including_calibration_stop": 7.6411873270000115,
+  "calibration_stop_MAE_kwh": 0.061926184130345695,
+  "frozen_before_select": true,
+  "expert_checkpoint_hashes": {
+    "original": "ddd4dc7538ee92b3a4d594041ad9138f70c3361c3815f74ca14bc688a5f29f95",
+    "attention": "9803b7eaf4dc61918bfc471918b2d3fe27ac2c738d6cc7a1b99253f60e79f420",
+    "tree": "b2a3364a43da7449e7b84af9502549b50d1e80e2cf61f4bfae5e5c6611eda131"
+  }
+}

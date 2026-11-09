@@ -1,0 +1,15 @@
+{
+  "query": "groupBy meter: count,sum(energy),min/max source timestamp; collect",
+  "filter_month": "2011-11",
+  "source_scope": "Whole accepted files strictly in winter TRAIN months; hashed-priority file cohort, not a representative forecast sample",
+  "numeric_tolerance": {
+    "sum_rtol": 1e-10,
+    "sum_atol_kwh": 1e-08
+  },
+  "full_row_parity": "Bidirectional exceptAll on6logical fields",
+  "cache": "Source SHA and Arrow reference scans plus parity warm file/OS caches. No cold-cache claim; no explicit persist of timed workload.",
+  "timing": "DataFrame construction+aggregation+collect; excludes startup/warmup/reference/hash/parity/export/plan-save times",
+  "memory": "Process-tree RSS sampled100ms; not system peak, may double-count shared memory",
+  "single_machine_only": true,
+  "no_time_gate_or_model_training_approval": true
+}

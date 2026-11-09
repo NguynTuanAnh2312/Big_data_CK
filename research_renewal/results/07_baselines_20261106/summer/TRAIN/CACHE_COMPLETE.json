@@ -1,0 +1,75 @@
+{
+  "status": "COMPLETE_STUDY_WINDOW_CACHE",
+  "rows": 5000000,
+  "history": 336,
+  "feature_columns": [
+    "lag1",
+    "lag2",
+    "lag48",
+    "lag336",
+    "mean6",
+    "std6",
+    "mean48",
+    "std48",
+    "mean336",
+    "std336",
+    "zero_fraction48",
+    "history_scale",
+    "log_history_scale",
+    "slot_sin",
+    "slot_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend"
+  ],
+  "dtype_history": "float32",
+  "dtype_target_features": "float64",
+  "max_history_float32_quantization_kwh": 4.986572221810093e-08,
+  "source_interval": {
+    "fold": "summer",
+    "role": "TRAIN",
+    "public_role": "TRAIN",
+    "start": "2011-11-01",
+    "end": "2013-05-01",
+    "rows": 86103521,
+    "key_manifest_sha256": "5017b11d66615f288fa9f011f783a8b4a11da18ddf76c2069f075cfda969c960",
+    "eligible_common336_rows": 86103521
+  },
+  "sample_key_sha256": "df1067315d124ba6664c7161b9d0ec6fb794255a3dc2146d6e41e17ac00acd7a",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "feature_key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+  "time_policy_sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+  "seed": 42,
+  "nested_sizes": [
+    5000000
+  ],
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 720000128,
+      "sha256": "73dadc1059c4506f0e0db2d30db0ca7fae74e6eef50443387571351250c98bd8"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 6720000128,
+      "sha256": "8824eadae8175a5d2c919776003033ed3cea8c456c9e1a6b2ca280b76d0e0c12"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 40000128,
+      "sha256": "8dce0f11223d956d2601befe1c9d862e6f135ac97745f284d6bb0bd8f9c39dd5"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 40000128,
+      "sha256": "aa6f18883d4a1265af40c21d8f14d7f64fc491b5c226c26ebb5c34b9ab5e65ee"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 40000128,
+      "sha256": "9b22c6c7292e641874e557b5a47050314cc236a6255d5f3c78c8677952e9eaf3"
+    }
+  ],
+  "scope": "TRAIN of summer; not TEST",
+  "full_role_coverage": false
+}

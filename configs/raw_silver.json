@@ -1,0 +1,9 @@
+{
+  "raw_root": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/halfhourly_dataset/halfhourly_dataset",
+  "canonical_silver_root": "/kaggle/input/datasets/tuananh231/pyspark-cleaning-silver-parquet/silver/halfhourly",
+  "output_root": "/kaggle/working",
+  "cores": 4,
+  "shuffle_partitions": 32,
+  "write_partitions_per_file": 8,
+  "wall_limit_seconds": 36000
+}

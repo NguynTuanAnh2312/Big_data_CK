@@ -1,0 +1,22 @@
+{
+  "status": "ACCEPTED_03_SPLIT_COORDINATE_COVERAGE_TIME_GATE_PENDING",
+  "source_zip_sha256": "6f576a16b293a22cb66bbf14a44648f66d5d12d0e5103432d02dc310709cdd6f",
+  "payload_hashes_verified": 23,
+  "worker_sources_match": true,
+  "intervals": 12,
+  "meter_interval_rows": 66732,
+  "final_counts": {
+    "TRAIN": 131025391,
+    "VALIDATION": 7728265,
+    "TEST": 29057805
+  },
+  "final_meters_without_train": [
+    "MAC001477",
+    "MAC001653",
+    "MAC003559"
+  ],
+  "scope": "Local CRC/payload/source and saved panel aggregate replay; full Parquet query executed on Kaggle, not rerun locally. Source-time semantics unresolved.",
+  "windows_authorized": false,
+  "training_authorized": false,
+  "next_allowed": "NB04 coordinate-continuity readiness audit and synthetic feature checks; production data requires accepted time-policy hash."
+}

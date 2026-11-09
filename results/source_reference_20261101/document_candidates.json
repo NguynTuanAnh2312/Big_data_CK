@@ -1,0 +1,105 @@
+[
+  {
+    "name": "LondonDatastore",
+    "url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+    "final_url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+    "sha256": "7454f15e9f4992495cb88fb61b9554fd8218acf2cce10b5facdc42783c2ee91d",
+    "candidate_excerpts": [
+      {
+        "offset": 270,
+        "text": "\nData\nPeople\nEconomy\nPlaces\nInsights\nArea Profiles\nBlog\nAbout\nSmartMeter Energy Consumption Data in London Households\nUK Power Networks\nEnergy consumption readings for a sample of 5,567 London Households that took part in the UK Power Networks led Low Carbon London project between November 2011 and February 2014.\nReadings were taken at half hourly intervals. The customers in the trial were recruited as a balanced sample representative of the"
+      },
+      {
+        "offset": 440,
+        "text": "sample of 5,567 London Households that took part in the UK Power Networks led Low Carbon London project between November 2011 and February 2014.\nReadings were taken at half hourly intervals. The customers in the trial were recruited as a balanced sample representative of the Greater London population.\nThe dataset contains energy consumption, in kWh (per half hour), unique household identifier, date and time. The CSV file is around 10GB when unz"
+      },
+      {
+        "offset": 1528,
+        "text": "iff of 14.228pence/kWh.\nThe signals given were designed to be representative of the types of signal that may be used in the future to manage both high renewable generation (supply following) operation and also test the potential to use high price signals to reduce stress on local distribution grids during periods of stress.\nThe remaining sample of approximately 4500 customers energy consumption readings were not subject to the dToU tariff.\nMore "
+      },
+      {
+        "offset": 2296,
+        "text": ", each containing 1 million rows. Each file can fully load in Excel. Column headers are repeated in each file.\nTariffs\n(239.63 kB)\nNov 2011 – Feb 2014\nTime of Use Tariffs for 2013\nLicence\nCreative Commons Attribution\nLast Update\nover 4 years ago\n(7th April 2022)\nMaintainer\nUK Power Networks\nAuthor\nUK Power Networks\nAuthor Email\n[email protected]\nSmallest Geography\nOther\n© Copyright 2026 Greater London Authority\nContact Us\nGovernance\nStandards"
+      },
+      {
+        "offset": 2321,
+        "text": "on rows. Each file can fully load in Excel. Column headers are repeated in each file.\nTariffs\n(239.63 kB)\nNov 2011 – Feb 2014\nTime of Use Tariffs for 2013\nLicence\nCreative Commons Attribution\nLast Update\nover 4 years ago\n(7th April 2022)\nMaintainer\nUK Power Networks\nAuthor\nUK Power Networks\nAuthor Email\n[email protected]\nSmallest Geography\nOther\n© Copyright 2026 Greater London Authority\nContact Us\nGovernance\nStandards\nPrivacy Policy\nFAQs\nAccessibi"
+      },
+      {
+        "offset": 2491,
+        "text": "e Commons Attribution\nLast Update\nover 4 years ago\n(7th April 2022)\nMaintainer\nUK Power Networks\nAuthor\nUK Power Networks\nAuthor Email\n[email protected]\nSmallest Geography\nOther\n© Copyright 2026 Greater London Authority\nContact Us\nGovernance\nStandards\nPrivacy Policy\nFAQs\nAccessibility\nTerms and Conditions\nCredits"
+      }
+    ],
+    "review_status": "UNREVIEWED; text is untrusted evidence"
+  },
+  {
+    "name": "KaggleMetadata",
+    "url": "https://www.kaggle.com/api/v1/datasets/view/jeanmidev/smart-meters-in-london",
+    "final_url": "https://www.kaggle.com/api/v1/datasets/view/jeanmidev/smart-meters-in-london",
+    "sha256": "c6fbf902c5d1a63c10d01ef3ae8b30fca73b143bd6bfe8295a312b38b78e92e7",
+    "candidate_excerpts": [
+      {
+        "offset": 129,
+        "text": "{\"subtitleNullable\":\"Smart meter data from London area\",\"creatorNameNullable\":\"Jean-Michel D.\",\"totalBytesNullable\":10266021988,\"licenseNameNullable\":\"Database: Open Database, Contents: © Original Authors\",\"descriptionNullable\":\"### Context\\n\\nTo better follow the energy consumption, the government wants energy suppliers to install smart meters in every home in England, Wales and Scotland. Th"
+      },
+      {
+        "offset": 1012,
+        "text": " energy system.\\n\\nIn this dataset, you will find a [refactorised version of the data][1] from the London data store, that contains the energy consumption readings for a sample of 5,567 London Households that took part in the UK Power Networks led Low Carbon London project between November 2011 and February 2014. The data from the smart meters seems associated only to the electrical consumption.\\n\\nThere is infomations on the ACORN classific"
+      },
+      {
+        "offset": 4841,
+        "text": "rl\":false,\"totalBytes\":10266021988,\"hasTotalBytes\":true,\"url\":\"\",\"hasUrl\":false,\"lastUpdated\":\"2022-05-23T16:12:30.94Z\",\"downloadCount\":60462,\"isPrivate\":false,\"isFeatured\":false,\"licenseName\":\"Database: Open Database, Contents: © Original Authors\",\"hasLicenseName\":true,\"description\":\"### Context\\n\\nTo better follow the energy consumption, the government wants energy suppliers to install smart meters in every home in England, Wales and Scotla"
+      },
+      {
+        "offset": 4914,
+        "text": ":false,\"lastUpdated\":\"2022-05-23T16:12:30.94Z\",\"downloadCount\":60462,\"isPrivate\":false,\"isFeatured\":false,\"licenseName\":\"Database: Open Database, Contents: © Original Authors\",\"hasLicenseName\":true,\"description\":\"### Context\\n\\nTo better follow the energy consumption, the government wants energy suppliers to install smart meters in every home in England, Wales and Scotland. There are more than 26 million homes for the energy suppliers to get "
+      },
+      {
+        "offset": 5730,
+        "text": " energy system.\\n\\nIn this dataset, you will find a [refactorised version of the data][1] from the London data store, that contains the energy consumption readings for a sample of 5,567 London Households that took part in the UK Power Networks led Low Carbon London project between November 2011 and February 2014. The data from the smart meters seems associated only to the electrical consumption.\\n\\nThere is infomations on the ACORN classific"
+      }
+    ],
+    "review_status": "UNREVIEWED; text is untrusted evidence"
+  },
+  {
+    "name": "TUDelftRelatedRelease",
+    "url": "https://research.tudelft.nl/en/datasets/low-carbon-london-smart-meter-data-refactored/",
+    "final_url": "https://research.tudelft.nl/en/datasets/low-carbon-london-smart-meter-data-refactored/",
+    "sha256": "04c4d394ba4a202c5883497f0c062314ada880b3b5c6c361abc6a932287c0bce",
+    "candidate_excerpts": [
+      {
+        "offset": 717,
+        "text": "meter measurements of 4443 households, obtained during the Low Carbon London project, during 2013.\nIt is a refactored version of the data released by UK Power Networks under CC-BY license. The following filters have been applied:\nOnly readings for households on the 'Std' tariff (i.e., non-time-of-use) have been retained\n'Null' readings have been dropped\nOnly data pertaining to energy consumption in 2013 has been retained. The first measuremen"
+      },
+      {
+        "offset": 730,
+        "text": "ments of 4443 households, obtained during the Low Carbon London project, during 2013.\nIt is a refactored version of the data released by UK Power Networks under CC-BY license. The following filters have been applied:\nOnly readings for households on the 'Std' tariff (i.e., non-time-of-use) have been retained\n'Null' readings have been dropped\nOnly data pertaining to energy consumption in 2013 has been retained. The first measurement has time stamp"
+      },
+      {
+        "offset": 1212,
+        "text": "d the final measurement has time stamp '2014-01-01 00:00:00.0000000'.\nDescription of the data format:\nZipped CSV file (utf-8 encoding, comma deliminator)\nFirst column is DateTime (GMT; no adjustment for British Summer Time)\nFirst row contains household labels\nMeasurements are in kWh (energy consumption) for the preceding half hour. Note that to generate power profiles (with interpretation as average power in kW per half hour) requires mult"
+      },
+      {
+        "offset": 1345,
+        "text": ", comma deliminator)\nFirst column is DateTime (GMT; no adjustment for British Summer Time)\nFirst row contains household labels\nMeasurements are in kWh (energy consumption) for the preceding half hour. Note that to generate power profiles (with interpretation as average power in kW per half hour) requires multiplication by two.\nNote: a cleaner version of the same data set, accompanied by survey data, is available under a more restrictive license "
+      },
+      {
+        "offset": 1606,
+        "text": " average power in kW per half hour) requires multiplication by two.\nNote: a cleaner version of the same data set, accompanied by survey data, is available under a more restrictive license at DOI: http://doi.org/10.5255/UKDA-SN-7857-2.\nDate made available\n12 Sept 2023\nPublisher\nTU Delft - 4TU.ResearchData\nDate of data production\n2023\n-\nGeographical coverage\nLondon\nDOI\n10.4121/FBBE775B-48D8-469F-A39B-B64488BFD6FD\nCite this\nDataSetCite\nTindemans"
+      },
+      {
+        "offset": 2182,
+        "text": "D8-469F-A39B-B64488BFD6FD\nPowered by\nPure\nLink opens in a new tab\n,\nScopus\nLink opens in a new tab\n&\nElsevier Fingerprint Engine™\nLink opens in a new tab\nAll content on this site: Copyright © 2026 TU Delft Research Portal, its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply\nWe use cookies to help "
+      },
+      {
+        "offset": 2229,
+        "text": "opens in a new tab\n,\nScopus\nLink opens in a new tab\n&\nElsevier Fingerprint Engine™\nLink opens in a new tab\nAll content on this site: Copyright © 2026 TU Delft Research Portal, its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply\nWe use cookies to help provide and enhance our service and tailor c"
+      },
+      {
+        "offset": 2406,
+        "text": "ts licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply\nWe use cookies to help provide and enhance our service and tailor content. By continuing you agree to the\nuse of cookies\nLog in to Pure\nLink opens in a new tab\nTU Delft Research Portal data protection policy\nLink opens in a new tab\nAbout web ac"
+      }
+    ],
+    "review_status": "UNREVIEWED; text is untrusted evidence"
+  }
+]

@@ -1,0 +1,20 @@
+== Parsed Logical Plan ==
+'Aggregate ['meter_rank AS rank#353], ['meter_rank AS rank#353, 'count(*) AS n#354, 'sum('target) AS sum_kwh#355, 'avg('target) AS mean_kwh#356]
++- Relation [meter_rank#336,target_timestamp_ns#337L,target#338,lag_1#339,lag_2#340,lag_48#341,lag_336#342,rolling_mean_6#343,rolling_mean_48#344,rolling_std_48#345,slot_sin#346,slot_cos#347,dow_sin#348,dow_cos#349,month_sin#350,month_cos#351,is_weekend#352] parquet
+
+== Analyzed Logical Plan ==
+rank: int, n: bigint, sum_kwh: double, mean_kwh: double
+Aggregate [meter_rank#336], [meter_rank#336 AS rank#353, count(1) AS n#354L, sum(target#338) AS sum_kwh#355, avg(target#338) AS mean_kwh#356]
++- Relation [meter_rank#336,target_timestamp_ns#337L,target#338,lag_1#339,lag_2#340,lag_48#341,lag_336#342,rolling_mean_6#343,rolling_mean_48#344,rolling_std_48#345,slot_sin#346,slot_cos#347,dow_sin#348,dow_cos#349,month_sin#350,month_cos#351,is_weekend#352] parquet
+
+== Optimized Logical Plan ==
+Aggregate [meter_rank#336], [meter_rank#336 AS rank#353, count(1) AS n#354L, sum(target#338) AS sum_kwh#355, avg(target#338) AS mean_kwh#356]
++- Project [meter_rank#336, target#338]
+   +- Relation [meter_rank#336,target_timestamp_ns#337L,target#338,lag_1#339,lag_2#340,lag_48#341,lag_336#342,rolling_mean_6#343,rolling_mean_48#344,rolling_std_48#345,slot_sin#346,slot_cos#347,dow_sin#348,dow_cos#349,month_sin#350,month_cos#351,is_weekend#352] parquet
+
+== Physical Plan ==
+*(2) HashAggregate(keys=[meter_rank#336], functions=[count(1), sum(target#338), avg(target#338)], output=[rank#353, n#354L, sum_kwh#355, mean_kwh#356])
++- Exchange hashpartitioning(meter_rank#336, 8), ENSURE_REQUIREMENTS, [plan_id=523]
+   +- *(1) HashAggregate(keys=[meter_rank#336], functions=[partial_count(1), partial_sum(target#338), partial_avg(target#338)], output=[meter_rank#336, count#382L, sum#383, sum#384, count#385L])
+      +- *(1) ColumnarToRow
+         +- FileScan parquet [meter_rank#336,target#338] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/kaggle/working/PIPELINE_05D_COMPACTION_PROFILE_20261031T151055_7..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<meter_rank:int,target:double>

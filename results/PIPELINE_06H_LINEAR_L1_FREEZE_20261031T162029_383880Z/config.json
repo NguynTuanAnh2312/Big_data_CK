@@ -1,0 +1,6 @@
+{
+  "source_root": "C:/Users/Admin/Downloads",
+  "search_root": "C:/Users/Admin/Downloads",
+  "output_root": "D:/Big_data_project/energy_forecasting/results",
+  "wall_limit_seconds": 3600
+}

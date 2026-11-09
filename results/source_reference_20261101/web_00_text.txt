@@ -1,0 +1,56 @@
+SmartMeter Energy Consumption Data in London Households | London Datastore
+Skip to content
+Data
+People
+Economy
+Places
+Insights
+Area Profiles
+Blog
+About
+SmartMeter Energy Consumption Data in London Households
+UK Power Networks
+Energy consumption readings for a sample of 5,567 London Households that took part in the UK Power Networks led Low Carbon London project between November 2011 and February 2014.
+Readings were taken at half hourly intervals. The customers in the trial were recruited as a balanced sample representative of the Greater London population.
+The dataset contains energy consumption, in kWh (per half hour), unique household identifier, date and time. The CSV file is around 10GB when unzipped and contains around 167million rows.
+Within the data set are two groups of customers. The first is a sub-group, of approximately 1100 customers, who were subjected to Dynamic Time of Use (dToU) energy prices throughout the 2013 calendar year period. The tariff prices were given a day ahead via the Smart Meter IHD (In Home Display) or text message to mobile phone. Customers were issued High (67.20p/kWh), Low (3.99p/kWh) or normal (11.76p/kWh) price signals and the times of day these applied. The dates/times and the price signal schedule is availaible as part of this dataset. All non-Time of Use customers were on a flat rate tariff of 14.228pence/kWh.
+The signals given were designed to be representative of the types of signal that may be used in the future to manage both high renewable generation (supply following) operation and also test the potential to use high price signals to reduce stress on local distribution grids during periods of stress.
+The remaining sample of approximately 4500 customers energy consumption readings were not subject to the dToU tariff.
+More information can be found on the
+Low Carbon London webpage
+3 files
+View Metadata
+low-carbon-london-data
+(764.54 MB)
+Nov 2011 – Feb 2014
+Very large dataset (CSV). 167million rows of data.
+low-carbon-london-data-168-files
+(758.86 MB)
+Nov 2011 – Feb 2014
+Same data as in other Zip file but split into 168 separate CSV files, each containing 1 million rows. Each file can fully load in Excel. Column headers are repeated in each file.
+Tariffs
+(239.63 kB)
+Nov 2011 – Feb 2014
+Time of Use Tariffs for 2013
+Licence
+Creative Commons Attribution
+Last Update
+over 4 years ago
+(7th April 2022)
+Maintainer
+UK Power Networks
+Author
+UK Power Networks
+Author Email
+[email protected]
+Smallest Geography
+Other
+© Copyright 2026 Greater London Authority
+Contact Us
+Governance
+Standards
+Privacy Policy
+FAQs
+Accessibility
+Terms and Conditions
+Credits

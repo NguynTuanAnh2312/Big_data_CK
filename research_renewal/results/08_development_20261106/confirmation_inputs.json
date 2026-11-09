@@ -1,0 +1,1031 @@
+{
+  "LSTM": {
+    "winter": {
+      "zip_sha256": "18c40b3781b0873c5e1b4415ce760702f3a69a206416a8de8cfc8aa687ba6693",
+      "trial_ledger": [
+        {
+          "id": "ResidualLSTM_H64_lr0.0003",
+          "family": "LSTM",
+          "path": "/kaggle/working/RENEWAL_08_LSTM_winter_20261106T044433_936022Z/models/ResidualLSTM_H64_lr0.0003.pt",
+          "learning_rate": 0.0003,
+          "best_step": 39,
+          "stop_MAE_kwh": 0.08176152730803729,
+          "steps_executed": 40,
+          "fit_seconds": 2004.225758433,
+          "parameters": 19457,
+          "sampled_process_tree_rss_bytes": 11526537216,
+          "peak_cuda_allocated_bytes": 712533504,
+          "peak_cuda_reserved_bytes": 809500672,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "ResidualLSTM_H64_lr0.001",
+          "family": "LSTM",
+          "path": "/kaggle/working/RENEWAL_08_LSTM_winter_20261106T044433_936022Z/models/ResidualLSTM_H64_lr0.001.pt",
+          "learning_rate": 0.001,
+          "best_step": 19,
+          "stop_MAE_kwh": 0.0815193793868169,
+          "steps_executed": 25,
+          "fit_seconds": 1259.86709703,
+          "parameters": 19457,
+          "sampled_process_tree_rss_bytes": 11838332928,
+          "peak_cuda_allocated_bytes": 712533504,
+          "peak_cuda_reserved_bytes": 830472192,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.09661308516624649",
+          "RMSE_kwh": "0.2214828193455379",
+          "WAPE_percent": "37.44068436407242",
+          "bias_kwh": "-1.110564911033709e-05",
+          "macro_meter_MAE_kwh": "0.09656395103952965",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.0003",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.08107844454203328",
+          "RMSE_kwh": "0.19151946583514778",
+          "WAPE_percent": "31.420510437117994",
+          "bias_kwh": "-0.029627242116533257",
+          "macro_meter_MAE_kwh": "0.08104831436126703",
+          "MAE_skill_vs_Persistence": "0.16079230466020278",
+          "negative_before_clipping": "18882"
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.001",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.08078161841621877",
+          "RMSE_kwh": "0.19130807284955068",
+          "WAPE_percent": "31.305480746589968",
+          "bias_kwh": "-0.029202787005895098",
+          "macro_meter_MAE_kwh": "0.08075619158596252",
+          "MAE_skill_vs_Persistence": "0.16386462271426072",
+          "negative_before_clipping": "9443"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "ResidualLSTM_H64_lr0.0003",
+          "ResidualLSTM_H64_lr0.001"
+        ],
+        "rows": 7032769,
+        "ordered_key_bytes_sha256": "fb4b96314320be34cfccc0ce27594b1ccbc0163280f77b351bef304d7e2a692e",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 56262280,
+            "sha256": "a91a5ec1553d31a3a2b8f67c6b83cade78de843bcbd8906226961bfae37a5405"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 84393356,
+            "sha256": "ebd974c4493e314966e390e15336c08039af67b602667d3e97dae15e96752f97"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 56262280,
+            "sha256": "21c8db880931e0f1d0ae6562a4ebd2531db202cd5063b5a217b49ed772bedb16"
+          }
+        ],
+        "seconds": 30.381987540999944,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 2110
+      },
+      "scaler": {
+        "mu": 0.20719778699172614,
+        "sd": 0.2903716173344546,
+        "raw_sd": 0.2903716173344546,
+        "history_values": 240000000,
+        "train_rows": 5000000,
+        "scope": "Fold TRAIN sampled history48 values only; no target scaling"
+      },
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\LSTM_winter"
+    },
+    "summer": {
+      "zip_sha256": "76c432c2a2ca1ccd47083f4dd20e0f70791a7f22eaa353e80e10282ba22ccd46",
+      "trial_ledger": [
+        {
+          "id": "ResidualLSTM_H64_lr0.0003",
+          "family": "LSTM",
+          "path": "/kaggle/working/RENEWAL_08_LSTM_summer_20261106T061803_136198Z/models/ResidualLSTM_H64_lr0.0003.pt",
+          "learning_rate": 0.0003,
+          "best_step": 37,
+          "stop_MAE_kwh": 0.06525470691464971,
+          "steps_executed": 40,
+          "fit_seconds": 1958.1656647030002,
+          "parameters": 19457,
+          "sampled_process_tree_rss_bytes": 11532759040,
+          "peak_cuda_allocated_bytes": 712533504,
+          "peak_cuda_reserved_bytes": 809500672,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "ResidualLSTM_H64_lr0.001",
+          "family": "LSTM",
+          "path": "/kaggle/working/RENEWAL_08_LSTM_summer_20261106T061803_136198Z/models/ResidualLSTM_H64_lr0.001.pt",
+          "learning_rate": 0.001,
+          "best_step": 40,
+          "stop_MAE_kwh": 0.06480501925130724,
+          "steps_executed": 40,
+          "fit_seconds": 1972.7095932560005,
+          "parameters": 19457,
+          "sampled_process_tree_rss_bytes": 12031930368,
+          "peak_cuda_allocated_bytes": 712533504,
+          "peak_cuda_reserved_bytes": 830472192,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.0766418186318589",
+          "RMSE_kwh": "0.17740284202385198",
+          "WAPE_percent": "44.091491430298625",
+          "bias_kwh": "1.2826813746451827e-06",
+          "macro_meter_MAE_kwh": "0.07662608560766962",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.0003",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.06134683697352212",
+          "RMSE_kwh": "0.1528489545521443",
+          "WAPE_percent": "35.29239760980306",
+          "bias_kwh": "-0.025511465248415247",
+          "macro_meter_MAE_kwh": "0.06134042918234987",
+          "MAE_skill_vs_Persistence": "0.19956444055437483",
+          "negative_before_clipping": "23671"
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.001",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.06096159134254403",
+          "RMSE_kwh": "0.15208871353130096",
+          "WAPE_percent": "35.07076854697483",
+          "bias_kwh": "-0.02427702346463643",
+          "macro_meter_MAE_kwh": "0.06095467729335281",
+          "MAE_skill_vs_Persistence": "0.20459101270330282",
+          "negative_before_clipping": "68935"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "ResidualLSTM_H64_lr0.0003",
+          "ResidualLSTM_H64_lr0.001"
+        ],
+        "rows": 7477856,
+        "ordered_key_bytes_sha256": "d85d3ed241d996d5e6573cd13717e20527a6fbb36372cf885f7e08829aa6a516",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 59822976,
+            "sha256": "cfd54670e5efc333c7d32de9e5a6766d7d4a7966bae2cd1b32a298c25d9c790e"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 89734400,
+            "sha256": "a563a32f6c62b8c45419781439019794c658a71ce04ffd46f63337aefd1b625c"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 59822976,
+            "sha256": "e6ea3703babc321200acfc5969a25944c26af0464f8c6345fc5d5311bd70797b"
+          }
+        ],
+        "seconds": 33.090927605000616,
+        "unknown_TRAIN_meters": 1,
+        "unknown_TRAIN_rows": 1440
+      },
+      "scaler": {
+        "mu": 0.22094997906383215,
+        "sd": 0.3143343346645615,
+        "raw_sd": 0.3143343346645615,
+        "history_values": 240000000,
+        "train_rows": 5000000,
+        "scope": "Fold TRAIN sampled history48 values only; no target scaling"
+      },
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\LSTM_summer"
+    },
+    "autumn": {
+      "zip_sha256": "e72d07936c4ec95259cad67174a7c297a99d23e87f0c517bdc01dd59cccdadf6",
+      "trial_ledger": [
+        {
+          "id": "ResidualLSTM_H64_lr0.0003",
+          "family": "LSTM",
+          "path": "/kaggle/working/RENEWAL_08_LSTM_autumn_20261106T080500_902005Z/models/ResidualLSTM_H64_lr0.0003.pt",
+          "learning_rate": 0.0003,
+          "best_step": 39,
+          "stop_MAE_kwh": 0.06233422586986282,
+          "steps_executed": 40,
+          "fit_seconds": 1891.281204075,
+          "parameters": 19457,
+          "sampled_process_tree_rss_bytes": 11551457280,
+          "peak_cuda_allocated_bytes": 712533504,
+          "peak_cuda_reserved_bytes": 809500672,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "ResidualLSTM_H64_lr0.001",
+          "family": "LSTM",
+          "path": "/kaggle/working/RENEWAL_08_LSTM_autumn_20261106T080500_902005Z/models/ResidualLSTM_H64_lr0.001.pt",
+          "learning_rate": 0.001,
+          "best_step": 29,
+          "stop_MAE_kwh": 0.061959122942187916,
+          "steps_executed": 35,
+          "fit_seconds": 1664.1296315419995,
+          "parameters": 19457,
+          "sampled_process_tree_rss_bytes": 11985629184,
+          "peak_cuda_allocated_bytes": 712533504,
+          "peak_cuda_reserved_bytes": 830472192,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.08205371194144058",
+          "RMSE_kwh": "0.18663729667050746",
+          "WAPE_percent": "41.34387649661369",
+          "bias_kwh": "-4.164784347300928e-05",
+          "macro_meter_MAE_kwh": "0.08195317207289032",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.0003",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.06688727010115557",
+          "RMSE_kwh": "0.1616927326452963",
+          "WAPE_percent": "33.702058917595224",
+          "bias_kwh": "-0.027608780365208346",
+          "macro_meter_MAE_kwh": "0.06678922109815455",
+          "MAE_skill_vs_Persistence": "0.18483553615598625",
+          "negative_before_clipping": "57898"
+        },
+        {
+          "candidate": "ResidualLSTM_H64_lr0.001",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.06653075579010559",
+          "RMSE_kwh": "0.1613870235095707",
+          "WAPE_percent": "33.522424342917546",
+          "bias_kwh": "-0.027558292257217155",
+          "macro_meter_MAE_kwh": "0.06643080512114764",
+          "MAE_skill_vs_Persistence": "0.18918042565110627",
+          "negative_before_clipping": "13702"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "ResidualLSTM_H64_lr0.0003",
+          "ResidualLSTM_H64_lr0.001"
+        ],
+        "rows": 7380990,
+        "ordered_key_bytes_sha256": "5e732712d9bc18710cac76db6c27a340addf6c897d6e425c804f886a9d499012",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 59048048,
+            "sha256": "39d50dbc508b6a5cf35d5f654f0e4d1d411d7b768a3f3c3b772a3fd2abe5f78a"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 88572008,
+            "sha256": "0633a4468d23d930256b66e6d2e0b8837790db2db09bd5abbd2ea99befc1c89e"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 59048048,
+            "sha256": "8541dfeb1204ae47c9445927af4b12bea9e1026f9ce57aa2a780c5df5204869a"
+          }
+        ],
+        "seconds": 34.87695439400068,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 1630
+      },
+      "scaler": {
+        "mu": 0.20850082749673293,
+        "sd": 0.2943027118037703,
+        "raw_sd": 0.2943027118037703,
+        "history_values": 240000000,
+        "train_rows": 5000000,
+        "scope": "Fold TRAIN sampled history48 values only; no target scaling"
+      },
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\LSTM_autumn"
+    }
+  },
+  "MLP": {
+    "winter": {
+      "zip_sha256": "e10f1a1f2ad9fda19a5a8e336375a67541abf88e1f6736389c2e256d42a06e4a",
+      "trial_ledger": [
+        {
+          "id": "ResidualMLP_D_W128_lr0.0003",
+          "family": "MLP",
+          "path": "/kaggle/working/RENEWAL_08_MLP_winter_20261106T134342_216033Z/models/ResidualMLP_D_W128_lr0.0003.pt",
+          "learning_rate": 0.0003,
+          "best_step": 32,
+          "stop_MAE_kwh": 0.08238011033823749,
+          "steps_executed": 38,
+          "fit_seconds": 1670.1068048899997,
+          "parameters": 95233,
+          "sampled_process_tree_rss_bytes": 10785746944,
+          "peak_cuda_allocated_bytes": 101375488,
+          "peak_cuda_reserved_bytes": 117440512,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "ResidualMLP_D_W128_lr0.001",
+          "family": "MLP",
+          "path": "/kaggle/working/RENEWAL_08_MLP_winter_20261106T134342_216033Z/models/ResidualMLP_D_W128_lr0.001.pt",
+          "learning_rate": 0.001,
+          "best_step": 26,
+          "stop_MAE_kwh": 0.08303297756696772,
+          "steps_executed": 32,
+          "fit_seconds": 1439.3162785699997,
+          "parameters": 95233,
+          "sampled_process_tree_rss_bytes": 10785828864,
+          "peak_cuda_allocated_bytes": 101375488,
+          "peak_cuda_reserved_bytes": 115343360,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.09661308516624649",
+          "RMSE_kwh": "0.2214828193455379",
+          "WAPE_percent": "37.44068436407242",
+          "bias_kwh": "-1.110564911033709e-05",
+          "macro_meter_MAE_kwh": "0.09656395103952965",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.0003",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.08140698877823824",
+          "RMSE_kwh": "0.20450916413365688",
+          "WAPE_percent": "31.54783191770438",
+          "bias_kwh": "-0.02686852260064451",
+          "macro_meter_MAE_kwh": "0.08142186689915798",
+          "MAE_skill_vs_Persistence": "0.15739168624873578",
+          "negative_before_clipping": "21620"
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.001",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.08207907461327964",
+          "RMSE_kwh": "0.20683293568502067",
+          "WAPE_percent": "31.80828684026533",
+          "bias_kwh": "-0.027264786430314488",
+          "macro_meter_MAE_kwh": "0.08210555164518708",
+          "MAE_skill_vs_Persistence": "0.15043521825182926",
+          "negative_before_clipping": "77984"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "ResidualMLP_D_W128_lr0.0003",
+          "ResidualMLP_D_W128_lr0.001"
+        ],
+        "rows": 7032769,
+        "ordered_key_bytes_sha256": "fb4b96314320be34cfccc0ce27594b1ccbc0163280f77b351bef304d7e2a692e",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 56262280,
+            "sha256": "a91a5ec1553d31a3a2b8f67c6b83cade78de843bcbd8906226961bfae37a5405"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 84393356,
+            "sha256": "20b6e06e588bb8f9b2225456745e89dcb20389d606d44c8e6a4c75524f7caed2"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 56262280,
+            "sha256": "21c8db880931e0f1d0ae6562a4ebd2531db202cd5063b5a217b49ed772bedb16"
+          }
+        ],
+        "seconds": 35.83049775099971,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 2110
+      },
+      "scaler": {
+        "mu": 0.20719778699172614,
+        "sd": 0.2903716173344546,
+        "raw_sd": 0.2903716173344546,
+        "history_values": 240000000,
+        "train_rows": 5000000,
+        "scope": "Fold TRAIN sampled history48 values only; no target scaling"
+      },
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\MLP_winter"
+    },
+    "summer": {
+      "zip_sha256": "c4c042c91b2a8432c8a45fa0ade542549b0277d44e435a65ba49ee31727b55f7",
+      "trial_ledger": [
+        {
+          "id": "ResidualMLP_D_W128_lr0.0003",
+          "family": "MLP",
+          "path": "/kaggle/working/RENEWAL_08_MLP_summer_20261106T151014_342216Z/models/ResidualMLP_D_W128_lr0.0003.pt",
+          "learning_rate": 0.0003,
+          "best_step": 16,
+          "stop_MAE_kwh": 0.06701252114428505,
+          "steps_executed": 22,
+          "fit_seconds": 1004.1260719690008,
+          "parameters": 95233,
+          "sampled_process_tree_rss_bytes": 10807656448,
+          "peak_cuda_allocated_bytes": 101375488,
+          "peak_cuda_reserved_bytes": 117440512,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "ResidualMLP_D_W128_lr0.001",
+          "family": "MLP",
+          "path": "/kaggle/working/RENEWAL_08_MLP_summer_20261106T151014_342216Z/models/ResidualMLP_D_W128_lr0.001.pt",
+          "learning_rate": 0.001,
+          "best_step": 25,
+          "stop_MAE_kwh": 0.06728277666505171,
+          "steps_executed": 31,
+          "fit_seconds": 1411.8535663480006,
+          "parameters": 95233,
+          "sampled_process_tree_rss_bytes": 10807767040,
+          "peak_cuda_allocated_bytes": 101375488,
+          "peak_cuda_reserved_bytes": 115343360,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.0766418186318589",
+          "RMSE_kwh": "0.17740284202385198",
+          "WAPE_percent": "44.091491430298625",
+          "bias_kwh": "1.2826813746451827e-06",
+          "macro_meter_MAE_kwh": "0.07662608560766962",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.0003",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.06338180521990831",
+          "RMSE_kwh": "0.15076411064543135",
+          "WAPE_percent": "36.463100322736466",
+          "bias_kwh": "-0.02143818076630774",
+          "macro_meter_MAE_kwh": "0.06339122198876336",
+          "MAE_skill_vs_Persistence": "0.17301277094746015",
+          "negative_before_clipping": "20744"
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.001",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.06362610782983232",
+          "RMSE_kwh": "0.14893684539453161",
+          "WAPE_percent": "36.603645871160936",
+          "bias_kwh": "-0.021044780829193123",
+          "macro_meter_MAE_kwh": "0.06363442503253229",
+          "MAE_skill_vs_Persistence": "0.1698251820529758",
+          "negative_before_clipping": "11652"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "ResidualMLP_D_W128_lr0.0003",
+          "ResidualMLP_D_W128_lr0.001"
+        ],
+        "rows": 7477856,
+        "ordered_key_bytes_sha256": "d85d3ed241d996d5e6573cd13717e20527a6fbb36372cf885f7e08829aa6a516",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 59822976,
+            "sha256": "cfd54670e5efc333c7d32de9e5a6766d7d4a7966bae2cd1b32a298c25d9c790e"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 89734400,
+            "sha256": "3a3ba58eef609f3f05d607da6e146a632a81bece20559afc7202641a44bd82e6"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 59822976,
+            "sha256": "e6ea3703babc321200acfc5969a25944c26af0464f8c6345fc5d5311bd70797b"
+          }
+        ],
+        "seconds": 37.62697495999964,
+        "unknown_TRAIN_meters": 1,
+        "unknown_TRAIN_rows": 1440
+      },
+      "scaler": {
+        "mu": 0.22094997906383215,
+        "sd": 0.3143343346645615,
+        "raw_sd": 0.3143343346645615,
+        "history_values": 240000000,
+        "train_rows": 5000000,
+        "scope": "Fold TRAIN sampled history48 values only; no target scaling"
+      },
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\MLP_summer"
+    },
+    "autumn": {
+      "zip_sha256": "6306338ada671897f3aafe06ccfde8860d39bbc1a617ac554f571c6f482843b5",
+      "trial_ledger": [
+        {
+          "id": "ResidualMLP_D_W128_lr0.0003",
+          "family": "MLP",
+          "path": "/kaggle/working/RENEWAL_08_MLP_autumn_20261106T160423_432000Z/models/ResidualMLP_D_W128_lr0.0003.pt",
+          "learning_rate": 0.0003,
+          "best_step": 13,
+          "stop_MAE_kwh": 0.06417516714680946,
+          "steps_executed": 19,
+          "fit_seconds": 881.7202669050002,
+          "parameters": 95233,
+          "sampled_process_tree_rss_bytes": 10844733440,
+          "peak_cuda_allocated_bytes": 101375488,
+          "peak_cuda_reserved_bytes": 117440512,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "ResidualMLP_D_W128_lr0.001",
+          "family": "MLP",
+          "path": "/kaggle/working/RENEWAL_08_MLP_autumn_20261106T160423_432000Z/models/ResidualMLP_D_W128_lr0.001.pt",
+          "learning_rate": 0.001,
+          "best_step": 10,
+          "stop_MAE_kwh": 0.06499232529512197,
+          "steps_executed": 16,
+          "fit_seconds": 740.020799287,
+          "parameters": 95233,
+          "sampled_process_tree_rss_bytes": 10844749824,
+          "peak_cuda_allocated_bytes": 101375488,
+          "peak_cuda_reserved_bytes": 115343360,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.08205371194144058",
+          "RMSE_kwh": "0.18663729667050746",
+          "WAPE_percent": "41.34387649661369",
+          "bias_kwh": "-4.164784347300928e-05",
+          "macro_meter_MAE_kwh": "0.08195317207289032",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.0003",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.06863242100175454",
+          "RMSE_kwh": "0.15846034022327984",
+          "WAPE_percent": "34.58137688621815",
+          "bias_kwh": "-0.02599565042545646",
+          "macro_meter_MAE_kwh": "0.06853536759749694",
+          "MAE_skill_vs_Persistence": "0.1635671394033269",
+          "negative_before_clipping": "26870"
+        },
+        {
+          "candidate": "ResidualMLP_D_W128_lr0.001",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.06935524436177086",
+          "RMSE_kwh": "0.1583499777470791",
+          "WAPE_percent": "34.94558124721902",
+          "bias_kwh": "-0.023637791942278063",
+          "macro_meter_MAE_kwh": "0.06925562777963772",
+          "MAE_skill_vs_Persistence": "0.15475799057978346",
+          "negative_before_clipping": "68511"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "ResidualMLP_D_W128_lr0.0003",
+          "ResidualMLP_D_W128_lr0.001"
+        ],
+        "rows": 7380990,
+        "ordered_key_bytes_sha256": "5e732712d9bc18710cac76db6c27a340addf6c897d6e425c804f886a9d499012",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 59048048,
+            "sha256": "39d50dbc508b6a5cf35d5f654f0e4d1d411d7b768a3f3c3b772a3fd2abe5f78a"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 88572008,
+            "sha256": "949dd7484e817bd5cf35310bb3607160cac0e8e85b59885bb25c4998bd50f4a0"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 59048048,
+            "sha256": "8541dfeb1204ae47c9445927af4b12bea9e1026f9ce57aa2a780c5df5204869a"
+          }
+        ],
+        "seconds": 36.475658661000125,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 1630
+      },
+      "scaler": {
+        "mu": 0.20850082749673293,
+        "sd": 0.2943027118037703,
+        "raw_sd": 0.2943027118037703,
+        "history_values": 240000000,
+        "train_rows": 5000000,
+        "scope": "Fold TRAIN sampled history48 values only; no target scaling"
+      },
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\MLP_autumn"
+    }
+  },
+  "LightGBM": {
+    "winter": {
+      "zip_sha256": "6c1b65ac233808489e4539c9b70ee9a56719721a578456ca9b397bac8783aa9b",
+      "trial_ledger": [
+        {
+          "id": "LightGBM_L1_L31",
+          "family": "LightGBM",
+          "path": "/kaggle/working/RENEWAL_08_LightGBM_winter_20261106T052742_153961Z/models/LightGBM_L1_L31.txt",
+          "num_leaves": 31,
+          "best_step": 2000,
+          "stop_MAE_kwh": 0.08258078749256977,
+          "steps_executed": 2000,
+          "fit_seconds": 4685.647008313,
+          "parameters": null,
+          "sampled_process_tree_rss_bytes": 12632526848,
+          "peak_cuda_allocated_bytes": 0,
+          "peak_cuda_reserved_bytes": 0,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "LightGBM_L1_L127",
+          "family": "LightGBM",
+          "path": "/kaggle/working/RENEWAL_08_LightGBM_winter_20261106T052742_153961Z/models/LightGBM_L1_L127.txt",
+          "num_leaves": 127,
+          "best_step": 897,
+          "stop_MAE_kwh": 0.08191256343098119,
+          "steps_executed": 997,
+          "fit_seconds": 3802.3195557139998,
+          "parameters": null,
+          "sampled_process_tree_rss_bytes": 8985440256,
+          "peak_cuda_allocated_bytes": 0,
+          "peak_cuda_reserved_bytes": 0,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.09661308516624649",
+          "RMSE_kwh": "0.2214828193455379",
+          "WAPE_percent": "37.44068436407242",
+          "bias_kwh": "-1.110564911033709e-05",
+          "macro_meter_MAE_kwh": "0.09656395103952965",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "LightGBM_L1_L31",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.08150816678042937",
+          "RMSE_kwh": "0.19055402301804608",
+          "WAPE_percent": "31.587041654543924",
+          "bias_kwh": "-0.029735827550705186",
+          "macro_meter_MAE_kwh": "0.08151594673661243",
+          "MAE_skill_vs_Persistence": "0.1563444367791943",
+          "negative_before_clipping": "11289"
+        },
+        {
+          "candidate": "LightGBM_L1_L127",
+          "rows": "7032769",
+          "meters": "5487",
+          "micro_MAE_kwh": "0.08078879652063331",
+          "RMSE_kwh": "0.18947991813977935",
+          "WAPE_percent": "31.30826249340257",
+          "bias_kwh": "-0.029297681548630727",
+          "macro_meter_MAE_kwh": "0.0808008000107823",
+          "MAE_skill_vs_Persistence": "0.1637903252792685",
+          "negative_before_clipping": "25451"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "LightGBM_L1_L31",
+          "LightGBM_L1_L127"
+        ],
+        "rows": 7032769,
+        "ordered_key_bytes_sha256": "fb4b96314320be34cfccc0ce27594b1ccbc0163280f77b351bef304d7e2a692e",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 56262280,
+            "sha256": "a91a5ec1553d31a3a2b8f67c6b83cade78de843bcbd8906226961bfae37a5405"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 84393356,
+            "sha256": "8e9ed377e78fe74575aab78a973d883a7a5f3cbcc3dd21a99ccc7341c1017832"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 56262280,
+            "sha256": "21c8db880931e0f1d0ae6562a4ebd2531db202cd5063b5a217b49ed772bedb16"
+          }
+        ],
+        "seconds": 725.0972353359994,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 2110
+      },
+      "scaler": null,
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\LightGBM_winter"
+    },
+    "summer": {
+      "zip_sha256": "316ee763ea1027feadef8c17952740242db7390e1c09201ab4e498404edd7c4e",
+      "trial_ledger": [
+        {
+          "id": "LightGBM_L1_L31",
+          "family": "LightGBM",
+          "path": "/kaggle/working/RENEWAL_08_LightGBM_summer_20261106T052811_655917Z/models/LightGBM_L1_L31.txt",
+          "num_leaves": 31,
+          "best_step": 2000,
+          "stop_MAE_kwh": 0.06533417778890352,
+          "steps_executed": 2000,
+          "fit_seconds": 5737.5101139710005,
+          "parameters": null,
+          "sampled_process_tree_rss_bytes": 12646305792,
+          "peak_cuda_allocated_bytes": 0,
+          "peak_cuda_reserved_bytes": 0,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "LightGBM_L1_L127",
+          "family": "LightGBM",
+          "path": "/kaggle/working/RENEWAL_08_LightGBM_summer_20261106T052811_655917Z/models/LightGBM_L1_L127.txt",
+          "num_leaves": 127,
+          "best_step": 936,
+          "stop_MAE_kwh": 0.06465415209697649,
+          "steps_executed": 1036,
+          "fit_seconds": 4561.153991474,
+          "parameters": null,
+          "sampled_process_tree_rss_bytes": 7407501312,
+          "peak_cuda_allocated_bytes": 0,
+          "peak_cuda_reserved_bytes": 0,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.0766418186318589",
+          "RMSE_kwh": "0.17740284202385198",
+          "WAPE_percent": "44.091491430298625",
+          "bias_kwh": "1.2826813746451827e-06",
+          "macro_meter_MAE_kwh": "0.07662608560766962",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "LightGBM_L1_L31",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.06153402117626462",
+          "RMSE_kwh": "0.1488447854305538",
+          "WAPE_percent": "35.400083346107834",
+          "bias_kwh": "-0.023876604586402533",
+          "macro_meter_MAE_kwh": "0.0615435657051471",
+          "MAE_skill_vs_Persistence": "0.1971221159059786",
+          "negative_before_clipping": "13998"
+        },
+        {
+          "candidate": "LightGBM_L1_L127",
+          "rows": "7477856",
+          "meters": "5353",
+          "micro_MAE_kwh": "0.06086111875363721",
+          "RMSE_kwh": "0.14846445985979295",
+          "WAPE_percent": "35.01296738343454",
+          "bias_kwh": "-0.023904385337620293",
+          "macro_meter_MAE_kwh": "0.06087062636212468",
+          "MAE_skill_vs_Persistence": "0.20590194961346964",
+          "negative_before_clipping": "25896"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "LightGBM_L1_L31",
+          "LightGBM_L1_L127"
+        ],
+        "rows": 7477856,
+        "ordered_key_bytes_sha256": "d85d3ed241d996d5e6573cd13717e20527a6fbb36372cf885f7e08829aa6a516",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 59822976,
+            "sha256": "cfd54670e5efc333c7d32de9e5a6766d7d4a7966bae2cd1b32a298c25d9c790e"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 89734400,
+            "sha256": "a8ce468e2bbd4db8f55d8b28d621fe277200a67dc92abc4cee324675e4e56d6f"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 59822976,
+            "sha256": "e6ea3703babc321200acfc5969a25944c26af0464f8c6345fc5d5311bd70797b"
+          }
+        ],
+        "seconds": 943.7722368110008,
+        "unknown_TRAIN_meters": 1,
+        "unknown_TRAIN_rows": 1440
+      },
+      "scaler": null,
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\LightGBM_summer"
+    },
+    "autumn": {
+      "zip_sha256": "5bd617cad0c524ece217f41b52367315845791f3da1688e38bc0db0d959509bb",
+      "trial_ledger": [
+        {
+          "id": "LightGBM_L1_L31",
+          "family": "LightGBM",
+          "path": "/kaggle/working/RENEWAL_08_LightGBM_autumn_20261106T085921_889949Z/models/LightGBM_L1_L31.txt",
+          "num_leaves": 31,
+          "best_step": 2000,
+          "stop_MAE_kwh": 0.06252607739388327,
+          "steps_executed": 2000,
+          "fit_seconds": 5150.458425628,
+          "parameters": null,
+          "sampled_process_tree_rss_bytes": 12797849600,
+          "peak_cuda_allocated_bytes": 0,
+          "peak_cuda_reserved_bytes": 0,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        },
+        {
+          "id": "LightGBM_L1_L127",
+          "family": "LightGBM",
+          "path": "/kaggle/working/RENEWAL_08_LightGBM_autumn_20261106T085921_889949Z/models/LightGBM_L1_L127.txt",
+          "num_leaves": 127,
+          "best_step": 1288,
+          "stop_MAE_kwh": 0.062092309641191265,
+          "steps_executed": 1388,
+          "fit_seconds": 4983.571025798,
+          "parameters": null,
+          "sampled_process_tree_rss_bytes": 9902493696,
+          "peak_cuda_allocated_bytes": 0,
+          "peak_cuda_reserved_bytes": 0,
+          "roundtrip_max_abs_kwh": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "metrics": [
+        {
+          "candidate": "Persistence",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.08205371194144058",
+          "RMSE_kwh": "0.18663729667050746",
+          "WAPE_percent": "41.34387649661369",
+          "bias_kwh": "-4.164784347300928e-05",
+          "macro_meter_MAE_kwh": "0.08195317207289032",
+          "MAE_skill_vs_Persistence": "0.0",
+          "negative_before_clipping": "0"
+        },
+        {
+          "candidate": "LightGBM_L1_L31",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.0670940106651189",
+          "RMSE_kwh": "0.15825387025289586",
+          "WAPE_percent": "33.80622795688793",
+          "bias_kwh": "-0.02654238496464376",
+          "macro_meter_MAE_kwh": "0.06699671302474669",
+          "MAE_skill_vs_Persistence": "0.18231596014812834",
+          "negative_before_clipping": "10649"
+        },
+        {
+          "candidate": "LightGBM_L1_L127",
+          "rows": "7380990",
+          "meters": "5208",
+          "micro_MAE_kwh": "0.06662897640246614",
+          "RMSE_kwh": "0.15801091172044687",
+          "WAPE_percent": "33.57191413162759",
+          "bias_kwh": "-0.026484815738922734",
+          "macro_meter_MAE_kwh": "0.06653190285603924",
+          "MAE_skill_vs_Persistence": "0.1879833973870998",
+          "negative_before_clipping": "28528"
+        }
+      ],
+      "prediction_manifest": {
+        "candidate_order": [
+          "Persistence",
+          "LightGBM_L1_L31",
+          "LightGBM_L1_L127"
+        ],
+        "rows": 7380990,
+        "ordered_key_bytes_sha256": "5e732712d9bc18710cac76db6c27a340addf6c897d6e425c804f886a9d499012",
+        "prediction_dtype": "float32",
+        "target_dtype": "float64",
+        "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+        "files": [
+          {
+            "path": "keys.npy",
+            "bytes": 59048048,
+            "sha256": "39d50dbc508b6a5cf35d5f654f0e4d1d411d7b768a3f3c3b772a3fd2abe5f78a"
+          },
+          {
+            "path": "predictions.npy",
+            "bytes": 88572008,
+            "sha256": "8ace667f97661112a3d2e43394ebd5faefbb96e9ec6ff54a8bd202ee81cea093"
+          },
+          {
+            "path": "target.npy",
+            "bytes": 59048048,
+            "sha256": "8541dfeb1204ae47c9445927af4b12bea9e1026f9ce57aa2a780c5df5204869a"
+          }
+        ],
+        "seconds": 936.6788389310004,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 1630
+      },
+      "scaler": null,
+      "evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\08_development_20261106\\LightGBM_autumn"
+    }
+  }
+}

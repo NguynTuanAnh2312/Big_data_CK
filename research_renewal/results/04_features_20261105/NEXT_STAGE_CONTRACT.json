@@ -1,0 +1,14 @@
+{
+  "mode": "BUILD",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "operational_policy_accepted": true,
+  "source_time_semantics_verified": false,
+  "model_data_created": true,
+  "training_authorized_by_this_run": false,
+  "remaining_gates": "Audit built features/keys and measure actual TRAIN loader/model pilot before locking sampling/scalers/resource budget. Source documentary confirmation is optional under operational revision4; keep its uncertainty disclosed.",
+  "coordinate_candidate_counts_are_not_approved_forecast_keys": false,
+  "scaler_fitting_deferred_until_actual_train_sample_locked": true,
+  "missing_reason_scope": "Gaps in retained Silver; no fabricated attribution to RAW missing/conflict/DST when unavailable",
+  "history_across_boundaries": "Use already observed history from before split boundaries; no arbitrary new burn-in each split",
+  "data_path": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z_DATA"
+}

@@ -1,0 +1,29 @@
+{
+  "label": "PILOT_CONFIGURATION_FOR_REVIEW_NOT_FINAL_MODEL",
+  "learning_rate": 0.01,
+  "pilot_best_epoch": 4,
+  "pilot_gradient_rows": 200000,
+  "scaler_rows": 10000000,
+  "validation_rows": 683726,
+  "validation_metrics": {
+    "MAE": 0.0654408840369337,
+    "RMSE": 0.147807809696187,
+    "WAPE_percent": 37.12680199775979,
+    "bias": -0.015330987525639866
+  },
+  "objective": "mean absolute raw-kWh residual, no regularization; evaluate nonnegative-clipped prediction",
+  "optimizer": "AdamW weight_decay0; iterative approximate optimization, no proof of exact LAD optimum",
+  "proposed_full_run": {
+    "gradient_rows": 10000000,
+    "seeds": [
+      42,
+      142,
+      242
+    ],
+    "max_epochs": 30,
+    "patience": 5,
+    "batch_rows": 8192,
+    "selection": "validation MAE only; no retrospective tuning"
+  },
+  "full_run_started": false
+}

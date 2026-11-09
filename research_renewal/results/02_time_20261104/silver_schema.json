@@ -1,0 +1,9 @@
+{
+  "meter_id": "string",
+  "source_timestamp": "timestamp_ntz",
+  "energy_kwh": "double",
+  "tariff": "string",
+  "raw_multiplicity": "bigint",
+  "year_month": "string",
+  "meter_bucket": "int"
+}

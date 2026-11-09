@@ -1,0 +1,13 @@
+{
+  "status": "PASS_FINAL_TEMPORAL_TEST",
+  "complete_test": true,
+  "rows": 27697598,
+  "meters": 5193,
+  "models": 14,
+  "test_metrics_computed": true,
+  "training_performed": false,
+  "frozen_protocol_sha256": "f357ab890219d200d0baa2dab685aada1d9690f859d9200744a151965375fde6",
+  "historical_London_exposure": true,
+  "elapsed_seconds_before_packaging": 3280.114021396,
+  "data_directory": "/kaggle/working/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA"
+}

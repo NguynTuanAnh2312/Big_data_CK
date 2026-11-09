@@ -1,0 +1,24 @@
+{
+  "official_source_url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+  "repackaged_source_url": "https://www.kaggle.com/datasets/jeanmidev/smart-meters-in-london",
+  "actual_raw_root": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/halfhourly_dataset/halfhourly_dataset",
+  "metadata_file": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/informations_households.csv",
+  "metadata_rows": 5566,
+  "accepted_snapshot_meter_ids": 5561,
+  "metadata_only_ids": [
+    "MAC001150",
+    "MAC005556",
+    "MAC005559",
+    "MAC005560",
+    "MAC005563"
+  ],
+  "official_households_description": 5567,
+  "one_source_id_unresolved": true,
+  "clock_verified": false,
+  "licence_version_verified": false,
+  "raw_data_rows_rescanned": 0,
+  "historical_raw_row_count": 167817021,
+  "historical_raw_row_count_origin": "Accepted03A rebuild,not a new rowcount",
+  "documentation_files_inventoried": 0,
+  "decision": "Preserve inheritedUTC and existing artifacts. Restrict calendar/seasonal claims;any authoritative conflicting clock evidence requires an explicit impact assessment. No automatic relabel, rebuild or retraining."
+}

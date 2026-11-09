@@ -1,0 +1,39 @@
+{
+  "status": "PASS_PIPELINE_06H_LINEAR_L1_FREEZE",
+  "limits": [
+    "This step audits saved outputs of three full 10M TRAIN Linear L1 fits; it does not train or touch retrospective TEST.",
+    "Each 06G archive must pass ZIP CRC, every payload hash, exact source/plan identity, full TRAIN row accounting, validation key and saved prediction metric replay.",
+    "Saved 06G model-to-prediction parity was checked in each source run. This aggregation does not independently load the large validation cache again.",
+    "Three-seed mean and sample SD are descriptive, not confidence intervals. No ensemble prediction is calculated.",
+    "Effective float32 feature scaler parity is required; float64 differences are recorded, not hidden.",
+    "Models are frozen by hash before any new retrospective inference, but historically exposed TEST remains retrospective.",
+    "No seed is selected by TEST. All three models are carried into the next step."
+  ],
+  "new_main_results_accepted": false,
+  "seeds": [
+    42,
+    142,
+    242
+  ],
+  "validation_rows": 683726,
+  "development_summary": {
+    "model": "LinearL1_full_10M",
+    "runs": 3,
+    "rows": 683726,
+    "MAE_mean": 0.06557427993157225,
+    "MAE_sample_sd": 0.00012406262262081816,
+    "RMSE_mean": 0.14774435237212688,
+    "RMSE_sample_sd": 0.0001417241215309561,
+    "WAPE_percent_mean": 37.20248194983325,
+    "WAPE_percent_sample_sd": 0.07038487473314929,
+    "bias_mean": -0.016657692997530147,
+    "bias_sample_sd": 0.0005944799332045207
+  },
+  "retrospective_read": false,
+  "frozen_model_files": 3,
+  "elapsed_seconds": 3.6504312999313697,
+  "checks": {
+    "PASS": 7,
+    "FAIL": 0
+  }
+}

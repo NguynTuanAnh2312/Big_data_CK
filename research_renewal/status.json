@@ -1,0 +1,1870 @@
+{
+  "date": "2026-11-07",
+  "revision": 4,
+  "status": "FINAL_TEMPORAL_TEST_ACCEPTED;REPORT_AND_DEMO_REMAIN",
+  "user_scope": "London only; redesign authorized; retrain and evaluate multiple temporal origins; disclose historical exposure",
+  "task": "Per-meter next30minute energy forecast; single-machine Spark; T4 model fitting later",
+  "protocol": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\protocol.json",
+  "protocol_sha256": "5cb4ae3312fdeb17a118cea915117f4b0e025830434e7a1bdd6dd4010a1a18ae",
+  "notebook": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\10_final_test_and_report_results.ipynb",
+  "notebook_sha256": "24ef7f1145e7e82a8ce1e107d371f01db992b934aba0021e8ba386c58e168849",
+  "notebook_bytes": 35769,
+  "historical_report": "Preserved valid as report of earlier experiments; not final evidence for redesigned study",
+  "new_models_implemented": true,
+  "new_training_performed": true,
+  "independent_test_created": false,
+  "local_validation": {
+    "scope": "Synthetic validation retained as history; full Kaggle London run separately audited in source_rebuild_acceptance.",
+    "spark": "3.5.3 local[2] Windows, separate from Kaggle runtime",
+    "passed": [
+      "Full source-to-Parquet worker",
+      "Conservation of12synthetic rows",
+      "Zero retained",
+      "Equal-value duplicate collapsed with multiplicity",
+      "Conflicting key quarantined",
+      "Per-meter missing source-coordinate slot after conflict quarantine measured",
+      "Per-meter quality exports",
+      "Time gate does not authorize windows or fitting",
+      "Negative/null/off-grid/fractional/explicit-offset cases separated",
+      "Missing source rejected",
+      "Wrong CRC rejected",
+      "ZIP_DEFLATED decoded and checked",
+      "Notebook code cells parsed and source hashes recorded"
+    ],
+    "not_retested_here": [
+      "Full London resource usage",
+      "Live London download",
+      "Kaggle PySpark4.0.4 runtime",
+      "Deflate64 production archive; shared decoder was tested in02E and is retained"
+    ]
+  },
+  "next_action": "Write the renewal report with accepted validation and full TEST tables/figures. Build the CPU demo from the same frozen proposed LSTM–LightGBM adaptive ensemble and prepare the presentation/release. No additional model selection from TEST.",
+  "study_contract_notebook": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\00_study_design_and_execution_contract.ipynb",
+  "roadmap": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\roadmap.json",
+  "partition_names": [
+    "TRAIN",
+    "VALIDATION",
+    "TEST"
+  ],
+  "fresh_execution_required": true,
+  "notebook_outputs": {
+    "policy": "D:\\Big_data_project\\energy_forecasting\\registry\\notebook_output_policy.json",
+    "synthetic_display_validation": {
+      "fixture_only": true,
+      "html_outputs": 23,
+      "inline_png_outputs": 5,
+      "preview_csvs": 3,
+      "evidence_includes_all_figures": true,
+      "fixture_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal_source_checks\\RENEWAL_01_20261102T174456_189489Z"
+    },
+    "London_outputs_not_yet_run": false
+  },
+  "design_revision_checks": {
+    "date": "2026-11-04",
+    "protocol_revision": 3,
+    "source_worker_unchanged": true,
+    "notebook00_design_table_checks": 7,
+    "test_kind": "Design-only display capture and code/interval checks; no new Spark/London/model execution"
+  },
+  "source_rebuild_acceptance": {
+    "status": "ACCEPTED_01_FULL_SOURCE_REBUILD_TIME_REVIEW_PENDING",
+    "scope": "Full Kaggle source rebuild evidence accepted; local ZIP/hash/source/code and aggregate replay. Full CSV or generated Parquet bytes not read again locally. Time semantics and statistical representativeness not certified.",
+    "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_01_20261104T105259_961086Z_EVIDENCE.zip",
+    "source_zip_sha256": "43c8665ef74d86f19ff5c07fa94130157f8d171344cdd6311a29c68d0ca1cd3f",
+    "payload_files_verified": 27,
+    "protocol_revision": 3,
+    "protocol_matches_current": true,
+    "worker_renderer_decoder_match_delivered": true,
+    "cross_checks": [
+      "Raw row reasons by meter sum to raw count",
+      "Accepted source multiplicities sum to candidate count",
+      "Key ledger sums to Silver rows",
+      "Monthly counts sum to Silver rows",
+      "Per-meter coverage counts and zeros sum to global counts",
+      "All 5561 naive spans and missing-slot counts independently recalculated",
+      "All five PNG figures inspected"
+    ],
+    "row_ledger": {
+      "raw_rows": 167932474,
+      "rejected_rows": 5560,
+      "conflict_rows": 0,
+      "collapsed_duplicate_rows": 115453,
+      "silver_rows": 167811461,
+      "key_groups": {
+        "accepted": {
+          "keys": 167811461,
+          "rows": 167926914
+        }
+      },
+      "meters": 5561,
+      "zero_rows": 2001552,
+      "first": "2011-11-23 09:00:00",
+      "last": "2014-02-28 00:00:00"
+    },
+    "observed_raw_ids": 5566,
+    "meters_without_candidate_rows": [
+      "MAC001150",
+      "MAC005556",
+      "MAC005559",
+      "MAC005560",
+      "MAC005563"
+    ],
+    "zero_percent_of_silver": 1.1927385579462895,
+    "naive_missing_slots_within_meter_spans": 456658,
+    "silver_parquet_files": 448,
+    "silver_parquet_bytes": 534496285,
+    "all_parquet_files": 513,
+    "elapsed_seconds": 2664.326981466,
+    "elapsed_scope": "Worker operation and presentation export before summary/source copy/final ZIP; includes source digest, quality actions, Spark processing, writes and generated Parquet hashes. One run; not a controlled ETL benchmark.",
+    "important_findings": [
+      "115453 extra equal-energy/equal-tariff rows collapsed across5560meters; no energy/tariff conflicts under declared key rule",
+      "Difference equals the earlier official-versus112-block row-count gap, but row-level equivalence to the112blocks was not independently checked in this run",
+      "Raw5566 IDs versus5561 accepted meters reconciled to five IDs without candidate rows",
+      "Source ends2014-02-28at00:00; do not imply full coverage through2014-03-01",
+      "Reject reasons are mutually exclusive primary causes: invalid_energy can mask off-grid timestamps; no zero off-grid claim for all raw rows"
+    ],
+    "data_directory_to_preserve": "/kaggle/working/RENEWAL_01_20261104T105259_961086Z_DATA",
+    "data_not_in_evidence_zip": true,
+    "time_gate": "BLOCKED_PENDING_SEMANTIC_TIME_REVIEW",
+    "training_authorized": false,
+    "next_notebook": "02_time_semantics_and_data_acceptance.ipynb",
+    "next_notebook_implementation_status": "PLANNED; not generated by this acceptance audit"
+  },
+  "notebook02": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\02_time_semantics_and_data_acceptance.ipynb",
+    "bytes": 208601,
+    "sha256": "4178dd675b6c157b7333888943fcb1e2272c06c600838502a9eea156a1985935",
+    "status": "FULL_LONDON_TECHNICAL_AUDIT_ACCEPTED_TIME_SEMANTICS_PENDING",
+    "validation": {
+      "fixture_only": true,
+      "spark": "3.5.3 local[2] Windows",
+      "full_packaging_pass": true,
+      "inline_images": 4,
+      "display_objects": 40,
+      "zip_payload_hashes": 25,
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal02_checks\\20261104_190320\\packaging_test\\RENEWAL_02_20261104T120651_506976Z",
+      "limits": [
+        "No full London NB02 run",
+        "No live document acquisition tested in this fixture",
+        "No Kaggle Spark4.0.4 execution here"
+      ],
+      "figures_visually_reviewed": 4,
+      "final_plot_check": "Final renderer rerun; missing calendar dates remain NaN, no line interpolation over absent days; four figures inspected"
+    },
+    "inputs": "Accepted01 DATA only; evidence metadata and all513Parquet hashes embedded",
+    "source_commit": null,
+    "acceptance": "results/02_time_20261104/independent_acceptance.json"
+  },
+  "notebook03": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\03_chronological_train_validation_test.ipynb",
+    "bytes": 254884,
+    "sha256": "aeea7b4cb033749812c2cca138de9cc2b2ecfc59faf1e170a103edb36c9633af",
+    "status": "ACCEPTED_FULL_COORDINATE_COVERAGE_TIME_GATE_PENDING",
+    "validation": {
+      "fixture_only": true,
+      "spark": "3.5.3 local[2] Windows",
+      "source_rows": 10,
+      "intervals": 12,
+      "meter_interval_rows": 24,
+      "full_pipeline_and_zip_hashes_pass": true,
+      "display_objects": 34,
+      "inline_images": 4,
+      "boundary_and_future_overlap_checks": true,
+      "meter_without_train_detected": true,
+      "data_root": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal03_checks\\20261104_194559\\data",
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal03_checks\\20261104_194559\\outputs\\RENEWAL_03_20261104T124607_408453Z",
+      "limits": [
+        "No full London NB03 run",
+        "Kaggle Spark4.0.4 not rerun locally",
+        "Source clock/interval semantics remain unresolved"
+      ],
+      "figures_visually_reviewed": 4
+    },
+    "source_commit": null,
+    "scientific_scope": "Source-coordinate split qualification; no time-gate approval or eligible forecasting keys yet",
+    "acceptance": "results/03_splits_20261104/independent_acceptance.json"
+  },
+  "notebook04": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\04_causal_features_and_common_targets.ipynb",
+    "bytes": 318253,
+    "sha256": "0e47c188a6343ac8d1e7310412f6eca8d3b265d5484a5c17a381a29eb69f93c6",
+    "status": "ACCEPTED_04_FULL_LONDON_FEATURE_BUILD_CONDITIONAL_SOURCE_GRID_SCOPE",
+    "validation": {
+      "fixture_only": true,
+      "protocol_revision": 4,
+      "spark": "3.5.3 Windows local[2]",
+      "source_rows": 3519,
+      "built_feature_rows": 495,
+      "inline_figures": 3,
+      "display_objects": 42,
+      "checks": [
+        "Notebook embedded policy serializes to pinned hash",
+        "Source/protocol mismatch rejected",
+        "Operational policy cannot claim verified semantics",
+        "Feature formulas match independent Python",
+        "Perturbing target/future leaves current inputs unchanged",
+        "Gap exclusion,zero-scale and key-order invariance",
+        "Full BUILD creates DATA/manifest and ZIP",
+        "Output manifests retain unresolved clock/endpoint scope",
+        "Whole-dataset monolithic reference equals bounded features and logical key hash",
+        "Several real child Spark processes run ZSTD writes and release owned scratch",
+        "Outside-scratch deletion rejected"
+      ],
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal04_bounded_checks\\20261105_094736\\outputs\\RENEWAL_04_20261105T024806_413167Z",
+      "limits": [
+        "No full London BUILD run locally",
+        "No Kaggle Spark4.0.4 execution",
+        "No documentary source-clock certification",
+        "No real model pilot or model accuracy result"
+      ],
+      "processed_nonempty_buckets": 5,
+      "owned_scratch_released": true,
+      "zstd_payload_verified": true,
+      "embedded_worker_sources_match": true
+    },
+    "production_time_policy_accepted": false,
+    "source_commit": null,
+    "scientific_scope": "BUILD allowed under explicit source-grid assumption; no physical UTC/local clock or endpoint certification. All original numerical causal controls retained.",
+    "acceptance": "results/04_features_20261105/independent_acceptance.json",
+    "prior_audit_validation": {
+      "fixture_only": true,
+      "spark": "3.5.3 local[2] Windows",
+      "source_rows": 1119,
+      "common336_rows": 111,
+      "checks": [
+        "No BUILD without accepted policy hash",
+        "All-zero scale finite",
+        "Spark features equal independent Python formulas",
+        "Changing target and future leaves current features unchanged",
+        "Gap exclusion and retained pre-boundary history",
+        "Logical key hashes invariant to input order",
+        "Synthetic authorized BUILD outputs correct features/keys",
+        "AUDIT_ONLY full pipeline/ZIP hashes/inline output"
+      ],
+      "inline_images": 3,
+      "display_objects": 22,
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal04_checks\\20261104_202058\\audit\\RENEWAL_04_20261104T132204_212474Z",
+      "build_fixture_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal04_checks\\20261104_202058\\build_evidence",
+      "limits": [
+        "No production time policy approved",
+        "No full London NB04 run",
+        "No native Kaggle Spark4.0.4 run here"
+      ],
+      "figures_visually_reviewed": 3,
+      "inline_fixture_checks_added_and_executed": 3,
+      "final_fixture_scope": "The final added synthetic-reference and leakage-check function was separately executed after full pipeline validation; no full London execution."
+    },
+    "operational_time_policy_accepted": true,
+    "source_semantics_verified": false,
+    "previous_operational_validation": {
+      "fixture_only": true,
+      "protocol_revision": 4,
+      "spark": "3.5.3 Windows local[2]",
+      "source_rows": 1119,
+      "built_feature_rows": 111,
+      "inline_figures": 3,
+      "display_objects": 33,
+      "checks": [
+        "Notebook embedded policy serializes to pinned hash",
+        "Source/protocol mismatch rejected",
+        "Operational policy cannot claim verified semantics",
+        "Feature formulas match independent Python",
+        "Perturbing target/future leaves current inputs unchanged",
+        "Gap exclusion,zero-scale and key-order invariance",
+        "Full BUILD creates DATA/manifest and ZIP",
+        "Output manifests retain unresolved clock/endpoint scope"
+      ],
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal04_operational_checks\\20261105_001604\\outputs\\RENEWAL_04_20261104T171624_771143Z",
+      "limits": [
+        "No full London BUILD run locally",
+        "No Kaggle Spark4.0.4 execution",
+        "No documentary source-clock certification",
+        "No real model pilot or model accuracy result"
+      ]
+    },
+    "failed_build_evidence": "results/04_build_blocked_disk_20261105/independent_diagnosis.json",
+    "execution_fix": "64serialwhole-meter buckets; one Spark process per bucket; bounded wide shuffle; losslessZSTD; Arrow finite/count/ordered-key/hash validation; own scratch cleanup; measured disk projection; no sampling/floatdowncast",
+    "scientific_protocol_changed_by_fix": false,
+    "accepted_feature_rows": 158779533,
+    "accepted_data_path": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z_DATA",
+    "accepted_parquet_bytes": 8214975075,
+    "global_key_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+    "prior_failure_preserved": true
+  },
+  "notebook05": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\05_resource_pilot_and_budget_lock.ipynb",
+    "bytes": 373382,
+    "sha256": "3a6976684aec1c2b796996daea7713000ccf2590777460f1c903a841c97ce334",
+    "status": "ACCEPTED_05_REAL_TRAIN_PILOT_WITH_LIMITS",
+    "prior_calibration": {
+      "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\design_history\\05_resource_calibration_accepted_20261104.ipynb",
+      "sha256": "2839947afd37bbeba30c4ecc9bae331f7260ba69bbf0639b89bfc50c6db52f50",
+      "acceptance": "results/05_resources_20261104/independent_acceptance.json",
+      "validation": {
+        "fixture_only": true,
+        "spark": "3.5.3 local[2] Windows",
+        "device": "CPU; no T4 test here",
+        "torch": "2.14.1+cpu",
+        "checks": [
+          "Full source identity/hash checks on fixture",
+          "TRAIN boundary excludes validation row",
+          "Both neural kernels run and aggregate repeated optimizer steps",
+          "Native synthetic LightGBM fits complete",
+          "Storage arithmetic matches independent expression",
+          "No final-budget or real-London-training claim",
+          "ZIP CRC and all payload hashes",
+          "Four inline images"
+        ],
+        "neural_trial_rows": 8,
+        "tree_trial_rows": 2,
+        "display_objects": 35,
+        "inline_images": 4,
+        "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal05_checks\\20261104_205807\\outputs\\RENEWAL_05_20261104T135815_554540Z",
+        "limits": [
+          "No London NB05 run",
+          "No CUDA/T4 execution tested locally",
+          "No actual forecasting-window loader or London research-model training"
+        ],
+        "figures_visually_reviewed": 4
+      },
+      "scope": "Accepted CPU sourceIO plus synthetic compute calibration only; preserved historical evidence"
+    },
+    "validation": {
+      "fixture_only": true,
+      "device": "CPU",
+      "source_rows": 2399,
+      "eligible_TRAIN_keys": 476,
+      "selected_windows": 128,
+      "neural_fit_trials": 12,
+      "tree_fit_trials": 3,
+      "inline_figures": 5,
+      "display_objects": 52,
+      "zip_payload_hashes_verified": 49,
+      "checks": [
+        "Full real-data-loader/model/ZIP pipeline on synthetic ground-truth fixture",
+        "Global deterministic selection exact and invariant to file order",
+        "OnlyTRAINkeys/values used despite deliberately large future labels",
+        "All128histories/targets/positions/features match independent source oracle",
+        "TRAINscaler agrees with independent NumPy",
+        "Missing source slot excluded",
+        "Neural and LightGBM save/load parity",
+        "Wrong input manifest rejected"
+      ],
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal05_real_checks\\20261105_145209\\outputs\\RENEWAL_05_REAL_20261105T075210_443823Z",
+      "limits": [
+        "No London NB05realpilot execution",
+        "No CUDA/T4 execution here",
+        "No main-study validation or test accuracy",
+        "No final training budget locked"
+      ],
+      "missing_CUDA_precheck_before_input_IO": true,
+      "figures_visually_reviewed": 5,
+      "target_perturbation_leaves_inputs_unchanged": true,
+      "incomplete_DATA_rejected": true,
+      "embedded_workers_match_delivered": true
+    },
+    "real_window_pilot_implemented": true,
+    "real_London_pilot_executed": true,
+    "scope": "Real London TRAIN-only T4 pilot accepted by ZIP/code/log audit; local fixture checks separately recorded. No main-study model validation accuracy, convergence proof or final model selection.",
+    "required_inputs": "Both complete NB01DATA and accepted NB04DATA; metadata and pinned file hashes embedded",
+    "default_device": "cuda:0; enableT4; no silentCPUfallback",
+    "default_sample_sizes": [
+      100000,
+      500000,
+      1000000
+    ],
+    "default_neural_trials": 12,
+    "default_tree_trials": 3,
+    "final_budget_locked": false,
+    "source_commit": null,
+    "last_attempt": {
+      "status": "ACCEPTED_05_REAL_TRAIN_PILOT_WITH_LIMITS",
+      "source_zip_sha256": "db7a15e6c4cf892cfe5ad557e40b14fb91784120db9148eb74e4f3de597ebb60",
+      "acceptance": "results\\05_real_20261105\\independent_acceptance.json"
+    },
+    "failed_attempts": [
+      {
+        "status": "BLOCKED_CUDA_PREFLIGHT_BEFORE_INPUT_VERIFICATION",
+        "source_zip_sha256": "a6c548a8053b2267879ed3073ba548618f3f419ce6a21a2500d3c15b06894cff",
+        "payload_hashes_verified": 12,
+        "torch_reported": "2.11.0+cpu",
+        "cuda_available": false,
+        "input_verification_started": false,
+        "real_training_started": false,
+        "physical_GPU_presence_not_checked_with_nvidia_smi": true,
+        "no_code_change_justified_by_this_log": true,
+        "diagnosis": "results/05_real_cuda_blocked_20261105/independent_diagnosis.json"
+      }
+    ],
+    "acceptance": "results\\05_real_20261105\\independent_acceptance.json",
+    "real_training_scope": "12neural/3tree TRAIN-only short prototype fits; no renewal model validation ranking",
+    "baseline_budget_locked_after_review": true
+  },
+  "notebook06": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\06_big_data_system_benchmarks.ipynb",
+    "bytes": 269314,
+    "sha256": "b4bf738ab93bbdb400360484d20e6840c75cdb272104e66e63304eae83479995",
+    "status": "ACCEPTED_06_MATCHED_TRAIN_SOURCE_BENCHMARKS_WITH_LIMITS",
+    "validation": {
+      "fixture_only": true,
+      "spark": "3.5.3 Windows local[1/2]",
+      "source_rows": 240,
+      "completed_trials": 24,
+      "full_multiset_parities": 4,
+      "inline_images": 5,
+      "display_objects": 33,
+      "checks": [
+        "Independent Arrow references match every trial",
+        "Distinct core masters verified",
+        "CSV quoted/comma IDs and NTZ timestamps round trip exactly",
+        "Altered row rejected despite matching counts",
+        "Compaction multiset equivalence",
+        "Timing summary replay",
+        "Owned generated data cleanup after success",
+        "ZIP CRC and all payload hashes"
+      ],
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal06_checks\\20261104_213204\\outputs\\RENEWAL_06_20261104T143218_322983Z",
+      "limits": [
+        "No full London benchmark here",
+        "Kaggle Spark4.0.4 not run locally",
+        "No cold-cache or multi-node measurement",
+        "No RAW-to-approved-feature end-to-end run"
+      ],
+      "figures_visually_reviewed": 5
+    },
+    "inputs": "Accepted01 DATA only;513Parquet fingerprints embedded",
+    "device": "CPU; Spark local[1/2/4]",
+    "default_timed_trials": 85,
+    "scope": "Matched TRAIN source-table queries, storage format and controlled layout; not RAW-to-approved-feature end-to-end or a time-policy approval.",
+    "source_commit": null,
+    "acceptance": "results/06_systems_20261104/independent_acceptance.json",
+    "accepted_trial_count": 85,
+    "scientific_limit_month_filter": "Only392rows/2meters in earliest month; not general monthly-workload evidence."
+  },
+  "notebook02b": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\02b_time_evidence_and_build_readiness.ipynb",
+    "bytes": 267587,
+    "sha256": "390600a33ee1d2abf9fc24bdcc6e937c7b8a41f8427b7c1c723512a9252b14a7",
+    "status": "OPTIONAL_DOCUMENTARY_EVIDENCE_TRACK_READY",
+    "purpose": "Supplement02 evidence before production04BUILD; no new scientific protocol or silent gate relaxation",
+    "validation": {
+      "fixture_only": true,
+      "spark": "3.5.3 Windows local[2]",
+      "source_rows": 862,
+      "reference_finite_rows": 1152,
+      "reference_zero_shift_matched_rows": 862,
+      "source_missing_reference_keys_preserved": true,
+      "reference_offsets_tested": [
+        -60,
+        -30,
+        0,
+        30,
+        60
+      ],
+      "inline_figures": 4,
+      "display_objects": 53,
+      "pdf_extraction_existing_local_file_checked": true,
+      "zip_hashes_verified": 35,
+      "no_auto_build_approval": true,
+      "wrong_hash_rejected": true,
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal02b_checks\\20261104_235626\\outputs\\RENEWAL_02B_20261104T165635_786570Z",
+      "limits": [
+        "No full London NB02B run",
+        "No real TU Delft dataset alignment here",
+        "No Kaggle Spark4.0.4 execution here",
+        "No semantic approval of the source clock"
+      ],
+      "figures_visually_reviewed": 4,
+      "no_reference_figure_verified": true,
+      "live_acquisition_test": {
+        "public_pages_acquired": [
+          "UKPN project",
+          "TU Delft description",
+          "GOV.UK clock rules"
+        ],
+        "linked_project_pdfs_downloaded_and_text_extracted": 2,
+        "publisher_page_https_verified_after_ca_addition": true,
+        "initial_system_trust_failure_preserved": true,
+        "limits": "Network checks in local Windows allocation; availability on Kaggle can differ. No semantic source-clock conclusion."
+      }
+    },
+    "required_inputs": "Accepted NB01 DATA only; optional authority documents and related wide CSV/ZIP",
+    "source_commit": null,
+    "approved_for_windows": false,
+    "required_before_build": false
+  },
+  "operational_time_policy": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\time_policy.json",
+    "sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+    "scope": "CONDITIONAL_SOURCE_COORDINATE_EXPERIMENT",
+    "accepted_for_modeling": true,
+    "source_semantics_verified": false,
+    "documentary_confirmation_required_before_modeling": false,
+    "rationale": "Explicit conditional modeling assumption accepted before new model outcomes; no source-clock fact invented."
+  },
+  "pilot_model_code_implemented": true,
+  "main_study_training_performed": true,
+  "main_study_validation_metrics_available": true,
+  "training_budget": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\training_budget.json",
+    "file_sha256": "982328829eb6b1bd1e9657b9fec364490c5a7c4a81b35afe93bfc8f122673ee5",
+    "canonical_content_sha256": "9d3477ac0a5d1ad2116edd0c10fc992f5e31951b7bebac468021230aa8cd5559",
+    "scope": "NB07 baseline fits and full SELECT scoring; future08search caps require explicit contract",
+    "five_million_training_already_measured": false
+  },
+  "notebook07": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\07_matched_forecasting_baselines.ipynb",
+    "bytes": 403614,
+    "sha256": "dd6dcba519e38fa2e3d84579d0849776cd5bcd32561d9e9eabd1cd73506a19f3",
+    "status": "ACCEPTED_07_ALL_THREE_FOLDS_WITH_LIMITS",
+    "validation": {
+      "fixture_only": true,
+      "device": "CPU",
+      "rows_by_role": {
+        "TRAIN": 960,
+        "VALIDATION_STOP": 5855,
+        "VALIDATION_SELECT": 6720
+      },
+      "sampled_TRAIN": 128,
+      "sampled_STOP": 64,
+      "candidate_metrics_recomputed": 11,
+      "unknown_TRAIN_meters_retained": 1,
+      "inline_figures": 3,
+      "display_objects": 40,
+      "payload_hashes_verified": 49,
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal07_checks\\20261105_164542\\outputs\\RENEWAL_07_winter_20261105T094544_525963Z",
+      "checks": [
+        "All full-SCORE keys/histories/targets equal independent fixture oracle",
+        "No future large labels in scored region",
+        "TRAIN scaler equals independent NumPy",
+        "Streaming Ridge equals independent full-matrix solution",
+        "All6naive forecasts equal independent history formulas",
+        "All11metrics and macro-meter errors independently recomputed from saved forecasts",
+        "Unseen TRAIN meter scored without dropping",
+        "Phase roles corrected; no misleading TRAIN-only claim on validation",
+        "Owned scratch cleanup removes TRAIN/STOP only; outside cleanup rejected",
+        "Recursive ZIP hashes and same-run inline images",
+        "Wrong input manifest rejected"
+      ],
+      "limits": [
+        "No real5M London fit locally",
+        "No CUDA/T4 main baseline fit",
+        "Fixture rates are not deployment timing",
+        "Source-clock semantics remain conditional"
+      ],
+      "figures_visually_reviewed": 3,
+      "notebook_code_cells_parse": true,
+      "embedded_sources_equal_reviewed_files": true,
+      "embedded_budget_hash_matches": true,
+      "notebook_sha256": "dd6dcba519e38fa2e3d84579d0849776cd5bcd32561d9e9eabd1cd73506a19f3",
+      "notebook_bytes": 403614
+    },
+    "required_inputs": [
+      "NB01fullDATA Silver",
+      "NB04completeDATA common_features"
+    ],
+    "train_rows_per_fold": 5000000,
+    "stop_rows_per_fold": 1000000,
+    "validation_select": "All common336 keys per fold",
+    "candidate_count": 11,
+    "source_commit": null,
+    "source_semantics_verified": false,
+    "acceptance": "results/07_baselines_20261106/independent_acceptance.json",
+    "accepted_runs": [
+      {
+        "fold": "winter",
+        "status": "ACCEPTED_07_ONE_FOLD_SCOPED_AUDIT",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_07_winter_20261105T155633_952232Z_EVIDENCE.zip",
+        "zip_sha256": "e097d4612ad06976c941b85425cf99b7e79dba4fb845848825faeb8166e3acff",
+        "payload_files_verified": 49,
+        "source_equivalent_after_CRLF_normalization": {
+          "matched_baseline_results.py": true,
+          "matched_baselines.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7032769,
+        "meters": 5487,
+        "feature_formula_checks": 3072,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 2110,
+        "elapsed_seconds": 1441.2786273430002,
+        "figures_visually_reviewed": 3
+      },
+      {
+        "fold": "summer",
+        "status": "ACCEPTED_07_ONE_FOLD_SCOPED_AUDIT",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_07_summer_20261105T170145_318493Z_EVIDENCE.zip",
+        "zip_sha256": "410dfa6a4bd2bcabf1af67da5761ed94d05e023b52b6d6105e1599490d27f9fd",
+        "payload_files_verified": 49,
+        "source_equivalent_after_CRLF_normalization": {
+          "matched_baseline_results.py": true,
+          "matched_baselines.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7477856,
+        "meters": 5353,
+        "feature_formula_checks": 3072,
+        "unknown_TRAIN_meters": 1,
+        "unknown_TRAIN_rows": 1440,
+        "elapsed_seconds": 1359.9140942059998,
+        "figures_visually_reviewed": 3
+      },
+      {
+        "fold": "autumn",
+        "status": "ACCEPTED_07_ONE_FOLD_SCOPED_AUDIT",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_07_autumn_20261106T020318_953241Z_EVIDENCE.zip",
+        "zip_sha256": "4e414bc82d8c4e363b51e02b8ab43d9e09c647faffbaee7fe99835fa892a30c5",
+        "payload_files_verified": 49,
+        "source_equivalent_after_CRLF_normalization": {
+          "matched_baseline_results.py": true,
+          "matched_baselines.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7380990,
+        "meters": 5208,
+        "feature_formula_checks": 3072,
+        "unknown_TRAIN_meters": 3,
+        "unknown_TRAIN_rows": 1630,
+        "elapsed_seconds": 2345.207582956,
+        "figures_visually_reviewed": 3
+      }
+    ],
+    "total_validation_select_keys": 21891615,
+    "baseline_selection": {
+      "rule": "Equal-weight mean development-fold VALIDATION_SELECT micro-MAE; not row-pooled or best fold",
+      "selected_Ridge": {
+        "candidate": "Ridge_lambda0.01",
+        "folds": 3,
+        "equal_fold_mean_micro_MAE_kwh": 0.08043551514640246,
+        "equal_fold_mean_RMSE_kwh": 0.1643146268977366,
+        "equal_fold_mean_macro_meter_MAE_kwh": 0.08041100618426952,
+        "equal_fold_mean_WAPE_percent": 38.627276154178254,
+        "equal_fold_mean_bias_kwh": -6.915369083925473e-05,
+        "equal_fold_mean_MAE_skill_vs_Persistence": 0.056094744186999036
+      },
+      "selected_LinearL1": {
+        "candidate": "LinearL1_lr0.001",
+        "folds": 3,
+        "equal_fold_mean_micro_MAE_kwh": 0.07734315032074056,
+        "equal_fold_mean_RMSE_kwh": 0.17030776030376724,
+        "equal_fold_mean_macro_meter_MAE_kwh": 0.07730426335462752,
+        "equal_fold_mean_WAPE_percent": 37.12232456293094,
+        "equal_fold_mean_bias_kwh": -0.019212835771628297,
+        "equal_fold_mean_MAE_skill_vs_Persistence": 0.09266800477246684
+      },
+      "all_adverse_results_retained": true,
+      "overall_study_winner_selected": false,
+      "test_used_for_selection": false,
+      "note": "Selected only within baseline families; Ridge fits share one Gram construction, do not sum3reported fit times as3independent full fits."
+    },
+    "raw_prediction_NPY_locally_read": false,
+    "scope": "3realLondon5Mbaseline fits and fullSELECTscores accepted fromZIP/code/nativecheckpoint/table audit; row-level validation NPYevidence remains external, not falsely called independently replayed here."
+  },
+  "real_pilot_performed": true,
+  "candidate_London_training_performed": true,
+  "protocol_snapshot_note": "Protocol SHA remains immutable for accepted DATA lineage; execution-status prose in the original design snapshot is historical. Current run status is recorded here.",
+  "notebook08": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\08_model_development.ipynb",
+    "bytes": 62620,
+    "sha256": "0945c1506bcffaa48600e2959bc72cefac36e952e7a70466d6853cfc30c2262d",
+    "status": "ACCEPTED_08_ALL_NINE_RUNS_WITH_LIMITS",
+    "search_contract": "development_search.json",
+    "search_contract_sha256": "23d1be75b4ed9ce73d568dafec986609090f9f2d58cc82b97b382fa671b39340",
+    "search_contract_file_sha256": "e10a997c1c09ad2198b8282505571ee6f76b7779f364dac15956174bb097bd43",
+    "validation": {
+      "fixture_only": true,
+      "device": "CPU",
+      "runs": [
+        {
+          "family": "LSTM",
+          "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_native_checks\\20261106_110910\\LSTM\\RENEWAL_08_LSTM_winter_20261106T040913_076262Z",
+          "predictions_bit_identical_to_reviewed_worker_fixture": true,
+          "core_sources_captured": 12,
+          "inline_result_figures": 5,
+          "display_objects": 54,
+          "payload_hashes_verified": 54
+        },
+        {
+          "family": "MLP",
+          "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_native_checks\\20261106_110910\\MLP\\RENEWAL_08_MLP_winter_20261106T040918_887825Z",
+          "predictions_bit_identical_to_reviewed_worker_fixture": true,
+          "core_sources_captured": 12,
+          "inline_result_figures": 5,
+          "display_objects": 54,
+          "payload_hashes_verified": 54
+        },
+        {
+          "family": "LightGBM",
+          "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_native_checks\\20261106_110910\\LightGBM\\RENEWAL_08_LightGBM_winter_20261106T040921_946700Z",
+          "predictions_bit_identical_to_reviewed_worker_fixture": true,
+          "core_sources_captured": 12,
+          "inline_result_figures": 5,
+          "display_objects": 53,
+          "payload_hashes_verified": 54
+        }
+      ],
+      "cells_executed_in_order": true,
+      "code_strings_removed": true,
+      "long_inline_metadata_removed": true,
+      "resource_ZIP_verified_and_extracted": true,
+      "methods_preserved": "12core function ASTs copied unchanged; all3families yield bit-identical forecasts to existing fixture implementation. Actual128TRAIN/64STOP/6720SELECTonly, not London.",
+      "figures_visually_reviewed": 5,
+      "limits": [
+        "No London retraining in this check",
+        "No CUDA/T4 native notebook execution",
+        "Resource upload is an extra Kaggle input or an expanded local code/config directory"
+      ],
+      "native_GPU_preflight_failure_packaged": true,
+      "blocked_stage_cannot_continue": true,
+      "preflight_failure_fixture": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_native_checks\\20261106_110910\\cuda_preflight_failure\\RENEWAL_08_LSTM_winter_20261106T041049_184044Z",
+      "visual_review_scope": "New TRAIN history plot reviewed; four shared result-renderer layouts previously reviewed and unchanged. All3native families rerun with identical fixture predictions.",
+      "notebook_bytes": 62620,
+      "notebook_sha256": "0945c1506bcffaa48600e2959bc72cefac36e952e7a70466d6853cfc30c2262d",
+      "resource_zip_bytes": 83841,
+      "resource_zip_sha256": "807782f3791f2d30b58567b7956f127b2ea82d53b85ddaceb989256984c434ec"
+    },
+    "default_family": "LSTM",
+    "default_fold": "winter",
+    "required_runs": 9,
+    "trials_per_run": 2,
+    "required_inputs": [
+      "NB01SilverDATA",
+      "NB04featureDATA",
+      "RENEWAL_08_CODE_CONFIG code/config dataset or expanded directory"
+    ],
+    "optional_input": "NB07fullSELECTcache for current fold; all5NPYdigests must match accepted07",
+    "source_commit": null,
+    "test_metrics_computed": false,
+    "source_semantics_verified": false,
+    "source_layout": "NATIVE_EXECUTABLE_NOTEBOOK_CELLS",
+    "code_config_input": {
+      "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\RENEWAL_08_CODE_CONFIG.zip",
+      "bytes": 83841,
+      "sha256": "807782f3791f2d30b58567b7956f127b2ea82d53b85ddaceb989256984c434ec",
+      "kaggle_usage": "Upload as one code/config dataset and AddInput, or supply expanded RESOURCE_ROOT. No London data/checkpoint in thisZIP."
+    },
+    "prior_layout": {
+      "notebook": "design_history/08_model_development_embedded_workers_20261106.ipynb",
+      "notebook_sha256": "c40b9482b139110ab9efbd2231a09fe427b6806f669de23bb55a6d18dccb0283",
+      "worker_fixture_validation": {
+        "fixture_only": true,
+        "device": "CPU",
+        "runs": [
+          {
+            "family": "LSTM",
+            "rebuild_score": false,
+            "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_checks\\RENEWAL_08_LSTM_winter_20261106T034119_596050Z",
+            "payload_files_verified": 46,
+            "inline_figures": 4,
+            "display_objects": 40
+          },
+          {
+            "family": "MLP",
+            "rebuild_score": false,
+            "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_checks\\RENEWAL_08_MLP_winter_20261106T034126_740990Z",
+            "payload_files_verified": 46,
+            "inline_figures": 4,
+            "display_objects": 40
+          },
+          {
+            "family": "LightGBM",
+            "rebuild_score": false,
+            "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_checks\\RENEWAL_08_LightGBM_winter_20261106T034129_476965Z",
+            "payload_files_verified": 46,
+            "inline_figures": 4,
+            "display_objects": 40
+          },
+          {
+            "family": "LSTM",
+            "rebuild_score": true,
+            "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal08_checks\\RENEWAL_08_LSTM_winter_20261106T034132_301702Z",
+            "payload_files_verified": 51,
+            "inline_figures": 4,
+            "display_objects": 40
+          }
+        ],
+        "completed_fit_trials": 8,
+        "checks": [
+          "All3families fit/stop/freeze/score on common fixture",
+          "LightGBM Sequence native Dataset and2leaf candidates execute",
+          "All9metric columns microMAE/RMSE/macro replay from saved predictions per run",
+          "07Persistence metrics and full key/target/cache hashes match",
+          "Input cache reused read-only, and reconstruction yields byte-identical5NPY arrays",
+          "Repeated LSTMfit reproduces exactly on this CPU fixture",
+          "Target perturbation leaves neural inputs unchanged",
+          "Live model vs native reload parity",
+          "Recursive payload hashes and4inline figures in each run",
+          "Wrong score-cache digest rejected",
+          "Injected trial failure retained as failed ledger plus traceback and evidenceZIP"
+        ],
+        "limits": [
+          "No full London08run",
+          "No T4 neural08run locally",
+          "No full5M native tree Dataset memory measurement"
+        ],
+        "figures_visually_reviewed": 4,
+        "tree_no_TRAIN_metric_annotation_reviewed": true,
+        "embedded_worker_sources_equal": true,
+        "code_cells_parse": true,
+        "embedded_contract_digest_matches": true,
+        "notebook_bytes": 475520,
+        "notebook_sha256": "c40b9482b139110ab9efbd2231a09fe427b6806f669de23bb55a6d18dccb0283"
+      }
+    },
+    "method_change": false,
+    "note": "Code packaging/readability refactor; coreASTunchanged, all3native family fixture predictions bit-identical. No01–07rerun required. No claim fullLondon08already run.",
+    "acceptance": "results/08_development_20261106/independent_acceptance.json",
+    "accepted_runs": [
+      {
+        "family": "LSTM",
+        "fold": "winter",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_LSTM_winter_20261106T044433_936022Z_EVIDENCE.zip",
+        "zip_sha256": "18c40b3781b0873c5e1b4415ce760702f3a69a206416a8de8cfc8aa687ba6693",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7032769,
+        "meters": 5487,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "ResidualLSTM_H64_lr0.0003",
+            "hit_budget_cap": true,
+            "best_step": 39,
+            "steps_executed": 40
+          },
+          {
+            "candidate": "ResidualLSTM_H64_lr0.001",
+            "hit_budget_cap": false,
+            "best_step": 19,
+            "steps_executed": 25
+          }
+        ],
+        "elapsed_seconds": 4056.1958787619997,
+        "figures_visually_reviewed": 2,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true,
+        "native_CPU_fixture_forward_pass": true
+      },
+      {
+        "family": "LSTM",
+        "fold": "summer",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_LSTM_summer_20261106T061803_136198Z_EVIDENCE.zip",
+        "zip_sha256": "76c432c2a2ca1ccd47083f4dd20e0f70791a7f22eaa353e80e10282ba22ccd46",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7477856,
+        "meters": 5353,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "ResidualLSTM_H64_lr0.0003",
+            "hit_budget_cap": true,
+            "best_step": 37,
+            "steps_executed": 40
+          },
+          {
+            "candidate": "ResidualLSTM_H64_lr0.001",
+            "hit_budget_cap": true,
+            "best_step": 40,
+            "steps_executed": 40
+          }
+        ],
+        "elapsed_seconds": 4899.952808699,
+        "figures_visually_reviewed": 0,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true,
+        "native_CPU_fixture_forward_pass": true
+      },
+      {
+        "family": "LSTM",
+        "fold": "autumn",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_LSTM_autumn_20261106T080500_902005Z_EVIDENCE.zip",
+        "zip_sha256": "e72d07936c4ec95259cad67174a7c297a99d23e87f0c517bdc01dd59cccdadf6",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7380990,
+        "meters": 5208,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "ResidualLSTM_H64_lr0.0003",
+            "hit_budget_cap": true,
+            "best_step": 39,
+            "steps_executed": 40
+          },
+          {
+            "candidate": "ResidualLSTM_H64_lr0.001",
+            "hit_budget_cap": false,
+            "best_step": 29,
+            "steps_executed": 35
+          }
+        ],
+        "elapsed_seconds": 4534.812037917,
+        "figures_visually_reviewed": 0,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true,
+        "native_CPU_fixture_forward_pass": true
+      },
+      {
+        "family": "MLP",
+        "fold": "winter",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_MLP_winter_20261106T134342_216033Z_EVIDENCE.zip",
+        "zip_sha256": "e10f1a1f2ad9fda19a5a8e336375a67541abf88e1f6736389c2e256d42a06e4a",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7032769,
+        "meters": 5487,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "ResidualMLP_D_W128_lr0.0003",
+            "hit_budget_cap": false,
+            "best_step": 32,
+            "steps_executed": 38
+          },
+          {
+            "candidate": "ResidualMLP_D_W128_lr0.001",
+            "hit_budget_cap": false,
+            "best_step": 26,
+            "steps_executed": 32
+          }
+        ],
+        "elapsed_seconds": 3886.335826901,
+        "figures_visually_reviewed": 2,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true,
+        "native_CPU_fixture_forward_pass": true
+      },
+      {
+        "family": "MLP",
+        "fold": "summer",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_MLP_summer_20261106T151014_342216Z_EVIDENCE.zip",
+        "zip_sha256": "c4c042c91b2a8432c8a45fa0ade542549b0277d44e435a65ba49ee31727b55f7",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7477856,
+        "meters": 5353,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "ResidualMLP_D_W128_lr0.0003",
+            "hit_budget_cap": false,
+            "best_step": 16,
+            "steps_executed": 22
+          },
+          {
+            "candidate": "ResidualMLP_D_W128_lr0.001",
+            "hit_budget_cap": false,
+            "best_step": 25,
+            "steps_executed": 31
+          }
+        ],
+        "elapsed_seconds": 3114.052762735,
+        "figures_visually_reviewed": 0,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true,
+        "native_CPU_fixture_forward_pass": true
+      },
+      {
+        "family": "MLP",
+        "fold": "autumn",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_MLP_autumn_20261106T160423_432000Z_EVIDENCE.zip",
+        "zip_sha256": "6306338ada671897f3aafe06ccfde8860d39bbc1a617ac554f571c6f482843b5",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7380990,
+        "meters": 5208,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "ResidualMLP_D_W128_lr0.0003",
+            "hit_budget_cap": false,
+            "best_step": 13,
+            "steps_executed": 19
+          },
+          {
+            "candidate": "ResidualMLP_D_W128_lr0.001",
+            "hit_budget_cap": false,
+            "best_step": 10,
+            "steps_executed": 16
+          }
+        ],
+        "elapsed_seconds": 2458.1336719090014,
+        "figures_visually_reviewed": 0,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true,
+        "native_CPU_fixture_forward_pass": true
+      },
+      {
+        "family": "LightGBM",
+        "fold": "winter",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_08_LightGBM_winter_20261106T052742_153961Z_EVIDENCE.zip",
+        "zip_sha256": "6c1b65ac233808489e4539c9b70ee9a56719721a578456ca9b397bac8783aa9b",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7032769,
+        "meters": 5487,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "LightGBM_L1_L31",
+            "hit_budget_cap": true,
+            "best_step": 2000,
+            "steps_executed": 2000
+          },
+          {
+            "candidate": "LightGBM_L1_L127",
+            "hit_budget_cap": false,
+            "best_step": 897,
+            "steps_executed": 997
+          }
+        ],
+        "elapsed_seconds": 10748.109221519,
+        "figures_visually_reviewed": 2,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true
+      },
+      {
+        "family": "LightGBM",
+        "fold": "summer",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_08_LightGBM_summer_20261106T052811_655917Z_EVIDENCE.zip",
+        "zip_sha256": "316ee763ea1027feadef8c17952740242db7390e1c09201ab4e498404edd7c4e",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7477856,
+        "meters": 5353,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "LightGBM_L1_L31",
+            "hit_budget_cap": true,
+            "best_step": 2000,
+            "steps_executed": 2000
+          },
+          {
+            "candidate": "LightGBM_L1_L127",
+            "hit_budget_cap": false,
+            "best_step": 936,
+            "steps_executed": 1036
+          }
+        ],
+        "elapsed_seconds": 12938.014567297001,
+        "figures_visually_reviewed": 0,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true
+      },
+      {
+        "family": "LightGBM",
+        "fold": "autumn",
+        "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+        "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_08_LightGBM_autumn_20261106T085921_889949Z_EVIDENCE.zip",
+        "zip_sha256": "5bd617cad0c524ece217f41b52367315845791f3da1688e38bc0db0d959509bb",
+        "payload_files_verified": 51,
+        "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+        "all7worker_sources_match_after_CRLF_normalization": {
+          "candidate_development.py": true,
+          "candidate_development_results.py": true,
+          "pilot_feature_reference.py": true,
+          "pilot_runtime.py": true,
+          "real_window_loader.py": true,
+          "study_window_loader.py": true,
+          "time_data_audit.py": true
+        },
+        "train_rows": 5000000,
+        "stop_rows": 1000000,
+        "scored_rows": 7380990,
+        "meters": 5208,
+        "feature_formula_checks": 3072,
+        "trials": 2,
+        "budgets": [
+          {
+            "candidate": "LightGBM_L1_L31",
+            "hit_budget_cap": true,
+            "best_step": 2000,
+            "steps_executed": 2000
+          },
+          {
+            "candidate": "LightGBM_L1_L127",
+            "hit_budget_cap": false,
+            "best_step": 1288,
+            "steps_executed": 1388
+          }
+        ],
+        "elapsed_seconds": 12785.240055438999,
+        "figures_visually_reviewed": 0,
+        "row_prediction_NPY_not_in_ZIP": true,
+        "comparison_table_numeric_replay": true
+      }
+    ],
+    "completed_fit_trials": 18,
+    "payload_files_verified": 459,
+    "unique_validation_select_keys": 21891615,
+    "selected_configurations": {
+      "LSTM": {
+        "family": "LSTM",
+        "candidate": "ResidualLSTM_H64_lr0.001",
+        "folds": 3,
+        "equal_fold_mean_micro_MAE_kwh": 0.06942465518295614,
+        "equal_fold_mean_RMSE_kwh": 0.16826126996347412,
+        "equal_fold_mean_macro_meter_MAE_kwh": 0.06938055800015432,
+        "equal_fold_mean_WAPE_percent": 33.29955787882745,
+        "equal_fold_mean_bias_kwh": -0.02701270090924956,
+        "equal_fold_mean_MAE_skill_vs_Persistence": 0.18587868702288993
+      },
+      "MLP": {
+        "family": "MLP",
+        "candidate": "ResidualMLP_D_W128_lr0.0003",
+        "folds": 3,
+        "equal_fold_mean_micro_MAE_kwh": 0.07114040499996703,
+        "equal_fold_mean_RMSE_kwh": 0.17124453833412268,
+        "equal_fold_mean_macro_meter_MAE_kwh": 0.0711161521618061,
+        "equal_fold_mean_WAPE_percent": 34.197436375552996,
+        "equal_fold_mean_bias_kwh": -0.024767451264136237,
+        "equal_fold_mean_MAE_skill_vs_Persistence": 0.16465719886650762
+      },
+      "LightGBM": {
+        "family": "LightGBM",
+        "candidate": "LightGBM_L1_L127",
+        "folds": 3,
+        "equal_fold_mean_micro_MAE_kwh": 0.06942629722557887,
+        "equal_fold_mean_RMSE_kwh": 0.1653184299066731,
+        "equal_fold_mean_macro_meter_MAE_kwh": 0.06940110974298207,
+        "equal_fold_mean_WAPE_percent": 33.297714669488236,
+        "equal_fold_mean_bias_kwh": -0.026562294208391252,
+        "equal_fold_mean_MAE_skill_vs_Persistence": 0.18589189075994597
+      }
+    },
+    "caps_note": "All3L31treefits and all3LSTMlr.0003fits hitcaps; selectedLSTMlr.001summer also hitscap40. No convergence or universal optimum claim.",
+    "accepted_execution_layout": "WorkerCLI snapshot; corecode matches reviewed methods. Not falsely described as native-cell executions. Formatting refactor does not require repeat fits.",
+    "raw_prediction_NPY_locally_read": false,
+    "scoped_CPU_checkpoint_check": true
+  },
+  "test_metrics_computed": true,
+  "overall_method_finalized": true,
+  "notebook09a": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\09a_seed_stability.ipynb",
+    "bytes": 68300,
+    "sha256": "0d77546d63d7fe25c3b4e1ef2766895f55f835243b7b8207e6852404f80aec62",
+    "status": "DEFERRED_PER_USER_QUOTA_REQUEST_NOT_COMPLETED",
+    "validation": {
+      "fixture_only": true,
+      "device": "CPU",
+      "runs": [
+        {
+          "family": "LSTM",
+          "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal09a_checks\\20261107_001230\\LSTM\\RENEWAL_09A_LSTM_winter_20261106T171231_142039Z",
+          "seeds": [
+            142,
+            242
+          ],
+          "sampling_keys_identical_to07": true,
+          "models_in_distinct_seed_directories": true,
+          "payload_files_verified": 71,
+          "figures": 5,
+          "display_objects": 55
+        },
+        {
+          "family": "MLP",
+          "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal09a_checks\\20261107_001230\\MLP\\RENEWAL_09A_MLP_winter_20261106T171236_554748Z",
+          "seeds": [
+            142,
+            242
+          ],
+          "sampling_keys_identical_to07": true,
+          "models_in_distinct_seed_directories": true,
+          "payload_files_verified": 71,
+          "figures": 5,
+          "display_objects": 55
+        },
+        {
+          "family": "LightGBM",
+          "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\renewal09a_checks\\20261107_001230\\LightGBM\\RENEWAL_09A_LightGBM_winter_20261106T171239_473856Z",
+          "seeds": [
+            142,
+            242
+          ],
+          "sampling_keys_identical_to07": true,
+          "models_in_distinct_seed_directories": true,
+          "payload_files_verified": 69,
+          "figures": 5,
+          "display_objects": 54
+        }
+      ],
+      "new_fit_trials": 6,
+      "native_cells_executed_in_order": true,
+      "checks": [
+        "Threefamilies x2trainingseeds execute on same128TRAIN/64STOP/6720SELECT fixture",
+        "Sampling keys fixed42 and identical to07, while native modelseeds actually142/242",
+        "Frozen08hyperparameters only, one config perseed",
+        "No checkpoint overwrite; metadata andcurves retain seedIDs",
+        "Scalers match08fixture within statedtolerance",
+        "MAE recomputed from savedfloat32predictions",
+        "Seed42 reference labelled inherited, not a newfit",
+        "RecursiveZIPpayload digests checked,5figures perrun"
+      ],
+      "limits": [
+        "No fullLondon09A run",
+        "No T4 confirmation tested locally",
+        "09B/09C remain planned, not completed"
+      ],
+      "changed_sampling_seed_rejected_before_data_scan": true,
+      "blocked_confirmation_cannot_continue": true,
+      "notebook_bytes": 68300,
+      "notebook_sha256": "0d77546d63d7fe25c3b4e1ef2766895f55f835243b7b8207e6852404f80aec62",
+      "resource_zip_sha256": "f7d21d4367144ff6cae61ff2eb02a777f882b00230f7e0d5c803228dbb890881",
+      "resource_zip_bytes": 92457,
+      "code_cells_parse": true,
+      "inline_metadata_externalized": true
+    },
+    "plan": "seed_confirmation_plan.json",
+    "plan_sha256": "f9c3ca77b18b3d997a9ce7fdc452d3b7523524f644aaf87b133c4ad1d71ae7dc",
+    "training_seeds_new": [
+      142,
+      242
+    ],
+    "reference_seed42_reused": true,
+    "sampling_seed_fixed": 42,
+    "jobs": 9,
+    "new_fit_trials": 18,
+    "required_inputs": [
+      "RENEWAL_09A_CODE_CONFIG dataset or expandedcode/config",
+      "NB01SilverDATA",
+      "NB04featureDATA"
+    ],
+    "optional_input": "ONE matching07/08fullSELECTcache for currentfold, or setscore_cache_root",
+    "resource_zip": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\RENEWAL_09A_CODE_CONFIG.zip",
+    "resource_zip_bytes": 92457,
+    "resource_zip_sha256": "f7d21d4367144ff6cae61ff2eb02a777f882b00230f7e0d5c803228dbb890881",
+    "source_commit": null,
+    "09B_and09C_completed": false
+  },
+  "quota_route_change": {
+    "date": "2026-11-07",
+    "authority": "User clarifies baseline→bestmodel→architecture improvement→train/evaluate YOURMODEL; requests saveKagglequota.",
+    "preserved": "All accepted01–08evidence; protocolrevision4 fileunchanged.",
+    "deferred": [
+      "09Aseedstability",
+      "09BMLPablation",
+      "09Cdatacurve"
+    ],
+    "not_claimed": [
+      "Multi-seed robustness",
+      "Attention causal effect",
+      "YOURMODEL superiority",
+      "Independent historically unseen LondonTEST"
+    ],
+    "final_fit_scope": "NextpreTESTfreeze will explicitly use existingautumnfits: TRAINbeforeSeptember, STOPSeptember, SELECTOctober. The earlier proposed preOctoberrefit was not performed; no claim it was."
+  },
+  "your_model_notebook": {
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\09_your_model_attention_lstm.ipynb",
+    "sha256": "4e0e3f52a17cf59ab87ed13e5e171526226800efdaefa83b1411f622db92789b",
+    "status": "ACCEPTED_LONDON_AUTUMN_ONE_SEED_WITH_LIMITS",
+    "plan": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\your_model_plan.json",
+    "plan_sha256": "bc24e6af31ea2670bf460dad6b8d032569fde95b66baba18e1d3b9db320c1793",
+    "baseline": "ResidualLSTM_H64_lr0.001 selectedbymeanfoldMAE; neartieLightGBM",
+    "variant": "ResidualLSTM_GatedAttention",
+    "new_fits": 1,
+    "fold": "autumn",
+    "seed": 42,
+    "train_rows": 5000000,
+    "stop_rows": 1000000,
+    "full_SELECT_rows": 7380990,
+    "max_epochs": 40,
+    "patience": 6,
+    "resource_zip": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\RENEWAL_YOUR_MODEL_CODE_CONFIG.zip",
+    "resource_zip_sha256": "96a682a08dcf5c28133af34e4ade268f6eab8d0fdf0bafef54077de91546d295",
+    "resource_zip_bytes": 163264,
+    "validation": {
+      "fixture_only": true,
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\your_model_native_checks\\20261107_010808\\outputs\\RENEWAL_YOUR_MODEL_LSTM_winter_20261106T180810_659688Z",
+      "device": "CPU",
+      "train_rows": 128,
+      "stop_rows": 64,
+      "select_rows": 6720,
+      "new_fits": 1,
+      "metrics_replayed": true,
+      "initial_backbone_equal": true,
+      "checkpoint_roundtrip": true,
+      "baseline_preserved": true,
+      "attention_example_rows": 192,
+      "figures": 6,
+      "payload_hashes_verified": 61,
+      "display_objects": 56,
+      "no_London_or_CUDA_training": true,
+      "attention_figure_visually_reviewed": true
+    },
+    "test_read": false,
+    "London_improvement_result_available": true,
+    "primary_MAE_improved": false,
+    "RMSE_improved": true,
+    "accepted_evidence_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\09_your_model_20261107",
+    "acceptance_scope": "See your_model_acceptance; full row predictionNPY outside evidence ZIP not locally replayed.",
+    "validation_result_note": "London result now available: mixed outcomes, not overall improvement. Earlier validation field records pre-delivery synthetic test only."
+  },
+  "your_model_acceptance": {
+    "status": "ACCEPTED_09_YOUR_MODEL_AUTUMN_WITH_LIMITS",
+    "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_YOUR_MODEL_LSTM_autumn_20261106T185053_351051Z_EVIDENCE.zip",
+    "source_zip_sha256": "1e560efaeb6459c9794d6216b8287430c86b90bcea3c229a554aa76d4a08ace1",
+    "payload_files_verified": 66,
+    "code_config_matches_delivered": {
+      "09_your_model_input_contract.json": true,
+      "your_model_plan.json": true,
+      "attention_lstm.py": true,
+      "time_data_audit.py": true,
+      "pilot_runtime.py": true,
+      "pilot_feature_reference.py": true,
+      "real_window_loader.py": true,
+      "study_window_loader.py": true,
+      "candidate_development.py": true,
+      "candidate_development_results.py": true,
+      "your_model_assets/baseline_autumn_lstm.pt": true
+    },
+    "native_function_ASTs_verified": 11,
+    "train_rows": 5000000,
+    "stop_rows": 1000000,
+    "validation_rows": 7380990,
+    "meters": 5208,
+    "feature_formula_checks": 3072,
+    "new_trials": 1,
+    "seed": 42,
+    "best_epoch": 35,
+    "epochs_executed": 40,
+    "cap_reached": true,
+    "patience_exhausted": false,
+    "parameters": 20515,
+    "baseline_replay_exact": true,
+    "fit_seconds": 2573.822961114,
+    "session_seconds": 3666.8955803890003,
+    "metrics": [
+      {
+        "candidate": "Persistence",
+        "rows": "7380990",
+        "meters": "5208",
+        "micro_MAE_kwh": "0.08205371194144058",
+        "RMSE_kwh": "0.18663729667050746",
+        "WAPE_percent": "41.34387649661369",
+        "bias_kwh": "-4.164784347300928e-05",
+        "macro_meter_MAE_kwh": "0.08195317207289032",
+        "MAE_skill_vs_Persistence": "0.0",
+        "negative_before_clipping": "0"
+      },
+      {
+        "candidate": "ResidualLSTM_H64_lr0.001",
+        "rows": "7380990",
+        "meters": "5208",
+        "micro_MAE_kwh": "0.06653075579010559",
+        "RMSE_kwh": "0.1613870235095707",
+        "WAPE_percent": "33.522424342917546",
+        "bias_kwh": "-0.027558292257217155",
+        "macro_meter_MAE_kwh": "0.06643080512114764",
+        "MAE_skill_vs_Persistence": "0.18918042565110627",
+        "negative_before_clipping": "13702"
+      },
+      {
+        "candidate": "ResidualLSTM_GatedAttention_H64_A16_lr0.001",
+        "rows": "7380990",
+        "meters": "5208",
+        "micro_MAE_kwh": "0.06653565155080575",
+        "RMSE_kwh": "0.16096252442379996",
+        "WAPE_percent": "33.52489113839767",
+        "bias_kwh": "-0.02561641733922641",
+        "macro_meter_MAE_kwh": "0.06643569076940264",
+        "MAE_skill_vs_Persistence": "0.18912076033451874",
+        "negative_before_clipping": "65632"
+      }
+    ],
+    "primary_MAE_improved": false,
+    "RMSE_improved": true,
+    "test_metrics_computed": false,
+    "overall_method_finalized": false,
+    "row_predictions_present_in_ZIP": false,
+    "local_replay_scope": "All payload hashes, delivered code/config and nativecoreASTs, full5MselectedTRAINkeys, cachemanifests,1024featurechecks perphase, STOP/checkpoint choice, nativecheckpoint load/finite syntheticforward, per-meter micro/macroMAE aggregation and metric algebra. Full7.38Mrow predictionNPY and actual source/cacheNPY not available locally; RMSE/bias preserved from auditedrun, not independently replayed rowwise.",
+    "figures_visually_reviewed": [
+      "figure_01_validation.png",
+      "figure_02_stopping.png",
+      "figure_05_attention.png"
+    ],
+    "limits": [
+      "Single architecture setting, one seed and one improvement fold; not stability evidence.",
+      "40epochs cap reached; stoppingpatience not exhausted, no convergence claim.",
+      "London historically observed; time/DST/interval endpoint interpretation remains conditional.",
+      "Attention weights and signed gate are internal behavior, not causal explanations.",
+      "No full prediction replay or training rerun locally."
+    ],
+    "next_action": "Freeze actual autumn checkpoints and comparison roster/metrics before common TEST. Retain Original LSTM as primaryMAEreference and attentionvariant as mixed-outcome candidate; no improvement claim or TEST-based tuning.",
+    "visual_scope": "Three of six PNGs inspected: paired MAE/RMSE, TRAIN/STOP curves and four-window attention heatmap. Other three not newly visually certified."
+  },
+  "your_model_v2": {
+    "status": "ACCEPTED_09V2_EXECUTION_WITH_LIMITS_PRACTICAL_THRESHOLD_NOT_MET",
+    "notebook": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\09_your_model_v2_hybrid.ipynb",
+    "bundle": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\RENEWAL_YOUR_MODEL_V2_CODE_CONFIG.zip",
+    "bundle_sha256": "2106edf892cf36f1200cea71b96a8fd9c706d109cbb3af703b6467f2f0666f3a",
+    "method": "276-parameter adaptive gate with bounded kWh correction over frozen autumn NB08 LSTM, NB09 attention LSTM, NB08 LightGBM L127",
+    "selection_scope": "October development validation reused",
+    "practical_threshold": "1% lower MAE than best same-key comparator including uniform average, RMSE at most original LSTM",
+    "calibration": "Same 1M September STOP sample, time split 01–21 fit and 22–30 epoch selection. Base experts previously used September for STOP.",
+    "local_verification": "Full native notebook on CPU fixture with real frozen experts, 64 calibration windows, 6720 common validation windows, six prediction columns replayed, ZIP verified. Fixture not London.",
+    "test_metrics_computed": false,
+    "acceptance": {
+      "status": "ACCEPTED_09V2_EXECUTION_WITH_LIMITS_PRACTICAL_THRESHOLD_NOT_MET",
+      "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_YOUR_MODEL_V2_HYBRID_autumn_20261107T034003_784311Z_EVIDENCE.zip",
+      "source_zip_sha256": "1c6e1bd33309d9bdf73ac72b212ac111b0dd5b12a1953ba7ff0c2c1539377afb",
+      "payload_files_verified": 43,
+      "resources_match_delivered": true,
+      "native_function_ASTs_verified": 10,
+      "rows": 7380990,
+      "meters": 5208,
+      "calibration_fit_rows": 703132,
+      "calibration_stop_rows": 296868,
+      "best_epoch": 7,
+      "epochs_executed": 11,
+      "stopped_by_patience": true,
+      "all_four_baseline_metrics_replayed_exact": true,
+      "metrics": [
+        {
+          "model": "Persistence",
+          "rows": "7380990",
+          "MAE_kwh": "0.08205371194144058",
+          "RMSE_kwh": "0.18663729667050746",
+          "WAPE_pct": "41.34387649661369",
+          "macro_meter_MAE_kwh": "0.08195317207289032",
+          "bias_kwh": "-4.164784347300928e-05"
+        },
+        {
+          "model": "LSTM gốc",
+          "rows": "7380990",
+          "MAE_kwh": "0.06653075579010559",
+          "RMSE_kwh": "0.1613870235095707",
+          "WAPE_pct": "33.522424342917546",
+          "macro_meter_MAE_kwh": "0.06643080512114764",
+          "bias_kwh": "-0.027558292257217155"
+        },
+        {
+          "model": "YOUR MODEL NB09",
+          "rows": "7380990",
+          "MAE_kwh": "0.06653565155080575",
+          "RMSE_kwh": "0.16096252442379996",
+          "WAPE_pct": "33.52489113839767",
+          "macro_meter_MAE_kwh": "0.06643569076940264",
+          "bias_kwh": "-0.02561641733922641"
+        },
+        {
+          "model": "LightGBM 127 lá",
+          "rows": "7380990",
+          "MAE_kwh": "0.06662897640246614",
+          "RMSE_kwh": "0.15801091172044687",
+          "WAPE_pct": "33.57191413162759",
+          "macro_meter_MAE_kwh": "0.06653190285603924",
+          "bias_kwh": "-0.026484815738922734"
+        },
+        {
+          "model": "Trung bình đều",
+          "rows": "7380990",
+          "MAE_kwh": "0.06552261576221756",
+          "RMSE_kwh": "0.15830251615461882",
+          "WAPE_pct": "33.014459306137226",
+          "macro_meter_MAE_kwh": "0.06542648018739429",
+          "bias_kwh": "-0.02655317511584722"
+        },
+        {
+          "model": "YOUR MODEL V2",
+          "rows": "7380990",
+          "MAE_kwh": "0.06503013075487513",
+          "RMSE_kwh": "0.1568352582484709",
+          "WAPE_pct": "32.76631405056938",
+          "macro_meter_MAE_kwh": "0.06493482256832833",
+          "bias_kwh": "-0.025993970568235627"
+        }
+      ],
+      "relative_reductions_pct": {
+        "Persistence": {
+          "MAE_kwh": 20.746875167225465,
+          "RMSE_kwh": 15.96789010218551
+        },
+        "LSTM gốc": {
+          "MAE_kwh": 2.255535830623523,
+          "RMSE_kwh": 2.8204035009232853
+        },
+        "YOUR MODEL NB09": {
+          "MAE_kwh": 2.2627279673980927,
+          "RMSE_kwh": 2.5641162066161183
+        },
+        "LightGBM 127 lá": {
+          "MAE_kwh": 2.3996251089515974,
+          "RMSE_kwh": 0.7440330918765614
+        },
+        "Trung bình đều": {
+          "MAE_kwh": 0.7516259868648567,
+          "RMSE_kwh": 0.9268696049750891
+        }
+      },
+      "decision": {
+        "MAE_comparator": "Trung bình đều",
+        "relative_MAE_reduction_pct": 0.7516259868648524,
+        "min_required_reduction_pct": 1.0,
+        "RMSE_at_most_original_LSTM": true,
+        "eligible_to_freeze_as_candidate": false,
+        "scope": "Reused October development validation. Confirmation remains pending."
+      },
+      "test_metrics_computed": false,
+      "row_prediction_NPY_in_zip": false,
+      "metric_verification_scope": "MAE micro/macro independently reaggregated from per-meter table. Full row NPY outside ZIP not read locally. RMSE/bias recorded under matching audited code with consistency checks.",
+      "limits": [
+        "Reused October development validation, architecture designed after earlier results.",
+        "September calibration labels were already used for stopping base models. No out-of-fold stacking claim.",
+        "One seed/origin; conditional intervals and temporal confirmation pending.",
+        "1% gain against uniform blend not attained. Keep prescribed threshold and both comparators explicit.",
+        "Source clock/DST/interval endpoints retain inherited operational interpretation."
+      ],
+      "session_seconds": 1139.8780067579999,
+      "gate_fit_seconds": 7.6411873270000115,
+      "checkpoint_sha256": "b7f80e2ce0d5edb2a36883ded840c365e215b1fdec1fcfc310535318d8354792",
+      "figures_visually_reviewed": [
+        "figure_validation_mae_rmse.png"
+      ],
+      "source_capture_format_issue": "Two archived class-method snippets retain indentation. Audit dedented those snippets before AST comparison; original evidence bytes preserved. Execution model methods match delivered notebook."
+    },
+    "result_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\09_v2_hybrid_20261107"
+  },
+  "v2_paired_diagnostics": {
+    "notebook": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\09_your_model_v2_paired_diagnostics_cpu.ipynb",
+    "bytes": 21051,
+    "sha256": "9506be96ae79ff12bfb07e7da05ff4233b40b32d537206966fe21d8e59e4e763",
+    "status": "READY_FIXTURE_VALIDATED_LONDON_PENDING",
+    "input": "Only accepted V2 DATA/predictions with threeNPY and PREDICTION_MANIFEST.json, hashes pinned.",
+    "validation": {
+      "fixture_only": true,
+      "rows": 6720,
+      "models": 6,
+      "bootstrap_replicates_per_cluster_type": 2000,
+      "interval_rows": 6,
+      "negative_hash_test": "PASS",
+      "source_capture_parses": true,
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\hybrid_diagnostics_checks\\1794025774058020800\\RENEWAL_V2_DIAGNOSTICS_20261107T042934_851850Z",
+      "images": 2
+    },
+    "scope": "Two separate paired cluster bootstrap sensitivities, 2000replicates each, meter/day; fixed fitted models/reused validation, no confirmatory selection uncertainty.",
+    "execution_priority": "OPTIONAL_NOT_A_PREREQUISITE_FOR_FINAL_TEST_OR_REPORT"
+  },
+  "source_capture_format_fix": "Future V2 evidence exporter dedents class-method snippets. Received evidence kept byte-exact and independently normalized only for AST comparison. No modeling change or rerun required for accepted V2.",
+  "workflow_correction_20261107": {
+    "reason": "User requests a clear baseline-selection-improvement-final-evaluation workflow and objects to mandatory standalone checking notebooks.",
+    "completed": [
+      "01–04data cleaning/features/chronological split",
+      "05–06resource pilot and BigData systems evidence",
+      "07–08baseline/candidate fitting and validationselection",
+      "09attention and V2ensemble development with real validation results"
+    ],
+    "next_required": "A single final evaluation entry point that records selected checkpoints before scoring, scores the common temporal TEST, and emits comparison tables/MAE-RMSE plots plus main error summaries.",
+    "existing_diagnostics_notebook": "Optional CPU analysis. It does not block final evaluation or report preparation.",
+    "one_percent_threshold": "Preserve observed failure to reach the exploratory1%gain-vs-uniform target. It is a project development target, not an IUH requirement or a barrier to reporting/evaluating V2.",
+    "V2_role": "Proposed forecasting pipeline candidate. Report 2.2555%MAE/2.8204%RMSE reduction vsOriginalLSTM on reuseddevelopment validation and0.7516%MAE reduction vsuniformblend. FinalTESTperformance pending.",
+    "calibration_scope": "Base models fitted on5MpreSeptemberTRAIN; V2gate learned from703132Septemberrows and used296868Septemberrows forstopping. Report this extra calibration explicitly.",
+    "final_notebook_implemented": true,
+    "scientific_controls": "Learned transforms/checkpoints/time order/common keys and final no-TEST-based tuning remain part of normal code. Optional analyses support specific claims."
+  },
+  "next_required_notebook": {
+    "filename": "10_final_test_and_report_results.ipynb",
+    "status": "ACCEPTED_FINAL_TEMPORAL_TEST_WITH_LIMITS",
+    "purpose": "One final evaluation and report-result entry point, including built-in consistency controls.",
+    "path": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\10_final_test_and_report_results.ipynb"
+  },
+  "final_test_notebook": {
+    "status": "ACCEPTED_FINAL_TEMPORAL_TEST_WITH_LIMITS",
+    "notebook": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\10_final_test_and_report_results.ipynb",
+    "notebook_sha256": "24ef7f1145e7e82a8ce1e107d371f01db992b934aba0021e8ba386c58e168849",
+    "bundle": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\RENEWAL_FINAL_TEST_CODE_CONFIG.zip",
+    "bundle_sha256": "6eac9830719eb0ee9a805520f5c2543d3480d7b88749d4a68e190d8f87eaca28",
+    "test_protocol": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\test_protocol.json",
+    "test_protocol_sha256": "f357ab890219d200d0baa2dab685aada1d9690f859d9200744a151965375fde6",
+    "models": 14,
+    "planned_full_TEST_rows": 27697598,
+    "test_metrics_computed": true,
+    "new_training_required": false,
+    "validation": {
+      "fixture_only": true,
+      "real_frozen_models_loaded": true,
+      "fixture_months": 2,
+      "rows": 12575,
+      "models": 14,
+      "metric_replay": "MAE, RMSE, macro meter MAE",
+      "monthly_scratch_released": true,
+      "evidence_hashes": "PASS",
+      "result_directory": "D:\\Big_data_project\\energy_forecasting\\.local\\final_test_checks\\1794032280323110100\\output\\RENEWAL_FINAL_TEST_20261107T061803_872989Z"
+    },
+    "results_directory": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\10_final_test_20261107",
+    "acceptance": "D:\\Big_data_project\\energy_forecasting\\research_renewal\\results\\10_final_test_20261107\\independent_acceptance.json"
+  },
+  "final_test_acceptance": {
+    "status": "ACCEPTED_FINAL_TEMPORAL_TEST_WITH_LIMITS",
+    "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_FINAL_TEST_20261107T081811_723003Z_EVIDENCE.zip",
+    "zip_sha256": "b76bfd67921a1afa2e37e89aa9a372832c60f41f02d1af6f3bc10605dcb1b0b2",
+    "payload_hashes_verified": 81,
+    "bundled_code_config_matches": true,
+    "native_functions_compared": 10,
+    "test_protocol_sha256": "f357ab890219d200d0baa2dab685aada1d9690f859d9200744a151965375fde6",
+    "rows": 27697598,
+    "meters": 5193,
+    "models": 14,
+    "months": [
+      {
+        "start": "2013-11-01",
+        "end": "2013-12-01",
+        "rows": 7172075
+      },
+      {
+        "start": "2013-12-01",
+        "end": "2014-01-01",
+        "rows": 7273136
+      },
+      {
+        "start": "2014-01-01",
+        "end": "2014-02-01",
+        "rows": 6986435
+      },
+      {
+        "start": "2014-02-01",
+        "end": "2014-03-01",
+        "rows": 6265952
+      }
+    ],
+    "feature_parity_records": 4096,
+    "test_metrics_computed": true,
+    "training_performed": false,
+    "best_MAE": "Phối hợp thích nghi LSTM–LightGBM",
+    "best_RMSE": "Phối hợp thích nghi LSTM–LightGBM",
+    "primary_comparisons": [
+      {
+        "reference": "LSTM gốc",
+        "proposed": "Phối hợp thích nghi LSTM–LightGBM",
+        "delta_MAE_kwh": "-0.0017574475993872712",
+        "reduction_pct_MAE_kwh": "2.3212658606288072",
+        "delta_RMSE_kwh": "-0.005247747043438944",
+        "reduction_pct_RMSE_kwh": "2.91388591943732"
+      },
+      {
+        "reference": "Trung bình đều",
+        "proposed": "Phối hợp thích nghi LSTM–LightGBM",
+        "delta_MAE_kwh": "-0.0004887107257988549",
+        "reduction_pct_MAE_kwh": "0.6564986086639801",
+        "delta_RMSE_kwh": "-0.001555913349196747",
+        "reduction_pct_RMSE_kwh": "0.8820239258456986"
+      }
+    ],
+    "monthly_primary_reductions_pct": [
+      {
+        "month": "2013-11",
+        "reference": "LSTM gốc",
+        "MAE_kwh": 2.2786449675458065,
+        "RMSE_kwh": 2.8007750865323144
+      },
+      {
+        "month": "2013-11",
+        "reference": "Trung bình đều",
+        "MAE_kwh": 0.678365624634425,
+        "RMSE_kwh": 0.8512793636849536
+      },
+      {
+        "month": "2013-12",
+        "reference": "LSTM gốc",
+        "MAE_kwh": 2.154788748224956,
+        "RMSE_kwh": 2.7384440954591804
+      },
+      {
+        "month": "2013-12",
+        "reference": "Trung bình đều",
+        "MAE_kwh": 0.5445643302712688,
+        "RMSE_kwh": 0.7641147783110647
+      },
+      {
+        "month": "2014-01",
+        "reference": "LSTM gốc",
+        "MAE_kwh": 2.3599661684172046,
+        "RMSE_kwh": 2.9799489899786424
+      },
+      {
+        "month": "2014-01",
+        "reference": "Trung bình đều",
+        "MAE_kwh": 0.6719505003015547,
+        "RMSE_kwh": 0.9193644720989602
+      },
+      {
+        "month": "2014-02",
+        "reference": "LSTM gốc",
+        "MAE_kwh": 2.5219581401595637,
+        "RMSE_kwh": 3.1731040749627626
+      },
+      {
+        "month": "2014-02",
+        "reference": "Trung bình đều",
+        "MAE_kwh": 0.7462553539637429,
+        "RMSE_kwh": 1.014229983459758
+      }
+    ],
+    "session_seconds": 3280.114021396,
+    "combined_scoring_seconds": 1831.7442560600002,
+    "prediction_NPY_in_evidence_zip": false,
+    "verification_scope": "Whole ZIP CRC, hashes, code/config and frozen roster, TEST monthly coverage and prediction manifests, exact model parameters, independent aggregation of MAE, RMSE, WAPE, bias and macro MAE from disjoint saved group summaries. Full London row predictions remain in Kaggle DATA and were not locally read.",
+    "limits": [
+      "Historically observed London; final evaluation under locked renewal protocol.",
+      "Source coordinate timestamp semantics remain conditional.",
+      "Group labels for load use realized demand only for error description.",
+      "Combined scoring time includes all models and is not per-model latency.",
+      "One seed/origin for the proposed model; meter bootstrap is conditional on these fitted models."
+    ],
+    "figures_visually_reviewed": [
+      "figure_01_test_mae_rmse.png",
+      "figure_02_test_monthly.png"
+    ],
+    "paired_meter_MAE_summary": {
+      "source": "test_meter_mae.csv",
+      "scope": "Descriptive paired percentile bootstrap; resample meter clusters with replacement, retaining all rows per sampled meter, MAE weighted by row count. Conditional on fixed fits and this cohort; no joint control of common time shocks or selection uncertainty.",
+      "records": [
+        {
+          "reference": "LSTM gốc",
+          "meters": 5193,
+          "replicates": 2000,
+          "seed": 42,
+          "CI95_gain_lower_pct": 2.1821299377564314,
+          "CI95_gain_upper_pct": 2.445987578426708,
+          "CI95_delta_MAE_lower_kwh": -0.0018582179181687354,
+          "CI95_delta_MAE_upper_kwh": -0.0016421650656431664,
+          "meters_improved": 4850
+        },
+        {
+          "reference": "Trung bình đều",
+          "meters": 5193,
+          "replicates": 2000,
+          "seed": 42,
+          "CI95_gain_lower_pct": 0.565317842354253,
+          "CI95_gain_upper_pct": 0.7320799466904854,
+          "CI95_delta_MAE_lower_kwh": -0.0005459051023280735,
+          "CI95_delta_MAE_upper_kwh": -0.00042074494448991344,
+          "meters_improved": 4176
+        }
+      ]
+    }
+  }
+}

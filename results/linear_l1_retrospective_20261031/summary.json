@@ -1,0 +1,50 @@
+{
+  "status": "PASS_PIPELINE_08E_LINEAR_L1_RETROSPECTIVE",
+  "limits": [
+    "Historically exposed TEST remains a retrospective sampled eligible cohort, not an untouched independent final test.",
+    "Only the three frozen 06H Linear L1 models are inferred. There is no model, seed, hyperparameter or epoch selection using retrospective outcomes.",
+    "Accepted 06H input may be the exact ZIP or Kaggle-extracted payload directory; every accepted payload hash, manifest and three model hashes must match the pre-retrospective pin.",
+    "All 665196 TEST cohort arrays and evaluation policy are checked against the accepted 08A identity and hashes.",
+    "Persistence is recomputed directly from latest history and checked against 08B; other model metrics in comparison_context are carried references, not re-inferred here.",
+    "Three-seed means and sample SD are descriptive; no new CI or population-wide superiority claim is made.",
+    "The Linear L1 comparison was designed after earlier retrospective observations; frozen-before-this-run does not erase that historical exposure.",
+    "Source clock semantics and raw population coverage remain bounded as in existing project evidence."
+  ],
+  "new_main_results_accepted": false,
+  "retrospective_read": true,
+  "historically_exposed_test": true,
+  "source_clock_verified": false,
+  "model_selection_after_test": false,
+  "rows": 665196,
+  "seeds": [
+    42,
+    142,
+    242
+  ],
+  "retrospective_summary": {
+    "group": "LinearL1_full_10M",
+    "runs": 3,
+    "rows": 665196,
+    "MAE_mean": 0.08465107677025926,
+    "MAE_sample_sd": 0.00017359540261544754,
+    "RMSE_mean": 0.18725246001173668,
+    "RMSE_sample_sd": 0.00018561050087415414,
+    "WAPE_percent_mean": 35.761880455170484,
+    "WAPE_percent_sample_sd": 0.0733374963764454,
+    "bias_mean": -0.023986982895265886,
+    "bias_sample_sd": 0.0027560252048080235,
+    "MAE_skill_vs_Persistence_percent_mean": 7.397957116506415,
+    "MAE_skill_vs_Persistence_percent_sample_sd": 0.18990058402920507
+  },
+  "persistence_replayed": {
+    "MAE": 0.09141383292889363,
+    "RMSE": 0.20953270461629658,
+    "WAPE_percent": 38.61888932640932,
+    "bias": -0.0002950618749480124
+  },
+  "elapsed_seconds": 9.327193786999942,
+  "checks": {
+    "PASS": 70,
+    "FAIL": 0
+  }
+}

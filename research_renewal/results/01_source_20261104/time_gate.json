@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED_PENDING_SEMANTIC_TIME_REVIEW",
+  "windows_created": false,
+  "training_authorized": false,
+  "coverage_definition": "Counts within each meter observed min/max source-naive coordinate span; not physical elapsed-time coverage, not window eligibility; meters with no accepted key remain in row/key quality tables",
+  "next_requirements": [
+    "Release-specific evidence for timestamp clock and interval start/end",
+    "Explicit ambiguous/repeated/missing time policy",
+    "Physical elapsed-time vs local-clock seasonal lag definition",
+    "Review quarantined conflicts and equal-value duplicates before committing source table"
+  ]
+}

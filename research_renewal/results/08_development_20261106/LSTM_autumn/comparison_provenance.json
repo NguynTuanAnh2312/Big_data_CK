@@ -1,0 +1,6 @@
+{
+  "baseline07_evidence_zip_sha256": "4e414bc82d8c4e363b51e02b8ab43d9e09c647faffbaee7fe99835fa892a30c5",
+  "same5NPY_cache_bytes": true,
+  "new_candidate_metrics_recomputed_this_run": true,
+  "baseline_metrics_source": "Preserved verified07tables, not refitted or relabelled as new08fits"
+}

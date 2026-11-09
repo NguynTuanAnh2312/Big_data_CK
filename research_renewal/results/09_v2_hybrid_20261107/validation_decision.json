@@ -1,0 +1,8 @@
+{
+  "MAE_comparator": "Trung bình đều",
+  "relative_MAE_reduction_pct": 0.7516259868648524,
+  "min_required_reduction_pct": 1.0,
+  "RMSE_at_most_original_LSTM": true,
+  "eligible_to_freeze_as_candidate": false,
+  "scope": "Reused October development validation. Confirmation remains pending."
+}

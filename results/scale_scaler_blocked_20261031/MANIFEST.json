@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "path": "analysis_plan.json",
+      "bytes": 5706,
+      "sha256": "fd33f9aeb4d99c6d32aba8b3f24157be34fe8c6813b8a5dd19fb9cbf1db300e6"
+    },
+    {
+      "path": "cache_fingerprints.csv",
+      "bytes": 995,
+      "sha256": "69474a9238532f1e7b17b7046c50d659b61a0ab0a08e8ea778a503d376dec54f"
+    },
+    {
+      "path": "checklist.csv",
+      "bytes": 921,
+      "sha256": "9bb14f152855fcba42ed65227ed15bcec3bd9fc56fc0659189709a3abc3a783f"
+    },
+    {
+      "path": "config.json",
+      "bytes": 131,
+      "sha256": "d2053838396ef090390725a665e910663f53f9ddbbd054fc29ec27963e066391"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 213,
+      "sha256": "2927ff77cce1795abfa38dc5dc44c2145ea691c6a3df9219e3fdd3cc7286350f"
+    },
+    {
+      "path": "frozen_inference.py",
+      "bytes": 18327,
+      "sha256": "f5cda16d01130670952242d8ce7aa7a8148e07f84924c4bb0806938a920efd1b"
+    },
+    {
+      "path": "historical_scale_reference.py",
+      "bytes": 4863,
+      "sha256": "51e394b8892b8eeb58c9913a0c7714b650052f6fccf0a9e23abc55e68aecc48f"
+    },
+    {
+      "path": "recomputed_train_scalers.json",
+      "bytes": 358,
+      "sha256": "613008ac20ab559fd03109c2af058dac5752a66fdf50c2914856b0744a1dad67"
+    },
+    {
+      "path": "scale_feature_statistics.csv",
+      "bytes": 577,
+      "sha256": "e7c800578d9c0bdad00f94a58c91c1b25a286fd8025603a0a9ee6922fffa906c"
+    },
+    {
+      "path": "scale_scaler_audit.py",
+      "bytes": 16116,
+      "sha256": "5a432ef0c9da7c4f5f0bbf721c9360aa2067732890d3b06d68306c81c21697ac"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1132,
+      "sha256": "27f8eb5f8f4ac2c7980b411e27cf666b5a597810a41167b222eaa2bf96690b13"
+    },
+    {
+      "path": "traceback.txt",
+      "bytes": 716,
+      "sha256": "43dcc78e7b3f1402e14ced6c118fe11f45dbbaada7eaa0361149bd52c98354eb"
+    }
+  ],
+  "self_hash_excluded": true
+}

@@ -1,0 +1,8 @@
+﻿planning_rows,within_winter_coordinate_candidates,dense_float32_history48_gib,dense_float32_history336_gib,note
+200000,True,0.035762786865234375,0.2503395080566406,"Arithmetic payload only; excludes targets, masks, features, optimizer, loader, copies and framework overhead; not Parquet size"
+500000,True,0.08940696716308594,0.6258487701416016,"Arithmetic payload only; excludes targets, masks, features, optimizer, loader, copies and framework overhead; not Parquet size"
+1000000,True,0.17881393432617188,1.2516975402832031,"Arithmetic payload only; excludes targets, masks, features, optimizer, loader, copies and framework overhead; not Parquet size"
+2000000,True,0.35762786865234375,2.5033950805664062,"Arithmetic payload only; excludes targets, masks, features, optimizer, loader, copies and framework overhead; not Parquet size"
+5000000,True,0.8940696716308594,6.258487701416016,"Arithmetic payload only; excludes targets, masks, features, optimizer, loader, copies and framework overhead; not Parquet size"
+10000000,True,1.7881393432617188,12.516975402832031,"Arithmetic payload only; excludes targets, masks, features, optimizer, loader, copies and framework overhead; not Parquet size"
+20000000,True,3.5762786865234375,25.033950805664062,"Arithmetic payload only; excludes targets, masks, features, optimizer, loader, copies and framework overhead; not Parquet size"

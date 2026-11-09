@@ -1,0 +1,26 @@
+{
+  "100000": {
+    "mu": 0.20723221175187484,
+    "sd": 0.29034509833120453,
+    "raw_sd": 0.29034509833120453,
+    "history_values": 4800000,
+    "train_windows": 100000,
+    "scope": "Selected pilot TRAIN windows48historical float32values; no validation/test transforms"
+  },
+  "500000": {
+    "mu": 0.20708745891462144,
+    "sd": 0.2904213942874751,
+    "raw_sd": 0.2904213942874751,
+    "history_values": 24000000,
+    "train_windows": 500000,
+    "scope": "Selected pilot TRAIN windows48historical float32values; no validation/test transforms"
+  },
+  "1000000": {
+    "mu": 0.20712414491520353,
+    "sd": 0.29024346336287354,
+    "raw_sd": 0.29024346336287354,
+    "history_values": 48000000,
+    "train_windows": 1000000,
+    "scope": "Selected pilot TRAIN windows48historical float32values; no validation/test transforms"
+  }
+}

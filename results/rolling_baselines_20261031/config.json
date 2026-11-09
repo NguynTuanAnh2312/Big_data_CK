@@ -1,0 +1,7 @@
+{
+  "validation_cache_root": "",
+  "retrospective_cache_root": "",
+  "search_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "batch_rows": 32768
+}

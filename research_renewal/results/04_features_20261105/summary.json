@@ -1,0 +1,20 @@
+{
+  "status": "PASS_04_FEATURE_BUILD_REQUIRES_ACCEPTANCE",
+  "mode": "BUILD",
+  "verified_files": 513,
+  "coordinate_totals": {
+    "rows": 167811461,
+    "meters": 5561,
+    "nonpositive_deltas": 0,
+    "off_grid_deltas": 0,
+    "coordinate_eligible48": 166394343,
+    "coordinate_eligible336": 158779533,
+    "subset_violations": 0
+  },
+  "model_feature_rows_created": 158779533,
+  "training_performed": false,
+  "time_policy_accepted": true,
+  "source_time_semantics_verified": false,
+  "policy_scope": "CONDITIONAL_SOURCE_COORDINATE_EXPERIMENT",
+  "elapsed_seconds_before_packaging": 12606.195992165
+}

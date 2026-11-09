@@ -1,0 +1,10 @@
+{
+  "status": "COLLECTED_05_RESOURCE_PROFILE_TIME_AND_REAL_DATA_PILOT_PENDING",
+  "failed_compute_trials": 0,
+  "real_london_model_training_performed": false,
+  "successful_synthetic_trial_records": 34,
+  "final_budget_locked": false,
+  "time_gate_passed": false,
+  "scope": "Real TRAIN-coordinate IO plus synthetic compute calibration; no model accuracy, final fit estimate or accepted cohort claim",
+  "elapsed_seconds_before_packaging": 185.05376917799998
+}

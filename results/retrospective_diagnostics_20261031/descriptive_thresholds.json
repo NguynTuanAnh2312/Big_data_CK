@@ -1,0 +1,30 @@
+[
+  {
+    "cohort": "retrospective",
+    "target_P90_P95_P99": [
+      0.5590000152587891,
+      0.8550000190734863,
+      1.6380000114440918
+    ],
+    "absolute_jump_P90_P95_P99": [
+      0.23100000619888306,
+      0.4230000264942646,
+      0.9179999828338623
+    ],
+    "definition": "Within-cohort quantile, method linear; > thresholds define upper tails, ties kept. Ex-post diagnostic only."
+  },
+  {
+    "cohort": "development",
+    "target_P90_P95_P99": [
+      0.3799999952316284,
+      0.5770000219345093,
+      1.1629999876022339
+    ],
+    "absolute_jump_P90_P95_P99": [
+      0.17500001192092896,
+      0.3230000138282776,
+      0.763000026345253
+    ],
+    "definition": "Within-cohort quantile, method linear; > thresholds define upper tails, ties kept. Ex-post diagnostic only."
+  }
+]

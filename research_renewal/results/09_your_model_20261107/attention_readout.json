@@ -1,0 +1,6 @@
+{
+  "learned_gate_raw": -0.8203144073486328,
+  "learned_gate_tanh": -0.6752409934997559,
+  "samples": "Deterministic linspace4overfullvalidation; no cherry-picking",
+  "interpretation": "Internal weights only; not causal feature attribution or proof of why errors change"
+}

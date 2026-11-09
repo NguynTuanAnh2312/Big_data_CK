@@ -1,0 +1,262 @@
+{
+  "id": "LONDON_RESEARCH_RENEWAL_01",
+  "revision": 2,
+  "date": "2026-11-03",
+  "status": "SOURCE_POLICY_LOCKED; MODEL_SEARCH_PENDING_RESOURCE_PILOT",
+  "authority": "User authorizes new London-only design, retraining and multiple temporal origins; old experiments retained as history",
+  "task": {
+    "unit": "kWh per 30-minute interval",
+    "horizon_steps": 1,
+    "entity": "meter",
+    "operation": "observed-history one-step rolling forecast"
+  },
+  "source_pin": {
+    "archive_sha256": "68a35598cc8e70898a7651c482216fb096a0a6910c2d180c616632dfc7a9b014",
+    "official_url": "https://data.london.gov.uk/download/vqm0d/3527bf39-d93e-4071-8451-df2ade1ea4f2/LCL-FullData.zip",
+    "member": "CC_LCL-FullData.csv",
+    "csv_bytes": 8542818238,
+    "csv_crc32": 2906900970,
+    "rows": 167932474
+  },
+  "source_policy": {
+    "primary": "Official London full CSV measured by02E; not legacy112block cache",
+    "timestamp": "Preserve source-naive coordinates with TIMESTAMP_NTZ; UTC engine setting is not a source timezone assertion",
+    "zeros": "Keep",
+    "outliers": "Do not delete/clamp large nonnegative values",
+    "duplicates": "Preserve multiplicity, collapse equal energy+tariff within key for provisional table; quarantine conflicts; inspect before feature generation",
+    "quality_thresholds": "No learned thresholds from future data; parser and half-hour grid are fixed task constraints",
+    "license": "Published source metadata CC BY4.0; retain attribution; separate redistribution review"
+  },
+  "historical_exposure": {
+    "London": true,
+    "Portugal": true,
+    "independent_test_available": false,
+    "label": "London temporal evaluation after a new lock; historical exposure disclosed",
+    "no_relabel_as_untouched": true,
+    "external_dataset_requested": false
+  },
+  "temporal_design": {
+    "status": "PROPOSED_DATES_REQUIRES_SOURCE_COVERAGE_BEFORE_MODEL_FITTING",
+    "interval_rule": "Half-open intervals [start,end) in source coordinates, pending approved source-time interpretation; common train_start2011-11-01. Fit all preprocessing on fold TRAIN only",
+    "train_start": "2011-11-01",
+    "development_folds": [
+      {
+        "id": "winter",
+        "train_end": "2013-01-01",
+        "early_stop_end": "2013-02-01",
+        "score_end": "2013-03-01"
+      },
+      {
+        "id": "summer",
+        "train_end": "2013-05-01",
+        "early_stop_end": "2013-06-01",
+        "score_end": "2013-07-01"
+      },
+      {
+        "id": "autumn",
+        "train_end": "2013-09-01",
+        "early_stop_end": "2013-10-01",
+        "score_end": "2013-11-01"
+      }
+    ],
+    "later_evaluation": {
+      "train_end": "2013-10-01",
+      "early_stop_end": "2013-11-01",
+      "evaluation_end": "2014-03-01",
+      "historically_observed": true
+    },
+    "selection": "Use equally weighted fold micro-MAE for selection, publish all fold metrics. These folds are development, not independent confirmation.",
+    "one_step_history": "Use earlier observed evaluation values as history without fitting on evaluation targets",
+    "comparison_cohort": "Same target keys per comparison; history-length comparisons use common eligible intersection; coverage reported separately"
+  },
+  "model_design": {
+    "status": "CANDIDATES_NOT_IMPLEMENTED_OR_CLAIMED_BETTER",
+    "baselines": [
+      "Persistence",
+      "SeasonalNaive48",
+      "SeasonalNaive336",
+      "Ridge",
+      "LinearL1"
+    ],
+    "families": [
+      "LightGBM_L1",
+      "ResidualLSTM",
+      "ResidualMLP_with_explicit_history_scale"
+    ],
+    "new_candidate": "MLP compares raw vs normalized history plus log1p(history scale), preserving absolute load information; raw-kWh residual output. Empirical candidate, no novelty/superiority claim.",
+    "history_candidates": [
+      48,
+      336
+    ],
+    "no_default_winner": "Neither historical SN nor any new candidate is selected before development evidence",
+    "normalization_ablation": "Primary ablation is MLP A/B/C/D with fixed raw-kWh L1 and residual output; loss reweighting is deferred and must use a separate versioned experiment if later authorized",
+    "budget": "Measure RAM/time on TRAIN-only pilot first; lock common training budget, search trials, epochs/iterations and resource caps before outcome-based comparison.10M is not imposed by history.",
+    "seeds_confirmation": [
+      42,
+      142,
+      242
+    ],
+    "no_best_seed_selection": true
+  },
+  "metrics": {
+    "primary": "micro_MAE_kWh",
+    "secondary": [
+      "RMSE",
+      "macro_meter_MAE",
+      "WAPE",
+      "bias",
+      "MAE_skill_vs_Persistence"
+    ],
+    "MASE": "Use only exact-time seasonal differences in fold TRAIN; zero/undefined denominators separately counted",
+    "uncertainty": "Separate training-seed spread, meter composition and temporal dependence. No IID resampling of all rows."
+  },
+  "ordering": [
+    "01 official-source rebuild",
+    "02 split and causal feature specification + resource pilot",
+    "03 train/validation selection on development folds",
+    "04 confirmation seeds and mechanism ablation within development",
+    "05 lock models/transforms/config/code",
+    "06 later temporal evaluation",
+    "07 error analysis, reproducible tables and report"
+  ],
+  "parallel_systems_work": "Controlled Spark/format benchmark after source table accepted; single-machine infrastructure retained",
+  "report": "Keep IUH1.1-1.6; no retroactive preregistration; historical and renewed results distinguish cohorts and methods",
+  "limits": [
+    "All London periods were previously explored; new code and splits do not erase that history",
+    "Source clock/DST and interval meaning remain documentary questions",
+    "R01 produces a provisional source table, not authorization for training before review",
+    "Any data-dependent method revision is logged before subsequent runs"
+  ],
+  "time_gate": {
+    "status": "BLOCKED_PENDING_PRIMARY_SOURCE_TIME_REVIEW",
+    "required": [
+      "Release-specific evidence for timestamp clock and interval start/end",
+      "Explicit ambiguous/repeated/missing time policy",
+      "Physical elapsed-time vs local-clock seasonal lag definition",
+      "Review quarantined conflicts and equal-value duplicates before committing source table"
+    ],
+    "no_windows_or_training_before_acceptance": true,
+    "lag_rule": "For elapsed-time features, join on exact approved instant t-k*30minutes; row offset alone is insufficient. A local-clock seasonal analogue, if used, is a separately named feature with an explicit DST policy.",
+    "allowed_while_blocked": "Source reconstruction and coordinate-based quality counts only; no claim that naive grid coverage is physical elapsed-time coverage",
+    "if_documentation_unavailable": "Do not auto-pass from48rows/day or duplicate counts. Record blocker and reassess task/time policy explicitly."
+  },
+  "common_target_keys": {
+    "policy": "Primary comparisons A/B/C/D and other candidates use same immutable meter_id+forecast_timestamp keys with full336-step approved history; no model-dependent row dropping",
+    "history_across_split": "Allow already observed pre-boundary values, including before evaluation start. Do not impose a336-step burn-in at each boundary. No fitting on score/evaluation labels.",
+    "eligibility": "Require exact time alignment, finite nonnegative observations and absence of unresolved ambiguous source intervals in required history/target",
+    "coverage": "Report candidate48, candidate336, common336 counts per meter/fold, counts lost to conflict/missing/ambiguous time with disjoint primary causes; coverage denominators defined before metrics",
+    "hashes": "Store sorted keys hash, source-table hash, time-policy hash and eligibility version",
+    "separate_operational_analysis": "A48-only wider-coverage evaluation may be reported separately; it cannot determine the common-cohort model ranking"
+  },
+  "mlp_ablation": {
+    "cells": [
+      {
+        "id": "A",
+        "history": 48,
+        "divide_history_by_scale": false,
+        "log_scale_covariate": false
+      },
+      {
+        "id": "B",
+        "history": 48,
+        "divide_history_by_scale": true,
+        "log_scale_covariate": false
+      },
+      {
+        "id": "C",
+        "history": 48,
+        "divide_history_by_scale": true,
+        "log_scale_covariate": true
+      },
+      {
+        "id": "D",
+        "history": 336,
+        "divide_history_by_scale": true,
+        "log_scale_covariate": true
+      }
+    ],
+    "contrasts": {
+      "A_vs_B": "history division by causal scale",
+      "B_vs_C": "explicit absolute scale covariate",
+      "C_vs_D": "additional historical observations with shared architecture"
+    },
+    "scale": "max(mean(last48knownobservations),1e-4kWh); use same48-step scale for all cells includingD. No future target; all-zero history remains finite.",
+    "residual": "prediction_before_clip=last_known_kWh+network_output_kWh; clip below0 only at evaluation for all cells",
+    "loss": "Unweighted raw-kWh L1 for all four cells; no target rescaling or inverse-output scaling",
+    "architecture_control": "Fixed336-slot input plus availability mask and one scale-covariate slot for all cells; zero-fill and mask unprovided slots forA/B/C; zero scale slot forA/B. Same hidden architecture/parameter count; only exposed information changes.",
+    "search_control": "Choose shared architecture and optimization protocol on a predefined development reference, then freeze it for paired-seed contrasts. Separately tuned per-cell results, if run, are labelled optimized configurations rather than isolated ablation.",
+    "cohort": "Same336-history target-key set; paired TRAIN sampling and seeds; matched update budget for controlled contrasts",
+    "claims": "This sparse contrast chain does not estimate all factorial interactions or prove universal superiority"
+  },
+  "gates": [
+    {
+      "id": "DATA",
+      "pass_requires": [
+        "source identity and row conservation",
+        "per-meter quality/conflict/coverage review",
+        "approved time policy and duplicate semantics"
+      ],
+      "current": "PENDING_LONDON_RUN_AND_TIME_REVIEW"
+    },
+    {
+      "id": "PROTOCOL",
+      "pass_requires": [
+        "coverage-qualified exact fold dates",
+        "immutable common target keys",
+        "feature availability specification",
+        "metric and aggregation rules"
+      ],
+      "current": "PENDING_DATA"
+    },
+    {
+      "id": "PILOT",
+      "pass_requires": [
+        "TRAIN-only resource measurements",
+        "search/fit caps and seed policy locked",
+        "numerical finite checks for zero and small scale"
+      ],
+      "current": "PENDING_PROTOCOL"
+    },
+    {
+      "id": "DEVELOPMENT",
+      "pass_requires": [
+        "fold score separate from earlystop",
+        "all candidates andA/B/C/D comparisons complete under locked budget",
+        "method selection and confirmation seeds saved"
+      ],
+      "current": "PENDING_PILOT"
+    },
+    {
+      "id": "FINAL",
+      "pass_requires": [
+        "hashes for data/rules/time/splits/keys/features/scalers/code/checkpoints",
+        "metrics and aggregation/retry policy signed off before evaluation"
+      ],
+      "current": "PENDING_DEVELOPMENT"
+    }
+  ],
+  "final_policy": {
+    "label": "Retrospective temporal evaluation on final period with protocol locked before this execution; historical London exposure disclosed",
+    "lock_contents": [
+      "source archive and canonical table manifests",
+      "cleaning/duplicate/time rules",
+      "split and exact target keys",
+      "feature definitions and scalers",
+      "model/architecture/hyperparameters/epochs/seeds",
+      "code hashes and environment",
+      "primary MAE and secondary metric formulas",
+      "equal-fold development ranking and per-meter aggregation",
+      "failure/retry policy"
+    ],
+    "permitted_after_open": [
+      "Compute prespecified metrics for all frozen models on fixed keys",
+      "Prespecified error analysis, tables and figures",
+      "Clearly labelled post-hoc analysis without changing the frozen headline ranking"
+    ],
+    "retry": "An infrastructure interruption may rerun identical code/config/keys/model, retaining failed attempts and partial outputs. Never choose best retry; required key completeness is checked. Non-deterministic inference differences must be reported.",
+    "failure": "Missing predictions cannot silently drop target keys. A failed model has incomplete evaluation until the identical locked evaluation completes.",
+    "bugfix": "Retain original failure, document root cause and change hashes; rerun all affected comparisons. If results were opened, corrected runs are disclosed as post-observation corrections, not pristine confirmation.",
+    "method_change": "After opening scores, feature/model/data-rule changes start a new exploratory revision; this final cohort is not independent evidence for the revised method.",
+    "no_reopen_to_improve_scores": true
+  }
+}

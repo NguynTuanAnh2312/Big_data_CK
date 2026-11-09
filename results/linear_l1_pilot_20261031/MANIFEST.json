@@ -1,0 +1,100 @@
+{
+  "files": [
+    {
+      "path": "analysis_plan.json",
+      "bytes": 4967,
+      "sha256": "2367f1e4bb4969d7494aac787fee1a7b310fb51bbe263dad3e6bf081ddd21c89"
+    },
+    {
+      "path": "checklist.csv",
+      "bytes": 694,
+      "sha256": "a78aea0e5b322e47eea9e53931447835afbaa4de02a288bcac1a07dc6c01ecc7"
+    },
+    {
+      "path": "completion_common.py",
+      "bytes": 5330,
+      "sha256": "87d1991df529851feee63239912b23ab7f3de0fd6ea10feed77ff704998d928d"
+    },
+    {
+      "path": "config.json",
+      "bytes": 161,
+      "sha256": "0d38ea93b6d290450f0897d02c97adebb2db32d59dd4f3478ac0f3abf607224f"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 460,
+      "sha256": "d007e31456d1865ba1efbe75c5ac5d48b4f95435c6dd33883f0139bfc6365e5e"
+    },
+    {
+      "path": "linear_l1_pilot.py",
+      "bytes": 8678,
+      "sha256": "4d053b9112fb984db5b45e2f26804ec095ed21de992ec5593f33d48fff21cecc"
+    },
+    {
+      "path": "pilot_cost_scope.json",
+      "bytes": 595,
+      "sha256": "f57e50d30b83caf1d73c7e68bb968f3a45f2a97e427b54ff495c96932e5bb95e"
+    },
+    {
+      "path": "pilot_epochs.csv",
+      "bytes": 2422,
+      "sha256": "5ab376a2c98af5fa44ebfc3bea5518fce177edcebf536f6bdf0d0c5a5261688c"
+    },
+    {
+      "path": "pilot_lr_0.001.npz",
+      "bytes": 1930,
+      "sha256": "a57cdd31f5d51f96e2b95e861320d919f8ba7d6b83e37889b168e60e0dbcd3fb"
+    },
+    {
+      "path": "pilot_lr_0.003.npz",
+      "bytes": 1930,
+      "sha256": "0f76d7697bd3f4e2482ec5dbe703170e2e5b279d8746caa6e7cee97cc3475cd9"
+    },
+    {
+      "path": "pilot_lr_0.01.npz",
+      "bytes": 1930,
+      "sha256": "fba60db8782505fc1cca84bc9f09e53c03c092644f8735a53c4ea9fb2f24e420"
+    },
+    {
+      "path": "pilot_subset.json",
+      "bytes": 299,
+      "sha256": "a5cbde0c5cfe1ef823dccad62f5387bf39a207120b0f725c38a3e0d384d379ab"
+    },
+    {
+      "path": "pilot_train_indices.npy",
+      "bytes": 1600128,
+      "sha256": "19cc97401d992f37bb9c852be90b0bbe658e2ab579cdf6e30c0fb74721043e17"
+    },
+    {
+      "path": "proposed_full_configuration.json",
+      "bytes": 855,
+      "sha256": "9825103f987076d40234c265e06a7f61eae3a47e46cdd0c508401ada139eebf1"
+    },
+    {
+      "path": "resolved_cache.json",
+      "bytes": 346,
+      "sha256": "46783cc76c2194904cd0e8699af64156802ca79be2e1a4170b6b5d2f7600043c"
+    },
+    {
+      "path": "resource_samples.csv",
+      "bytes": 37851,
+      "sha256": "ee980c8c02b5d79a3380b80fcca58884dfc90779eab56cc88db228341f8eeb35"
+    },
+    {
+      "path": "selected_pilot_model.npz",
+      "bytes": 1930,
+      "sha256": "fba60db8782505fc1cca84bc9f09e53c03c092644f8735a53c4ea9fb2f24e420"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1669,
+      "sha256": "85186c9a7b7f869d02bf3ff560bd9d9d2e459ae8b77fa27bdb968ca3283c9bea"
+    },
+    {
+      "path": "train_feature_scaler.npz",
+      "bytes": 1676,
+      "sha256": "8797d219141e391d911dc7059cab87c2909a2494369c2fcd0f0b585c588be36e"
+    }
+  ],
+  "self_hash_excluded": true
+}

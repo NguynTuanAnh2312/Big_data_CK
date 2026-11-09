@@ -1,0 +1,61 @@
+{
+  "id": "RENEWAL09A_CODE_CONFIG_V1",
+  "files": [
+    {
+      "path": "09a_input_contract.json",
+      "bytes": 289519,
+      "sha256": "5d8332a486f1a9540dcae4f07e99162a6a167671f87f14e1ed7b2a605fbebb58"
+    },
+    {
+      "path": "development_search.json",
+      "bytes": 3972,
+      "sha256": "e10a997c1c09ad2198b8282505571ee6f76b7779f364dac15956174bb097bd43"
+    },
+    {
+      "path": "seed_confirmation_plan.json",
+      "bytes": 3641,
+      "sha256": "044499f3cde0997eabc1fe171894cfa33c884bf8f79bb7192a63bcc3781e7de8"
+    },
+    {
+      "path": "seed_confirmation.py",
+      "bytes": 3360,
+      "sha256": "05741ef8a3c3f41c13db28a2fb7f603b58cdd42a67c1cc2218b332ba2e03ab03"
+    },
+    {
+      "path": "time_data_audit.py",
+      "bytes": 16067,
+      "sha256": "b6bb27ecb645e1fe796806143d77f8137b91fc12a261d2eb3448833e26a445de"
+    },
+    {
+      "path": "pilot_runtime.py",
+      "bytes": 2646,
+      "sha256": "8dbbe11167da7ecaf55f54587120862c275b9033583346af06ca496308285455"
+    },
+    {
+      "path": "pilot_feature_reference.py",
+      "bytes": 3106,
+      "sha256": "dbb6787b17959d57485cae3ef89c37a940b417173f8854e3c7b540569851c633"
+    },
+    {
+      "path": "real_window_loader.py",
+      "bytes": 14290,
+      "sha256": "c9b6e4b80203d92e82282ab08497fae434cdc77a7a86fe248be7251c93adf1de"
+    },
+    {
+      "path": "study_window_loader.py",
+      "bytes": 2621,
+      "sha256": "458af4c50be21efa8595cfcb214df51edd83a0f6914cf8b4034bc0bddb5298e3"
+    },
+    {
+      "path": "candidate_development.py",
+      "bytes": 23907,
+      "sha256": "094ae57d66ca18d92e1e38dd96fe335dc4c5486acccc920d62bd9287ea0db0c1"
+    },
+    {
+      "path": "candidate_development_results.py",
+      "bytes": 3637,
+      "sha256": "69feb4bc1c1c2b6a4e20c6229dd4db922b8d18661e8261b87af4ce4a74e101bc"
+    }
+  ],
+  "scope": "Code/config,selected08metadata; no rawNPY or fitted checkpoint"
+}

@@ -1,0 +1,192 @@
+{
+  "historical_notebook": "02-pyspark-cleaning-silver-parquet.ipynb",
+  "historical_notebook_sha256": "c46c54d779c2b4037fa3babfbb2ec9ab3198f3e57bcbfedf6fc2882f82c983a9",
+  "historical_summary_cell_1based": 45,
+  "expected": {
+    "raw_files": 112,
+    "raw_rows": 167817021,
+    "silver_rows": 167811461,
+    "invalid_meter": 0,
+    "invalid_timestamp": 0,
+    "invalid_energy": 5560,
+    "negative_energy": 0,
+    "exact_duplicates_removed": 0,
+    "meters": 5561,
+    "zero_rows": 2001552,
+    "min_timestamp": "2011-11-23 09:00:00",
+    "max_timestamp": "2014-02-28 00:00:00"
+  },
+  "accepted_development_silver_footer_records": [
+    {
+      "path": "year=2011/month=11/part-00054-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 14881,
+      "bytes": 60022,
+      "year": 2011,
+      "month": 11
+    },
+    {
+      "path": "year=2011/month=12/part-00025-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 384627,
+      "bytes": 1475158,
+      "year": 2011,
+      "month": 12
+    },
+    {
+      "path": "year=2012/month=1/part-00024-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 694069,
+      "bytes": 2832544,
+      "year": 2012,
+      "month": 1
+    },
+    {
+      "path": "year=2012/month=10/part-00034-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7878101,
+      "bytes": 33192006,
+      "year": 2012,
+      "month": 10
+    },
+    {
+      "path": "year=2012/month=11/part-00023-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7953763,
+      "bytes": 34290754,
+      "year": 2012,
+      "month": 11
+    },
+    {
+      "path": "year=2012/month=12/part-00023-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 8191223,
+      "bytes": 34702928,
+      "year": 2012,
+      "month": 12
+    },
+    {
+      "path": "year=2012/month=2/part-00036-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 998718,
+      "bytes": 4062446,
+      "year": 2012,
+      "month": 2
+    },
+    {
+      "path": "year=2012/month=3/part-00022-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 1531900,
+      "bytes": 6610552,
+      "year": 2012,
+      "month": 3
+    },
+    {
+      "path": "year=2012/month=4/part-00047-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 2283632,
+      "bytes": 8869066,
+      "year": 2012,
+      "month": 4
+    },
+    {
+      "path": "year=2012/month=5/part-00033-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 4295947,
+      "bytes": 16478167,
+      "year": 2012,
+      "month": 5
+    },
+    {
+      "path": "year=2012/month=6/part-00009-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 5636995,
+      "bytes": 23311357,
+      "year": 2012,
+      "month": 6
+    },
+    {
+      "path": "year=2012/month=7/part-00046-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 6859809,
+      "bytes": 28266300,
+      "year": 2012,
+      "month": 7
+    },
+    {
+      "path": "year=2012/month=8/part-00022-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7077118,
+      "bytes": 29925866,
+      "year": 2012,
+      "month": 8
+    },
+    {
+      "path": "year=2012/month=9/part-00022-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 6961672,
+      "bytes": 29073829,
+      "year": 2012,
+      "month": 9
+    },
+    {
+      "path": "year=2013/month=1/part-00018-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 8184185,
+      "bytes": 35154100,
+      "year": 2013,
+      "month": 1
+    },
+    {
+      "path": "year=2013/month=10/part-00053-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7728265,
+      "bytes": 32008214,
+      "year": 2013,
+      "month": 10
+    },
+    {
+      "path": "year=2013/month=2/part-00046-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7350031,
+      "bytes": 31315630,
+      "year": 2013,
+      "month": 2
+    },
+    {
+      "path": "year=2013/month=3/part-00018-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 8064336,
+      "bytes": 34175762,
+      "year": 2013,
+      "month": 3
+    },
+    {
+      "path": "year=2013/month=4/part-00029-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7758187,
+      "bytes": 32637988,
+      "year": 2013,
+      "month": 4
+    },
+    {
+      "path": "year=2013/month=5/part-00024-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7976841,
+      "bytes": 33048526,
+      "year": 2013,
+      "month": 5
+    },
+    {
+      "path": "year=2013/month=6/part-00004-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7683709,
+      "bytes": 31592323,
+      "year": 2013,
+      "month": 6
+    },
+    {
+      "path": "year=2013/month=7/part-00056-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7890221,
+      "bytes": 32449123,
+      "year": 2013,
+      "month": 7
+    },
+    {
+      "path": "year=2013/month=8/part-00036-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7831151,
+      "bytes": 33478660,
+      "year": 2013,
+      "month": 8
+    },
+    {
+      "path": "year=2013/month=9/part-00036-0d600960-ea60-476e-8872-6176560597bb.c000.snappy.parquet",
+      "rows_in_file": 7524275,
+      "bytes": 31209328,
+      "year": 2013,
+      "month": 9
+    }
+  ],
+  "canonical_full_silver_expected_files": 28,
+  "policy": "Original NB02 null tokens, trim, try_cast timestamp/double, priority reject reasons, keep zeros, no imputation, exact dedup and fail conflicting keys",
+  "ownership_optimization": "Per-file clean/dedup is accepted only if all valid meter IDs are disjoint across RAW files. Overlap blocks rather than silently changing global dedup semantics."
+}

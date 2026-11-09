@@ -1,0 +1,23 @@
+== Parsed Logical Plan ==
+'Aggregate ['meter_rank AS rank#224], ['meter_rank AS rank#224, 'count(*) AS n#225, 'sum('target) AS sum_kwh#226, 'avg('target) AS mean_kwh#227]
++- Project [cast(meter_rank#183L as int) AS meter_rank#206, cast((cast(target_timestamp#184 as bigint) * cast(1000000000 as bigint)) as bigint) AS target_timestamp_ns#207L, cast(target#185 as double) AS target#208, cast(lag_1#186 as double) AS lag_1#209, cast(lag_2#187 as double) AS lag_2#210, cast(lag_48#188 as double) AS lag_48#211, cast(lag_336#189 as double) AS lag_336#212, cast(rolling_mean_6#190 as double) AS rolling_mean_6#213, cast(rolling_mean_48#191 as double) AS rolling_mean_48#214, cast(rolling_std_48#192 as double) AS rolling_std_48#215, cast(slot_sin#197 as double) AS slot_sin#216, cast(slot_cos#198 as double) AS slot_cos#217, cast(dow_sin#199 as double) AS dow_sin#218, cast(dow_cos#200 as double) AS dow_cos#219, cast(month_sin#201 as double) AS month_sin#220, cast(month_cos#202 as double) AS month_cos#221, cast(is_weekend#195 as double) AS is_weekend#222]
+   +- Relation [meter_id#182,meter_rank#183L,target_timestamp#184,target#185,lag_1#186,lag_2#187,lag_48#188,lag_336#189,rolling_mean_6#190,rolling_mean_48#191,rolling_std_48#192,slot_30m#193,day_of_week#194,is_weekend#195,month_feature#196,slot_sin#197,slot_cos#198,dow_sin#199,dow_cos#200,month_sin#201,month_cos#202,chunk_id#203,split#204,meter_batch#205] parquet
+
+== Analyzed Logical Plan ==
+rank: int, n: bigint, sum_kwh: double, mean_kwh: double
+Aggregate [meter_rank#206], [meter_rank#206 AS rank#224, count(1) AS n#225L, sum(target#208) AS sum_kwh#226, avg(target#208) AS mean_kwh#227]
++- Project [cast(meter_rank#183L as int) AS meter_rank#206, cast((cast(target_timestamp#184 as bigint) * cast(1000000000 as bigint)) as bigint) AS target_timestamp_ns#207L, cast(target#185 as double) AS target#208, cast(lag_1#186 as double) AS lag_1#209, cast(lag_2#187 as double) AS lag_2#210, cast(lag_48#188 as double) AS lag_48#211, cast(lag_336#189 as double) AS lag_336#212, cast(rolling_mean_6#190 as double) AS rolling_mean_6#213, cast(rolling_mean_48#191 as double) AS rolling_mean_48#214, cast(rolling_std_48#192 as double) AS rolling_std_48#215, cast(slot_sin#197 as double) AS slot_sin#216, cast(slot_cos#198 as double) AS slot_cos#217, cast(dow_sin#199 as double) AS dow_sin#218, cast(dow_cos#200 as double) AS dow_cos#219, cast(month_sin#201 as double) AS month_sin#220, cast(month_cos#202 as double) AS month_cos#221, cast(is_weekend#195 as double) AS is_weekend#222]
+   +- Relation [meter_id#182,meter_rank#183L,target_timestamp#184,target#185,lag_1#186,lag_2#187,lag_48#188,lag_336#189,rolling_mean_6#190,rolling_mean_48#191,rolling_std_48#192,slot_30m#193,day_of_week#194,is_weekend#195,month_feature#196,slot_sin#197,slot_cos#198,dow_sin#199,dow_cos#200,month_sin#201,month_cos#202,chunk_id#203,split#204,meter_batch#205] parquet
+
+== Optimized Logical Plan ==
+Aggregate [meter_rank#206], [meter_rank#206 AS rank#224, count(1) AS n#225L, sum(target#185) AS sum_kwh#226, avg(target#185) AS mean_kwh#227]
++- Project [cast(meter_rank#183L as int) AS meter_rank#206, target#185]
+   +- Relation [meter_id#182,meter_rank#183L,target_timestamp#184,target#185,lag_1#186,lag_2#187,lag_48#188,lag_336#189,rolling_mean_6#190,rolling_mean_48#191,rolling_std_48#192,slot_30m#193,day_of_week#194,is_weekend#195,month_feature#196,slot_sin#197,slot_cos#198,dow_sin#199,dow_cos#200,month_sin#201,month_cos#202,chunk_id#203,split#204,meter_batch#205] parquet
+
+== Physical Plan ==
+*(2) HashAggregate(keys=[meter_rank#206], functions=[count(1), sum(target#185), avg(target#185)], output=[rank#224, n#225L, sum_kwh#226, mean_kwh#227])
++- Exchange hashpartitioning(meter_rank#206, 8), ENSURE_REQUIREMENTS, [plan_id=419]
+   +- *(1) HashAggregate(keys=[meter_rank#206], functions=[partial_count(1), partial_sum(target#185), partial_avg(target#185)], output=[meter_rank#206, count#252L, sum#253, sum#254, count#255L])
+      +- *(1) Project [cast(meter_rank#183L as int) AS meter_rank#206, target#185]
+         +- *(1) ColumnarToRow
+            +- FileScan parquet [meter_rank#183L,target#185,chunk_id#203,split#204,meter_batch#205] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(234 paths)[file:/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chu..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<meter_rank:bigint,target:double>

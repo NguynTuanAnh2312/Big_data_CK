@@ -1,0 +1,5 @@
+{
+  "gap_events": 25405,
+  "missing_coordinate_slots": 456658,
+  "definition": "Missing source-naive slots within each meter observed first/last span; not forecast-window coverage or physical-time verification"
+}

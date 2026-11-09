@@ -1,0 +1,77 @@
+{
+  "id": "RENEWAL_08_SEARCH_20261106",
+  "version": 1,
+  "date": "2026-11-06",
+  "status": "LOCKED_BEFORE_RENEWAL_CANDIDATE_FAMILY_OUTCOMES",
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "batch_rows": 512,
+  "seed": 42,
+  "neural_learning_rates": [
+    0.0003,
+    0.001
+  ],
+  "neural_max_epochs": 40,
+  "neural_patience": 6,
+  "tree_num_leaves": [
+    31,
+    127
+  ],
+  "tree_max_rounds": 2000,
+  "tree_patience": 100,
+  "selection_rule": "Equal-weight mean VALIDATION_SELECT micro-MAE over winter/summer/autumn. No best-fold, best-seed or TEST selection.",
+  "candidate_count": "2settings per family per fold;3families x3folds=18fits in9runs, seed42. Confirmation seeds and controlled MLP contrasts belong to09.",
+  "informed_by": "Actual05T4 pilot and07baseline outcomes already seen. Smaller neural LR tests step-size sensitivity; observed LinearL1oscillation does not prove an optimal LR for nonlinear models. Historical London exposure retained.",
+  "LSTM": {
+    "architecture": "1layer LSTM input1 hidden64; concatenate finalhidden+6aux, head70→32ReLU→1residual",
+    "history": 48,
+    "scaler": "One global mean/std over selectedTRAIN history48 values, populationstd floor1e-6",
+    "aux": [
+      "log1p(causal_history_scale)",
+      "slot_sin",
+      "slot_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "is_weekend"
+    ]
+  },
+  "MLP": {
+    "cell": "D reference, not an ablation conclusion",
+    "architecture": "678→128ReLU→64ReLU→1residual",
+    "history": 336,
+    "inputs": "336history/causalmean48floor1e-4 +336availability ones +6aux asLSTM",
+    "mask_scope": "All336 history points eligible, so mask is constantones; retained from pilot, no claimed missingness information",
+    "target_scaling": false
+  },
+  "neural_shared": {
+    "output": "last_known rawkWh+network residual",
+    "loss": "Mean unweighted rawkWh absolute error before clipping",
+    "optimizer": "Adam, no weightdecay or schedule; gradientnormclip1; full selectedTRAIN each epoch",
+    "stopping": "Strict clippedSTOP MAE improvement, patience6/cap40; bestcheckpoint only bySTOP"
+  },
+  "LightGBM": {
+    "version": "4.6.0",
+    "input_columns": 354,
+    "inputs": "336rawhistory+18causal features",
+    "objective": "regression_l1",
+    "learning_rate": 0.05,
+    "min_data_in_leaf": 50,
+    "max_bin": 255,
+    "threads": 4,
+    "deterministic": true,
+    "force_col_wise": true,
+    "stopping": "custom clippedSTOP MAE against originalfloat64targets, no other metric for stopping",
+    "storage": "Sequence reads boundedfloat64 batches; native binned TRAIN/STOP Dataset stays inRAM; no full dense N-by354 matrix and no distributed training claim"
+  },
+  "comparability": "Same5MTRAIN keys,1MSTOP keys and fullSELECT keys as07. Input representation/history and CPU/GPU differ; do not call measured costs a controlled architecture speed benchmark.",
+  "score_precision": "Clip forecast at0; savefloat32 predictions, originalfloat64targets; compute metricsfloat64. Must replay07Persistence and match all5score-cache NPY hashes.",
+  "storage_failure_rule": "Release only owned TRAIN/STOP caches after model freeze. Reuse matching read-only07SELECTcache or rebuildidenticalcache from01/04. Keep all completed/failed trials; no silent reduction or row dropping.",
+  "unmeasured_limits": [
+    "No full5M fit of these candidate families yet;05pilot measured1M and2epochs/50tree rounds.",
+    "Sequence bounds input staging, not native total memory.127leaves and2000round caps have no measured full-scale feasibility yet.",
+    "40epochs/2000rounds are budget caps, not proof of convergence.",
+    "Source clock/endpoint and historical London exposure remain disclosed; no independent-unseen-TEST claim."
+  ],
+  "protocol_sha256": "5cb4ae3312fdeb17a118cea915117f4b0e025830434e7a1bdd6dd4010a1a18ae",
+  "baseline_selection": "results/07_baselines_20261106/baseline_selection.json"
+}

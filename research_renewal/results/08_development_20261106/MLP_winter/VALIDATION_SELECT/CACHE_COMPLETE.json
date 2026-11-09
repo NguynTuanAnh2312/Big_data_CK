@@ -1,0 +1,75 @@
+{
+  "status": "COMPLETE_STUDY_WINDOW_CACHE",
+  "rows": 7032769,
+  "history": 336,
+  "feature_columns": [
+    "lag1",
+    "lag2",
+    "lag48",
+    "lag336",
+    "mean6",
+    "std6",
+    "mean48",
+    "std48",
+    "mean336",
+    "std336",
+    "zero_fraction48",
+    "history_scale",
+    "log_history_scale",
+    "slot_sin",
+    "slot_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend"
+  ],
+  "dtype_history": "float32",
+  "dtype_target_features": "float64",
+  "max_history_float32_quantization_kwh": 4.986572221810093e-08,
+  "source_interval": {
+    "fold": "winter",
+    "role": "VALIDATION_SELECT",
+    "public_role": "VALIDATION",
+    "start": "2013-02-01",
+    "end": "2013-03-01",
+    "rows": 7032769,
+    "key_manifest_sha256": "1ac9fc3f1ff0472a9f3323b45260945ae45b1a871b85ac76c1ec9e830b2800e0",
+    "eligible_common336_rows": 7032769
+  },
+  "sample_key_sha256": "fb4b96314320be34cfccc0ce27594b1ccbc0163280f77b351bef304d7e2a692e",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "feature_key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+  "time_policy_sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+  "seed": 42,
+  "nested_sizes": [
+    7032769
+  ],
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 1012718864,
+      "sha256": "58f17d043736839d6c7e4a2a2274e77cf6227eb65aed1fedd946e7108fa1d320"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 9452041664,
+      "sha256": "7df9ccd155f448cd76cb4836fd479c6b64ded035abfaf61126efb4c501d0ced7"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 56262280,
+      "sha256": "a91a5ec1553d31a3a2b8f67c6b83cade78de843bcbd8906226961bfae37a5405"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 56262280,
+      "sha256": "61c47349b564cf23573b531e6b9804c2364af0a2116557302a1d6f430c2bb474"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 56262280,
+      "sha256": "21c8db880931e0f1d0ae6562a4ebd2531db202cd5063b5a217b49ed772bedb16"
+    }
+  ],
+  "scope": "VALIDATION_SELECT of winter; not TEST",
+  "full_role_coverage": true
+}

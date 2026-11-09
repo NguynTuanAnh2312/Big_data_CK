@@ -1,0 +1,11 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "silver_root": "",
+  "expected_silver_rows": 167811461,
+  "spark_master": "local[4]",
+  "driver_memory": "12g",
+  "shuffle_partitions": 64,
+  "check_duplicates": true,
+  "panel_min_households": 4500
+}

@@ -1,0 +1,23 @@
+{
+  "family": "LSTM",
+  "fold": "autumn",
+  "input_root": "/kaggle/input",
+  "silver_root": "",
+  "feature_root": "",
+  "score_cache_root": "",
+  "output_root": "/kaggle/working",
+  "device": "cuda",
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "batch_rows": 512,
+  "seed": 42,
+  "cpu_threads": 4,
+  "eval_batch_rows": 8192,
+  "arrow_batch_rows": 65536,
+  "history_write_rows": 2048,
+  "parity_windows": 1024,
+  "minimum_free_gib": 8,
+  "wall_limit_seconds": 32400,
+  "git_commit": null,
+  "result_pointer_path": "/kaggle/working/renewal08_workers/latest_result.json"
+}

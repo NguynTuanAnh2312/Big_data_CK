@@ -1,0 +1,443 @@
+{
+  "stage": "08E_LINEAR_L1_RETROSPECTIVE",
+  "freeze_plan": {
+    "stage": "06H_LINEAR_L1_FREEZE",
+    "fit_plan": {
+      "stage": "06G_LINEAR_L1_FULL",
+      "decision_basis": "Accepted06F fixed pilot, one seed per run; 200k-gradient pilot MAE 0.0654408840369337 at lr0.01 epoch4. Pilot is not a main 10M result.",
+      "pilot_evidence_zip_sha256": "bf8439e4031914abac37b43ef7bfd478b2620a3348a0b6baa7474d767d18335e",
+      "cache_pin": {
+        "status": "RECORDED_FROM_G0_CACHE_EVIDENCE",
+        "source_zip": "C:\\Users\\Admin\\Downloads\\ECFS_G0_PRECHECK_20261024T184352_247173Z_EVIDENCE.zip",
+        "source_zip_sha256": "739a0ec6487781b2747af02d45e8a6b08fbbbc2f36735128042a24761ecfbabc",
+        "cache_path_reported": "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1",
+        "protocol_sha256": "e432a5e37c7eaa066921aaefd726d61bf34f8d06dffbaba713dd14107ade099a",
+        "arrays": {
+          "hist": {
+            "sha256": "76cc40481067a2ef7a5193b869e3b418cadf2fa5fac44408e535849a0c1a83a1",
+            "bytes": 1920000128,
+            "shape": [
+              10000000,
+              48
+            ],
+            "dtype": "float32"
+          },
+          "feat": {
+            "sha256": "82b2fe90a87bbe8ec83d5c2d8ec98d682d6a672381a61424265e8739f05e77d4",
+            "bytes": 560000128,
+            "shape": [
+              10000000,
+              14
+            ],
+            "dtype": "float32"
+          },
+          "y": {
+            "sha256": "6a4b775d6b1fcb630a953ecccb51f5d0dbd09f3e4b5a31f1f9379f4600c20299",
+            "bytes": 40000128,
+            "shape": [
+              10000000
+            ],
+            "dtype": "float32"
+          },
+          "rank": {
+            "sha256": "62299faa35535fe548fac21a64d40ee3417eb51dad63aee349d4271377a02444",
+            "bytes": 20000128,
+            "shape": [
+              10000000
+            ],
+            "dtype": "int16"
+          },
+          "ts": {
+            "sha256": "7a3bf92e74c49e52d0db8102d637b2f5e1309e888585c5ee89a8ed9c2f98de61",
+            "bytes": 80000128,
+            "shape": [
+              10000000
+            ],
+            "dtype": "int64"
+          },
+          "is2m": {
+            "sha256": "b72b3c02f3f47f6edc193079428cd0a7af57a94d8ac5020ae07f8406e605b80c",
+            "bytes": 10000128,
+            "shape": [
+              10000000
+            ],
+            "dtype": "uint8"
+          },
+          "val_hist": {
+            "sha256": "24cfd62cbb11fe562ce3f066a9fc3de267406ccf3eeeb5979a252da797c12b51",
+            "bytes": 131275520,
+            "shape": [
+              683726,
+              48
+            ],
+            "dtype": "float32"
+          },
+          "val_feat": {
+            "sha256": "4209986971872cdd6eaf713cf1d0e18c0cdcb6448d1453fc781be811d35d9a08",
+            "bytes": 38288784,
+            "shape": [
+              683726,
+              14
+            ],
+            "dtype": "float32"
+          },
+          "val_y": {
+            "sha256": "973cddd94a59b8d146a2cb3d4004eb44627e1f64db466cd839a4f51846dccd4e",
+            "bytes": 2735032,
+            "shape": [
+              683726
+            ],
+            "dtype": "float32"
+          },
+          "val_rank": {
+            "sha256": "0ef2fe5aad2926502a8bf51f6e7ffbdc9b1315b87aae888d3f5a749cb1427acb",
+            "bytes": 1367580,
+            "shape": [
+              683726
+            ],
+            "dtype": "int16"
+          },
+          "val_ts": {
+            "sha256": "f24ccf935f0b38204c7c348651f67a1313de1a2cd7a0a61925b5138df093da24",
+            "bytes": 5469936,
+            "shape": [
+              683726
+            ],
+            "dtype": "int64"
+          },
+          "val_is2m": {
+            "sha256": "23ea30734b6d3c0e06424d01f5af0d63d78200351f374ba0b06d441732426577",
+            "bytes": 683854,
+            "shape": [
+              683726
+            ],
+            "dtype": "uint8"
+          }
+        },
+        "scope": "Fingerprints from uploaded G0 execution; not independent local re-reading of remote arrays."
+      },
+      "validation_key_sha256": "883649551c3e03ea6f7030ca4627930cfabda762cba17acefbff5556a8d6523d",
+      "train_end_ns": 1372093200000000000,
+      "validation_end_ns": 1382819400000000000,
+      "full_configuration": {
+        "learning_rate": 0.01,
+        "seeds": [
+          42,
+          142,
+          242
+        ],
+        "max_epochs": 30,
+        "patience": 5,
+        "batch_rows": 8192,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0,
+        "objective": "raw_kwh_L1",
+        "selection": "full_683726_validation_MAE"
+      },
+      "limits": [
+        "One full 10M-gradient seed fit per evidence ZIP; three seeds are required for a mean/SD comparison.",
+        "LR0.01 was selected on development validation by the 200k-gradient pilot. Epoch selection again uses that same development validation; no untouched TEST inference.",
+        "Linear model shares the 62 cached input values and TRAIN-only feature standardization with Ridge, but optimizes L1 via iterative AdamW rather than an exact LAD solver.",
+        "Each completed epoch sees all 10M TRAIN windows once in seeded random order; an early stop before 30 epochs is recorded, not described as full convergence.",
+        "Raw kWh L1 training output is not clipped; negative predictions are clipped only for evaluation.",
+        "This is a post-observation additional comparison, not part of the original frozen model-selection study. Historically exposed TEST remains retrospective.",
+        "All file hashes and cohort keys are pinned. The notebook reads no retrospective TEST or Portugal arrays.",
+        "CPU one machine, four threads; timing and RSS describe this run, not a controlled comparison to earlier GPU fits."
+      ],
+      "source_files": {
+        "completion_common.py": "87d1991df529851feee63239912b23ab7f3de0fd6ea10feed77ff704998d928d",
+        "linear_l1_pilot.py": "4d053b9112fb984db5b45e2f26804ec095ed21de992ec5593f33d48fff21cecc",
+        "linear_l1_full.py": "12079314fcf50114fb5f179332ac1fc6e3d53bd42ba4aa41aec7483030a2cc49"
+      }
+    },
+    "fit_plan_canonical_sha256": "5a7d60cf4c883f0b8926fa2240f66ce21763d376a7e31e33dacf92e8120da797",
+    "input": "Exactly three PASS 06G EVIDENCE ZIP files for seeds 42,142,242; no model checkpoint from other runs",
+    "limits": [
+      "This step audits saved outputs of three full 10M TRAIN Linear L1 fits; it does not train or touch retrospective TEST.",
+      "Each 06G archive must pass ZIP CRC, every payload hash, exact source/plan identity, full TRAIN row accounting, validation key and saved prediction metric replay.",
+      "Saved 06G model-to-prediction parity was checked in each source run. This aggregation does not independently load the large validation cache again.",
+      "Three-seed mean and sample SD are descriptive, not confidence intervals. No ensemble prediction is calculated.",
+      "Effective float32 feature scaler parity is required; float64 differences are recorded, not hidden.",
+      "Models are frozen by hash before any new retrospective inference, but historically exposed TEST remains retrospective.",
+      "No seed is selected by TEST. All three models are carried into the next step."
+    ],
+    "source_files": {
+      "completion_common.py": "87d1991df529851feee63239912b23ab7f3de0fd6ea10feed77ff704998d928d",
+      "linear_l1_pilot.py": "4d053b9112fb984db5b45e2f26804ec095ed21de992ec5593f33d48fff21cecc",
+      "linear_l1_aggregate.py": "40f680cf60ba69bed8f1207ed21e86fe12f17a9f2b3302bf4d2ccdc6ad01c5e4"
+    }
+  },
+  "fit_plan_canonical_sha256": "5a7d60cf4c883f0b8926fa2240f66ce21763d376a7e31e33dacf92e8120da797",
+  "accepted_freeze_zip_sha256": "ff6b7906f612d3cda4fcc0239f32dc46b2e8ca8f1bd56810c0fc2a0da9cf2153",
+  "accepted_freeze_payload_sha256_by_filename": {
+    "analysis_plan.json": "d741eee3030d378f043ccd5a5efe5bda668ca8b4c1cae58b8440ee00df54a4b5",
+    "checklist.csv": "bb597cc3fd86687f2c2b17a4a7e3c4af3789f36fca9fe6a80c3759bb2de0260e",
+    "completion_common.py": "87d1991df529851feee63239912b23ab7f3de0fd6ea10feed77ff704998d928d",
+    "config.json": "0201e22ee1ae9b569af3292d0491b6d765ccae68bc49ed7fcd5aec25e86bcfa9",
+    "development_metrics.csv": "1077084b3486c4f1d2658cba59f07000d1ada986e5ba7db5121b798b6689c9b7",
+    "development_summary.csv": "96968c51a470ad52d7e1980e9c02b39c903b19d3146c5e86a8599c9a9cd93744",
+    "environment.json": "0da3e343258457f86ffe6c31dc5d004bf276ca52dcf0388d36023e1f384a3a91",
+    "frozen_l1_models.json": "8144b0e6774e376590b4f175567319179667f4d4846f66d1e8f6393da950e890",
+    "linear_l1_aggregate.py": "40f680cf60ba69bed8f1207ed21e86fe12f17a9f2b3302bf4d2ccdc6ad01c5e4",
+    "linear_l1_pilot.py": "4d053b9112fb984db5b45e2f26804ec095ed21de992ec5593f33d48fff21cecc",
+    "model_seed142.npz": "35c0c5f10f7ca0f2c6b2fd52e9fb7c4da5771cff10a7f0f35540c7b868644f0e",
+    "model_seed242.npz": "61753bc158615bfca98acc9ec312f5bc3a47454bab17dda20190b48d1fd9df20",
+    "model_seed42.npz": "6f01a7259e190f3d8f05b152b2a313c534d9b1efebf23faea1079145570fa11d",
+    "scaler_parity.csv": "d6c4beb637ede6e91c89cc22399b8340c41dd8a33336b7952f90c718d2648456",
+    "summary.json": "6f285dd4f46b3321f8a617ffd8844c01b3bff637d8be1d52fe1a504ea599deda",
+    "MANIFEST.json": "0b9dcf7453c5c33a7d22588c1fb19f9ebe8a9649ef71abc9e524f958d9934651"
+  },
+  "frozen_model_sha256_by_seed": {
+    "42": "6f01a7259e190f3d8f05b152b2a313c534d9b1efebf23faea1079145570fa11d",
+    "142": "35c0c5f10f7ca0f2c6b2fd52e9fb7c4da5771cff10a7f0f35540c7b868644f0e",
+    "242": "61753bc158615bfca98acc9ec312f5bc3a47454bab17dda20190b48d1fd9df20"
+  },
+  "retrospective_pin": {
+    "kind": "retrospective",
+    "rows": 665196,
+    "meters": 5198,
+    "key_sha256": "1f3dd13fb9b24c999fc052039e64388d1c8400c20daf36485828dc907c45dbb8",
+    "after_exclusive_ns": 1382819400000000000,
+    "end_inclusive_ns": 1393545600000000000,
+    "complete": {
+      "status": "COMPLETE_RETROSPECTIVE_TEST_COHORT",
+      "policy_sha256": "03587c3f0f24d728b89b96ea9925d7a9a08857ddd865e6d9f9be1bb8b61bdb2c",
+      "rows": 665196,
+      "meters_selected": 5198,
+      "gold_test_rows": 28925587,
+      "eligible_test_rows": 28499763,
+      "key_sha256": "1f3dd13fb9b24c999fc052039e64388d1c8400c20daf36485828dc907c45dbb8",
+      "arrays": [
+        {
+          "file": "hist.npy",
+          "shape": [
+            665196,
+            48
+          ],
+          "dtype": "float32",
+          "bytes": 127717760,
+          "sha256": "b2a78f5d4fef41ccbb6c461f663af4994d475adbd07fade0b6dd64e533d7602f"
+        },
+        {
+          "file": "feat.npy",
+          "shape": [
+            665196,
+            14
+          ],
+          "dtype": "float32",
+          "bytes": 37251104,
+          "sha256": "2118c32c47ae34f2fd2f3cebfdbe8097052b14dfc96b5a24fb027dd6dbdc8e75"
+        },
+        {
+          "file": "y.npy",
+          "shape": [
+            665196
+          ],
+          "dtype": "float32",
+          "bytes": 2660912,
+          "sha256": "728f9117ad6fc10ec727efa254851fc72126b160bd33378770b93bc6b6704be8"
+        },
+        {
+          "file": "rank.npy",
+          "shape": [
+            665196
+          ],
+          "dtype": "int16",
+          "bytes": 1330520,
+          "sha256": "180fa1dbd2fd47cf2579cec6e34bff5fe7d1792e4717d2a4536aff9d6b9b9d02"
+        },
+        {
+          "file": "ts.npy",
+          "shape": [
+            665196
+          ],
+          "dtype": "int64",
+          "bytes": 5321696,
+          "sha256": "88f11019b2cf6fed51aec313c590af1583d3d92da55b809e56aab2a8a2aa6279"
+        }
+      ],
+      "historical_test_exposure": true,
+      "source_clock_verified": false
+    },
+    "arrays": [
+      {
+        "name": "hist",
+        "file": "hist.npy",
+        "shape": [
+          665196,
+          48
+        ],
+        "dtype": "float32",
+        "bytes": 127717760,
+        "sha256": "b2a78f5d4fef41ccbb6c461f663af4994d475adbd07fade0b6dd64e533d7602f"
+      },
+      {
+        "name": "feat",
+        "file": "feat.npy",
+        "shape": [
+          665196,
+          14
+        ],
+        "dtype": "float32",
+        "bytes": 37251104,
+        "sha256": "2118c32c47ae34f2fd2f3cebfdbe8097052b14dfc96b5a24fb027dd6dbdc8e75"
+      },
+      {
+        "name": "y",
+        "file": "y.npy",
+        "shape": [
+          665196
+        ],
+        "dtype": "float32",
+        "bytes": 2660912,
+        "sha256": "728f9117ad6fc10ec727efa254851fc72126b160bd33378770b93bc6b6704be8"
+      },
+      {
+        "name": "rank",
+        "file": "rank.npy",
+        "shape": [
+          665196
+        ],
+        "dtype": "int16",
+        "bytes": 1330520,
+        "sha256": "180fa1dbd2fd47cf2579cec6e34bff5fe7d1792e4717d2a4536aff9d6b9b9d02"
+      },
+      {
+        "name": "ts",
+        "file": "ts.npy",
+        "shape": [
+          665196
+        ],
+        "dtype": "int64",
+        "bytes": 5321696,
+        "sha256": "88f11019b2cf6fed51aec313c590af1583d3d92da55b809e56aab2a8a2aa6279"
+      }
+    ]
+  },
+  "reference_metrics": [
+    {
+      "group": "LSTM_Original",
+      "runs": 3,
+      "n": 665196,
+      "MAE_mean": 0.0750344080843033,
+      "MAE_sample_sd": 6.72916188333937e-05,
+      "RMSE_mean": 0.1775013029437895,
+      "RMSE_sample_sd": 0.0003543493281539,
+      "WAPE_percent_mean": 31.69920140789149,
+      "WAPE_percent_sample_sd": 0.0284281655965936,
+      "bias_mean": -0.0287897365488375,
+      "bias_sample_sd": 0.0013319902914047
+    },
+    {
+      "group": "LSTM_SN",
+      "runs": 3,
+      "n": 665196,
+      "MAE_mean": 0.0751670239644856,
+      "MAE_sample_sd": 8.815171405764694e-05,
+      "RMSE_mean": 0.1798573139505779,
+      "RMSE_sample_sd": 0.0004902279244893,
+      "WAPE_percent_mean": 31.75522660490591,
+      "WAPE_percent_sample_sd": 0.0372407673986665,
+      "bias_mean": -0.0290518023748449,
+      "bias_sample_sd": 0.0007145993305566
+    },
+    {
+      "group": "LightGBM_Original",
+      "runs": 3,
+      "n": 665196,
+      "MAE_mean": 0.0758222701539173,
+      "MAE_sample_sd": 1.4922947694072655e-05,
+      "RMSE_mean": 0.1778817085887499,
+      "RMSE_sample_sd": 5.656329781382689e-05,
+      "WAPE_percent_mean": 32.03204335419263,
+      "WAPE_percent_sample_sd": 0.0063043813715791,
+      "bias_mean": -0.0271248126713368,
+      "bias_sample_sd": 3.206776021936053e-05
+    },
+    {
+      "group": "LightGBM_ScaleAware",
+      "runs": 3,
+      "n": 665196,
+      "MAE_mean": 0.0756266118856874,
+      "MAE_sample_sd": 1.3427090833127433e-05,
+      "RMSE_mean": 0.1778658269101621,
+      "RMSE_sample_sd": 3.018995989013751e-05,
+      "WAPE_percent_mean": 31.94938513098427,
+      "WAPE_percent_sample_sd": 0.0056724383853768,
+      "bias_mean": -0.0275029904833412,
+      "bias_sample_sd": 2.5621610883200745e-05
+    },
+    {
+      "group": "Ridge_alpha1",
+      "runs": 1,
+      "n": 665196,
+      "MAE_mean": 0.0889213293615959,
+      "MAE_sample_sd": null,
+      "RMSE_mean": 0.181907406424562,
+      "RMSE_sample_sd": null,
+      "WAPE_percent_mean": 37.56590077613133,
+      "WAPE_percent_sample_sd": null,
+      "bias_mean": -0.0001167002694643,
+      "bias_sample_sd": null
+    },
+    {
+      "group": "Persistence",
+      "runs": 1,
+      "n": 665196,
+      "MAE_mean": 0.0914138329288936,
+      "MAE_sample_sd": null,
+      "RMSE_mean": 0.2095327046162965,
+      "RMSE_sample_sd": null,
+      "WAPE_percent_mean": 38.61888932640932,
+      "WAPE_percent_sample_sd": null,
+      "bias_mean": -0.000295061874948,
+      "bias_sample_sd": null
+    },
+    {
+      "group": "SeasonalNaive48",
+      "runs": 1,
+      "n": 665196,
+      "MAE_mean": 0.1347926956695114,
+      "MAE_sample_sd": null,
+      "RMSE_mean": 0.282174478467852,
+      "RMSE_sample_sd": null,
+      "WAPE_percent_mean": 56.944819282639344,
+      "WAPE_percent_sample_sd": null,
+      "bias_mean": -0.0006168617917811,
+      "bias_sample_sd": null
+    },
+    {
+      "group": "SeasonalNaive336",
+      "runs": 1,
+      "n": 665196,
+      "MAE_mean": 0.1382319661836792,
+      "MAE_sample_sd": null,
+      "RMSE_mean": 0.2868716794893136,
+      "RMSE_sample_sd": null,
+      "WAPE_percent_mean": 58.39778108387511,
+      "WAPE_percent_sample_sd": null,
+      "bias_mean": -0.0021408442215268,
+      "bias_sample_sd": null
+    }
+  ],
+  "reference_origin": {
+    "evidence": "Accepted 08B retrospective evaluation, carried metrics only",
+    "source_zip_sha256": "420cfd3a69aeb29e77c685c6aac65aab3c7646ef93d95869a68f8998424a544b"
+  },
+  "limits": [
+    "Historically exposed TEST remains a retrospective sampled eligible cohort, not an untouched independent final test.",
+    "Only the three frozen 06H Linear L1 models are inferred. There is no model, seed, hyperparameter or epoch selection using retrospective outcomes.",
+    "Accepted 06H input may be the exact ZIP or Kaggle-extracted payload directory; every accepted payload hash, manifest and three model hashes must match the pre-retrospective pin.",
+    "All 665196 TEST cohort arrays and evaluation policy are checked against the accepted 08A identity and hashes.",
+    "Persistence is recomputed directly from latest history and checked against 08B; other model metrics in comparison_context are carried references, not re-inferred here.",
+    "Three-seed means and sample SD are descriptive; no new CI or population-wide superiority claim is made.",
+    "The Linear L1 comparison was designed after earlier retrospective observations; frozen-before-this-run does not erase that historical exposure.",
+    "Source clock semantics and raw population coverage remain bounded as in existing project evidence."
+  ],
+  "source_files": {
+    "completion_common.py": "87d1991df529851feee63239912b23ab7f3de0fd6ea10feed77ff704998d928d",
+    "linear_l1_pilot.py": "4d053b9112fb984db5b45e2f26804ec095ed21de992ec5593f33d48fff21cecc",
+    "linear_l1_aggregate.py": "40f680cf60ba69bed8f1207ed21e86fe12f17a9f2b3302bf4d2ccdc6ad01c5e4",
+    "linear_l1_retrospective.py": "c6cbd1ca3e9d9fa4749637b1e8069fba441f4c462544584ad887d7b547af369b"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "path": "analysis_plan.json",
+      "bytes": 4972,
+      "sha256": "3b68be3741ed1a2c142765d0e11a5c49ea3c97e820a70eace18117a51f4a9968"
+    },
+    {
+      "path": "checklist.csv",
+      "bytes": 1749,
+      "sha256": "e9f7135822fd1fe2874b07ee5c33e23c0113179a930ef2a634a70a2b9314a106"
+    },
+    {
+      "path": "cohort_distribution.csv",
+      "bytes": 481,
+      "sha256": "87d2674874e7525216eb43435e2f0d0070d0c1d3c004ca3ff2ad69c0c2c073d0"
+    },
+    {
+      "path": "common_meter_distribution.csv",
+      "bytes": 519,
+      "sha256": "e9b703b7ce276e0767a0e3dc5e79c541d4c31031209f9058843d2da024644cda"
+    },
+    {
+      "path": "config.json",
+      "bytes": 183,
+      "sha256": "b639ae3ae343662a1c3eaad78d82e2cd7ddbcde63add84b3793af91e2ad85789"
+    },
+    {
+      "path": "descriptive_thresholds.json",
+      "bytes": 799,
+      "sha256": "78b3043821bf2f996cb79ebd89d21c40e7792d1121fc1b9553f129db8ad8430f"
+    },
+    {
+      "path": "monthly_errors.pdf",
+      "bytes": 22055,
+      "sha256": "78ef35f7b9e983176e06c74e1ca63f364b3836c1468e3bd07901dd770c729fe1"
+    },
+    {
+      "path": "monthly_errors.png",
+      "bytes": 189136,
+      "sha256": "213880f658edea3b63392dc5c6accd5ce2a46c7f3f70f4c7ef35dcc308780714"
+    },
+    {
+      "path": "paired_retrospective_intervals.csv",
+      "bytes": 2650,
+      "sha256": "b0d2e1c766c06f9146ffed281419f71a604e25b042f0fd390919786e12e7edcc"
+    },
+    {
+      "path": "retrospective_diagnostics.py",
+      "bytes": 19273,
+      "sha256": "f878caa495c4cb4075e18102fa5a4ae56344a6200d5bba233cd4ec499cd39ca8"
+    },
+    {
+      "path": "stratified_errors.csv",
+      "bytes": 88366,
+      "sha256": "4c33fed89eaa6a4fb946bf1f17bf96cccab1992e0f16e6c8939f5bd5903946ba"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2234,
+      "sha256": "9d0e7cfc65dc8537c03009892b74137da78ee4e3767cf1ab028f1514d0fca16e"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "rows": 5000000,
+  "columns": 354,
+  "scope": "Selected fold TRAIN only; population standard deviation, floor1e-6",
+  "seconds": 13.751930148000156,
+  "target_scaling": false
+}

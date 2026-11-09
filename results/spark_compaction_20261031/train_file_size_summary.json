@@ -1,0 +1,10 @@
+{
+  "files": 2335,
+  "bytes": 2502057858,
+  "median_bytes": 1345713.0,
+  "P90_bytes": 1622344.6,
+  "min_bytes": 9699,
+  "max_bytes": 1728166,
+  "under1MiB": 913,
+  "scope": "physical directory inventory;not a new fullTRAIN row scan"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "ACCEPTED_09_YOUR_MODEL_AUTUMN_WITH_LIMITS",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_YOUR_MODEL_LSTM_autumn_20261106T185053_351051Z_EVIDENCE.zip",
+  "source_zip_sha256": "1e560efaeb6459c9794d6216b8287430c86b90bcea3c229a554aa76d4a08ace1",
+  "payload_files_verified": 66,
+  "code_config_matches_delivered": {
+    "09_your_model_input_contract.json": true,
+    "your_model_plan.json": true,
+    "attention_lstm.py": true,
+    "time_data_audit.py": true,
+    "pilot_runtime.py": true,
+    "pilot_feature_reference.py": true,
+    "real_window_loader.py": true,
+    "study_window_loader.py": true,
+    "candidate_development.py": true,
+    "candidate_development_results.py": true,
+    "your_model_assets/baseline_autumn_lstm.pt": true
+  },
+  "native_function_ASTs_verified": 11,
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "validation_rows": 7380990,
+  "meters": 5208,
+  "feature_formula_checks": 3072,
+  "new_trials": 1,
+  "seed": 42,
+  "best_epoch": 35,
+  "epochs_executed": 40,
+  "cap_reached": true,
+  "patience_exhausted": false,
+  "parameters": 20515,
+  "baseline_replay_exact": true,
+  "fit_seconds": 2573.822961114,
+  "session_seconds": 3666.8955803890003,
+  "metrics": [
+    {
+      "candidate": "Persistence",
+      "rows": "7380990",
+      "meters": "5208",
+      "micro_MAE_kwh": "0.08205371194144058",
+      "RMSE_kwh": "0.18663729667050746",
+      "WAPE_percent": "41.34387649661369",
+      "bias_kwh": "-4.164784347300928e-05",
+      "macro_meter_MAE_kwh": "0.08195317207289032",
+      "MAE_skill_vs_Persistence": "0.0",
+      "negative_before_clipping": "0"
+    },
+    {
+      "candidate": "ResidualLSTM_H64_lr0.001",
+      "rows": "7380990",
+      "meters": "5208",
+      "micro_MAE_kwh": "0.06653075579010559",
+      "RMSE_kwh": "0.1613870235095707",
+      "WAPE_percent": "33.522424342917546",
+      "bias_kwh": "-0.027558292257217155",
+      "macro_meter_MAE_kwh": "0.06643080512114764",
+      "MAE_skill_vs_Persistence": "0.18918042565110627",
+      "negative_before_clipping": "13702"
+    },
+    {
+      "candidate": "ResidualLSTM_GatedAttention_H64_A16_lr0.001",
+      "rows": "7380990",
+      "meters": "5208",
+      "micro_MAE_kwh": "0.06653565155080575",
+      "RMSE_kwh": "0.16096252442379996",
+      "WAPE_percent": "33.52489113839767",
+      "bias_kwh": "-0.02561641733922641",
+      "macro_meter_MAE_kwh": "0.06643569076940264",
+      "MAE_skill_vs_Persistence": "0.18912076033451874",
+      "negative_before_clipping": "65632"
+    }
+  ],
+  "primary_MAE_improved": false,
+  "RMSE_improved": true,
+  "test_metrics_computed": false,
+  "overall_method_finalized": false,
+  "row_predictions_present_in_ZIP": false,
+  "local_replay_scope": "All payload hashes, delivered code/config and nativecoreASTs, full5MselectedTRAINkeys, cachemanifests,1024featurechecks perphase, STOP/checkpoint choice, nativecheckpoint load/finite syntheticforward, per-meter micro/macroMAE aggregation and metric algebra. Full7.38Mrow predictionNPY and actual source/cacheNPY not available locally; RMSE/bias preserved from auditedrun, not independently replayed rowwise.",
+  "figures_visually_reviewed": [
+    "figure_01_validation.png",
+    "figure_02_stopping.png",
+    "figure_05_attention.png"
+  ],
+  "limits": [
+    "Single architecture setting, one seed and one improvement fold; not stability evidence.",
+    "40epochs cap reached; stoppingpatience not exhausted, no convergence claim.",
+    "London historically observed; time/DST/interval endpoint interpretation remains conditional.",
+    "Attention weights and signed gate are internal behavior, not causal explanations.",
+    "No full prediction replay or training rerun locally."
+  ],
+  "next_action": "Freeze actual autumn checkpoints and comparison roster/metrics before common TEST. Retain Original LSTM as primaryMAEreference and attentionvariant as mixed-outcome candidate; no improvement claim or TEST-based tuning.",
+  "visual_scope": "Three of six PNGs inspected: paired MAE/RMSE, TRAIN/STOP curves and four-window attention heatmap. Other three not newly visually certified."
+}

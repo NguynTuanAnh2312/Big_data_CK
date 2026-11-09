@@ -1,0 +1,7 @@
+{
+  "sampled_process_tree_rss_bytes": 10802982912,
+  "sampling_seconds": 0.1,
+  "scope": "Scaler, streamed Ridge and both LinearL1 fits; includes mapped pages, not system peak",
+  "peak_cuda_allocated_bytes": 79916032,
+  "peak_cuda_reserved_bytes": 81788928
+}

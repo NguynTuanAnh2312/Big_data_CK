@@ -1,0 +1,9 @@
+{
+  "auxiliary_original": "log1p on5load columns;7calendar unchanged;no subsequent auxiliary zscore",
+  "auxiliary_SN": "divide5load columns by history scale;7calendar unchanged;no subsequent auxiliary zscore",
+  "sequence": "log1p then TRAIN scalar mu/sd",
+  "rolling48_normalized": "approximately1 when history_mean>=floor; floating-point tolerances apply",
+  "normalized_loss": "raw preclip absolute error divided by history scale",
+  "scope": "transform parity covers1024frozen validation windows; model parity covers all4seed42LSTM variants",
+  "causal_accuracy_claim": false
+}

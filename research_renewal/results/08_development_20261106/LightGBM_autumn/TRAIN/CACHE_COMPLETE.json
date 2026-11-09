@@ -1,0 +1,75 @@
+{
+  "status": "COMPLETE_STUDY_WINDOW_CACHE",
+  "rows": 5000000,
+  "history": 336,
+  "feature_columns": [
+    "lag1",
+    "lag2",
+    "lag48",
+    "lag336",
+    "mean6",
+    "std6",
+    "mean48",
+    "std48",
+    "mean336",
+    "std336",
+    "zero_fraction48",
+    "history_scale",
+    "log_history_scale",
+    "slot_sin",
+    "slot_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend"
+  ],
+  "dtype_history": "float32",
+  "dtype_target_features": "float64",
+  "max_history_float32_quantization_kwh": 4.986572221810093e-08,
+  "source_interval": {
+    "fold": "autumn",
+    "role": "TRAIN",
+    "public_role": "TRAIN",
+    "start": "2011-11-01",
+    "end": "2013-09-01",
+    "rows": 116376532,
+    "key_manifest_sha256": "22fe0867af51fddcf257e7cbbb80edda43e879380ea196aae05973e81381beff",
+    "eligible_common336_rows": 116376532
+  },
+  "sample_key_sha256": "4d774ab431d0433406c2555d31f91020a5185389d14806ebd47a191289f8f001",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "feature_key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+  "time_policy_sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+  "seed": 42,
+  "nested_sizes": [
+    5000000
+  ],
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 720000128,
+      "sha256": "279ee34f04c51fa5ef78f9fe59678e0fff36b902c6a060e13aae2b2cb5e1c349"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 6720000128,
+      "sha256": "c78740758de7c1fbbcf1bc839f85e920dca6d19dfa29cebe5f54cc2aa2cf329c"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 40000128,
+      "sha256": "8f4e83330dd7a598f53cbac7100d028c696cfeeb2b0a4f303b38202c0383a811"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 40000128,
+      "sha256": "8d0ac591d4a9bbfc7102d48095e818cfab3702d6d4b3820f75b8d90194a7e237"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 40000128,
+      "sha256": "1918a62d0c4c0b16a2c7c113529fdaee4f0195cc7bdd0b8444f49ca1b265b215"
+    }
+  ],
+  "scope": "TRAIN of autumn; not TEST",
+  "full_role_coverage": false
+}

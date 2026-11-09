@@ -1,0 +1,12 @@
+{
+  "status": "COLLECTED_03_SPLIT_COVERAGE_COMPLETE_TIME_REVIEW_PENDING",
+  "verified_files": 513,
+  "folds": 4,
+  "intervals": 12,
+  "windows_created": false,
+  "training_performed": false,
+  "test_model_metrics_read": false,
+  "source_time_gate_passed": false,
+  "meaning": "Split proposal executed and coverage measured. Full protocol gate awaits time semantics plus common eligible keys in04.",
+  "elapsed_seconds_before_packaging": 324.436263404
+}

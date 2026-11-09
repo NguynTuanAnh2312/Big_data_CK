@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "path": "analysis_plan.json",
+      "bytes": 13467,
+      "sha256": "8ec8204a7b4444a25d538af78b6cf6b13ea8694f392ddfecb59de2ddb0f1be90"
+    },
+    {
+      "path": "baseline_metrics.csv",
+      "bytes": 775,
+      "sha256": "d7cc35552e4321a1d9720c19fd07bc8a778a77751e8af7a082ee01dee1b7e4ac"
+    },
+    {
+      "path": "baseline_skill_vs_persistence.csv",
+      "bytes": 939,
+      "sha256": "cf21b3d5c2714f60de9252d701c8b9a0c603d2a0308c6ef06b06e822fd032505"
+    },
+    {
+      "path": "checklist.csv",
+      "bytes": 1816,
+      "sha256": "20000d9977ca673379ac6c4609b8904b967a720d1fb9221eb4944eef6f1b334e"
+    },
+    {
+      "path": "comparison_all_methods.csv",
+      "bytes": 3313,
+      "sha256": "57b895460c16791a364533be98993b23acf3ddbdbaa0349f312c677930355100"
+    },
+    {
+      "path": "config.json",
+      "bytes": 161,
+      "sha256": "943a6db826c96162d24364686a05aebbd4c30ccb317f142b9756fd0c308cb827"
+    },
+    {
+      "path": "development_new_predictions.npz",
+      "bytes": 11724253,
+      "sha256": "210b44102562132870c4370bf46b20940c58c57556d7bf1968fe42ef07402f40"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 192,
+      "sha256": "dbdc988c0c11d2763d00bd663879adc5496e48a97821ae984f27903a7227e2eb"
+    },
+    {
+      "path": "feature_parity.csv",
+      "bytes": 351,
+      "sha256": "5ede84ff90a44c0652fff7db09871e1f785a2b5fbba0a2180affb1773280a4da"
+    },
+    {
+      "path": "matched_baselines.pdf",
+      "bytes": 20813,
+      "sha256": "6108be6a4578f8c824646da3225e96d73d4cd9e40c1d3da7621850902bda0438"
+    },
+    {
+      "path": "matched_baselines.png",
+      "bytes": 227871,
+      "sha256": "63aae9028b02d90cbad4368567f3b6ae6477a71c4662ac7462adb7ff12706623"
+    },
+    {
+      "path": "resolved_inputs.json",
+      "bytes": 424,
+      "sha256": "b250448e1b2c7b9b576bbbba525fcfbf691009c4ebadd92d8c183d93be846b6b"
+    },
+    {
+      "path": "retrospective_new_predictions.npz",
+      "bytes": 11711682,
+      "sha256": "2050c5deeb5c0573fc130136d35527b73e0ebc1c78d9ec29a3f201a6a9a307dd"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1931,
+      "sha256": "d2197b89b42ef0212e2fd4e0e6a6db4d5c394febad664859e5d507ecf6d4f5e6"
+    },
+    {
+      "path": "supplementary_baselines.py",
+      "bytes": 12466,
+      "sha256": "6851cc2503b5608f2a486c7b730627b46fe767bd926cc72993e87f3db1632ef1"
+    }
+  ],
+  "self_hash_excluded": true
+}

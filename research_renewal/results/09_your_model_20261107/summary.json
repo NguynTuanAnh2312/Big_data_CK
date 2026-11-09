@@ -1,0 +1,17 @@
+{
+  "status": "PASS_YOUR_MODEL_AUTUMN_VALIDATION",
+  "family": "LSTM",
+  "fold": "autumn",
+  "completed_new_trials": 1,
+  "train_rows": 5000000,
+  "validation_select_rows": 7380990,
+  "full_validation_select": true,
+  "test_metrics_computed": false,
+  "overall_method_selected": false,
+  "data_directory": "/kaggle/working/RENEWAL_YOUR_MODEL_LSTM_autumn_20261106T185053_351051Z_DATA",
+  "score_cache": "/kaggle/working/RENEWAL_YOUR_MODEL_LSTM_autumn_20261106T185053_351051Z_DATA/VALIDATION_SELECT/pilot_cache",
+  "source_semantics_verified": false,
+  "next": "Freeze baseline and YOURMODEL before one common CPU TEST; no TEST-based tuning.",
+  "elapsed_seconds_before_packaging": 3666.8955803890003,
+  "source_layout": "NATIVE_NOTEBOOK_CELLS"
+}

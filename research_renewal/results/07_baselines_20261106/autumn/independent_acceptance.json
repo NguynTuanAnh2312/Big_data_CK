@@ -1,0 +1,25 @@
+{
+  "fold": "autumn",
+  "status": "ACCEPTED_07_ONE_FOLD_SCOPED_AUDIT",
+  "source_zip": "D:\\Zalo Received Files\\RENEWAL_07_autumn_20261106T020318_953241Z_EVIDENCE.zip",
+  "zip_sha256": "4e414bc82d8c4e363b51e02b8ab43d9e09c647faffbaee7fe99835fa892a30c5",
+  "payload_files_verified": 49,
+  "source_equivalent_after_CRLF_normalization": {
+    "matched_baseline_results.py": true,
+    "matched_baselines.py": true,
+    "pilot_feature_reference.py": true,
+    "pilot_runtime.py": true,
+    "real_window_loader.py": true,
+    "study_window_loader.py": true,
+    "time_data_audit.py": true
+  },
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "scored_rows": 7380990,
+  "meters": 5208,
+  "feature_formula_checks": 3072,
+  "unknown_TRAIN_meters": 3,
+  "unknown_TRAIN_rows": 1630,
+  "elapsed_seconds": 2345.207582956,
+  "figures_visually_reviewed": 3
+}

@@ -1,0 +1,13 @@
+﻿trial_id,rows,seconds,scope
+LSTM48_N100000_B256,8192,0.0028863430000001244,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+LSTM48_N100000_B512,16384,0.004192816999989191,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+MLP336_N100000_B256,8192,0.010896933000026365,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+MLP336_N100000_B512,16384,0.02317130400001588,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+LSTM48_N500000_B256,8192,0.0028788099999701444,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+LSTM48_N500000_B512,16384,0.004174396000053093,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+MLP336_N500000_B256,8192,0.011688814000081038,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+MLP336_N500000_B512,16384,0.022220274000005702,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+LSTM48_N1000000_B256,8192,0.0026587859999835928,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+LSTM48_N1000000_B512,16384,0.004239764000089963,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+MLP336_N1000000_B256,8192,0.011205291999999645,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"
+MLP336_N1000000_B512,16384,0.020646871999929317,"NumPy memmap gather+input transforms; after preparation, no CUDA transfers or model steps; warm-cache probe"

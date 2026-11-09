@@ -1,0 +1,17 @@
+{
+  "status": "PASS_09V2_VALIDATION",
+  "rows": 7380990,
+  "gate_frozen_before_select": true,
+  "test_metrics_computed": false,
+  "decision": {
+    "MAE_comparator": "Trung bình đều",
+    "relative_MAE_reduction_pct": 0.7516259868648524,
+    "min_required_reduction_pct": 1.0,
+    "RMSE_at_most_original_LSTM": true,
+    "eligible_to_freeze_as_candidate": false,
+    "scope": "Reused October development validation. Confirmation remains pending."
+  },
+  "data_directory": "/kaggle/working/RENEWAL_YOUR_MODEL_V2_HYBRID_autumn_20261107T034003_784311Z_DATA",
+  "elapsed_seconds_before_packaging": 1139.8780067579999,
+  "source_layout": "NATIVE_NOTEBOOK_CELLS"
+}

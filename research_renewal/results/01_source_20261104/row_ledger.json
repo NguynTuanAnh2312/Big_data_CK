@@ -1,0 +1,17 @@
+{
+  "raw_rows": 167932474,
+  "rejected_rows": 5560,
+  "conflict_rows": 0,
+  "collapsed_duplicate_rows": 115453,
+  "silver_rows": 167811461,
+  "key_groups": {
+    "accepted": {
+      "keys": 167811461,
+      "rows": 167926914
+    }
+  },
+  "meters": 5561,
+  "zero_rows": 2001552,
+  "first": "2011-11-23 09:00:00",
+  "last": "2014-02-28 00:00:00"
+}

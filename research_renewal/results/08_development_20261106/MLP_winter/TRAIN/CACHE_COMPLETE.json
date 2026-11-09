@@ -1,0 +1,75 @@
+{
+  "status": "COMPLETE_STUDY_WINDOW_CACHE",
+  "rows": 5000000,
+  "history": 336,
+  "feature_columns": [
+    "lag1",
+    "lag2",
+    "lag48",
+    "lag336",
+    "mean6",
+    "std6",
+    "mean48",
+    "std48",
+    "mean336",
+    "std336",
+    "zero_fraction48",
+    "history_scale",
+    "log_history_scale",
+    "slot_sin",
+    "slot_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend"
+  ],
+  "dtype_history": "float32",
+  "dtype_target_features": "float64",
+  "max_history_float32_quantization_kwh": 4.986572221810093e-08,
+  "source_interval": {
+    "fold": "winter",
+    "role": "TRAIN",
+    "public_role": "TRAIN",
+    "start": "2011-11-01",
+    "end": "2013-01-01",
+    "rows": 55924289,
+    "key_manifest_sha256": "1adcb8c649591672515ad0b5597e9b0ac8e4fdade76c0081a8e2b2850991001b",
+    "eligible_common336_rows": 55924289
+  },
+  "sample_key_sha256": "641e1b4c3d929a18de59bfdd69dd612bb592a3f1e97d3a06edf35bd2f610a052",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "feature_key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+  "time_policy_sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+  "seed": 42,
+  "nested_sizes": [
+    5000000
+  ],
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 720000128,
+      "sha256": "81b8f05d28650723e6e442ffdfd1d1efc959d3275374910858ca61268e34e303"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 6720000128,
+      "sha256": "20cc335f89f1f434e79cf21b0d1bcf46732f33a96885452587d6a24588fbf843"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 40000128,
+      "sha256": "4b3a535a606876889428acb070ec872fd08b5ba2b2bf8fe18ae1f99b174a1cfd"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 40000128,
+      "sha256": "31dbab176aced775e4a1868c6f043d438a3c8f091871c5b526a27eb5c7230f1b"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 40000128,
+      "sha256": "bff5277f36e13dff13d9a72d5c7316f992a6e9b282a36cd582a858dbc2ad02e8"
+    }
+  ],
+  "scope": "TRAIN of winter; not TEST",
+  "full_role_coverage": false
+}

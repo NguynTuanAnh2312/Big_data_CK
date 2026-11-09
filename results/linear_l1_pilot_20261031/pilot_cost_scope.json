@@ -1,0 +1,10 @@
+{
+  "scaler_scan_seconds": 7.4349246789998915,
+  "candidate_training_seconds": 4.708649459000412,
+  "full_validation_seconds": 7.978293882999992,
+  "rows_seen_by_gradient_per_candidate": 1000000,
+  "sampled_process_rss_max_bytes": 3205074944,
+  "rss_samples": 858,
+  "rss_scope": "Samples atscaler/training/validation batchboundaries;includes residentmemmap pages andPython/Torch;not continuouspeak orsystemRAM",
+  "interpretation": "Pilot subset and cache locality differ from10M gradient training. These timings do not guarantee a linear full-run ETA. Full training requires design review."
+}

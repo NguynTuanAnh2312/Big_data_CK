@@ -1,0 +1,39 @@
+[
+  {
+    "id": "publisher_release",
+    "url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+    "scope": "Publisher page; clock and interval claims require explicit wording",
+    "status": "ACQUIRED_REQUIRES_REVIEW",
+    "keywords_found": [
+      "half hourly"
+    ],
+    "final_url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+    "sha256": "517c0a87f048d7a728dda42438f23e0443a5d41b503454cacb2231ac9ef50127"
+  },
+  {
+    "id": "related_2013_standard",
+    "url": "https://research.tudelft.nl/en/datasets/low-carbon-london-smart-meter-data-refactored/",
+    "scope": "Related filtered release: Standard customers and2013; not automatic proof for every original record",
+    "status": "ACQUIRED_REQUIRES_REVIEW",
+    "keywords_found": [
+      "GMT",
+      "British Summer Time",
+      "preceding half hour",
+      "half hourly"
+    ],
+    "final_url": "https://research.tudelft.nl/en/datasets/low-carbon-london-smart-meter-data-refactored/",
+    "sha256": "73eb1063dd4d1771113a517a8ddf5e1dfbdaf7296c4fb28766bbaa38341a8fba"
+  },
+  {
+    "id": "uk_clock_rules",
+    "url": "https://www.gov.uk/when-do-the-clocks-change",
+    "scope": "UK clock convention; not evidence of the source encoding",
+    "status": "ACQUIRED_REQUIRES_REVIEW",
+    "keywords_found": [
+      "GMT",
+      "British Summer Time"
+    ],
+    "final_url": "https://www.gov.uk/when-do-the-clocks-change",
+    "sha256": "c33d0b50c1cf53e81301dd3bf4fd51eebcfb4ff6624d501d5a91a3f6d9344480"
+  }
+]

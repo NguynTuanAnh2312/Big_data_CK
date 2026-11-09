@@ -1,0 +1,42 @@
+{
+  "family": "LightGBM",
+  "fold": "autumn",
+  "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_08_LightGBM_autumn_20261106T085921_889949Z_EVIDENCE.zip",
+  "zip_sha256": "5bd617cad0c524ece217f41b52367315845791f3da1688e38bc0db0d959509bb",
+  "payload_files_verified": 51,
+  "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+  "all7worker_sources_match_after_CRLF_normalization": {
+    "candidate_development.py": true,
+    "candidate_development_results.py": true,
+    "pilot_feature_reference.py": true,
+    "pilot_runtime.py": true,
+    "real_window_loader.py": true,
+    "study_window_loader.py": true,
+    "time_data_audit.py": true
+  },
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "scored_rows": 7380990,
+  "meters": 5208,
+  "feature_formula_checks": 3072,
+  "trials": 2,
+  "budgets": [
+    {
+      "candidate": "LightGBM_L1_L31",
+      "hit_budget_cap": true,
+      "best_step": 2000,
+      "steps_executed": 2000
+    },
+    {
+      "candidate": "LightGBM_L1_L127",
+      "hit_budget_cap": false,
+      "best_step": 1288,
+      "steps_executed": 1388
+    }
+  ],
+  "elapsed_seconds": 12785.240055438999,
+  "figures_visually_reviewed": 0,
+  "row_prediction_NPY_not_in_ZIP": true,
+  "comparison_table_numeric_replay": true
+}

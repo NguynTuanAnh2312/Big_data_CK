@@ -1,0 +1,9 @@
+﻿date,transition,local_candidate_interval,interpretation
+2011-03-27,spring_forward,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established
+2011-10-30,autumn_back,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established
+2012-03-25,spring_forward,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established
+2012-10-28,autumn_back,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established
+2013-03-31,spring_forward,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established
+2013-10-27,autumn_back,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established
+2014-03-30,spring_forward,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established
+2014-10-26,autumn_back,01:00 <= clock < 02:00,Europe/London local-clock hypothesis ONLY; source clock not yet established

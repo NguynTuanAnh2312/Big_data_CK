@@ -1,0 +1,43 @@
+{
+  "family": "LSTM",
+  "fold": "winter",
+  "status": "ACCEPTED_08_ONE_FAMILY_FOLD_WITH_LIMITS",
+  "source_zip": "D:\\Zalo Received Files\\RENEWAL_08_LSTM_winter_20261106T044433_936022Z_EVIDENCE.zip",
+  "zip_sha256": "18c40b3781b0873c5e1b4415ce760702f3a69a206416a8de8cfc8aa687ba6693",
+  "payload_files_verified": 51,
+  "source_layout": "WORKER_CLI_LAYOUT_BEFORE_NATIVE_NOTEBOOK_REFACTOR",
+  "all7worker_sources_match_after_CRLF_normalization": {
+    "candidate_development.py": true,
+    "candidate_development_results.py": true,
+    "pilot_feature_reference.py": true,
+    "pilot_runtime.py": true,
+    "real_window_loader.py": true,
+    "study_window_loader.py": true,
+    "time_data_audit.py": true
+  },
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "scored_rows": 7032769,
+  "meters": 5487,
+  "feature_formula_checks": 3072,
+  "trials": 2,
+  "budgets": [
+    {
+      "candidate": "ResidualLSTM_H64_lr0.0003",
+      "hit_budget_cap": true,
+      "best_step": 39,
+      "steps_executed": 40
+    },
+    {
+      "candidate": "ResidualLSTM_H64_lr0.001",
+      "hit_budget_cap": false,
+      "best_step": 19,
+      "steps_executed": 25
+    }
+  ],
+  "elapsed_seconds": 4056.1958787619997,
+  "figures_visually_reviewed": 2,
+  "row_prediction_NPY_not_in_ZIP": true,
+  "comparison_table_numeric_replay": true,
+  "native_CPU_fixture_forward_pass": true
+}

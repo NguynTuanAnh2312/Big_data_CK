@@ -1,0 +1,7 @@
+﻿claim,status,basis,source
+Input units and resolution,SUPPORTED_BY_RECORDED_OFFICIAL_SOURCE,UKPN/London Datastore: kWh per halfhour,https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d
+Official packaging vs repackaging,DIFFERENT_LAYOUTS_DISCLOSED,Official full/168file option;actual project112blocks,https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d
+Source clock/timezone/DST/interval boundary,UNRESOLVED,No authoritative specification matching this exact repackaging verified;counts do not establish timezone,https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d
+Licence exactversion/repackaged redistribution,UNRESOLVED,Recorded official label CreativeCommonsAttribution;exactversion/repackagedterms not verified,https://www.kaggle.com/datasets/jeanmidev/smart-meters-in-london
+5567source vs5566metadata,ONE_ID_UNRESOLVED,Official source count is a description;list of all5567original IDs not provided,https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d
+5566metadata vs5561valid snapshot,RECONCILED_WITH_ACCEPTED_SNAPSHOT_IDS,"Five metadata-only IDs match prior02B/02C evidence;observed IDs inherited,not re-scanned here",PIPELINE_02B_SOURCE_CLOCK_20261028T073612_253350Z_EVIDENCE.zip

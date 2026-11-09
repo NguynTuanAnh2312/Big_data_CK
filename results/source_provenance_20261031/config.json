@@ -1,0 +1,9 @@
+{
+  "raw_root": "",
+  "metadata_file": "",
+  "documentation_root": "",
+  "hash_raw_blocks": false,
+  "search_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "wall_limit_seconds": 3600
+}

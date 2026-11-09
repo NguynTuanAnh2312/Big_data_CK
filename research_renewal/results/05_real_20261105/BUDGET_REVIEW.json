@@ -1,0 +1,17 @@
+{
+  "status": "REAL_PILOT_MEASURED_MAIN_BUDGET_REVIEW_REQUIRED",
+  "final_budget_locked": false,
+  "actual_history_loader_profiled": true,
+  "pilot_models_fit_on_real_TRAIN": true,
+  "sample_sizes": [
+    100000,
+    500000,
+    1000000
+  ],
+  "scope": "Costs for fixed prototypes,2pilotepochs by default; not convergence or main-study accuracy",
+  "next": "Review feasible batch/model costs, set main TRAIN size/search/fit caps before07. Any extrapolation excludes unmeasured full-validation/fold costs unless separately included.",
+  "test_or_validation_metrics_computed": false,
+  "source_time_semantics_verified": false,
+  "pilot_cache": "/kaggle/working/RENEWAL_05_REAL_20261105T084155_589987Z_DATA/pilot_cache",
+  "failed_or_oom_trials_retained": true
+}

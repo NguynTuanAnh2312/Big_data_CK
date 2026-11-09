@@ -1,0 +1,10 @@
+{
+  "rows": 167811461,
+  "meters": 5561,
+  "invalid_rows": 0,
+  "candidate_source_rows": 167926914,
+  "collapsed_duplicate_rows": 115453,
+  "zero_rows": 2001552,
+  "first": "2011-11-23 09:00:00",
+  "last": "2014-02-28 00:00:00"
+}

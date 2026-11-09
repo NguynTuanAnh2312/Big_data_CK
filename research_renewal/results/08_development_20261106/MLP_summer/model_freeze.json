@@ -1,0 +1,51 @@
+{
+  "models": [
+    {
+      "id": "ResidualMLP_D_W128_lr0.0003",
+      "family": "MLP",
+      "path": "/kaggle/working/RENEWAL_08_MLP_summer_20261106T151014_342216Z/models/ResidualMLP_D_W128_lr0.0003.pt",
+      "learning_rate": 0.0003,
+      "best_step": 16,
+      "stop_MAE_kwh": 0.06701252114428505,
+      "steps_executed": 22,
+      "fit_seconds": 1004.1260719690008,
+      "parameters": 95233,
+      "sampled_process_tree_rss_bytes": 10807656448,
+      "peak_cuda_allocated_bytes": 101375488,
+      "peak_cuda_reserved_bytes": 117440512,
+      "roundtrip_max_abs_kwh": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ResidualMLP_D_W128_lr0.001",
+      "family": "MLP",
+      "path": "/kaggle/working/RENEWAL_08_MLP_summer_20261106T151014_342216Z/models/ResidualMLP_D_W128_lr0.001.pt",
+      "learning_rate": 0.001,
+      "best_step": 25,
+      "stop_MAE_kwh": 0.06728277666505171,
+      "steps_executed": 31,
+      "fit_seconds": 1411.8535663480006,
+      "parameters": 95233,
+      "sampled_process_tree_rss_bytes": 10807767040,
+      "peak_cuda_allocated_bytes": 101375488,
+      "peak_cuda_reserved_bytes": 115343360,
+      "roundtrip_max_abs_kwh": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "this_run_models_frozen_before_this_run_SELECT_scoring": true,
+  "baseline_outcomes_already_observed": true,
+  "scope": "Other fold/family outcomes may already be observed; fixed search contract remains unchanged. Not a claim of historically unseen labels.",
+  "files": [
+    {
+      "path": "models/ResidualMLP_D_W128_lr0.0003.pt",
+      "bytes": 384581,
+      "sha256": "40964bc77c0575850f6d5794a1b8a17a1420158c4ca0277e294b94642d642cae"
+    },
+    {
+      "path": "models/ResidualMLP_D_W128_lr0.001.pt",
+      "bytes": 384569,
+      "sha256": "9093400c267f9b7ba701fa86e1aa25dfb5cf49f0369781118cf38970fd9009b9"
+    }
+  ]
+}

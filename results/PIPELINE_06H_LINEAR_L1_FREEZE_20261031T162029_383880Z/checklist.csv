@@ -1,0 +1,8 @@
+﻿check,status,detail
+SOURCE_completion_common.py,PASS,
+SOURCE_linear_l1_pilot.py,PASS,
+SOURCE_linear_l1_aggregate.py,PASS,
+THREE_06G_ZIPS,PASS,"{'found': 3, 'root': 'C:\\Users\\Admin\\Downloads'}"
+THREE_DISTINCT_SEEDS,PASS,
+SAME_VALIDATION_ACTUALS,PASS,
+EFFECTIVE_FLOAT32_SCALER_PARITY,PASS,

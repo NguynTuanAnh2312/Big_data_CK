@@ -1,0 +1,8 @@
+{
+  "mu": 0.22094997906383215,
+  "sd": 0.3143343346645615,
+  "raw_sd": 0.3143343346645615,
+  "history_values": 240000000,
+  "train_rows": 5000000,
+  "scope": "Fold TRAIN sampled history48 values only; no target scaling"
+}

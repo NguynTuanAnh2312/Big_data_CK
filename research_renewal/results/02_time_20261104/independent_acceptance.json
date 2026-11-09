@@ -1,0 +1,35 @@
+{
+  "status": "ACCEPTED_02_TECHNICAL_AUDIT_TIME_SEMANTICS_UNRESOLVED",
+  "source_zip_sha256": "b47f6152b1b4d2c43c50badc8deacb1740f2d63dec6036924e12e0d5fad5494b",
+  "payload_files_verified": 31,
+  "data_file_hashes_verified_on_kaggle": 513,
+  "local_scope": "ZIP CRC, payload hashes, worker source match, saved aggregate reconciliation and archived source-document text review. Full Parquet scan ran on Kaggle, not repeated locally.",
+  "recomputed_summary": {
+    "rows": 167811461,
+    "meters": 5561,
+    "invalid_rows": 0,
+    "candidate_source_rows": 167926914,
+    "collapsed_duplicate_rows": 115453,
+    "zero_rows": 2001552,
+    "first": "2011-11-23 09:00:00",
+    "last": "2014-02-28 00:00:00"
+  },
+  "gap_events": 25405,
+  "missing_coordinate_slots": 456658,
+  "meters_with_gaps": 5300,
+  "source_review": {
+    "publisher_release": "Confirms half-hour energy and source context; clock and interval endpoint not specified in the captured text",
+    "related_2013_standard": "Explicit GMT/no BST and preceding-half-hour description for filtered Standard2013 release; applicability to full CSV not demonstrated",
+    "uk_clock_rules": "Defines UK civil clock rules, not CSV encoding",
+    "duplicate_review": "Duplicates occur on many non-transition dates. This does not establish what every repeated source coordinate represents.",
+    "clock_for_exact_full_csv": "UNRESOLVED",
+    "interval_boundary_for_exact_full_csv": "UNRESOLVED"
+  },
+  "allowed_next": "NB03 coordinate-based split specification and coverage qualification only",
+  "not_yet_authorized": [
+    "Physical elapsed-time lag/window interpretation",
+    "Training or final protocol approval"
+  ],
+  "training_authorized": false,
+  "windows_authorized": false
+}

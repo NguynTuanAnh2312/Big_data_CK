@@ -1,0 +1,10 @@
+[
+  {
+    "cohort": "development",
+    "root": "/kaggle/input/datasets/tuananh231/05c-raw-to-cache-end/PIPELINE_05C_RAW_TO_CACHE_20261027T111831_285954Z_ARTIFACTS/PIPELINE_04B_GOLD_CACHE_20261027T111831_399846Z_DATA/cache_v1"
+  },
+  {
+    "cohort": "retrospective",
+    "root": "/kaggle/input/datasets/tuananh231/08a-frozen-retrospective/PIPELINE_08A_RETROSPECTIVE_TEST_COHORT_20261029T072737_102589Z_DATA/test_cache"
+  }
+]

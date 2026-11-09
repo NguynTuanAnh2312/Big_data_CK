@@ -1,0 +1,413 @@
+{
+  "plan_id": "POSTHOC_MATCHED_ROLLING_BASELINES_20261031",
+  "design_timing": "Specified after historical retrospective observations; exploratory extension, not untouched testing",
+  "training_performed": false,
+  "models": [
+    "RollingMean6",
+    "RollingMean48",
+    "RollingMedian48"
+  ],
+  "formulas": {
+    "RollingMean6": "mean(h[-6:])",
+    "RollingMean48": "mean(h[:])",
+    "RollingMedian48": "median(h[:]); average of two middle values for even48"
+  },
+  "input_order": "h[0] is oldest, h[-1] latest; all observations precede target",
+  "precision": "float64 reduction of pinned float32 history; no learned scaler",
+  "selection_policy": "All three fixed windows reported on both cohorts; no tuning, weighted combination, filtering or best-baseline choice based on retrospective errors",
+  "frozen_evaluation_policy_sha256": "03587c3f0f24d728b89b96ea9925d7a9a08857ddd865e6d9f9be1bb8b61bdb2c",
+  "cohorts": {
+    "development": {
+      "kind": "validation",
+      "rows": 683726,
+      "meters": 5343,
+      "protocol_sha256": "e432a5e37c7eaa066921aaefd726d61bf34f8d06dffbaba713dd14107ade099a",
+      "key_sha256": "883649551c3e03ea6f7030ca4627930cfabda762cba17acefbff5556a8d6523d",
+      "after_exclusive_ns": 1372093200000000000,
+      "end_inclusive_ns": 1382819400000000000,
+      "arrays": [
+        {
+          "name": "hist",
+          "file": "val_hist.npy",
+          "sha256": "24cfd62cbb11fe562ce3f066a9fc3de267406ccf3eeeb5979a252da797c12b51",
+          "bytes": 131275520,
+          "shape": [
+            683726,
+            48
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "feat",
+          "file": "val_feat.npy",
+          "sha256": "4209986971872cdd6eaf713cf1d0e18c0cdcb6448d1453fc781be811d35d9a08",
+          "bytes": 38288784,
+          "shape": [
+            683726,
+            14
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "y",
+          "file": "val_y.npy",
+          "sha256": "973cddd94a59b8d146a2cb3d4004eb44627e1f64db466cd839a4f51846dccd4e",
+          "bytes": 2735032,
+          "shape": [
+            683726
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "rank",
+          "file": "val_rank.npy",
+          "sha256": "0ef2fe5aad2926502a8bf51f6e7ffbdc9b1315b87aae888d3f5a749cb1427acb",
+          "bytes": 1367580,
+          "shape": [
+            683726
+          ],
+          "dtype": "int16"
+        },
+        {
+          "name": "ts",
+          "file": "val_ts.npy",
+          "sha256": "f24ccf935f0b38204c7c348651f67a1313de1a2cd7a0a61925b5138df093da24",
+          "bytes": 5469936,
+          "shape": [
+            683726
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    "retrospective": {
+      "kind": "retrospective",
+      "rows": 665196,
+      "meters": 5198,
+      "key_sha256": "1f3dd13fb9b24c999fc052039e64388d1c8400c20daf36485828dc907c45dbb8",
+      "after_exclusive_ns": 1382819400000000000,
+      "end_inclusive_ns": 1393545600000000000,
+      "complete": {
+        "status": "COMPLETE_RETROSPECTIVE_TEST_COHORT",
+        "policy_sha256": "03587c3f0f24d728b89b96ea9925d7a9a08857ddd865e6d9f9be1bb8b61bdb2c",
+        "rows": 665196,
+        "meters_selected": 5198,
+        "gold_test_rows": 28925587,
+        "eligible_test_rows": 28499763,
+        "key_sha256": "1f3dd13fb9b24c999fc052039e64388d1c8400c20daf36485828dc907c45dbb8",
+        "arrays": [
+          {
+            "file": "hist.npy",
+            "shape": [
+              665196,
+              48
+            ],
+            "dtype": "float32",
+            "bytes": 127717760,
+            "sha256": "b2a78f5d4fef41ccbb6c461f663af4994d475adbd07fade0b6dd64e533d7602f"
+          },
+          {
+            "file": "feat.npy",
+            "shape": [
+              665196,
+              14
+            ],
+            "dtype": "float32",
+            "bytes": 37251104,
+            "sha256": "2118c32c47ae34f2fd2f3cebfdbe8097052b14dfc96b5a24fb027dd6dbdc8e75"
+          },
+          {
+            "file": "y.npy",
+            "shape": [
+              665196
+            ],
+            "dtype": "float32",
+            "bytes": 2660912,
+            "sha256": "728f9117ad6fc10ec727efa254851fc72126b160bd33378770b93bc6b6704be8"
+          },
+          {
+            "file": "rank.npy",
+            "shape": [
+              665196
+            ],
+            "dtype": "int16",
+            "bytes": 1330520,
+            "sha256": "180fa1dbd2fd47cf2579cec6e34bff5fe7d1792e4717d2a4536aff9d6b9b9d02"
+          },
+          {
+            "file": "ts.npy",
+            "shape": [
+              665196
+            ],
+            "dtype": "int64",
+            "bytes": 5321696,
+            "sha256": "88f11019b2cf6fed51aec313c590af1583d3d92da55b809e56aab2a8a2aa6279"
+          }
+        ],
+        "historical_test_exposure": true,
+        "source_clock_verified": false
+      },
+      "arrays": [
+        {
+          "name": "hist",
+          "file": "hist.npy",
+          "shape": [
+            665196,
+            48
+          ],
+          "dtype": "float32",
+          "bytes": 127717760,
+          "sha256": "b2a78f5d4fef41ccbb6c461f663af4994d475adbd07fade0b6dd64e533d7602f"
+        },
+        {
+          "name": "feat",
+          "file": "feat.npy",
+          "shape": [
+            665196,
+            14
+          ],
+          "dtype": "float32",
+          "bytes": 37251104,
+          "sha256": "2118c32c47ae34f2fd2f3cebfdbe8097052b14dfc96b5a24fb027dd6dbdc8e75"
+        },
+        {
+          "name": "y",
+          "file": "y.npy",
+          "shape": [
+            665196
+          ],
+          "dtype": "float32",
+          "bytes": 2660912,
+          "sha256": "728f9117ad6fc10ec727efa254851fc72126b160bd33378770b93bc6b6704be8"
+        },
+        {
+          "name": "rank",
+          "file": "rank.npy",
+          "shape": [
+            665196
+          ],
+          "dtype": "int16",
+          "bytes": 1330520,
+          "sha256": "180fa1dbd2fd47cf2579cec6e34bff5fe7d1792e4717d2a4536aff9d6b9b9d02"
+        },
+        {
+          "name": "ts",
+          "file": "ts.npy",
+          "shape": [
+            665196
+          ],
+          "dtype": "int64",
+          "bytes": 5321696,
+          "sha256": "88f11019b2cf6fed51aec313c590af1583d3d92da55b809e56aab2a8a2aa6279"
+        }
+      ]
+    }
+  },
+  "references": {
+    "development": [
+      {
+        "group": "LSTM_Original",
+        "runs": 3,
+        "n": 683726,
+        "MAE_mean": 0.0578077077368426,
+        "MAE_sample_sd": 7.654013903027279e-05,
+        "RMSE_mean": 0.1425619802778774,
+        "RMSE_sample_sd": 0.000575150978001,
+        "WAPE_percent_mean": 32.79624581292082,
+        "WAPE_percent_sample_sd": 0.0434237805383889
+      },
+      {
+        "group": "LSTM_SN",
+        "runs": 3,
+        "n": 683726,
+        "MAE_mean": 0.0576935868014581,
+        "MAE_sample_sd": 2.2951652407136304e-05,
+        "RMSE_mean": 0.1441089057985158,
+        "RMSE_sample_sd": 0.0001234421039697,
+        "WAPE_percent_mean": 32.73150118982819,
+        "WAPE_percent_sample_sd": 0.0130212399630783
+      },
+      {
+        "group": "LightGBM_Original",
+        "runs": 3,
+        "n": 683726,
+        "MAE_mean": 0.0584858727226393,
+        "MAE_sample_sd": 9.072893445428028e-06,
+        "RMSE_mean": 0.1425245625015478,
+        "RMSE_sample_sd": 4.3174348164418496e-05,
+        "WAPE_percent_mean": 33.18099148865585,
+        "WAPE_percent_sample_sd": 0.0051473558686207
+      },
+      {
+        "group": "LightGBM_ScaleAware",
+        "runs": 3,
+        "n": 683726,
+        "MAE_mean": 0.058406733738498,
+        "MAE_sample_sd": 1.5182244062577783e-05,
+        "RMSE_mean": 0.1429121573954984,
+        "RMSE_sample_sd": 1.7342140031062705e-05,
+        "WAPE_percent_mean": 33.13609329637503,
+        "WAPE_percent_sample_sd": 0.0086133947835276
+      },
+      {
+        "group": "Persistence",
+        "runs": 1,
+        "n": 683726,
+        "MAE_mean": 0.07307876546683757,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.16856696422365097,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 41.46002756009121,
+        "WAPE_percent_sample_sd": null
+      },
+      {
+        "group": "SeasonalNaive48",
+        "runs": 1,
+        "n": 683726,
+        "MAE_mean": 0.10137771414541653,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.21805581550828315,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 57.51496752302629,
+        "WAPE_percent_sample_sd": null
+      },
+      {
+        "group": "SeasonalNaive336",
+        "runs": 1,
+        "n": 683726,
+        "MAE_mean": 0.10329562717633393,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.21885650750971036,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 58.603063724593596,
+        "WAPE_percent_sample_sd": null
+      },
+      {
+        "group": "Ridge_alpha1",
+        "runs": 1,
+        "n": 683726,
+        "MAE_mean": 0.06881387926151246,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.14403182575742712,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 39.040414988862544,
+        "WAPE_percent_sample_sd": null
+      }
+    ],
+    "retrospective": [
+      {
+        "group": "LSTM_Original",
+        "runs": 3,
+        "n": 665196,
+        "MAE_mean": 0.0750344080843033,
+        "MAE_sample_sd": 6.72916188333937e-05,
+        "RMSE_mean": 0.1775013029437895,
+        "RMSE_sample_sd": 0.0003543493281539,
+        "WAPE_percent_mean": 31.69920140789149,
+        "WAPE_percent_sample_sd": 0.0284281655965936,
+        "bias_mean": -0.0287897365488375,
+        "bias_sample_sd": 0.0013319902914047
+      },
+      {
+        "group": "LSTM_SN",
+        "runs": 3,
+        "n": 665196,
+        "MAE_mean": 0.0751670239644856,
+        "MAE_sample_sd": 8.815171405764694e-05,
+        "RMSE_mean": 0.1798573139505779,
+        "RMSE_sample_sd": 0.0004902279244893,
+        "WAPE_percent_mean": 31.75522660490591,
+        "WAPE_percent_sample_sd": 0.0372407673986665,
+        "bias_mean": -0.0290518023748449,
+        "bias_sample_sd": 0.0007145993305566
+      },
+      {
+        "group": "LightGBM_Original",
+        "runs": 3,
+        "n": 665196,
+        "MAE_mean": 0.0758222701539173,
+        "MAE_sample_sd": 1.4922947694072655e-05,
+        "RMSE_mean": 0.1778817085887499,
+        "RMSE_sample_sd": 5.656329781382689e-05,
+        "WAPE_percent_mean": 32.03204335419263,
+        "WAPE_percent_sample_sd": 0.0063043813715791,
+        "bias_mean": -0.0271248126713368,
+        "bias_sample_sd": 3.206776021936053e-05
+      },
+      {
+        "group": "LightGBM_ScaleAware",
+        "runs": 3,
+        "n": 665196,
+        "MAE_mean": 0.0756266118856874,
+        "MAE_sample_sd": 1.3427090833127433e-05,
+        "RMSE_mean": 0.1778658269101621,
+        "RMSE_sample_sd": 3.018995989013751e-05,
+        "WAPE_percent_mean": 31.94938513098427,
+        "WAPE_percent_sample_sd": 0.0056724383853768,
+        "bias_mean": -0.0275029904833412,
+        "bias_sample_sd": 2.5621610883200745e-05
+      },
+      {
+        "group": "Ridge_alpha1",
+        "runs": 1,
+        "n": 665196,
+        "MAE_mean": 0.0889213293615959,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.181907406424562,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 37.56590077613133,
+        "WAPE_percent_sample_sd": null,
+        "bias_mean": -0.0001167002694643,
+        "bias_sample_sd": null
+      },
+      {
+        "group": "Persistence",
+        "runs": 1,
+        "n": 665196,
+        "MAE_mean": 0.0914138329288936,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.2095327046162965,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 38.61888932640932,
+        "WAPE_percent_sample_sd": null,
+        "bias_mean": -0.000295061874948,
+        "bias_sample_sd": null
+      },
+      {
+        "group": "SeasonalNaive48",
+        "runs": 1,
+        "n": 665196,
+        "MAE_mean": 0.1347926956695114,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.282174478467852,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 56.944819282639344,
+        "WAPE_percent_sample_sd": null,
+        "bias_mean": -0.0006168617917811,
+        "bias_sample_sd": null
+      },
+      {
+        "group": "SeasonalNaive336",
+        "runs": 1,
+        "n": 665196,
+        "MAE_mean": 0.1382319661836792,
+        "MAE_sample_sd": null,
+        "RMSE_mean": 0.2868716794893136,
+        "RMSE_sample_sd": null,
+        "WAPE_percent_mean": 58.39778108387511,
+        "WAPE_percent_sample_sd": null,
+        "bias_mean": -0.0021408442215268,
+        "bias_sample_sd": null
+      }
+    ]
+  },
+  "reference_provenance": {
+    "development_source_zip_sha256": "5b34224367c10f0f607adeda8c32157fc7c2d61ccc41b62a249e1abd8432b948",
+    "retrospective_source_zip_sha256": "420cfd3a69aeb29e77c685c6aac65aab3c7646ef93d95869a68f8998424a544b",
+    "development_csv_sha256": "3cbbe153784508cf8346c8fb33a934100efa151e5e33693a461935d53d37b34b",
+    "retrospective_csv_sha256": "abee531528269230921e20f0e9e49d8a13152783bd448dfc70c5beb8e132d256",
+    "development_baselines": "Previously accepted metrics from ECFS04 within the pinned development input pack"
+  },
+  "inferential_scope": "Descriptive point comparisons only; new baseline CIs are not computed in08D",
+  "next_task_after_acceptance": "Design and pilot linear L1 baseline; review source-clock/provenance and original Spark configuration/profiling in parallel; mechanism ablations remain conditional"
+}

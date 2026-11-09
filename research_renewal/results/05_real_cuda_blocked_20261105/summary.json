@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED_05_REAL_PILOT",
+  "error": "ValueError('Enable GPU T4: CUDA unavailable. Stopped before expensive input verification/loader work.')",
+  "final_budget_locked": false,
+  "test_or_validation_metrics_computed": false,
+  "elapsed_seconds_before_packaging": 4.767388738000022
+}

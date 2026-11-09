@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/kaggle/working/scale_scaler_audit.py", line 152, in run
+    check('TRAIN_SCALER_'+rec['id'],all(np.isclose(scaler[k],fit[k],atol=1e-10,rtol=1e-9) for k in ['floor_kwh','mu','sd']) and scaler['train_rows']==10000000 and scaler['history_values']==480000000)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/scale_scaler_audit.py", line 125, in check
+    if not ok:raise ValueError(name+': '+str(detail))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: TRAIN_SCALER_LSTM_Original: 

@@ -1,0 +1,16 @@
+{
+  "clock_for_exact_release": "UNVERIFIED_PENDING_DOCUMENT_REVIEW",
+  "interval_boundary": "UNVERIFIED_PENDING_DOCUMENT_REVIEW",
+  "related_release_is_not_blanket_proof": true,
+  "observed_regular_grid_is_not_clock_proof": true,
+  "source_naive_coordinates_preserved": true,
+  "accepted_duplicates_require_semantic_review": true,
+  "required_review": [
+    "Identify authoritative claim and exact document location",
+    "Establish applicability to this pinned CSV including tariff and years",
+    "Separate measured patterns from source semantics",
+    "Approve ambiguous/nonexistent-time policy and exact lag definition"
+  ],
+  "training_authorized": false,
+  "windows_authorized": false
+}

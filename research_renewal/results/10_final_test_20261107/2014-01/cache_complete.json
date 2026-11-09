@@ -1,0 +1,73 @@
+{
+  "status": "COMPLETE_TEST_MONTH_CACHE",
+  "rows": 6986435,
+  "history": 336,
+  "feature_columns": [
+    "lag1",
+    "lag2",
+    "lag48",
+    "lag336",
+    "mean6",
+    "std6",
+    "mean48",
+    "std48",
+    "mean336",
+    "std336",
+    "zero_fraction48",
+    "history_scale",
+    "log_history_scale",
+    "slot_sin",
+    "slot_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend"
+  ],
+  "dtype_history": "float32",
+  "dtype_target_features": "float64",
+  "max_history_float32_quantization_kwh": 4.959106458812812e-08,
+  "source_interval": {
+    "start": "2014-01-01",
+    "end": "2014-02-01",
+    "rows": 6986435,
+    "fold": "final",
+    "role": "TEST",
+    "public_role": "TEST",
+    "eligible_common336_rows": 6986435
+  },
+  "sample_key_sha256": "e9c3a0b83b4d9ea38f8e099f3887918c1358f1db1ea578e688a0819d2106880f",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "feature_key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+  "time_policy_sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+  "seed": 42,
+  "nested_sizes": [
+    6986435
+  ],
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 1006046768,
+      "sha256": "0563251246f287af803b4361e1db3b0e986b7dd29d59bdc0b74e2dbd6a8325a3"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 9389768768,
+      "sha256": "1f2449cd9bdea5f2cc7703f3f5cc4d64037a9536d3c8560a4fbe09b794a6121c"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 55891608,
+      "sha256": "179cc24745f6a87aefa01593804f9b9ee6e61203f61f96732c1db2316515d398"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 55891608,
+      "sha256": "83fb6de22a7ec2fae54d6c38001835a4473e2990d2ce5c554dbc246ea8c445a3"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 55891608,
+      "sha256": "1dec17cf127b9b893779beea640babba6f70be377c63e614cbe1ac41d3059114"
+    }
+  ],
+  "scope": "All eligible common keys for one TEST month"
+}

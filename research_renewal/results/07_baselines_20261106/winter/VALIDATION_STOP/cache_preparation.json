@@ -1,0 +1,35 @@
+{
+  "seconds": 61.8608748150001,
+  "rows": 1000000,
+  "files": [
+    {
+      "name": "features.npy",
+      "bytes": 144000128,
+      "sha256": "7d1df21585c272196a20e6a2dd2435a2b88c232179397035dd0c658358218693"
+    },
+    {
+      "name": "history.npy",
+      "bytes": 1344000128,
+      "sha256": "2619de6426c9e00f13437c847646c4978118e48cc66711e46cc5330f1553e0f0"
+    },
+    {
+      "name": "keys.npy",
+      "bytes": 8000128,
+      "sha256": "c065f5c7d17629b83d0b8738b0285b6fc1a4bb4744fa89c1b1f6f70715dac6e6"
+    },
+    {
+      "name": "positions.npy",
+      "bytes": 8000128,
+      "sha256": "8ffe97834d2aec7cb09736562eab8f3aa2d3333875a73aed4cb07558ba2ce3f6"
+    },
+    {
+      "name": "target.npy",
+      "bytes": 8000128,
+      "sha256": "0825842bdd70fa9d379c7771f674dc4461efe999dace3c95de10f855e22dc7e9"
+    }
+  ],
+  "cache_path": "/kaggle/working/RENEWAL_07_winter_20261105T155633_952232Z_DATA/VALIDATION_STOP/pilot_cache",
+  "max_history_float32_quantization_kwh": 4.986572221810093e-08,
+  "history_validation": "All selected target/index/continuity checks; independent feature formulas on deterministic sample",
+  "independent_feature_checks": 1024
+}

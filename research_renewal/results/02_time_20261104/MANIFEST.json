@@ -1,0 +1,160 @@
+{
+  "files": [
+    {
+      "path": "accepted01_pins.json",
+      "bytes": 138929,
+      "sha256": "6fe4261da9f58060da1e22cd577e1913aefdf72307757ee13b082d670c6090c1"
+    },
+    {
+      "path": "config.json",
+      "bytes": 290,
+      "sha256": "68e9a2733f3c7f4b903a7f4709408733f49741a16e738b056148bab6be27e5a4"
+    },
+    {
+      "path": "coordinate_gap_summary.json",
+      "bytes": 213,
+      "sha256": "8e0ee51d43dd8002c26daaabefc4cd7b76b705bf2331cb5ecbc96bde723c0f65"
+    },
+    {
+      "path": "coordinate_gaps_by_meter.csv",
+      "bytes": 386728,
+      "sha256": "9e1683a4edb8f1e20861cd149d27532f99407f4b4df4754be008a232e227f7bb"
+    },
+    {
+      "path": "daily_coordinate_coverage.csv",
+      "bytes": 27796,
+      "sha256": "05ae824856f8b03705eecf18215a50ce7de468f28723c49ea2e10bc410754aae"
+    },
+    {
+      "path": "document_inventory.json",
+      "bytes": 1570,
+      "sha256": "de981c1232dfb084f8f5338e3aa4d86361da5d637964845df4c142b503dbdd6d"
+    },
+    {
+      "path": "duplicate_coordinate_dates.csv",
+      "bytes": 1682,
+      "sha256": "4555178bf84c5b8dfc1d518b0bdecc4c41d1b0f6ad3037ecfa8f493dff66f092"
+    },
+    {
+      "path": "duplicate_key_samples.csv",
+      "bytes": 2215,
+      "sha256": "3a0b163e66f98c4f2c9663d53c007aa0fa21e4677eb27a407ae9d11f9511dc01"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 3042,
+      "sha256": "cf7adb1f63f7e700716bf5d1d37c109a17eab6c93f46ed78987dd260924a3fb2"
+    },
+    {
+      "path": "figure_01_daily_coverage.png",
+      "bytes": 112297,
+      "sha256": "789218d323b18243fd6495357c40cb471b478f24378817b98bd497567f5d3681"
+    },
+    {
+      "path": "figure_02_coordinate_gaps.png",
+      "bytes": 38513,
+      "sha256": "166875421d0ce0b6f53744a5df0274df6436e18b38c8280540b06892cf3ae9fb"
+    },
+    {
+      "path": "figure_03_duplicate_dates.png",
+      "bytes": 53263,
+      "sha256": "402b183919ffe350bb5235a721ae9232af82173c3baabb76c30277135362cdc1"
+    },
+    {
+      "path": "figure_04_transition_slots.png",
+      "bytes": 81897,
+      "sha256": "7a368e87fb04c90ec4fa32d34bd82aff628e1e26cd751a572ebfb4c4b7a5cda7"
+    },
+    {
+      "path": "input_file_verification.csv",
+      "bytes": 61321,
+      "sha256": "ecc3c9300d93be8c0ec4b841986f835838e2328de03b76663844caf7d48605b2"
+    },
+    {
+      "path": "presentation_environment.json",
+      "bytes": 141,
+      "sha256": "28d7b27914a664bf1b870cd86d143dbeb13d9c28cffd54001d41c3be4ba2400b"
+    },
+    {
+      "path": "publisher_release.html",
+      "bytes": 87232,
+      "sha256": "517c0a87f048d7a728dda42438f23e0443a5d41b503454cacb2231ac9ef50127"
+    },
+    {
+      "path": "publisher_release_text.txt",
+      "bytes": 2633,
+      "sha256": "4f0e5986b62422bef490bf86cdb5158c404cb08f20a21a785a6ae31789b878c6"
+    },
+    {
+      "path": "related_2013_standard.html",
+      "bytes": 21464,
+      "sha256": "73eb1063dd4d1771113a517a8ddf5e1dfbdaf7296c4fb28766bbaa38341a8fba"
+    },
+    {
+      "path": "related_2013_standard_text.txt",
+      "bytes": 2766,
+      "sha256": "b1d0e3300c9309c1bd0816f4222d5bfe8230e6dc0c26ec74105ff35ea43f494f"
+    },
+    {
+      "path": "resolved_input.json",
+      "bytes": 773,
+      "sha256": "f5e0d640901b63ddb4e9aa626c8aeb461e327b0b0ac5789a16c4de8288307a23"
+    },
+    {
+      "path": "silver_recomputed_summary.json",
+      "bytes": 230,
+      "sha256": "92b629bf4edef0cc007c07d761846bf88581c27569e750d7afe51fd149a26227"
+    },
+    {
+      "path": "silver_schema.json",
+      "bytes": 197,
+      "sha256": "9f3e94ae0423d1452ab7616a887679fe88ccc572e40f2b334e6ef842fb82ec12"
+    },
+    {
+      "path": "source_claim_review.json",
+      "bytes": 693,
+      "sha256": "c6e43bce35fa0e49ba4bb0943613c6177b449470f8370acfe12aac11c8a97abb"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 979,
+      "sha256": "f2b965fccb258a00f08837e11e49e525a1b0648ebb34b896bcbca77a831018c1"
+    },
+    {
+      "path": "tariff_inventory.csv",
+      "bytes": 87,
+      "sha256": "aa793bac0545a76ca0184ebfb238956aea20945038775252a618b169bdca8ec9"
+    },
+    {
+      "path": "time_audit_results.py",
+      "bytes": 4792,
+      "sha256": "2d5520dbc7ff150465b89d99470109ad45bc14f51934cfb7d20af7809db241bd"
+    },
+    {
+      "path": "time_data_audit.py",
+      "bytes": 16067,
+      "sha256": "b6bb27ecb645e1fe796806143d77f8137b91fc12a261d2eb3448833e26a445de"
+    },
+    {
+      "path": "transition_neighbourhood_slots.csv",
+      "bytes": 62213,
+      "sha256": "0dc45e1f7ed9dc61a64b34eda8fba60c2ec6dcd9d8dd237bb9d1855aae893659"
+    },
+    {
+      "path": "uk_clock_hypothesis_dates.csv",
+      "bytes": 1056,
+      "sha256": "0b68b9a63d460ae388c56a7f585102c47a5f53f3b1b9d8638dde4141d9adfc44"
+    },
+    {
+      "path": "uk_clock_rules.html",
+      "bytes": 63202,
+      "sha256": "c33d0b50c1cf53e81301dd3bf4fd51eebcfb4ff6624d501d5a91a3f6d9344480"
+    },
+    {
+      "path": "uk_clock_rules_text.txt",
+      "bytes": 3685,
+      "sha256": "098517b5f42610de6425cccfc43fdbc078f009758ff40cc9012906e60bfef711"
+    }
+  ],
+  "self_excluded": true
+}

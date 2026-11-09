@@ -1,0 +1,32 @@
+{
+  "candidate_order": [
+    "Persistence",
+    "LightGBM_L1_L31",
+    "LightGBM_L1_L127"
+  ],
+  "rows": 7477856,
+  "ordered_key_bytes_sha256": "d85d3ed241d996d5e6573cd13717e20527a6fbb36372cf885f7e08829aa6a516",
+  "prediction_dtype": "float32",
+  "target_dtype": "float64",
+  "metrics_from": "Saved clippedfloat32 predictions and originalfloat64targets; accumulationfloat64",
+  "files": [
+    {
+      "path": "keys.npy",
+      "bytes": 59822976,
+      "sha256": "cfd54670e5efc333c7d32de9e5a6766d7d4a7966bae2cd1b32a298c25d9c790e"
+    },
+    {
+      "path": "predictions.npy",
+      "bytes": 89734400,
+      "sha256": "a8ce468e2bbd4db8f55d8b28d621fe277200a67dc92abc4cee324675e4e56d6f"
+    },
+    {
+      "path": "target.npy",
+      "bytes": 59822976,
+      "sha256": "e6ea3703babc321200acfc5969a25944c26af0464f8c6345fc5d5311bd70797b"
+    }
+  ],
+  "seconds": 943.7722368110008,
+  "unknown_TRAIN_meters": 1,
+  "unknown_TRAIN_rows": 1440
+}

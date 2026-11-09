@@ -1,0 +1,25 @@
+{
+  "fold": "winter",
+  "status": "ACCEPTED_07_ONE_FOLD_SCOPED_AUDIT",
+  "source_zip": "D:\\Zalo Received Files\\RENEWAL_07_winter_20261105T155633_952232Z_EVIDENCE.zip",
+  "zip_sha256": "e097d4612ad06976c941b85425cf99b7e79dba4fb845848825faeb8166e3acff",
+  "payload_files_verified": 49,
+  "source_equivalent_after_CRLF_normalization": {
+    "matched_baseline_results.py": true,
+    "matched_baselines.py": true,
+    "pilot_feature_reference.py": true,
+    "pilot_runtime.py": true,
+    "real_window_loader.py": true,
+    "study_window_loader.py": true,
+    "time_data_audit.py": true
+  },
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "scored_rows": 7032769,
+  "meters": 5487,
+  "feature_formula_checks": 3072,
+  "unknown_TRAIN_meters": 3,
+  "unknown_TRAIN_rows": 2110,
+  "elapsed_seconds": 1441.2786273430002,
+  "figures_visually_reviewed": 3
+}

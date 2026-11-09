@@ -1,0 +1,124 @@
+{
+  "files": [
+    {
+      "path": "checks.csv",
+      "bytes": 735,
+      "sha256": "f430bcf72cbc84892a1cf0b46291f4a8aa6724e92deffeedcc9e17e29abf35f9"
+    },
+    {
+      "path": "config.json",
+      "bytes": 273,
+      "sha256": "97c47dbdc19e76ed9540937c0aef734b8eb105af09aa01599327f7c4a138cecc"
+    },
+    {
+      "path": "figures/A2_transition_profiles.png",
+      "bytes": 148364,
+      "sha256": "88268fb15774547c6deaf336054799b51d2cd0021c926a341e05e91e13c75692"
+    },
+    {
+      "path": "figures/D_missing_share_by_slot.png",
+      "bytes": 43018,
+      "sha256": "85a9393e80f664fc2d02aa0340a26d8e29288c5c617fb0795f290112ebc00f49"
+    },
+    {
+      "path": "figures/D_panel.png",
+      "bytes": 78323,
+      "sha256": "8483a1789336659a8c6bce5226daff270a37698082fc5256eddda7b7f169b370"
+    },
+    {
+      "path": "figures/G_tariff_response.png",
+      "bytes": 69409,
+      "sha256": "02872035aa6441da5214f2fea381c17a96999b2e0b5c87456aab1277841d2d69"
+    },
+    {
+      "path": "panel.parquet",
+      "bytes": 35876,
+      "sha256": "b6007cef5248492dcf5d43de30ad142007c583daed5c082a3e4aed4d399145a0"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 8768,
+      "sha256": "192f09929b14720d2b4c0e1b9e9eb2f43dcec7d8dde6fa9900a441383c2d9bbb"
+    },
+    {
+      "path": "tables/A1_transition_day_counts.csv",
+      "bytes": 599,
+      "sha256": "a01091942bbfbcb8dec6d49140c028df5c4e39d6ad3c46e8f069cbe9d4e6d04f"
+    },
+    {
+      "path": "tables/A2_behavioural_shift.csv",
+      "bytes": 564,
+      "sha256": "c32d1e82505cbcbc408ecd903e47902c351c18175eb5544e0156910818c63779"
+    },
+    {
+      "path": "tables/A3_last_labels.csv",
+      "bytes": 153,
+      "sha256": "672192118c36509cafdfbecf7ff239423aadba04f2e682af79ee0480aeff996a"
+    },
+    {
+      "path": "tables/C_acorn_counts.csv",
+      "bytes": 236,
+      "sha256": "746ec6dd76a22609aa1ee491a89753c5f0009d437c75fad57f3e2682b89678c6"
+    },
+    {
+      "path": "tables/C_acorn_crosstab.csv",
+      "bytes": 150,
+      "sha256": "e042c275e4189e1d47fd5796f2cf040e3fedfd76284e43ba8d0a3594d8a2c9f1"
+    },
+    {
+      "path": "tables/C_ids_only_in_households.csv",
+      "bytes": 59,
+      "sha256": "2f35a01abbbc35c6651b95b3d1a1863bfba250c1f4faea4ae8ece9022bd0e53a"
+    },
+    {
+      "path": "tables/D_panel_by_household.csv",
+      "bytes": 473586,
+      "sha256": "78da5d3b261ba4b295c34b932b5660f876e5a7eae5d04e77895df542281ffe61"
+    },
+    {
+      "path": "tables/D_panel_exclusion_reasons.csv",
+      "bytes": 157,
+      "sha256": "87f871ed3da900379cb60a6ff6bb79574c222cc041b1ea57594f3e4978c2eadf"
+    },
+    {
+      "path": "tables/D_panel_ladder.csv",
+      "bytes": 123,
+      "sha256": "1a7a23a9c02d9c71366597177fd94c45ab8ecd4358333e3da47c0389cc376f21"
+    },
+    {
+      "path": "tables/D_system_gap_slots.csv",
+      "bytes": 2185,
+      "sha256": "078f6da7a67b8802262a766bc5ee839cbf37d130f03f8b0faf1813907fbcd41a"
+    },
+    {
+      "path": "tables/F_weather_duplicate_hours.csv",
+      "bytes": 10,
+      "sha256": "7f1979f5531dd7e9d2a2a92a7211a8a47ebb97450e9833d539ae579d4c0ac7c9"
+    },
+    {
+      "path": "tables/F_weather_missing_hours.csv",
+      "bytes": 53,
+      "sha256": "c3831fcbb3f8f83c07fb50f77c3fdff8182527a095110da6ed2f047f4cc7421d"
+    },
+    {
+      "path": "tables/F_weather_nulls.csv",
+      "bytes": 159,
+      "sha256": "6f18f352c5c38d04c726e3ba45257650b976d398cfac4f078a5f29e8e5621b9f"
+    },
+    {
+      "path": "tables/G_tariff_response.csv",
+      "bytes": 2382,
+      "sha256": "007d8a09a9b55d837c176e56612eaa6d2232f4f12759be7d2957e44f797afbad"
+    },
+    {
+      "path": "tables/calendar_holidays.csv",
+      "bytes": 560,
+      "sha256": "e2f3e0dcf2cef8cc2063aa806358fad983f162fc804705b63907dbccd3114e0e"
+    },
+    {
+      "path": "tables/household_dims.csv",
+      "bytes": 513080,
+      "sha256": "57f221752a49ee79c811562850894d34824da2d9ea25bd454b636356e34d18ed"
+    }
+  ]
+}

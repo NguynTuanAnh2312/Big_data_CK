@@ -1,0 +1,6 @@
+﻿repeat,rows,seconds,rows_per_second,sampled_process_tree_rss_bytes,first,last,meter_id_characters,scope
+1,60762455,11.662700345999951,5209981.66782534,1151721472,2011-11-23 09:00:00,2012-12-31 23:30:00,546862095,Real winter TRAIN source-coordinate scan; preflight-warmed; not window-loader or fit throughput
+2,60762455,5.515477790000091,11016716.468365835,1215516672,2011-11-23 09:00:00,2012-12-31 23:30:00,546862095,Real winter TRAIN source-coordinate scan; preflight-warmed; not window-loader or fit throughput
+3,60762455,5.2718282949999775,11525878.992991796,1224036352,2011-11-23 09:00:00,2012-12-31 23:30:00,546862095,Real winter TRAIN source-coordinate scan; preflight-warmed; not window-loader or fit throughput
+4,60762455,5.357333530999995,11341921.246530667,1231114240,2011-11-23 09:00:00,2012-12-31 23:30:00,546862095,Real winter TRAIN source-coordinate scan; preflight-warmed; not window-loader or fit throughput
+5,60762455,5.594050953000078,10861977.395363769,1323872256,2011-11-23 09:00:00,2012-12-31 23:30:00,546862095,Real winter TRAIN source-coordinate scan; preflight-warmed; not window-loader or fit throughput

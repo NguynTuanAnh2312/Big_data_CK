@@ -1,0 +1,70 @@
+{
+  "id": "RENEWAL_09A_SEED_CONFIRMATION_V1",
+  "status": "FIXED_AFTER_08SELECTION_BEFORE_CONFIRMATION_SEEDS",
+  "sampling_seed": 42,
+  "new_training_seeds": [
+    142,
+    242
+  ],
+  "reference_seed": 42,
+  "reference_seed_retrained": false,
+  "selected_hyperparameters": {
+    "LSTM": {
+      "candidate": "ResidualLSTM_H64_lr0.001",
+      "learning_rate": 0.001
+    },
+    "MLP": {
+      "candidate": "ResidualMLP_D_W128_lr0.0003",
+      "learning_rate": 0.0003
+    },
+    "LightGBM": {
+      "candidate": "LightGBM_L1_L127",
+      "num_leaves": 127
+    }
+  },
+  "train_rows": 5000000,
+  "stop_rows": 1000000,
+  "same_full_validation_select_as08": true,
+  "selection_and_summary": "Keep seed42 selected08 checkpoint/metrics, add142/242. Report all3seeds and every fold; equal mean across seeds then equal mean across folds. No ensemble or bestseed. No independent confirmation claim: settings selected atseed42 and London/validation already observed.",
+  "stopping": "Same cap40/patience6 for neural andcap2000/patience100 for tree as08; do not extend limits or retune on confirmation outcomes.",
+  "seed_scope": "Same TRAIN/STOP/SELECT key samples and scaler data fixed to samplingseed42. Torch initialization/batchshuffle and LightGBM training/data_random seed vary; native tree binning can vary, which is part of this seed experiment.",
+  "run_count": "9family-fold jobs;2newseed fits each=18newfits. Baseline07seed42 unchanged; this confirms only3candidate families.",
+  "caps_and_uncertainty": "Some08trials hit caps; no convergence claim. Three seeds describe variation, not universal superiority or full selection uncertainty. No TEST use.",
+  "09B_planned_not_implemented_here": {
+    "purpose": "ControlledMLP A/B/C/D contrasts, rawkWhL1, fixed678inputs and95233parameters; same histories, masks, scale-covariate slot, initialization and batch order perpairedseed.",
+    "fixed_epochs_from_reference_D_STOP": {
+      "winter": 32,
+      "summer": 16,
+      "autumn": 13
+    },
+    "matched_updates": "Within eachfold/cell/seed, same fixed referenceD epoch count; do not separately early-stop or retune A/B/C. Dseed42 checkpoint/forecasts may be reused with correct provenance.",
+    "scope": "Protocol contrast chain; not a full factorial or universal causal explanation."
+  },
+  "09C_planned_not_implemented_here": {
+    "training_sizes": [
+      500000,
+      1000000,
+      2000000,
+      5000000
+    ],
+    "scope": "Nested priority42 TRAIN subsets, same fullSELECT, foldTRAIN-only transforms; report fit costs and changes in stopping/updatecount. No claim of pure data-only effect when updatebudgets differ."
+  },
+  "protocol_sha256": "5cb4ae3312fdeb17a118cea915117f4b0e025830434e7a1bdd6dd4010a1a18ae",
+  "accepted08_evidence": {
+    "LSTM": {
+      "winter": "18c40b3781b0873c5e1b4415ce760702f3a69a206416a8de8cfc8aa687ba6693",
+      "summer": "76c432c2a2ca1ccd47083f4dd20e0f70791a7f22eaa353e80e10282ba22ccd46",
+      "autumn": "e72d07936c4ec95259cad67174a7c297a99d23e87f0c517bdc01dd59cccdadf6"
+    },
+    "MLP": {
+      "winter": "e10f1a1f2ad9fda19a5a8e336375a67541abf88e1f6736389c2e256d42a06e4a",
+      "summer": "c4c042c91b2a8432c8a45fa0ade542549b0277d44e435a65ba49ee31727b55f7",
+      "autumn": "6306338ada671897f3aafe06ccfde8860d39bbc1a617ac554f571c6f482843b5"
+    },
+    "LightGBM": {
+      "winter": "6c1b65ac233808489e4539c9b70ee9a56719721a578456ca9b397bac8783aa9b",
+      "summer": "316ee763ea1027feadef8c17952740242db7390e1c09201ab4e498404edd7c4e",
+      "autumn": "5bd617cad0c524ece217f41b52367315845791f3da1688e38bc0db0d959509bb"
+    }
+  }
+}

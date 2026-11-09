@@ -1,0 +1,5 @@
+{
+  "TRAIN_cache_removed": true,
+  "STOP_cache_removed": true,
+  "scope": "Only this run-owned generated caches; source inputs read-only; key/manifests/scalers retained"
+}

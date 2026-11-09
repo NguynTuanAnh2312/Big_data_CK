@@ -1,0 +1,89 @@
+{
+  "models": [
+    {
+      "id": "Ridge_lambda1e-06",
+      "family": "Ridge",
+      "lambda": 1e-06,
+      "path": "/kaggle/working/RENEWAL_07_winter_20261105T155633_952232Z/models/Ridge_lambda1e-06.npz",
+      "fit_seconds": 24.27679118599997,
+      "shared_gram_seconds": 24.2618612,
+      "best_epoch": null,
+      "roundtrip_max_abs_kwh": 0.0
+    },
+    {
+      "id": "Ridge_lambda0.0001",
+      "family": "Ridge",
+      "lambda": 0.0001,
+      "path": "/kaggle/working/RENEWAL_07_winter_20261105T155633_952232Z/models/Ridge_lambda0.0001.npz",
+      "fit_seconds": 24.266589856999985,
+      "shared_gram_seconds": 24.2618612,
+      "best_epoch": null,
+      "roundtrip_max_abs_kwh": 0.0
+    },
+    {
+      "id": "Ridge_lambda0.01",
+      "family": "Ridge",
+      "lambda": 0.01,
+      "path": "/kaggle/working/RENEWAL_07_winter_20261105T155633_952232Z/models/Ridge_lambda0.01.npz",
+      "fit_seconds": 24.266428014999974,
+      "shared_gram_seconds": 24.2618612,
+      "best_epoch": null,
+      "roundtrip_max_abs_kwh": 0.0
+    },
+    {
+      "id": "LinearL1_lr0.001",
+      "family": "LinearL1",
+      "learning_rate": 0.001,
+      "path": "/kaggle/working/RENEWAL_07_winter_20261105T155633_952232Z/models/LinearL1_lr0.001.pt",
+      "fit_seconds": 237.82470708999995,
+      "shared_gram_seconds": null,
+      "best_epoch": 1,
+      "stop_MAE_kwh": 0.09023648120358249,
+      "roundtrip_max_abs_kwh": 0.0
+    },
+    {
+      "id": "LinearL1_lr0.01",
+      "family": "LinearL1",
+      "learning_rate": 0.01,
+      "path": "/kaggle/working/RENEWAL_07_winter_20261105T155633_952232Z/models/LinearL1_lr0.01.pt",
+      "fit_seconds": 401.09872843899984,
+      "shared_gram_seconds": null,
+      "best_epoch": 6,
+      "stop_MAE_kwh": 0.22084991457036773,
+      "roundtrip_max_abs_kwh": 0.0
+    }
+  ],
+  "files": [
+    {
+      "path": "models/LinearL1_lr0.001.pt",
+      "sha256": "aa0e4a6d9763141711654312aa80595a112ce577eff15a81a8a475a4d95955e1",
+      "bytes": 9837
+    },
+    {
+      "path": "models/LinearL1_lr0.01.pt",
+      "sha256": "4db88a2dc89cc9550141c88e5613af249cdb6b9b17d053ec5e0f19cd90b82291",
+      "bytes": 9829
+    },
+    {
+      "path": "models/Ridge_lambda0.0001.npz",
+      "sha256": "ce847978a1fd8abaf4619b87b0a9fd4678fc57ad9b75ed2b79bd2802886b7b47",
+      "bytes": 9242
+    },
+    {
+      "path": "models/Ridge_lambda0.01.npz",
+      "sha256": "8387bfa8393ccff8ef0de401676336ce23c3b0df830830201997f1d7dfd16b67",
+      "bytes": 9242
+    },
+    {
+      "path": "models/Ridge_lambda1e-06.npz",
+      "sha256": "bf797bac9da301f3e9dae7ac2cd47573c79680a084ef42867b6fbea364fb82c6",
+      "bytes": 9242
+    },
+    {
+      "path": "models/train_scaler.npz",
+      "sha256": "e88a6c0386194d885cfa7b2d37c8969b39873aa2425f93d757f26a1d44f21973",
+      "bytes": 9238
+    }
+  ],
+  "no_selection_score_seen_yet": true
+}

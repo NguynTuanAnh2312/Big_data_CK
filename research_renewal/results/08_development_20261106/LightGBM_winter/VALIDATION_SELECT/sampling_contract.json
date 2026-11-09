@@ -1,0 +1,18 @@
+{
+  "method": "Global smallest SplitMix64(packed_meter_and_source_seconds XOR seed), unique keys; no label magnitudes",
+  "seed": 42,
+  "selected_rows": 7032769,
+  "nested_sizes": [
+    7032769
+  ],
+  "key_encoding": "uint64: numeric MACsuffix in upper32bits, nonnegative source-coordinate epoch seconds in lower32bits",
+  "sample_key_sha256": "fb4b96314320be34cfccc0ce27594b1ccbc0163280f77b351bef304d7e2a692e",
+  "selection_seconds": 64.86528643400015,
+  "eligible_role_keys": 7032769,
+  "role": "VALIDATION_SELECT",
+  "fold": "winter",
+  "selection_uses_label_magnitudes": false,
+  "test_rows_selected": false,
+  "full_role_coverage": true,
+  "population_logical_key_sha256": "1ac9fc3f1ff0472a9f3323b45260945ae45b1a871b85ac76c1ec9e830b2800e0"
+}

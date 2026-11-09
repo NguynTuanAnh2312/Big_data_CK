@@ -1,0 +1,10 @@
+{
+  "primary_development_choice": "SN_LSTM_H64, unchanged after retrospective results",
+  "finding": "OriginalLSTM has lower retrospective meanMAE thanSN; no superiority significance claim",
+  "remaining": [
+    "Full literature source verification",
+    "Sourceclock/license documentation",
+    "Public runnable release and presentation-machine check",
+    "Updated Word/report layout and real team records"
+  ]
+}

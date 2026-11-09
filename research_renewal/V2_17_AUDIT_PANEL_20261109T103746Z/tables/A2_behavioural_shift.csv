@@ -1,0 +1,9 @@
+transition,kind,design,meters,shift_ramp_steps,shift_full_day_steps,expected_if_GMT,expected_if_local
+2012-03-25,spring_forward,đổi giờ,1144,1.89,1.16,2,0
+2012-03-25,spring_forward,đối chứng,852,-0.01,-0.08,0,0
+2012-10-28,fall_back,đổi giờ,5483,-2.08,-1.6,-2,0
+2012-10-28,fall_back,đối chứng,5102,-0.01,0.16,0,0
+2013-03-31,spring_forward,đổi giờ,5407,1.27,1.36,2,0
+2013-03-31,spring_forward,đối chứng,5427,-0.17,-0.03,0,0
+2013-10-27,fall_back,đổi giờ,5196,-2.24,-1.33,-2,0
+2013-10-27,fall_back,đối chứng,5208,-0.03,0.18,0,0

@@ -1,0 +1,27 @@
+{
+  "rule": "Equal-weight mean development-fold VALIDATION_SELECT micro-MAE; not row-pooled or best fold",
+  "selected_Ridge": {
+    "candidate": "Ridge_lambda0.01",
+    "folds": 3,
+    "equal_fold_mean_micro_MAE_kwh": 0.08043551514640246,
+    "equal_fold_mean_RMSE_kwh": 0.1643146268977366,
+    "equal_fold_mean_macro_meter_MAE_kwh": 0.08041100618426952,
+    "equal_fold_mean_WAPE_percent": 38.627276154178254,
+    "equal_fold_mean_bias_kwh": -6.915369083925473e-05,
+    "equal_fold_mean_MAE_skill_vs_Persistence": 0.056094744186999036
+  },
+  "selected_LinearL1": {
+    "candidate": "LinearL1_lr0.001",
+    "folds": 3,
+    "equal_fold_mean_micro_MAE_kwh": 0.07734315032074056,
+    "equal_fold_mean_RMSE_kwh": 0.17030776030376724,
+    "equal_fold_mean_macro_meter_MAE_kwh": 0.07730426335462752,
+    "equal_fold_mean_WAPE_percent": 37.12232456293094,
+    "equal_fold_mean_bias_kwh": -0.019212835771628297,
+    "equal_fold_mean_MAE_skill_vs_Persistence": 0.09266800477246684
+  },
+  "all_adverse_results_retained": true,
+  "overall_study_winner_selected": false,
+  "test_used_for_selection": false,
+  "note": "Selected only within baseline families; Ridge fits share one Gram construction, do not sum3reported fit times as3independent full fits."
+}

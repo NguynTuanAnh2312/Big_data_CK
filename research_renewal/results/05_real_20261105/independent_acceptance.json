@@ -1,0 +1,50 @@
+{
+  "status": "ACCEPTED_05_REAL_TRAIN_PILOT_WITH_LIMITS",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_05_REAL_20261105T084155_589987Z_EVIDENCE.zip",
+  "zip_sha256": "db7a15e6c4cf892cfe5ad557e40b14fb91784120db9148eb74e4f3de597ebb60",
+  "payload_hashes_verified": 49,
+  "worker_sources_match_after_CRLF_normalization": {
+    "real_model_pilot.py": true,
+    "real_window_loader.py": true,
+    "pilot_runtime.py": true,
+    "pilot_feature_reference.py": true,
+    "real_pilot_results.py": true,
+    "time_data_audit.py": true
+  },
+  "worker_sources_byte_exact": {
+    "real_model_pilot.py": true,
+    "real_window_loader.py": true,
+    "pilot_runtime.py": false,
+    "pilot_feature_reference.py": false,
+    "real_pilot_results.py": true,
+    "time_data_audit.py": true
+  },
+  "normalization_note": "Two generated helpers use CRLF in Windows files and LF in Kaggle notebook extraction; source equality checked after CRLF-to-LF only. Original artifact byte hashes remain preserved.",
+  "neural_trials": 12,
+  "neural_epochs": 24,
+  "tree_trials": 3,
+  "oom_trials": 0,
+  "real_parity_checks": 1024,
+  "max_sample_feature_abs_difference": 7.771561172376096e-16,
+  "max_history_float32_quantization_kwh": 4.986572221810093e-08,
+  "all_roundtrip_reported_differences_zero": true,
+  "history_source_buckets": 16,
+  "pilot_windows": 1000000,
+  "sample_key_sha256": "9f8f4383ddf6d0b02010dc50444f2510c1ac58fe3ca2217e1535ec54453078e5",
+  "cache_preparation_seconds": 71.25434985600003,
+  "cache_array_bytes": 1512000640,
+  "elapsed_seconds_before_packaging": 584.410415297,
+  "max_neural_sampled_rss_bytes": 3478876160,
+  "max_tree_sampled_rss_bytes": 6445375488,
+  "max_cuda_allocated_bytes": 111712768,
+  "figures_visually_reviewed": 5,
+  "limits": [
+    "Audit replays ZIP digests, saved row/timing/scaler/resource tables and verifies preserved code; no rerun of actual T4 fits or NPY contents locally.",
+    "GPU peak includes trial fit and roundtrip; RSS sampled100ms is not system peak.",
+    "Two epochs/50tree rounds do not establish convergence, full-scale memory or model superiority.",
+    "No validation/test accuracy; clock/interval semantics remain operational assumptions."
+  ],
+  "pilot_data_path": "/kaggle/working/RENEWAL_05_REAL_20261105T084155_589987Z_DATA",
+  "final_budget_locked_by_this_audit": false,
+  "subsequent_budget_decision": "training_budget.json; NB07 baseline caps chosen after acceptance, not automatically proven by pilot"
+}

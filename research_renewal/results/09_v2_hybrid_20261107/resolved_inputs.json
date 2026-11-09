@@ -1,0 +1,31 @@
+{
+  "silver_root": "/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEWAL_01_20261104T105259_961086Z_DATA",
+  "feature_root": "/kaggle/input/datasets/nguyentuananh2312/04-causal-features/RENEWAL_04_20261105T030910_710705Z_DATA",
+  "source_files_verified": 513,
+  "feature_files_verified": 257,
+  "feature_manifest": {
+    "status": "BUILT_UNDER_PINNED_TIME_POLICY",
+    "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+    "time_policy_sha256": "f21a24d656683a1478f17415e6bd46ec705adf663ec8bddc9189d89651daea13",
+    "interval_label": "UNRESOLVED_SOURCE_LABEL",
+    "clock": "SOURCE_COORDINATE_FIXED_GRID_ASSUMPTION",
+    "source_semantics_verified": false,
+    "interpretation_scope": "CONDITIONAL_SOURCE_COORDINATE_EXPERIMENT",
+    "limitations": [
+      "Original clock/DST and interval start/end unresolved",
+      "Duplicate collapsing may affect physical interpretation if original labels were repeated local times",
+      "No explicit end-to-end telemetry availability/latency evidence",
+      "Results describe offline source-coordinate forecasting under stated assumptions"
+    ],
+    "key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+    "output_files_manifest_sha256": "1297f3b56e2cb104c16280983af2bf48844ec7abcfaab53bda2f0b40f71850b7",
+    "feature_spec_sha256": "4b11208810b5218473d1049d8bf25522e4117162f377321ef68946f67b5f7569",
+    "rows": 158779533,
+    "dense_history_arrays_created": false,
+    "fitted_scalers_created": false,
+    "source_silver_required_for_history": true,
+    "input_data_is_read_only": true,
+    "layout": "Serial whole-meter buckets, independent Spark processes, lossless Parquet zstd",
+    "complete": true
+  }
+}

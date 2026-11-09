@@ -1,0 +1,150 @@
+{
+  "state": "FROZEN_BEFORE_TEST",
+  "utc": "2026-11-07T08:18:24.720937+00:00",
+  "plan": {
+    "id": "RENEWAL_FINAL_TEMPORAL_TEST",
+    "prepared_before_test_scoring": true,
+    "primary_metric": "micro MAE kWh",
+    "additional_metrics": [
+      "RMSE kWh",
+      "WAPE percent",
+      "macro meter MAE kWh",
+      "bias kWh"
+    ],
+    "primary_pairs": [
+      [
+        "Phối hợp thích nghi LSTM–LightGBM",
+        "LSTM gốc"
+      ],
+      [
+        "Phối hợp thích nghi LSTM–LightGBM",
+        "Trung bình đều"
+      ]
+    ],
+    "model_order": [
+      "Persistence",
+      "Seasonal Naïve 48",
+      "Seasonal Naïve 336",
+      "Trung bình trượt 6",
+      "Trung bình trượt 48",
+      "Trung vị trượt 48",
+      "Ridge",
+      "Linear L1",
+      "LightGBM",
+      "LSTM gốc",
+      "MLP",
+      "LSTM attention",
+      "Trung bình đều",
+      "Phối hợp thích nghi LSTM–LightGBM"
+    ],
+    "model_files": {
+      "original": {
+        "path": "checkpoints/Baseline_autumn_LSTM.pt",
+        "sha256": "ddd4dc7538ee92b3a4d594041ad9138f70c3361c3815f74ca14bc688a5f29f95",
+        "bytes": 82043
+      },
+      "attention": {
+        "path": "checkpoints/ResidualLSTM_GatedAttention_H64_A16_lr0.001.pt",
+        "sha256": "9803b7eaf4dc61918bfc471918b2d3fe27ac2c738d6cc7a1b99253f60e79f420",
+        "bytes": 88168
+      },
+      "tree": {
+        "path": "checkpoints/LightGBM_L1_L127.txt",
+        "sha256": "b2a3364a43da7449e7b84af9502549b50d1e80e2cf61f4bfae5e5c6611eda131",
+        "bytes": 15828155
+      },
+      "gate": {
+        "path": "checkpoints/forecast_gate.pt",
+        "sha256": "b7f80e2ce0d5edb2a36883ded840c365e215b1fdec1fcfc310535318d8354792",
+        "bytes": 3609
+      },
+      "ridge": {
+        "path": "checkpoints/Ridge_lambda0.01.npz",
+        "sha256": "34b444fd52c177aa2be00333dd0816a702e3063c3eb76e03e0cffc2d1e26beb7",
+        "bytes": 9242
+      },
+      "linear": {
+        "path": "checkpoints/LinearL1_lr0.001.pt",
+        "sha256": "251b54ceb9fd0dbfa93505e464854aa6c006c2507fc816fb83be30fba9a4a841",
+        "bytes": 9837
+      },
+      "mlp": {
+        "path": "checkpoints/ResidualMLP_D_W128_lr0.0003.pt",
+        "sha256": "ca978fa930c0431f0b1855d916cbc45c7246b9aea49e672963056b95dd352b0a",
+        "bytes": 384581
+      }
+    },
+    "test": {
+      "start": "2013-11-01",
+      "end": "2014-03-01",
+      "rows": 27697598,
+      "NB04_key_manifest_sha256": "e636e2240962b4ad90e871cf8c713fb26c8e6832952d7146bd6ec0904f818a79"
+    },
+    "month_edges": [
+      "2013-11-01",
+      "2013-12-01",
+      "2014-01-01",
+      "2014-02-01",
+      "2014-03-01"
+    ],
+    "cohort": "Full NB04 common336 eligible keys, 27,697,598 rows; no downsampling.",
+    "actual_base_train": {
+      "exclusive_end": "2013-09-01",
+      "sampled_windows_per_fitted_model": 5000000,
+      "seed": 42
+    },
+    "actual_base_validation_stop": {
+      "start": "2013-09-01",
+      "end": "2013-10-01",
+      "sampled_windows": 1000000
+    },
+    "validation_select": {
+      "start": "2013-10-01",
+      "end": "2013-11-01",
+      "windows": 7380990
+    },
+    "gate_calibration": {
+      "fit_start": "2013-09-01",
+      "fit_end": "2013-09-22",
+      "fit_rows": 703132,
+      "stop_end": "2013-10-01",
+      "stop_rows": 296868,
+      "scope": "September was also used to stop base model fits."
+    },
+    "gate_best_epoch": 7,
+    "hybrid_plan": {
+      "experts": {
+        "original": "checkpoints/Baseline_autumn_LSTM.pt",
+        "attention": "checkpoints/ResidualLSTM_GatedAttention_H64_A16_lr0.001.pt",
+        "tree": "checkpoints/LightGBM_L1_L127.txt"
+      },
+      "tree_iterations": 1288
+    },
+    "prediction_definition": "One-step rolling forecast at source-coordinate t; t-1 and earlier observed readings available.",
+    "prediction_dtype": "clipped nonnegative float32, scored against float64 actual values",
+    "historical_London_exposure": true,
+    "source_clock_semantics_verified": false,
+    "interpretation": "Final temporal evaluation of the fixed renewal configurations; London was historically observed.",
+    "source_protocol_sha256": "5cb4ae3312fdeb17a118cea915117f4b0e025830434e7a1bdd6dd4010a1a18ae",
+    "feature_key_manifest_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+    "test_score_selection_permitted": false,
+    "validation_decision": {
+      "MAE_comparator": "Trung bình đều",
+      "relative_MAE_reduction_pct": 0.7516259868648524,
+      "min_required_reduction_pct": 1.0,
+      "RMSE_at_most_original_LSTM": true,
+      "eligible_to_freeze_as_candidate": false,
+      "scope": "Reused October development validation. Confirmation remains pending."
+    },
+    "observed_load_groups_kwh": [
+      "zero",
+      "(0, 0.1]",
+      "(0.1, 0.5]",
+      ">0.5"
+    ],
+    "scoring_policy": "All roster members, all common eligible keys, report all adverse results."
+  },
+  "resource_manifest_sha256": "b0ce9da51f16177959238f13c17e0094b093505bc478078f812dba578e00f460",
+  "locked_protocol_file_sha256": "f357ab890219d200d0baa2dab685aada1d9690f859d9200744a151965375fde6",
+  "device": "cuda:0"
+}

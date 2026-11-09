@@ -1,0 +1,8 @@
+{
+  "raw_root": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/halfhourly_dataset/halfhourly_dataset",
+  "canonical_silver_root": "/kaggle/input/datasets/tuananh231/pyspark-cleaning-silver-parquet/silver/halfhourly",
+  "canonical_gold_root": "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked",
+  "output_root": "/kaggle/working",
+  "wall_limit_seconds": 36000,
+  "min_free_gib": 16
+}

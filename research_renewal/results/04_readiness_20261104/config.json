@@ -1,0 +1,14 @@
+{
+  "input_root": "/kaggle/input",
+  "data_root": "",
+  "output_root": "/kaggle/working",
+  "mode": "AUDIT_ONLY",
+  "time_policy_path": "",
+  "spark_master": "local[4]",
+  "shuffle_partitions": 96,
+  "output_partitions": 64,
+  "meter_buckets": 64,
+  "minimum_audit_free_gib": 6,
+  "minimum_build_free_gib": 12,
+  "result_pointer_path": "/kaggle/working/renewal04_workers/latest_result.json"
+}

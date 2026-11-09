@@ -1,0 +1,119 @@
+{
+  "status": "ACCEPTED_09V2_EXECUTION_WITH_LIMITS_PRACTICAL_THRESHOLD_NOT_MET",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_YOUR_MODEL_V2_HYBRID_autumn_20261107T034003_784311Z_EVIDENCE.zip",
+  "source_zip_sha256": "1c6e1bd33309d9bdf73ac72b212ac111b0dd5b12a1953ba7ff0c2c1539377afb",
+  "payload_files_verified": 43,
+  "resources_match_delivered": true,
+  "native_function_ASTs_verified": 10,
+  "rows": 7380990,
+  "meters": 5208,
+  "calibration_fit_rows": 703132,
+  "calibration_stop_rows": 296868,
+  "best_epoch": 7,
+  "epochs_executed": 11,
+  "stopped_by_patience": true,
+  "all_four_baseline_metrics_replayed_exact": true,
+  "metrics": [
+    {
+      "model": "Persistence",
+      "rows": "7380990",
+      "MAE_kwh": "0.08205371194144058",
+      "RMSE_kwh": "0.18663729667050746",
+      "WAPE_pct": "41.34387649661369",
+      "macro_meter_MAE_kwh": "0.08195317207289032",
+      "bias_kwh": "-4.164784347300928e-05"
+    },
+    {
+      "model": "LSTM gốc",
+      "rows": "7380990",
+      "MAE_kwh": "0.06653075579010559",
+      "RMSE_kwh": "0.1613870235095707",
+      "WAPE_pct": "33.522424342917546",
+      "macro_meter_MAE_kwh": "0.06643080512114764",
+      "bias_kwh": "-0.027558292257217155"
+    },
+    {
+      "model": "YOUR MODEL NB09",
+      "rows": "7380990",
+      "MAE_kwh": "0.06653565155080575",
+      "RMSE_kwh": "0.16096252442379996",
+      "WAPE_pct": "33.52489113839767",
+      "macro_meter_MAE_kwh": "0.06643569076940264",
+      "bias_kwh": "-0.02561641733922641"
+    },
+    {
+      "model": "LightGBM 127 lá",
+      "rows": "7380990",
+      "MAE_kwh": "0.06662897640246614",
+      "RMSE_kwh": "0.15801091172044687",
+      "WAPE_pct": "33.57191413162759",
+      "macro_meter_MAE_kwh": "0.06653190285603924",
+      "bias_kwh": "-0.026484815738922734"
+    },
+    {
+      "model": "Trung bình đều",
+      "rows": "7380990",
+      "MAE_kwh": "0.06552261576221756",
+      "RMSE_kwh": "0.15830251615461882",
+      "WAPE_pct": "33.014459306137226",
+      "macro_meter_MAE_kwh": "0.06542648018739429",
+      "bias_kwh": "-0.02655317511584722"
+    },
+    {
+      "model": "YOUR MODEL V2",
+      "rows": "7380990",
+      "MAE_kwh": "0.06503013075487513",
+      "RMSE_kwh": "0.1568352582484709",
+      "WAPE_pct": "32.76631405056938",
+      "macro_meter_MAE_kwh": "0.06493482256832833",
+      "bias_kwh": "-0.025993970568235627"
+    }
+  ],
+  "relative_reductions_pct": {
+    "Persistence": {
+      "MAE_kwh": 20.746875167225465,
+      "RMSE_kwh": 15.96789010218551
+    },
+    "LSTM gốc": {
+      "MAE_kwh": 2.255535830623523,
+      "RMSE_kwh": 2.8204035009232853
+    },
+    "YOUR MODEL NB09": {
+      "MAE_kwh": 2.2627279673980927,
+      "RMSE_kwh": 2.5641162066161183
+    },
+    "LightGBM 127 lá": {
+      "MAE_kwh": 2.3996251089515974,
+      "RMSE_kwh": 0.7440330918765614
+    },
+    "Trung bình đều": {
+      "MAE_kwh": 0.7516259868648567,
+      "RMSE_kwh": 0.9268696049750891
+    }
+  },
+  "decision": {
+    "MAE_comparator": "Trung bình đều",
+    "relative_MAE_reduction_pct": 0.7516259868648524,
+    "min_required_reduction_pct": 1.0,
+    "RMSE_at_most_original_LSTM": true,
+    "eligible_to_freeze_as_candidate": false,
+    "scope": "Reused October development validation. Confirmation remains pending."
+  },
+  "test_metrics_computed": false,
+  "row_prediction_NPY_in_zip": false,
+  "metric_verification_scope": "MAE micro/macro independently reaggregated from per-meter table. Full row NPY outside ZIP not read locally. RMSE/bias recorded under matching audited code with consistency checks.",
+  "limits": [
+    "Reused October development validation, architecture designed after earlier results.",
+    "September calibration labels were already used for stopping base models. No out-of-fold stacking claim.",
+    "One seed/origin; conditional intervals and temporal confirmation pending.",
+    "1% gain against uniform blend not attained. Keep prescribed threshold and both comparators explicit.",
+    "Source clock/DST/interval endpoints retain inherited operational interpretation."
+  ],
+  "session_seconds": 1139.8780067579999,
+  "gate_fit_seconds": 7.6411873270000115,
+  "checkpoint_sha256": "b7f80e2ce0d5edb2a36883ded840c365e215b1fdec1fcfc310535318d8354792",
+  "figures_visually_reviewed": [
+    "figure_validation_mae_rmse.png"
+  ],
+  "source_capture_format_issue": "Two archived class-method snippets retain indentation. Audit dedented those snippets before AST comparison; original evidence bytes preserved. Execution model methods match delivered notebook."
+}

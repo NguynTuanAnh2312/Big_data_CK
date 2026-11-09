@@ -1,0 +1,39 @@
+{
+  "status": "PASS_08D_MATCHED_ROLLING_BASELINES",
+  "training_performed": false,
+  "new_learned_model_inference": false,
+  "historical_test_exposure": true,
+  "limits": [
+    "Supplementary baselines specified after retrospective results were observed; not preregistered confirmation.",
+    "Same fixed development683726 and retrospective665196 keys/actuals; no resampling, retuning or model selection.",
+    "Three deterministic predictions from preceding history only; no fitting or target-dependent baseline weights.",
+    "Arithmetic mean over last6/48 intervals; median48 is the arithmetic midpoint of the two middle order statistics. Unit remains kWh per30minute interval, not cumulative energy.",
+    "Float64 arithmetic applied to pinned float32 histories; rolling feature parity uses documented tolerance, not bitwise equality of different reductions.",
+    "Frozen reference model metrics are carried from accepted source CSVs, not recomputed checkpoint predictions in this step. Seed means/SD are not ensembles or confidence intervals.",
+    "No CI for the new baselines is computed here; point differences do not establish statistical or population-wide superiority.",
+    "Historically exposed TEST remains retrospective; inherited UTC/source-clock limits and sampled-eligible-cohort limits remain.",
+    "No full-population evaluation, GPU, training, new architecture or new data split."
+  ],
+  "models": [
+    "RollingMean6",
+    "RollingMean48",
+    "RollingMedian48"
+  ],
+  "baseline_metric_rows": 6,
+  "comparison_rows": 22,
+  "cohorts": {
+    "development": {
+      "rows": 683726,
+      "key_sha256": "883649551c3e03ea6f7030ca4627930cfabda762cba17acefbff5556a8d6523d"
+    },
+    "retrospective": {
+      "rows": 665196,
+      "key_sha256": "1f3dd13fb9b24c999fc052039e64388d1c8400c20daf36485828dc907c45dbb8"
+    }
+  },
+  "elapsed_seconds": 397.53784960800004,
+  "checks": {
+    "PASS": 34,
+    "FAIL": 0
+  }
+}

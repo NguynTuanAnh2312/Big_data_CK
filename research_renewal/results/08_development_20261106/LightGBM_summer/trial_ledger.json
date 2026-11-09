@@ -1,0 +1,34 @@
+[
+  {
+    "id": "LightGBM_L1_L31",
+    "family": "LightGBM",
+    "path": "/kaggle/working/RENEWAL_08_LightGBM_summer_20261106T052811_655917Z/models/LightGBM_L1_L31.txt",
+    "num_leaves": 31,
+    "best_step": 2000,
+    "stop_MAE_kwh": 0.06533417778890352,
+    "steps_executed": 2000,
+    "fit_seconds": 5737.5101139710005,
+    "parameters": null,
+    "sampled_process_tree_rss_bytes": 12646305792,
+    "peak_cuda_allocated_bytes": 0,
+    "peak_cuda_reserved_bytes": 0,
+    "roundtrip_max_abs_kwh": 0.0,
+    "status": "PASS"
+  },
+  {
+    "id": "LightGBM_L1_L127",
+    "family": "LightGBM",
+    "path": "/kaggle/working/RENEWAL_08_LightGBM_summer_20261106T052811_655917Z/models/LightGBM_L1_L127.txt",
+    "num_leaves": 127,
+    "best_step": 936,
+    "stop_MAE_kwh": 0.06465415209697649,
+    "steps_executed": 1036,
+    "fit_seconds": 4561.153991474,
+    "parameters": null,
+    "sampled_process_tree_rss_bytes": 7407501312,
+    "peak_cuda_allocated_bytes": 0,
+    "peak_cuda_reserved_bytes": 0,
+    "roundtrip_max_abs_kwh": 0.0,
+    "status": "PASS"
+  }
+]

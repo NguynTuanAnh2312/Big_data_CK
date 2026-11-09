@@ -1,0 +1,10 @@
+{
+  "selection": "uniform_without_replacement_within_the_pinned10M_cache",
+  "rows": 200000,
+  "meters": 5549,
+  "seed": 20261031,
+  "key_sha256": "be7e15aa484b7be6cecc817af470f5158e50a1991d2f66328e81f64fd644fe9d",
+  "scaler_rows": 10000000,
+  "gradient_rows": 200000,
+  "validation_rows": 683726
+}

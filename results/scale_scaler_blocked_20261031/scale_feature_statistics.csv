@@ -1,0 +1,3 @@
+﻿split,rows,floor_active_rows,floor_boundary_rows,unfloored_rows,ratio_near_one_unfloored_rows,max_abs_rolling48_vs_history_mean,max_abs_rolling6_vs_history_mean,max_abs_rolling_std48_vs_history_std,ratio_min,ratio_max,floor_active_fraction,near_one_fraction_among_unfloored
+train,10000000,45853,0,9954147,9954147,2.384185791015625e-07,2.5828679373063324e-07,1.2500533275172643e-07,0.0,1.0000001192092896,0.0045853,1.0
+validation,683726,4529,0,679197,679197,1.2417634343009354e-07,1.986821489552426e-07,6.314614298119636e-08,0.0,1.0000001192092896,0.00662399850232403,1.0

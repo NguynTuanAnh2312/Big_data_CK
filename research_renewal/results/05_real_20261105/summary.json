@@ -1,0 +1,13 @@
+{
+  "status": "PASS_05_REAL_TRAIN_PILOT_BUDGET_REVIEW_REQUIRED",
+  "sampled_train_windows": 1000000,
+  "device": "cuda:0",
+  "neural_pass_trials": 12,
+  "oom_trials": 0,
+  "tree_fit_trials": 3,
+  "pilot_data_path": "/kaggle/working/RENEWAL_05_REAL_20261105T084155_589987Z_DATA",
+  "final_budget_locked": false,
+  "test_or_validation_metrics_computed": false,
+  "source_time_semantics_verified": false,
+  "elapsed_seconds_before_packaging": 584.410415297
+}

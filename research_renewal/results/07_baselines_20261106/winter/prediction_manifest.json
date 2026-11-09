@@ -1,0 +1,41 @@
+{
+  "candidate_order": [
+    "Persistence",
+    "SeasonalNaive48",
+    "SeasonalNaive336",
+    "RollingMean6",
+    "RollingMean48",
+    "RollingMedian48",
+    "Ridge_lambda1e-06",
+    "Ridge_lambda0.0001",
+    "Ridge_lambda0.01",
+    "LinearL1_lr0.001",
+    "LinearL1_lr0.01"
+  ],
+  "rows": 7032769,
+  "key_encoding": "uint64 numeric_MACsuffix<<32 | source_coordinate_epoch_seconds",
+  "ordered_key_bytes_sha256": "fb4b96314320be34cfccc0ce27594b1ccbc0163280f77b351bef304d7e2a692e",
+  "target_dtype": "float64",
+  "prediction_dtype": "float32",
+  "metrics_from": "Saved float32 predictions cast to float64; original float64 targets",
+  "files": [
+    {
+      "path": "keys.npy",
+      "bytes": 56262280,
+      "sha256": "a91a5ec1553d31a3a2b8f67c6b83cade78de843bcbd8906226961bfae37a5405"
+    },
+    {
+      "path": "predictions.npy",
+      "bytes": 309441964,
+      "sha256": "452411c3422a9a32ad5b0c36ffdd939419d7a0bb0ca5d34c721b4abddcb9388e"
+    },
+    {
+      "path": "target.npy",
+      "bytes": 56262280,
+      "sha256": "21c8db880931e0f1d0ae6562a4ebd2531db202cd5063b5a217b49ed772bedb16"
+    }
+  ],
+  "seconds": 51.30514388500001,
+  "unknown_TRAIN_meters": 3,
+  "unknown_TRAIN_rows": 2110
+}

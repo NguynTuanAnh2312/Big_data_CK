@@ -1,0 +1,6 @@
+﻿component,origin,observed_label,review_needed
+112 halfhourly blocks / data fixtures,UKPN via Kaggle jeanmidev,"London Creative Commons Attribution; Kaggle Database: Open Database, Contents: Original Authors","Exact attribution version, database and contents terms; release identity"
+household metadata,Kaggle; household/tariff and ACORN-derived fields,Dataset label only; CACI credited in description,Field-specific provenance and rights; do not assume blanket CC-BY
+model parameters and forecasts,Project training on London data,No blanket rights determination,Derived-artifact redistribution review distinct from source-code licence
+weather and detailed ACORN tables,Dark Sky / CACI via Kaggle,Separately credited components,Not required as input to this notebook or main models; do not redistribute by default
+project code and report,Project authors and cited prior work,No software licence selected on behalf of authors,Choose code licence and retain notices; dataset terms are separate

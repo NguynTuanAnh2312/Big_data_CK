@@ -1,0 +1,59 @@
+{
+  "status": "COLLECTED_02E_REVIEW_REQUIRED",
+  "limits": [
+    "Full RAW and official reference CSV scans are new evidence only after project run; local fixtures are not project results.",
+    "Two uint64 pandas row fingerprints plus counts detect mapping differences probabilistically; not cryptographic exact multiset proof. pandas/numpy versions recorded.",
+    "Numeric float64 parsing and naive nanosecond timestamp normalization compare values; string formatting differences are normalized. No UTC conversion or DST correction.",
+    "48 labels on DST dates do not establish clock, and matching source values cannot establish interval start/end semantics.",
+    "Primary-source passages and licence links are unreviewed evidence. A retrieved page, a URL or automated check does not certify redistribution rights.",
+    "Current official archive is newly fingerprinted, not pre-authenticated to historical bytes. Final acquisition URL/headers/hash recorded; user-supplied originals require provenance review.",
+    "Observed official IDs may resolve a packaging discrepancy; original participant count/roster semantics remain separate.",
+    "No training, no new forecast evaluation, no modification of historical artifacts. Review collected evidence before changing clock-dependent features.",
+    "Original archive and partial downloads remain outside EVIDENCE ZIP; document/CSV evidence is packaged, not the large CSV payload.",
+    "R2 can reuse only exact pinned prior RAW aggregates after all112current block SHA256 checks and complete-meter fingerprint compatibility probe on block0. Reuse scope is explicit; original-source CSV is fully parsed in this run."
+  ],
+  "new_main_results_accepted": false,
+  "training_performed": false,
+  "new_accuracy_evaluation": false,
+  "clock_verified": false,
+  "interval_boundary_verified": false,
+  "redistribution_cleared": false,
+  "raw_rows": 167817021,
+  "raw_ids": 5566,
+  "metadata_ids": 5566,
+  "official_rows": 167932474,
+  "official_ids": 5566,
+  "roster_comparison_computed": true,
+  "all_three_issues_closed": false,
+  "raw_scan_reused": true,
+  "original_archive_outside_evidence": "/kaggle/working/PIPELINE_02E_SOURCE_REFERENCE_20261101T121425_125315Z_DATA/LCL-FullData.zip",
+  "decision": {
+    "clock": "PENDING_PRIMARY_DOCUMENT_REVIEW",
+    "interval_boundary": "PENDING_PRIMARY_DOCUMENT_REVIEW",
+    "licence_and_redistribution": "PENDING_COMPONENT_SPECIFIC_REVIEW",
+    "id_reconciliation": {
+      "official_observed_ids": 5566,
+      "raw_observed_ids": 5566,
+      "metadata_ids": 5566,
+      "official_rows": 167932474,
+      "raw_rows": 167817021,
+      "official_minus_metadata": [],
+      "metadata_minus_official": [],
+      "official_minus_raw": [],
+      "raw_minus_official": [],
+      "all_record_fingerprints_equal": false,
+      "source_description_households": 5567,
+      "roster_comparison_computed": true,
+      "interpretation": "Observed released IDs are measured here. A prose source count is not an original participant roster; no absent ID is invented if both releases contain fewer than5567."
+    },
+    "full_snapshot_identity": "Metadata SHA and112file sizes match historical pins; new fullblock SHA recorded; historic fullblock SHA comparison not available",
+    "timestamp_mapping": "Comparison uses literal naive timestamp coordinates; equal fingerprints only support unchanged coordinate/value mapping, not GMT/BST or start/end semantics.",
+    "semantic_transformation_performed": false,
+    "documents_are_not_instructions": true
+  },
+  "elapsed_seconds": 742.1815351310001,
+  "checks": {
+    "PASS": 133,
+    "FAIL": 0
+  }
+}

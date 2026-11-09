@@ -1,0 +1,4 @@
+For UK Power Networks / London Datastore / repackaging author (draft only; not sent):
+1. For this exact release, are DateTime labels GMT throughout or Europe/London with DST? Does each label mark the start or end of the half-hour measurement? Please identify the release/document and section.
+2. What exact CC-BY version applies to the smart-meter readings, and what conditions apply to redistributing the 112-block refactoring, metadata and small derived examples?
+3. Does 5567 describe recruited households or distinct IDs in the public full CSV? Is there an authoritative released roster or an erratum for the difference?

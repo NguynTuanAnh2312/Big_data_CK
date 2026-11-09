@@ -1,0 +1,29 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Project [fold#46, role#48, public_role#47, meter_id#0, start#49, end#45, observed_rows#85L, in_span_coordinate_slots#69L, (in_span_coordinate_slots#69L - observed_rows#85L) AS missing_in_span_slots#86L, observed_first#53, observed_last#54]
+   +- Project [fold#46, role#48, meter_id#0, end#45, public_role#47, start#49, in_span_coordinate_slots#69L, coalesce(observed_rows#52L, 0) AS observed_rows#85L, observed_first#53, observed_last#54]
+      +- SortMergeJoin [fold#46, role#48, meter_id#0], [fold#78, role#80, meter_id#70], LeftOuter
+         :- Sort [fold#46 ASC NULLS FIRST, role#48 ASC NULLS FIRST, meter_id#0 ASC NULLS FIRST], false, 0
+         :  +- Exchange hashpartitioning(fold#46, role#48, meter_id#0, 96), ENSURE_REQUIREMENTS, [plan_id=182]
+         :     +- Project [meter_id#0, end#45, fold#46, public_role#47, role#48, start#49, cast(greatest(0.0, (cast((unix_timestamp(least(meter_last#40 + INTERVAL '30' MINUTE, end_ts#51), yyyy-MM-dd HH:mm:ss, Some(UTC), true) - unix_timestamp(greatest(meter_first#39, start_ts#50), yyyy-MM-dd HH:mm:ss, Some(UTC), true)) as double) / 1800.0)) as bigint) AS in_span_coordinate_slots#69L]
+         :        +- BroadcastNestedLoopJoin BuildRight, Cross
+         :           :- HashAggregate(keys=[meter_id#0], functions=[min(source_timestamp#1), max(source_timestamp#1)], output=[meter_id#0, meter_first#39, meter_last#40])
+         :           :  +- Exchange hashpartitioning(meter_id#0, 96), ENSURE_REQUIREMENTS, [plan_id=167]
+         :           :     +- HashAggregate(keys=[meter_id#0], functions=[partial_min(source_timestamp#1), partial_max(source_timestamp#1)], output=[meter_id#0, min#89, max#90])
+         :           :        +- Project [meter_id#0, source_timestamp#1]
+         :           :           +- FileScan parquet [meter_id#0,source_timestamp#1,year_month#5,meter_bucket#6] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEW..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<meter_id:string,source_timestamp:timestamp_ntz>
+         :           +- BroadcastExchange IdentityBroadcastMode, [plan_id=170]
+         :              +- Project [end#45, fold#46, public_role#47, role#48, start#49, cast(start#49 as timestamp_ntz) AS start_ts#50, cast(end#45 as timestamp_ntz) AS end_ts#51]
+         :                 +- Scan ExistingRDD[end#45,fold#46,public_role#47,role#48,start#49]
+         +- Sort [fold#78 ASC NULLS FIRST, role#80 ASC NULLS FIRST, meter_id#70 ASC NULLS FIRST], false, 0
+            +- HashAggregate(keys=[fold#78, role#80, meter_id#70], functions=[count(1), min(source_timestamp#71), max(source_timestamp#71)], output=[fold#78, role#80, meter_id#70, observed_rows#52L, observed_first#53, observed_last#54])
+               +- Exchange hashpartitioning(fold#78, role#80, meter_id#70, 96), ENSURE_REQUIREMENTS, [plan_id=178]
+                  +- HashAggregate(keys=[fold#78, role#80, meter_id#70], functions=[partial_count(1), partial_min(source_timestamp#71), partial_max(source_timestamp#71)], output=[fold#78, role#80, meter_id#70, count#94L, min#95, max#96])
+                     +- Project [meter_id#70, source_timestamp#71, fold#78, role#80]
+                        +- BroadcastNestedLoopJoin BuildRight, Inner, ((source_timestamp#71 >= start_ts#82) AND (source_timestamp#71 < end_ts#83))
+                           :- Project [meter_id#70, source_timestamp#71]
+                           :  +- Filter (isnotnull(source_timestamp#71) AND isnotnull(meter_id#70))
+                           :     +- FileScan parquet [meter_id#70,source_timestamp#71,year_month#75,meter_bucket#76] Batched: true, DataFilters: [isnotnull(source_timestamp#71), isnotnull(meter_id#70)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEW..., PartitionFilters: [], PushedFilters: [IsNotNull(source_timestamp), IsNotNull(meter_id)], ReadSchema: struct<meter_id:string,source_timestamp:timestamp_ntz>
+                           +- BroadcastExchange IdentityBroadcastMode, [plan_id=173]
+                              +- Project [fold#78, role#80, cast(start#81 as timestamp_ntz) AS start_ts#82, cast(end#77 as timestamp_ntz) AS end_ts#83]
+                                 +- Filter ((isnotnull(cast(start#81 as timestamp_ntz)) AND isnotnull(cast(end#77 as timestamp_ntz))) AND (isnotnull(fold#78) AND isnotnull(role#80)))
+                                    +- Scan ExistingRDD[end#77,fold#78,public_role#79,role#80,start#81]

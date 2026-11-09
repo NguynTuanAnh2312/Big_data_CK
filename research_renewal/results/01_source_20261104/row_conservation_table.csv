@@ -1,0 +1,5 @@
+component,rows,percent_of_raw
+Rejected input rows,5560,0.0033108545759886797
+Rows in quarantined conflicting keys,0,0.0
+Collapsed equal-value duplicate rows,115453,0.06874965707942825
+Accepted unique Silver keys,167811461,99.92793948834458

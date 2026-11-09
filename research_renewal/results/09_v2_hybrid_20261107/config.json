@@ -1,0 +1,20 @@
+{
+  "fold": "autumn",
+  "family": "HYBRID",
+  "device": "cuda",
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "silver_root": "",
+  "feature_root": "",
+  "score_cache_root": "",
+  "train_rows": 0,
+  "stop_rows": 1000000,
+  "seed": 42,
+  "cpu_threads": 4,
+  "eval_batch_rows": 8192,
+  "arrow_batch_rows": 65536,
+  "history_write_rows": 2048,
+  "parity_windows": 1024,
+  "minimum_free_gib": 8,
+  "wall_limit_seconds": 32400
+}

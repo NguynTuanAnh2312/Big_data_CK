@@ -1,0 +1,8 @@
+{
+  "path": "/kaggle/input/datasets/nguyentuananh2312/02e-original-source/PIPELINE_02E_SOURCE_REFERENCE_20261102T180450_144165Z_DATA/LCL-FullData/CC_LCL-FullData.csv",
+  "sha256": "1df23797368237f41831434b9add6540df8a68001dabf36242d52ca41807511f",
+  "bytes": 8542818238,
+  "crc32": 2906900970,
+  "clock": "source-naive coordinates; no UTC/BST conversion",
+  "historically_exposed": true
+}

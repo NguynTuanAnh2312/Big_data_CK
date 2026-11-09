@@ -1,0 +1,7 @@
+{
+  "frozen_root": "",
+  "test_cache_root": "",
+  "search_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "wall_limit_seconds": 3600
+}

@@ -1,0 +1,7 @@
+﻿phase,seconds
+source_hash_and_arrow_reference,99.98949560699998
+spark_startup,12.153377556999999
+compaction_write,42.52211733900003
+full_row_parity,91.46457933500005
+synthetic_warmup,0.4485415040001044
+all_query_trials,65.79703294699948

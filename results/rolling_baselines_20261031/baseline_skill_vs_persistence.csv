@@ -1,0 +1,7 @@
+﻿cohort,model,MAE_skill_vs_Persistence_percent,RMSE_skill_vs_Persistence_percent,meaning
+development,RollingMean6,-17.419841353081054,-4.4119678701002085,Positive means lower error than Persistence; descriptive point comparison
+development,RollingMean48,-36.84210509625181,-9.873809197373395,Positive means lower error than Persistence; descriptive point comparison
+development,RollingMedian48,-22.575394058029108,-15.54109293161694,Positive means lower error than Persistence; descriptive point comparison
+retrospective,RollingMean6,-27.225788650931683,-13.043357036670589,Positive means lower error than Persistence; descriptive point comparison
+retrospective,RollingMean48,-59.5314510588334,-24.792363245218098,Positive means lower error than Persistence; descriptive point comparison
+retrospective,RollingMedian48,-45.974973088918404,-32.7470442814203,Positive means lower error than Persistence; descriptive point comparison

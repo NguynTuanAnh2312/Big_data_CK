@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "path": "analysis_plan.json",
+      "bytes": 7369,
+      "sha256": "d741eee3030d378f043ccd5a5efe5bda668ca8b4c1cae58b8440ee00df54a4b5"
+    },
+    {
+      "path": "checklist.csv",
+      "bytes": 302,
+      "sha256": "bb597cc3fd86687f2c2b17a4a7e3c4af3789f36fca9fe6a80c3759bb2de0260e"
+    },
+    {
+      "path": "completion_common.py",
+      "bytes": 5330,
+      "sha256": "87d1991df529851feee63239912b23ab7f3de0fd6ea10feed77ff704998d928d"
+    },
+    {
+      "path": "config.json",
+      "bytes": 196,
+      "sha256": "0201e22ee1ae9b569af3292d0491b6d765ccae68bc49ed7fcd5aec25e86bcfa9"
+    },
+    {
+      "path": "development_metrics.csv",
+      "bytes": 332,
+      "sha256": "1077084b3486c4f1d2658cba59f07000d1ada986e5ba7db5121b798b6689c9b7"
+    },
+    {
+      "path": "development_summary.csv",
+      "bytes": 329,
+      "sha256": "96968c51a470ad52d7e1980e9c02b39c903b19d3146c5e86a8599c9a9cd93744"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 373,
+      "sha256": "0da3e343258457f86ffe6c31dc5d004bf276ca52dcf0388d36023e1f384a3a91"
+    },
+    {
+      "path": "frozen_l1_models.json",
+      "bytes": 2207,
+      "sha256": "8144b0e6774e376590b4f175567319179667f4d4846f66d1e8f6393da950e890"
+    },
+    {
+      "path": "linear_l1_aggregate.py",
+      "bytes": 8551,
+      "sha256": "40f680cf60ba69bed8f1207ed21e86fe12f17a9f2b3302bf4d2ccdc6ad01c5e4"
+    },
+    {
+      "path": "linear_l1_pilot.py",
+      "bytes": 8678,
+      "sha256": "4d053b9112fb984db5b45e2f26804ec095ed21de992ec5593f33d48fff21cecc"
+    },
+    {
+      "path": "model_seed142.npz",
+      "bytes": 1929,
+      "sha256": "35c0c5f10f7ca0f2c6b2fd52e9fb7c4da5771cff10a7f0f35540c7b868644f0e"
+    },
+    {
+      "path": "model_seed242.npz",
+      "bytes": 1928,
+      "sha256": "61753bc158615bfca98acc9ec312f5bc3a47454bab17dda20190b48d1fd9df20"
+    },
+    {
+      "path": "model_seed42.npz",
+      "bytes": 1931,
+      "sha256": "6f01a7259e190f3d8f05b152b2a313c534d9b1efebf23faea1079145570fa11d"
+    },
+    {
+      "path": "scaler_parity.csv",
+      "bytes": 94,
+      "sha256": "d6c4beb637ede6e91c89cc22399b8340c41dd8a33336b7952f90c718d2648456"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1696,
+      "sha256": "6f285dd4f46b3321f8a617ffd8844c01b3bff637d8be1d52fe1a504ea599deda"
+    }
+  ],
+  "self_hash_excluded": true
+}

@@ -1,0 +1,31 @@
+{
+  "status": "PASS_PIPELINE_06F_LINEAR_L1_PILOT",
+  "limits": [
+    "Feasibility/optimizer pilot only,not a10M trained baseline or an exact LAD solution.",
+    "Feature moments use all10M TRAIN rows;only200k fixed random TRAIN rows contribute gradients per candidate. Do not describe this as using only200k total information.",
+    "All683726validation rows select epoch/lr;historically exposedTEST/Portugal are not read.",
+    "Three fixed learning rates,5epochs each,one seed. No hyperparameter expansion based on retrospective results.",
+    "Raw L1 objective,zero regularization,62features and TRAIN-only population standardization;clip only during evaluation.",
+    "Timing includes separate fullTRAINscaler scan,training and fullvalidation costs. Pilot does not guarantee fulltraining ETA.",
+    "Full10M gradient training is not implemented or automatically started here;review pilot outputs first.",
+    "ProcessRSS sampled atbatchboundaries includes mapped residentpages;not continuouspeak,systemRAM or incremental allocatedmemory.",
+    "This is a post-observation baseline extension. Original frozen models remain unchanged;validation selection does not restore an independentTEST."
+  ],
+  "new_main_results_accepted": false,
+  "training_performed": true,
+  "pilot_only": true,
+  "retrospective_read": false,
+  "new_main_comparison_results": false,
+  "gradient_rows_per_candidate": 200000,
+  "scaler_rows": 10000000,
+  "validation_rows": 683726,
+  "candidates": 3,
+  "completed_epochs": 15,
+  "selected_learning_rate": 0.01,
+  "full_run_requires_pilot_review": true,
+  "elapsed_seconds": 729.0790280169999,
+  "checks": {
+    "PASS": 31,
+    "FAIL": 0
+  }
+}

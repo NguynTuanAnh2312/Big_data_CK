@@ -1,0 +1,20 @@
+{
+  "status": "ACCEPTED_02E_SCOPED_SOURCE_AUDIT_WITH_DISCLOSED_DIFFERENCES",
+  "date": "2026-11-01",
+  "zip_sha256": "0c92c806a44a5be92b83b41a13b425f011c6296a799c03e1bc4497e1f6a8102e",
+  "payload_hashes_verified": 39,
+  "checks": {
+    "PASS": 133,
+    "FAIL": 0
+  },
+  "raw_scan_reused_with_112_hashes_and_probe": true,
+  "official_rows": 167932474,
+  "raw_rows": 167817021,
+  "same_meter_ids": 5566,
+  "meters_with_rowcount_and_fingerprint_differences": 5560,
+  "extra_official_rows": 115453,
+  "official_licence_version": "CC BY 4.0; explicit dataset JSON-LD licence URL",
+  "clock_and_interval_semantics_verified": false,
+  "all_component_redistribution_cleared": false,
+  "remaining": "Exact row-level causes of the 115,453-row difference; source timezone/DST and interval meaning; broader component redistribution rights. Published prose 5,567 differs from both released observed ID sets of 5,566; no missing ID attributable to repackaging was found."
+}

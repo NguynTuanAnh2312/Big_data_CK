@@ -1,0 +1,38 @@
+{
+  "status": "ACCEPTED_06_MATCHED_TRAIN_SOURCE_BENCHMARKS_WITH_LIMITS",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_06_20261104T154811_475627Z_EVIDENCE.zip",
+  "zip_sha256": "a77a99b87544f36157ee052e8a803e2b94f1d71c4b9dc4a72ed495dcd4cccc42",
+  "payload_hashes_verified": 204,
+  "worker_sources_match": true,
+  "embedded_pins_match": true,
+  "trial_aggregates_independently_replayed": 85,
+  "summary_groups_independently_replayed": 17,
+  "runtime_reported_multiset_checks": 4,
+  "full_multiset_reexecuted_locally": false,
+  "source_file_verification_records": 513,
+  "train_source_files": 224,
+  "train_source_rows": 60762455,
+  "format_cohort_rows": 10086797,
+  "filtered_month": "2011-11",
+  "filtered_rows": 392,
+  "filtered_meters": 2,
+  "figures_visually_reviewed": 5,
+  "time_policy_accepted": false,
+  "model_training_performed": false,
+  "limitations": [
+    "Local audit replays saved tables, hashes and plans; no re-reading London Parquet or repetition of Kaggle timings.",
+    "Five repeats per condition, one allocation, one SparkContext per core block; core conditions are not interleaved independent hardware replicates.",
+    "The month filter retains only392rows of2meters (0.003886percent of10Mcohort); unsuitable for general monthly-scan performance conclusions.",
+    "Caches pre-warmed by reference/hash/parity; no cold-cache or multi-node claim.",
+    "Source projections differ from exported logical layouts; compare core conditions within core family, format within format family.",
+    "Full-row parity is recorded from Kaggle worker; underlying generated copies were cleaned and are not included in EVIDENCE.",
+    "No full RAW-to-approved-feature end-to-end measurement; no forecasting time-policy or model-training acceptance."
+  ],
+  "descriptive_ratios": {
+    "core_local1_over_local4_50M": 2.114597171302511,
+    "format_csv_over_parquet_all": 8.388560990534646,
+    "format_csv_over_parquet_payload_bytes": 10.586020669433093,
+    "compaction_all_query_reduction_percent": 2.124083392159104,
+    "filtered_percent_of_format_cohort": 0.0038862683565456906
+  }
+}

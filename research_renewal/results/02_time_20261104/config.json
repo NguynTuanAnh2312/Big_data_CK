@@ -1,0 +1,10 @@
+{
+  "input_root": "/kaggle/input",
+  "data_root": "",
+  "output_root": "/kaggle/working",
+  "spark_master": "local[4]",
+  "shuffle_partitions": 96,
+  "fetch_documents": true,
+  "authority_document_root": "",
+  "result_pointer_path": "/kaggle/working/renewal02_workers/latest_result.json"
+}

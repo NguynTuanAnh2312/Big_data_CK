@@ -1,0 +1,14 @@
+{
+  "silver_root": "",
+  "silver_evidence": "",
+  "canonical_gold_root": "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked",
+  "output_root": "/kaggle/working",
+  "cores": 4,
+  "chunk_days": 14,
+  "history_days": 7,
+  "shuffle_partitions": 32,
+  "output_partitions": 24,
+  "comparison_atol": 1e-10,
+  "comparison_rtol": 1e-09,
+  "wall_limit_seconds": 36000
+}

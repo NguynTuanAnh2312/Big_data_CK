@@ -1,0 +1,30 @@
+{
+  "status": "ACCEPTED_04_FULL_LONDON_FEATURE_BUILD_CONDITIONAL_SOURCE_GRID_SCOPE",
+  "source_zip": "C:\\Users\\Admin\\Downloads\\RENEWAL_04_20261105T030910_710705Z_EVIDENCE.zip",
+  "zip_sha256": "04badad460f74a2ef0fa1a89757c31c7f8d6673a9f588887556438a4322cd06b",
+  "payload_hashes_verified": 299,
+  "all_five_worker_sources_match": true,
+  "protocol_revision": 4,
+  "completed_buckets": 64,
+  "feature_rows": 158779533,
+  "global_key_sha256": "1d6c6752786a9f091faf76dac4ce986836bdbbb223f74501facf46f0dc56790a",
+  "parquet_files": 257,
+  "parquet_payload_bytes": 8214975075,
+  "sample_pair_recurrence_checks": 64,
+  "split_hashes_recombined": 12,
+  "split_counts_equal_prior_readiness": true,
+  "elapsed_seconds_before_packaging": 12606.195992165,
+  "final_snapshot_free_bytes": 12653273088,
+  "minimum_snapshot_free_bytes": 12653273088,
+  "disk_snapshots_are_not_continuous_peak": true,
+  "figures_visually_reviewed": 3,
+  "data_path": "/kaggle/working/RENEWAL_04_20261105T030910_710705Z_DATA",
+  "source_semantics_verified": false,
+  "scope": "Offline fixed source-grid modeling assumption; not UTC/DST/interval endpoint certification",
+  "limits": [
+    "Locally verified ZIP, saved aggregate/hash reconstruction, sample feature recurrences and source parity; no re-reading8.2GBParquet payload here.",
+    "Per-bucket record hashes are recombined, not independently regenerated from original Parquet in this local audit.",
+    "DATA root completion marker/physical files are outside ZIP and must be checked when opened by the next pilot.",
+    "No research model fitted; real loader/model pilot and training-budget decision remain."
+  ]
+}

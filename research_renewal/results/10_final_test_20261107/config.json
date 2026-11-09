@@ -1,0 +1,15 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "silver_root": "",
+  "feature_root": "",
+  "device": "cuda",
+  "seed": 42,
+  "cpu_threads": 4,
+  "arrow_batch_rows": 65536,
+  "eval_batch_rows": 8192,
+  "history_write_rows": 2048,
+  "parity_windows": 1024,
+  "minimum_free_gib": 4,
+  "wall_limit_seconds": 32400
+}

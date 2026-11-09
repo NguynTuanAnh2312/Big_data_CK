@@ -1,0 +1,1498 @@
+{
+  "scope": "Local notebook inventory; unrelated emotion-classification notebook excluded; not verification of all remote datasets",
+  "notebooks": [
+    {
+      "file": "01-data-audit-london-smart-meter (1).ipynb",
+      "sha256": "00cdc31639615ff53f8f6c7d287920586434bd3be3c55d6fba7bdd07cabe6af6",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 22,
+      "code_cells_with_saved_outputs": 22,
+      "published_copy": null
+    },
+    {
+      "file": "01-gold-data-audit-and-training-feasibility.ipynb",
+      "sha256": "86ecedeaf040906ff4ba5a1ecb32957a5715cbfb816add325df87be646d9d30f",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/final-gold/gold/forecast_30m_chunked"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 12,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "02-pyspark-cleaning-silver-parquet.ipynb",
+      "sha256": "c46c54d779c2b4037fa3babfbb2ec9ab3198f3e57bcbfedf6fc2882f82c983a9",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 37,
+      "code_cells_with_saved_outputs": 35,
+      "published_copy": null
+    },
+    {
+      "file": "02-scalable-streaming-training-and-fair-comparison-v1_2.ipynb",
+      "sha256": "acd76d7c99430991febb00be2d3a063ac9499830ad554016a28237846c86d5e0",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/<published-cache>/cache_v1",
+        "/kaggle/input/datasets/<...>/gold/forecast_30m_chunked"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 13,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "02-scalable-streaming-training-and-fair-comparison.ipynb",
+      "sha256": "2008f4eae1f6d5776596f40a081394bd701f848bb1b96c6fe3cc325d8530a581",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/<dataset>/RESEARCH_V2_NB01_FEASIBILITY_EVIDENCE.zip",
+        "/kaggle/input/<published-cache>/cache_v1",
+        "/kaggle/input/datasets/<...>/gold/forecast_30m_chunked"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 13,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "03_gold.ipynb",
+      "sha256": "419f6c5819a66172631431f0b50f9f122ce936b2b4309f5949f79a706501439e",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 24,
+      "code_cells_with_saved_outputs": 23,
+      "published_copy": null
+    },
+    {
+      "file": "04-forecasting-baselines-gbt-feature-ablation.ipynb",
+      "sha256": "873102077ed04cede65fd105e95bd2180436ba588892b96baa234537bab5b03e",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 22,
+      "code_cells_with_saved_outputs": 22,
+      "published_copy": null
+    },
+    {
+      "file": "05b-frozen-model-benchmark.ipynb",
+      "sha256": "e6835ac606c5ea7b90266aff548dc1c059956b603f08629d0294033d69a09af4",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/04-forecasting-baselines/nb04/main_500_meters",
+        "/kaggle/input/05-global-sequence/nb05_v2/main_500_meters",
+        "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 17,
+      "code_cells_with_saved_outputs": 16,
+      "published_copy": null
+    },
+    {
+      "file": "06-scalable-energy-forecasting.ipynb",
+      "sha256": "d7376be5a710220b6363f639042b139cc6f5e327330407785836061e5d723fc2",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/04-forecasting-baselines/nb04/main_500_meters`.",
+        "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked`."
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 14,
+      "code_cells_with_saved_outputs": 14,
+      "published_copy": null
+    },
+    {
+      "file": "06-v2.ipynb",
+      "sha256": "d41876552a17dbe7d98b184c3c837b0e6b4481672c099280cf6d47a2a2e5b74e",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/06-scalable/nb06/main_multiscale"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 9,
+      "code_cells_with_saved_outputs": 8,
+      "published_copy": null
+    },
+    {
+      "file": "07a-full-evaluation-robustness-audit.ipynb",
+      "sha256": "9a55e6131d31c94a0f3435543dfdeef531b2f21aa64b854a91f533ac48529530",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 13,
+      "code_cells_with_saved_outputs": 13,
+      "published_copy": null
+    },
+    {
+      "file": "07b-strong-fair-tabular-comparator.ipynb",
+      "sha256": "bf1d0185e18291509c688de977020473fe08e2486a7e0ac00d31e7ec9102b9aa",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 15,
+      "code_cells_with_saved_outputs": 15,
+      "published_copy": null
+    },
+    {
+      "file": "07b-v2.ipynb",
+      "sha256": "a8e82485b71e73abfc4ef91441dc3ff6b213c3d9cf03dc0eccb40786addb2dd1",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/OWNER/SLUG/nb06_v2/final_lstm_logging",
+        "/kaggle/input/datasets/tuananh231/06-scalable/nb06/main_multiscale",
+        "/kaggle/input/datasets/tuananh231/06-v2-final/nb06_v2/final_lstm_logging"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 9,
+      "code_cells_with_saved_outputs": 9,
+      "published_copy": null
+    },
+    {
+      "file": "07c-seed-stability.ipynb",
+      "sha256": "acfac79df3777c47bccdb146f3e62b842d37d28661aa5bbbdf8d895e638cdb95",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 18,
+      "code_cells_with_saved_outputs": 18,
+      "published_copy": null
+    },
+    {
+      "file": "09a-external-data-audit-generalization-protoco.ipynb",
+      "sha256": "823bfa1735d2529e0e8c32e3ba20ad91e07e3cd7d0a2ed31ba72a3b5695de449",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/uci-electricity/LD2011_2014.txt.zip"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 5,
+      "code_cells_with_saved_outputs": 4,
+      "published_copy": null
+    },
+    {
+      "file": "10a-at-scale-evidence-consolidation.ipynb",
+      "sha256": "224e3c8d8e06a07fcd6fa2410818467beb85c637153db52398cc1938b76bd627",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 5,
+      "code_cells_with_saved_outputs": 4,
+      "published_copy": null
+    },
+    {
+      "file": "10c-sn-grlstm.ipynb",
+      "sha256": "a08f4dc4b5196361f7b836b3434ffbcf36cf6a03700938802eb10086ca40aee5",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/06-scalable/nb06/main_multiscale",
+        "/kaggle/input/datasets/tuananh231/07b-v2-data/nb07b_v3/main_matched_logging",
+        "/kaggle/input/datasets/tuananh231/7d-controlled-data/nb07d/main_controlled_loss_residual"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 4,
+      "code_cells_with_saved_outputs": 3,
+      "published_copy": null
+    },
+    {
+      "file": "12-final-allinone (1).ipynb",
+      "sha256": "b9170f3ce1368ab21e8b18fb4ed9fafabf05e80166527c25ed2a8fdde4a053ea",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/my-nb11-output/nb11_one_time_confirmation"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 8,
+      "code_cells_with_saved_outputs": 3,
+      "published_copy": null
+    },
+    {
+      "file": "7d-controlled.ipynb",
+      "sha256": "c7028ae981213f9753f6fdd051300028318eaea9170e4b082e1748585619ad8b",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/06-scalable/nb06/main_multiscale",
+        "/kaggle/input/datasets/tuananh231/06-v2-final/nb06_v2/final_lstm_logging"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 11,
+      "code_cells_with_saved_outputs": 11,
+      "published_copy": null
+    },
+    {
+      "file": "7e-objective.ipynb",
+      "sha256": "7ed98cefce66e413cf68747f6e1223f2754c1a782d1583ae98f1af7009be809d",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/<owner>/<NB07D-output>/nb07d/main_controlled_loss_residual",
+        "/kaggle/input/datasets/tuananh231/06-scalable/nb06/main_multiscale",
+        "/kaggle/input/datasets/tuananh231/06-v2-final/nb06_v2/final_lstm_logging",
+        "/kaggle/input/datasets/tuananh231/7d-controlled-data/nb07d/main_controlled_loss_residual"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 8,
+      "code_cells_with_saved_outputs": 8,
+      "published_copy": null
+    },
+    {
+      "file": "8c-baseline-consolidation-visualization.ipynb",
+      "sha256": "063e4dc53408e50e638bc5cab5dc9c58f86b1559f53138279a33345421b94a36",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/.../nb06/main_multiscale",
+        "/kaggle/input/datasets/.../nb07b_v2/main_fair_5561",
+        "/kaggle/input/datasets/.../nb07c/main_seed_stability",
+        "/kaggle/input/datasets/tuananh231/06-scalable/nb06/main_multiscale",
+        "/kaggle/input/datasets/tuananh231/07b-strong-and-fair/nb07b_v2/main_fair_5561",
+        "/kaggle/input/datasets/tuananh231/07c-seed/nb07c/main_seed_stability"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 15,
+      "code_cells_with_saved_outputs": 15,
+      "published_copy": null
+    },
+    {
+      "file": "ECFS_01_INPUTS_AND_RUNNABLE_DEMO.ipynb",
+      "sha256": "e5316bc2f7bb1bc594022b7988fd152c0934fc3db68e281034577fd36a5630ce",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 4,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "ECFS_02_GOLD_EDA_AND_MINI_PIPELINE.ipynb",
+      "sha256": "49fa52a1683622854ed5d8aedbdf33b6841ce5f5772477f91fffb918fd41a3ef",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 4,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "ECFS_02B_RECOVER_CPU_DEMO.ipynb",
+      "sha256": "ba504ec5b07d3f58c7b1b8b1a519485d3daa807afe6c74d6235ae9f0166ae856",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 4,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "ECFS_03_SILVER_GOLD_DEVELOPMENT_AUDIT.ipynb",
+      "sha256": "ecd365f52e17718a23049d942d2f844db2fcdf6a9bcfa0bb0384449acf5635fb",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/03_silver_gold_audit.ipynb"
+    },
+    {
+      "file": "ECFS_04_MATCHED_BASELINES_RIDGE_10M.ipynb",
+      "sha256": "829321e45a9478ae5df70251d8c50dd14c4a95da60688e3ab458eac81f77751b",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/06a_matched_baselines.ipynb"
+    },
+    {
+      "file": "ECFS_05_LIGHTGBM_10M_ORIGINAL_SCALEAWARE.ipynb",
+      "sha256": "037797c7df3125eed11fff34c3db324f3ef0db45cd40543fe69bb4ee0fb95f01",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/06b_lightgbm.ipynb"
+    },
+    {
+      "file": "ECFS_06_LSTM_SN_10M_T4.ipynb",
+      "sha256": "61d03075eeda071310cbfadd89174f27377afdf8ab7c369b7f932ae210cf4904",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/06c_lstm.ipynb"
+    },
+    {
+      "file": "ECFS_07A_LSTM_H64_SEED_STABILITY_T4.ipynb",
+      "sha256": "5903700cbce954c2867b48b07ca4e578df3cfaf2a79d9333d0b04e4e84c851d8",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/06d_lstm_seed_stability.ipynb"
+    },
+    {
+      "file": "ECFS_07B_LIGHTGBM_255_SEED_STABILITY_CPU.ipynb",
+      "sha256": "d96d0ae1e234de802630ea859b1884f3edfe613bc49c49343f0db6a46061f072",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/06e_lightgbm_seed_stability.ipynb"
+    },
+    {
+      "file": "ECFS_08_DEVELOPMENT_DIAGNOSTICS_CPU.ipynb",
+      "sha256": "9c1213cc9d33fac363803d445ed60b2726a96b48a5ca0498b642ec4e07d17eff",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/07a_development_diagnostics.ipynb"
+    },
+    {
+      "file": "ECFS_09_LSTM_INPUT_TARGET_ABLATION_T4.ipynb",
+      "sha256": "a672165c3293e8d1697c521d2343ac903046c631625c2017d54b5b2cfd31a62e",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 2,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": "notebooks/07b_input_target_ablation.ipynb"
+    },
+    {
+      "file": "ECFS_E2_LOCKED_SPARK_PARQUET_BENCHMARK.ipynb",
+      "sha256": "7a8f5fe95dee8566a5b9192534fe7419b60876a0a6a678e07f16764ae7d800d9",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/gold-03/gold/forecast_30m_chunked"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 6,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "ECFS_NB14_V2_MATCHED_BASELINES_AND_DIAGNOSTICS.ipynb",
+      "sha256": "29afd07c26fa247754e1ca137da7459861dfdc8aa8960c71fb5da389d6e1d596",
+      "kind": "current ECFS",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/tuananh231/02-scalable-streaming/research_v2_nb02/cache_v1"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 14,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "nb09b-1-causal-window-eligibility-audit.ipynb",
+      "sha256": "d8b4b0971a6efc81f90d238380ed6c8db4e36f87e9e34481343999f5f29fe81c",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/<notebook-output>/nb09a_uci_external_audit"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 5,
+      "code_cells_with_saved_outputs": 4,
+      "published_copy": null
+    },
+    {
+      "file": "nb09b-2-external-baseline-benchmark.ipynb",
+      "sha256": "07e80e7d9a903ab94ac99bc706c9f0b481268fc9e544d3ed8a33066ead3dcb6e",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 6,
+      "code_cells_with_saved_outputs": 5,
+      "published_copy": null
+    },
+    {
+      "file": "nb10b-controlled-scale-aware-ablation.ipynb",
+      "sha256": "fcd9236830c6ea535e54ebeaebcee9bf7989629a3158965af3f9c76b7ff0b252",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 6,
+      "code_cells_with_saved_outputs": 3,
+      "published_copy": null
+    },
+    {
+      "file": "nb11-preflight.ipynb",
+      "sha256": "364b42d95b8b632dc6a903f7cb89f842359ed5aa7d58eef97f2ff042202cb6b5",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [
+        "/kaggle/input/datasets/lephilong/electricityloaddiagrams20112014/LD2011_2014.txt",
+        "/kaggle/input/datasets/tuananh231/nb11-checkpoint-attestation/NB11_RELEASE_REGISTER_APPROVED.json"
+      ],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 8,
+      "code_cells_with_saved_outputs": 7,
+      "published_copy": null
+    },
+    {
+      "file": "NB13_Final_Evidence_Audit_And_Report_Lock.ipynb",
+      "sha256": "e89bdd321acf0837fad0b094f5df9b97c4ce6a4643b831d9918c3a04c5f9ff94",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 38,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "NB13_V2_Final_Scientific_Evidence_and_Report_Pack.ipynb",
+      "sha256": "91a3d2af0b70ea8d9153477be4b71fbaa134e8d64beb9514856114e8105385ac",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 43,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "NB13_v3_1_Full_Project_Audit_Closure_Fixed.ipynb",
+      "sha256": "3e11a5377e0c1d12b210cfe5f6a3e4368761aa3eeecf110b5c6da6e31e534015",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 51,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "NB13_v3_Full_Project_Audit_Closure (1).ipynb",
+      "sha256": "316763eea9159e1217b88dfafc408d1dedd42f21bf809ee5a8717071314a91d9",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 51,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    },
+    {
+      "file": "NB13_v3_Full_Project_Audit_Closure.ipynb",
+      "sha256": "316763eea9159e1217b88dfafc408d1dedd42f21bf809ee5a8717071314a91d9",
+      "kind": "historical V1/V2 notebook",
+      "local_file_verified": true,
+      "literal_kaggle_references": [],
+      "reference_status": "Source literals only, not confirmation that every remote dataset version is mounted or complete",
+      "code_cells": 51,
+      "code_cells_with_saved_outputs": 0,
+      "published_copy": null
+    }
+  ],
+  "confirmed_data_roles": [
+    {
+      "role": "Silver",
+      "dataset": "tuananh231/pyspark-cleaning-silver-parquet",
+      "evidence": "ECFS03 development comparison"
+    },
+    {
+      "role": "Gold",
+      "dataset": "tuananh231/gold-03",
+      "evidence": "ECFS02/03 development audits"
+    },
+    {
+      "role": "V2 cache",
+      "dataset": "tuananh231/02-scalable-streaming",
+      "evidence": "ECFS01 and subsequent cache hashes"
+    },
+    {
+      "role": "NB01 feasibility evidence",
+      "dataset": "tuananh231/nb01-feasibility-v2",
+      "evidence": "Historical BUILD_CACHE metadata; reference files available locally"
+    },
+    {
+      "dataset": "tuananh231/03b-silver-to-gold",
+      "role": "Actual rebuilt03B Gold input, all2895 TRAIN/validation fingerprints verified in04B",
+      "evidence": "PIPELINE_04B_GOLD_CACHE_20261027T085350_079842Z_EVIDENCE.zip"
+    }
+  ],
+  "new_pipeline_artifacts": [
+    {
+      "path": "notebooks/04_gold_cache_lineage_audit.ipynb",
+      "sha256": "c8eef219084ec89ac07298ab88fc5f59011607f24a22a3e53a4f25eac2e08fee",
+      "worker_sha256": "d90b3f4ce29cc8610eab3a9d0bf8e7fb070bcfe8dfbf0fe75fbf05b2be452831",
+      "status": "ACCEPTED_REUSE",
+      "source": "Historical NB01 footer evidence and BUILD_CACHE metadata; independent selection and value verification"
+    },
+    {
+      "path": "notebooks/05a_spark_scaling_benchmark.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "CPU only, gold-03 only; 45 repeated single-node aggregation trials. Does not close full ETL or CSV/Parquet comparison.",
+      "sha256": "69314ed2bbd482533d7ea2cd955bebe403344127596c1380ecb03cb0ee3a39b4",
+      "worker_sha256": "061d7c0d30c79497663fc359b1094494c56952e247af3908089ad82f97422871",
+      "native_spark_execution": "ACCEPTED_KAGGLE"
+    },
+    {
+      "path": "notebooks/05b_csv_parquet_benchmark.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "CPU, gold-03 only; controlled CSV/Parquet export, full row parity and 20 repeated queries; full ETL remains open.",
+      "sha256": "26be1e9c2807024067b5c090213ca2c03e454a5f177dc16a8b5b43a556abb329",
+      "worker_sha256": "d713ec68cc6264d5daebfd3b02a5851c411571152c324e4d4c91dc49c75ed5b6",
+      "native_spark_execution": "ACCEPTED_KAGGLE"
+    },
+    {
+      "path": "notebooks/03a_raw_to_silver_rebuild.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Accepted full112RAW-file rebuild and28-month canonical parity.",
+      "sha256": "3c9afa4e154d9ac03e039b347d1945060547e20b76dd3e6f0c4ba35ab9226f78",
+      "worker_sha256": "72805e53b118c89b2f92bd9f0056a71cbe490adf8afc14551ebbf637cb7e037e",
+      "shared_module": "energy_forecasting/raw_silver.py",
+      "native_spark_execution": "ACCEPTED_KAGGLE",
+      "local_checks": "Source/metadata SHA,112-block order/missing-source guard, header ambiguity and cross-block ownership guard; actual Spark technical fixture runs before London build."
+    },
+    {
+      "path": "notebooks/03b_silver_to_gold_rebuild.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "69PASS,full60chunk canonical parity; preserve actual Gold DATA as dataset or Notebook Output for04B",
+      "sha256": "ba14bf42b3eef81699cc2cb078a1b5ef09f56091b843de8b10030b14c5f2f282",
+      "worker_sha256": "2b965f032cc2707bb19663e54c6874a09e86ed4f423eb320f66e12fb1dd9b3b3",
+      "shared_module": "energy_forecasting/gold.py",
+      "native_spark_execution": "ACCEPTED_KAGGLE",
+      "local_checks": "Historical feature AST unchanged; source/meta identity;60chunk continuity; split/meter ranking; gap/warmup ledger; accepted03A proof and source resolution tested.",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/04b_gold_to_cache_rebuild.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "20PASS,12arraySHA/keyhash parity and full meter ledger closure; next05C integrated run",
+      "sha256": "4cfaa277bcc5e4e855556744057930f24eef56b9734b726ebcb6e6a44adccaea",
+      "worker_sha256": "d095affeeb286a337b6d5b7744298aada933d05fec9f81b319f356a822651095",
+      "shared_module": "energy_forecasting/cache.py",
+      "native_full_execution": "ACCEPTED_KAGGLE",
+      "local_checks": "20 adversarial technical cases match original eligibility/sampling/history; NPY save/memmap byte identity; accepted03B proof; compile and notebook payload identity.",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/05c_raw_to_cache_end_to_end.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Verified same-allocation3stage chain;5671.59s wall,12cachearrays exact; no rerun needed",
+      "sha256": "fffc81f26ee9f9222125007f0da0cc70ba21ac48548706d290dc9f0fc960d86a",
+      "worker_sha256": "2b9c235e0c3432db0fc19acc3face00cae60c3bffe30b852ccde28cb86b3d733",
+      "shared_module": "energy_forecasting/pipeline.py",
+      "native_full_execution": "ACCEPTED_KAGGLE",
+      "local_checks": "All3 actual accepted stage archives pass proof verifier; tampered proof rejected; fresh03B proof branch and generated-data routing checked; bundle matches12 repo files; Linux subprocess/watchdog and native full chain await Kaggle.",
+      "notebook_bytes": 771804,
+      "kaggle_size_check": "PASS_LT_900000_BYTES",
+      "packaging": "base85+xz+utf8-json; actual notebook extraction reproduces all12 source/config/metadata files",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/07c_bundle_replay_and_inference_cost_cpu.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "203PASS/0FAIL,150nativeCPU trials accepted",
+      "sha256": "656a405d0164d83e10353ea9446116a6297316fff8d3686b89a0015d11ab1084",
+      "worker_sha256": "f5cda16d01130670952242d8ce7aa7a8148e07f84924c4bb0806938a920efd1b"
+    },
+    {
+      "path": "notebooks/09a_history_to_forecast_cpu.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "sha256": "39a616efbd5afd05a69bb4c78c8a16d0f088c59dbd971de46ad44f518d9588ef",
+      "note": "97PASS/0FAIL realhistorydemo accepted"
+    },
+    {
+      "path": "notebooks/09b_isolated_cpu_demo.ipynb",
+      "status": "ACCEPTED_WITH_STARTUP_WARNING",
+      "sha256": "4028da76aef053a4fa24f447975260ac55e7dc2ce503fa44e649cfb0d35577b4",
+      "note": "V2nativeaccepted;V3logcapturefixreadybutnotnativeexecuted;norerunneeded"
+    },
+    {
+      "path": "notebooks/02b_source_coverage_clock_diagnostics_cpu.ipynb",
+      "status": "ACCEPTED_DIAGNOSTICS_CLOCK_UNRESOLVED",
+      "sha256": "21aec1b3ee1ba475bbb348e75a96ecfed41d6af53f07f9ff78cb0e23f96e9ec5",
+      "note": "V2fixedAprilpartition;13PASS/0FAIL;no rerun needed"
+    },
+    {
+      "path": "notebooks/02c_raw_missing_meter_trace_cpu.ipynb",
+      "sha256": "69664f8026e959259eaa909208c2ee8888cd92470c9832fab696c3da70c31858",
+      "status": "ACCEPTED_REUSE",
+      "note": "16PASS;5Nullenergyrows,4assignedblocks"
+    },
+    {
+      "path": "notebooks/08a_frozen_retrospective_test_cohort_cpu.ipynb",
+      "sha256": "e082d6f06d383606c3a9464e20cdad8fa3c9aed4721517b8f473cad89291fe6a",
+      "status": "NEXT_RUN_CPU"
+    }
+  ],
+  "published_notebook_annotations": [
+    {
+      "path": "notebooks/03_silver_gold_audit.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Bản tương ứng ECFS_03; bằng chứng ECFS_03_20261025T071215_215950Z_EVIDENCE.zip. Chỉ kiểm Silver→Gold TRAIN/validation, không tạo Silver/Gold và không thay thế RAW→Silver.",
+      "sha256_before_navigation_annotation": "ecd365f52e17718a23049d942d2f844db2fcdf6a9bcfa0bb0384449acf5635fb",
+      "sha256": "1c88ac5c5d7a198c267ade3de92dcc2b073db3a7e939fb46886bc6d66f362ce7",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/04_gold_cache_lineage_audit.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Kiểm phần Gold→cache còn thiếu trên dữ liệu đã có. Không có nghĩa các bước 01–03 của toàn repository đã hoàn tất. Đây không phải ECFS_04 baseline cũ.",
+      "sha256_before_navigation_annotation": "5b5736f3003610b5f1c79972d55b19127bbff0fd134934d5154e59186995e71b",
+      "sha256": "c8eef219084ec89ac07298ab88fc5f59011607f24a22a3e53a4f25eac2e08fee",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/06a_matched_baselines.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Bản tương ứng ECFS_04 baseline. Giữ để tái lập khi có nhu cầu; không Run All chỉ để xem bảng kết quả.",
+      "sha256_before_navigation_annotation": "829321e45a9478ae5df70251d8c50dd14c4a95da60688e3ab458eac81f77751b",
+      "sha256": "2dd644d5bd8fe77eebd66db4ff80e241be6eb3ce2919e5042eae3cd56d475a53",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/06b_lightgbm.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Bản tương ứng ECFS_05. Model và các lượt seed42 đã có trong registry/result_evidence.json.",
+      "sha256_before_navigation_annotation": "037797c7df3125eed11fff34c3db324f3ef0db45cd40543fe69bb4ee0fb95f01",
+      "sha256": "80bd76063c799b905d496d6df4b54e2595cb6e80cd158905fdf575d7d195da77",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/06c_lstm.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Bản tương ứng ECFS_06. Các lượt chọn cấu hình seed42 đã hoàn tất; registry giữ kết quả H64.",
+      "sha256_before_navigation_annotation": "61d03075eeda071310cbfadd89174f27377afdf8ab7c369b7f932ae210cf4904",
+      "sha256": "db64036ca815a318ff0dbfb31b41d6d69dd97599d505f1fe1aa9e4091bdae243",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/06d_lstm_seed_stability.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Bản tương ứng ECFS_07A; đủ Original/SN seed142/242. Không chạy lại để theo số thứ tự tệp.",
+      "sha256_before_navigation_annotation": "5903700cbce954c2867b48b07ca4e578df3cfaf2a79d9333d0b04e4e84c851d8",
+      "sha256": "74108d2a0fecdb98590b6bb85c2e2dd4e69d32b6657e45e30ca498c060fba519",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/06e_lightgbm_seed_stability.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Bản tương ứng ECFS_07B; đủ Original/ScaleAware seed142/242.",
+      "sha256_before_navigation_annotation": "d96d0ae1e234de802630ea859b1884f3edfe613bc49c49343f0db6a46061f072",
+      "sha256": "10654d1987aba2d03d1713d26eeb0ba604f303cbdc94801a86397d3adedd3379",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/07a_development_diagnostics.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "Bản tương ứng ECFS_08; bằng chứng ECFS_08_20261026T075059_229895Z_EVIDENCE.zip.",
+      "sha256_before_navigation_annotation": "9c1213cc9d33fac363803d445ed60b2726a96b48a5ca0498b642ec4e07d17eff",
+      "sha256": "7ea9a844e8fe9bbad308cdda8bd1b55ca7c4153e739cee936b664ba5ee69bb34",
+      "executable_cells_unchanged": true
+    },
+    {
+      "path": "notebooks/07b_input_target_ablation.ipynb",
+      "status": "ACCEPTED_REUSE",
+      "note": "All6factorial runs accepted; scientific executable cells unchanged.",
+      "sha256_before_navigation_annotation": "a672165c3293e8d1697c521d2343ac903046c631625c2017d54b5b2cfd31a62e",
+      "sha256": "2eba42da210dfa0bfb681d32924b6b1fb541219c15100341d335ac84cc71ab04",
+      "executable_cells_unchanged": false,
+      "notebook_bytes": 52523,
+      "kaggle_size_check": "PASS_LT_900000_BYTES",
+      "scientific_worker_sha256": "76e62c06d14c3c0a1f102edfb35ed6f52acefd0b00bf7fcf6ad20ce88b1bca5d",
+      "scientific_worker_unchanged": true,
+      "cache_discovery": "Automatic rebuilt-cache marker; explicit path on ambiguity; worker still checks12SHA",
+      "change_scope": "Onlycache root/discovery and navigation modified; embedded training worker byte-identical"
+    }
+  ],
+  "gold_cache_lineage_acceptance": {
+    "source_zip": "PIPELINE_04_GOLD_CACHE_20261026T131649_157563Z_EVIDENCE.zip",
+    "source_zip_sha256": "fa64fff11f042c569a7e1dc3fddc266ad0b8f1e2f0c9dbeb6af5438ab0a51db9",
+    "status": "ACCEPTED_FULL_DEVELOPMENT_GOLD_TO_CACHE"
+  },
+  "benchmark_05a_acceptance": {
+    "status": "ACCEPTED_05A_SINGLE_NODE_SPARK_AGGREGATION",
+    "source_zip": "PIPELINE_05A_SPARK_20261026T143041_586620Z_EVIDENCE.zip",
+    "source_zip_sha256": "0a91d68bf8d5866890b6c0bd785f1d7a28d9495526a23d0e59c97938482c57bc",
+    "worker_sha256": "061d7c0d30c79497663fc359b1094494c56952e247af3908089ad82f97422871"
+  },
+  "benchmark_05b_acceptance": {
+    "status": "ACCEPTED_05B_CONTROLLED_CSV_PARQUET",
+    "source_zip": "PIPELINE_05B_FORMAT_20261026T152432_243297Z_EVIDENCE.zip",
+    "source_zip_sha256": "845326022e2a907506d38532a1f0163d43dc6ad09be626424c3ce39f55b92df9",
+    "worker_sha256": "d713ec68cc6264d5daebfd3b02a5851c411571152c324e4d4c91dc49c75ed5b6"
+  },
+  "raw_dataset_reference": {
+    "dataset": "jeanmidev/smart-meters-in-london",
+    "folder": "halfhourly_dataset/halfhourly_dataset",
+    "evidence": "Original notebook paths plus112file fingerprints and full RAW→Silver acceptance in03A",
+    "license_verification": "OPEN"
+  },
+  "raw_silver_acceptance": {
+    "status": "ACCEPTED_FULL_RAW_TO_SILVER_REBUILD",
+    "source_zip": "PIPELINE_03A_RAW_SILVER_20261026T155738_847945Z_EVIDENCE.zip",
+    "source_zip_sha256": "fd74f728d8afc6238317ba88feda7204b3d5a0c9f020056049f4ec837e73bf9c",
+    "worker_sha256": "72805e53b118c89b2f92bd9f0056a71cbe490adf8afc14551ebbf637cb7e037e"
+  },
+  "silver_gold_acceptance": {
+    "status": "ACCEPTED_FULL_SILVER_TO_GOLD_REBUILD",
+    "source_zip": "PIPELINE_03B_SILVER_GOLD_20261026T175826_503819Z_EVIDENCE.zip",
+    "source_zip_sha256": "1762e94aa0250428dcfd32a8d769a5fe0f6f605a5d812c06a02a06dc6b486e22",
+    "worker_sha256": "2b965f032cc2707bb19663e54c6874a09e86ed4f423eb320f66e12fb1dd9b3b3"
+  },
+  "gold_cache_rebuild_acceptance": {
+    "status": "ACCEPTED_FULL_GOLD_TO_CACHE_REBUILD",
+    "source_zip": "PIPELINE_04B_GOLD_CACHE_20261027T085350_079842Z_EVIDENCE.zip",
+    "source_zip_sha256": "384bb2978f2387ebf33ae12236a902b23fc7da8111e961a4694342df4ce8bb41",
+    "worker_sha256": "d095affeeb286a337b6d5b7744298aada933d05fec9f81b319f356a822651095"
+  },
+  "integrated_data_chain_acceptance": {
+    "status": "ACCEPTED_SAME_ALLOCATION_VERIFIED_RAW_TO_CACHE_CHAIN",
+    "source_zip": "PIPELINE_05C_RAW_TO_CACHE_20261027T111831_285954Z_EVIDENCE.zip",
+    "source_zip_sha256": "977745930380f9dc99da73bab0d9af826f9dc9c1effac17d244fd88bb54aa24c",
+    "worker_sha256": "2b9c235e0c3432db0fc19acc3face00cae60c3bffe30b852ccde28cb86b3d733"
+  },
+  "factorial_ablation_acceptance": {
+    "status": "ACCEPTED_07B_FACTORIAL_DEVELOPMENT",
+    "sources": [
+      {
+        "zip": "ECFS_09_InputOnly_H64_S42_20261027T162726_945590Z_EVIDENCE.zip",
+        "sha256": "032bf713405df8e1a3ddbd5ee979460a189ecb509fac620c40389a0d61d84afa"
+      },
+      {
+        "zip": "ECFS_09_InputOnly_H64_S142_20261027T170358_798427Z_EVIDENCE.zip",
+        "sha256": "760650d33da79db78f3bb1639ddbcb2f8f9226ff77f35cc820c6baf1d1ad6bc1"
+      },
+      {
+        "zip": "ECFS_09_InputOnly_H64_S242_20261027T231536_766029Z_EVIDENCE.zip",
+        "sha256": "4ab43d57a2338de25e69154d4a910911b754345b359d993e908d988e1d6f8866"
+      },
+      {
+        "zip": "ECFS_09_TargetOnly_H64_S42_20261027T163607_638518Z_EVIDENCE.zip",
+        "sha256": "949129604d06d2180e699c1325ec751ae9225880e332bd93fd5df74737281869"
+      },
+      {
+        "zip": "ECFS_09_TargetOnly_H64_S142_20261027T163616_986399Z_EVIDENCE.zip",
+        "sha256": "5c5cc2bcc365683cf3eff3ab0bd36a6b839d6a098495cebaa2a263482fde405b"
+      },
+      {
+        "zip": "ECFS_09_TargetOnly_H64_S242_20261027T231457_662298Z_EVIDENCE.zip",
+        "sha256": "82d9c240e63f204fbaf12be1a39f53e2b3bd183fd43e10ef01d497c5e3d413bb"
+      }
+    ],
+    "audit_date": "2026-10-28"
+  },
+  "inference_cost_next": {
+    "status": "READY_FOR_KAGGLE_NOT_YET_EXECUTED",
+    "notebook": "notebooks/07c_bundle_replay_and_inference_cost_cpu.ipynb",
+    "notebook_sha256": "656a405d0164d83e10353ea9446116a6297316fff8d3686b89a0015d11ab1084",
+    "worker": "energy_forecasting/inference_benchmark.py",
+    "worker_sha256": "f5cda16d01130670952242d8ce7aa7a8148e07f84924c4bb0806938a920efd1b",
+    "input_pack": {
+      "archive": "D:\\Big_data_project\\energy_forecasting\\PIPELINE_07C_INPUTS.zip",
+      "bytes": 121237091,
+      "sha256": "bff40f380a28251c1bebe1dea3946dd323a76a850740d4bb07e2a72b29ddeecd",
+      "manifest_sha256": "3ee9404bd9df6298de63d1f650e4587694725c0244a890e7adfe3e4969d7af4e",
+      "models": 10,
+      "payload_files": 21
+    },
+    "protocol": {
+      "models": 10,
+      "learned_model_seed": 42,
+      "threads": 4,
+      "batch_rows": [
+        1,
+        256,
+        1024
+      ],
+      "repeats": 5,
+      "timed_observations": 150,
+      "common_windows": 1024,
+      "timing_scope": "Warm resident model incl input/output transforms; excludes raw-history feature generation/disk/loading/network"
+    },
+    "local_checks": [
+      "Visible notebook worker byte-identical to repository module",
+      "Four LSTM inference functions AST-identical to accepted ablation worker",
+      "Input ZIP CRC and21payload hashes checked",
+      "All7learned model fixtures aligned to accepted predictions",
+      "Common history/lag parity and Ridge/naive replay passed",
+      "All executable notebook cells compile; below900KB"
+    ],
+    "limits": [
+      "Native Torch/LightGBM CPU run not performed locally; awaiting Kaggle evidence.",
+      "No final-model selection, untouched test evaluation or clean-install acceptance."
+    ]
+  },
+  "inference_cost_acceptance": {
+    "status": "ACCEPTED_07C_CPU_REPLAY_AND_INFERENCE",
+    "source_zip": "PIPELINE_07C_INFERENCE_CPU_20261028T025337_911225Z_EVIDENCE.zip",
+    "source_zip_sha256": "15e6b6a874cb486900600e95edcdccc23aef8fb9524f7b9acac1be3c22ce9b21"
+  },
+  "history_demo_next": {
+    "status": "READY_NOT_NATIVE_EXECUTED",
+    "notebook": "notebooks/09a_history_to_forecast_cpu.ipynb",
+    "sha256": "39a616efbd5afd05a69bb4c78c8a16d0f088c59dbd971de46ad44f518d9588ef",
+    "stage": "09_DEMO_BEFORE_FINAL_EVALUATION",
+    "inputs": [
+      "Existing dataset from PIPELINE_07C_INPUTS.zip",
+      "tuananh231/pyspark-cleaning-silver-parquet/silver/halfhourly"
+    ],
+    "selection": "First16common07Cvalidation windows; SNseed42fixed demonstration, no final-model selection",
+    "local_checks": [
+      "All cells compile; notebook below900KB",
+      "Feature/parser functions copied from accepted demo",
+      "Existing true336history fixture and real request parse/features run locally"
+    ],
+    "pending": "Native Silver read,14feature parity,10model replay,CLI subprocess and bundle export await Kaggle result."
+  },
+  "history_demo_acceptance": {
+    "source_zip": "PIPELINE_09A_HISTORY_DEMO_20261028T030951_622445Z_EVIDENCE.zip",
+    "source_zip_sha256": "cc0562ec9ef95c641e92b53f779e16740e8c6a5d8229b6c49ee9346089adf5c7",
+    "status": "ACCEPTED_09A_HISTORY_TO_FORECAST_DEMO"
+  },
+  "isolated_demo_next": {
+    "status": "ACCEPTED_09B_DEPENDENCY_ISOLATION_WITH_STARTUP_WARNING",
+    "notebook": "notebooks/09b_isolated_cpu_demo.ipynb",
+    "sha256": "4028da76aef053a4fa24f447975260ac55e7dc2ce503fa44e649cfb0d35577b4",
+    "worker_sha256": "eab9e98e09a1d5c4ef17cae5c7ec0ab0ba6862e499a2fcd8b4385a180968567d",
+    "input": "Dataset from accepted09A EVIDENCE ZIP; zip or extracted directory supported",
+    "accelerator": "CPU",
+    "internet_required": true,
+    "environment": "New venv, system_site_packages=False, numpy2.1.3,pandas2.3.3,torch2.11.0+cpu",
+    "checks_planned": [
+      "Manifest and payload SHA",
+      "No inherited site-packages/user-site",
+      "Versions/module origins/CPUbuild",
+      "pipcheck and complete freeze/install reports",
+      "16real-history predictions and5invalid inputs",
+      "CLIparity"
+    ],
+    "local_verification": "Allvisiblecells,workerandprobe compile;source equality andbudgetchecked. Package installation/nativeTorch not executed locally.",
+    "controller_revision": "SEPARATE_STDERR_V3_REPRODUCTION_LOG_FIX",
+    "bootstrap": "venv--without-pip then hostpip--python install targetpip; no system-sitepackages/user-site permitted",
+    "bootstrap_local_verification": {
+      "status": "PASS_LOCAL_WITHOUT_ENSUREPIP_BOOTSTRAP",
+      "scope": "Actual fresh venv withoutpip; installed pip from local bundled wheel via host pip--python; no network or Torch model replay.",
+      "pip_installed_inside_target": true,
+      "target_pip_check": "No broken requirements found",
+      "full_Kaggle_native_replay_verified": false
+    }
+  },
+  "isolated_demo_failed_runs": [
+    {
+      "source_zip": "PIPELINE_09B_CLEAN_CPU_20261028T032747_478215Z_EVIDENCE.zip",
+      "sha256": "44f907522a60949800835b40cbcacdd2f5729590be2408164b9195c27ade8364",
+      "status": "BLOCKED_09B",
+      "checks": {
+        "PASS": 52,
+        "FAIL": 1
+      },
+      "verified_payloads": 17,
+      "failed_stage": "create_venv / ensurepip",
+      "error_scope": "venv reported a failing ensurepip child; inner traceback unavailable in saved log. No dependency installation or model replay reached.",
+      "resolution": "V2 uses venv--without-pip, host pip--python installs target pip; empty-env and targetpip-origin checks added. Pending Kaggle rerun."
+    }
+  ],
+  "isolated_demo_acceptance": {
+    "status": "ACCEPTED_09B_DEPENDENCY_ISOLATION_WITH_STARTUP_WARNING",
+    "audit_date": "2026-10-28",
+    "source_zip": "PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z_EVIDENCE.zip",
+    "source_zip_sha256": "63017c5d89c030113e0a83565710d9bc7e1b5e0f27cfece8cb1c00dc05a0bd10",
+    "payload_files_verified": 32,
+    "source_checks": {
+      "PASS": 66,
+      "FAIL": 0
+    },
+    "summary": {
+      "status": "PASS_09B_ISOLATED_CPU_DEMO",
+      "controller_revision": "WITHOUT_ENSUREPIP_BOOTSTRAP_V2",
+      "training_performed": false,
+      "test_or_portugal_read": false,
+      "limits": [
+        "New Python venv with system_site_packages=False on the same Kaggle host/OS; not a new machine or full-project clean rebuild.",
+        "Only the SNH64seed42 development demo is in scope. Installation and replay are accepted only after PASS. No final-model or untouched-test claim.",
+        "Requires Internet to install packages from PyPI and the official PyTorch CPU index.",
+        "Top-level package versions pinned; full installed transitive versions and pip install reports saved for review.",
+        "Source clock/DST, original-source coverage, literature audit and final evaluation remain open."
+      ],
+      "isolation_result": {
+        "status": "PASS_ISOLATED_CPU_DEMO",
+        "prefix": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv",
+        "base_prefix": "/usr",
+        "user_site_enabled": false,
+        "module_origins": {
+          "numpy": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv/lib/python3.13/site-packages/numpy/__init__.py",
+          "pandas": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv/lib/python3.13/site-packages/pandas/__init__.py",
+          "torch": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv/lib/python3.13/site-packages/torch/__init__.py"
+        },
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "torch": "2.11.0+cpu",
+        "cuda_build": null,
+        "rows": 16,
+        "feature_max_abs_error": 0.0,
+        "prediction_max_abs_error": 0.0,
+        "invalid_cases_rejected": [
+          "length",
+          "negative",
+          "time_gap",
+          "future_target",
+          "timezone"
+        ]
+      },
+      "elapsed_seconds_before_packaging": 54.20370713199986,
+      "checks": {
+        "PASS": 66,
+        "FAIL": 0
+      }
+    },
+    "isolation_result": {
+      "status": "PASS_ISOLATED_CPU_DEMO",
+      "prefix": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv",
+      "base_prefix": "/usr",
+      "user_site_enabled": false,
+      "module_origins": {
+        "numpy": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv/lib/python3.13/site-packages/numpy/__init__.py",
+        "pandas": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv/lib/python3.13/site-packages/pandas/__init__.py",
+        "torch": "/kaggle/working/PIPELINE_09B_CLEAN_CPU_20261028T033512_786548Z/venv/lib/python3.13/site-packages/torch/__init__.py"
+      },
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "torch": "2.11.0+cpu",
+      "cuda_build": null,
+      "rows": 16,
+      "feature_max_abs_error": 0.0,
+      "prediction_max_abs_error": 0.0,
+      "invalid_cases_rejected": [
+        "length",
+        "negative",
+        "time_gap",
+        "future_target",
+        "timezone"
+      ]
+    },
+    "packages_verified_against_install_reports": 17,
+    "wheel_hashes_missing_in_reports": [
+      "Jinja2",
+      "MarkupSafe",
+      "setuptools"
+    ],
+    "warnings": {
+      "code": "HOST_SITECUSTOMIZE_WRAPT_MISSING",
+      "logs": [
+        "bootstrap_pip.log",
+        "empty_venv_probe.log",
+        "install_numpy_pandas.log",
+        "install_torch_cpu.log",
+        "isolated_cli.log",
+        "isolated_probe.log",
+        "pip_check.log",
+        "pip_freeze.log",
+        "target_pip_origin.log"
+      ],
+      "observation": "Nonfatal sitecustomize import exception at interpreter startup; its origin was not recorded. Model deps load from newvenv and replay succeeds.",
+      "freeze_issue": "Rawinstalled_requirements.txt contains mergedstartupdiagnostic. Preserved in originalZIP; clean17versionlines independently matchedtoinstallreports."
+    },
+    "lock_file": "requirements-demo-cpu-linux-py313.lock.txt",
+    "lock_sha256": "84ffa2a64dd02e8b08f5729c71eeef0a0f95ccdc317d76d49ca71338beeaac7b",
+    "scope": "Freshpackageenvironment on sameKagglehost accepted; hoststartup notwarningfree; no fullproject/OScleaninstall orfinaltestclaim.",
+    "accepted_worker_sha256": "b4238aa068748a3413da2070db391b04e2f6da680e580d69d2ad89c5585759a7",
+    "reproduction_log_fix": {
+      "revision": "SEPARATE_STDERR_V3",
+      "worker_sha256": "eab9e98e09a1d5c4ef17cae5c7ec0ab0ba6862e499a2fcd8b4385a180968567d",
+      "native_execution": "NOT_RUN;no rerun required to accept historicalV2 replay",
+      "change": "Separate stdout/stderr; startup warnings retained explicitly, never put into newrequirements output."
+    }
+  },
+  "source_diagnostics_next": {
+    "status": "ACCEPTED_02B_COHORT_AND_CLOCK_DIAGNOSTICS_CLOCK_UNRESOLVED",
+    "notebook": "notebooks/02b_source_coverage_clock_diagnostics_cpu.ipynb",
+    "sha256": "21aec1b3ee1ba475bbb348e75a96ecfed41d6af53f07f9ff78cb0e23f96e9ec5",
+    "worker_sha256": "68653d30af14ba98e67eee21eed3f66d6b3b8551a6298f4d4793bf6eaf5adf07",
+    "inputs": [
+      "jeanmidev/smart-meters-in-london (householdmetadataCSV)",
+      "tuananh231/pyspark-cleaning-silver-parquet (Silver)"
+    ],
+    "scope": "Fill stage02 sourcecohort gap;4fixedmeters/4transitiondates diagnostics;doesnotassert timezoneverified",
+    "local_checks": "Allcellscompile,5561IDs pinnedto03Aprofile,4fullspanmeters predetermined,EuropeLondonreference46/50slotschecked",
+    "remaining": "ActualKagglemetadata andSilverdiagnostics;authoritativeclockdocumentation stillrequired.",
+    "controller_revision": "CROSS_MONTH_PARTITIONS_V2",
+    "local_regression_verified": true
+  },
+  "source_diagnostics_partial_acceptance": {
+    "status": "PARTIAL_ACCEPTANCE_COHORT_VALID_CROSS_MONTH_FIX_REQUIRED",
+    "source_zip": "PIPELINE_02B_SOURCE_CLOCK_20261028T072739_531909Z_EVIDENCE.zip",
+    "source_zip_sha256": "92726c7b289a8021c12ac2e8eac4e40a9e6ff97961c33cb9a17e16446b07cc2d",
+    "audit_date": "2026-10-28",
+    "payload_files_verified": 12,
+    "source_checks": {
+      "PASS": 10,
+      "FAIL": 0
+    },
+    "accepted_worker_sha256": "e5fbe68316d0688250c473d59009eb305a0ef4be983786e71c992d59282da5d9",
+    "cohort": {
+      "metadata_file": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/informations_households.csv",
+      "metadata_sha256": "aae66bc6f94f1949d1676e76a15934b89435ef48d68bac976aea8df8dcbe9bfe",
+      "metadata_rows": 5566,
+      "metadata_unique_ids": 5566,
+      "duplicate_nonempty_ids": 0,
+      "snapshot_unique_ids": 5561,
+      "metadata_only_ids": [
+        "MAC001150",
+        "MAC005556",
+        "MAC005559",
+        "MAC005560",
+        "MAC005563"
+      ],
+      "snapshot_only_ids": [],
+      "official_description_households": 5567,
+      "official_count_minus_snapshot": 6,
+      "absence_reasons_verified": false
+    },
+    "valid_transition_day_records": 16,
+    "transition_day_observation": "Allfourmeters have48uniquelabels on eachoffourtransitiondates; no timezoneproof.",
+    "invalid_adjacent_day_records": [
+      {
+        "transition_date": "2013-03-31",
+        "day": "2013-04-01",
+        "meter_id": "MAC000003",
+        "observed_rows": "0",
+        "unique_timestamp_labels": "0",
+        "duplicate_labels": "0",
+        "expected_slots_if_UTC_day": "48",
+        "expected_slots_if_Europe_London_civil_day": "48",
+        "first_observed_label": "",
+        "last_observed_label": ""
+      },
+      {
+        "transition_date": "2013-03-31",
+        "day": "2013-04-01",
+        "meter_id": "MAC000006",
+        "observed_rows": "0",
+        "unique_timestamp_labels": "0",
+        "duplicate_labels": "0",
+        "expected_slots_if_UTC_day": "48",
+        "expected_slots_if_Europe_London_civil_day": "48",
+        "first_observed_label": "",
+        "last_observed_label": ""
+      },
+      {
+        "transition_date": "2013-03-31",
+        "day": "2013-04-01",
+        "meter_id": "MAC000015",
+        "observed_rows": "0",
+        "unique_timestamp_labels": "0",
+        "duplicate_labels": "0",
+        "expected_slots_if_UTC_day": "48",
+        "expected_slots_if_Europe_London_civil_day": "48",
+        "first_observed_label": "",
+        "last_observed_label": ""
+      },
+      {
+        "transition_date": "2013-03-31",
+        "day": "2013-04-01",
+        "meter_id": "MAC000017",
+        "observed_rows": "0",
+        "unique_timestamp_labels": "0",
+        "duplicate_labels": "0",
+        "expected_slots_if_UTC_day": "48",
+        "expected_slots_if_Europe_London_civil_day": "48",
+        "first_observed_label": "",
+        "last_observed_label": ""
+      }
+    ],
+    "bug": "V1readMarch2013partitiononlybeforecountingApril1,producing4artificialzeros. Do not interpret as missingdata.",
+    "clock_verified": false,
+    "absence_reasons_verified": false,
+    "next": "Fixpartitionplanningacrossmonthboundary;rerun02Bonly.",
+    "fix": {
+      "revision": "CROSS_MONTH_PARTITIONS_V2",
+      "worker_sha256": "68653d30af14ba98e67eee21eed3f66d6b3b8551a6298f4d4793bf6eaf5adf07",
+      "changes": [
+        "Planall12daysand5monthpartitions",
+        "LoadMarchandAprilbeforeApril1count",
+        "Blockcountinganydaywhosepartitionisnotloaded",
+        "Export5metadataonlyhouseholdrecordswithoriginalcolumns"
+      ],
+      "local_regression": "SyntheticApril1with48slotsgives48;missingAprilpartitionraises;separategenuine42slotdayretained",
+      "native_rerun": "PENDING"
+    }
+  },
+  "source_diagnostics_acceptance": {
+    "status": "ACCEPTED_02B_COHORT_AND_CLOCK_DIAGNOSTICS_CLOCK_UNRESOLVED",
+    "source_zip": "PIPELINE_02B_SOURCE_CLOCK_20261028T073612_253350Z_EVIDENCE.zip",
+    "source_zip_sha256": "76b59fbccbd71727321b84a106849f0eff9f7b7de5c68728dd48e1c9958081ac",
+    "audit_date": "2026-10-28",
+    "payload_files_verified": 14,
+    "checks": {
+      "PASS": 13,
+      "FAIL": 0
+    },
+    "cohort": {
+      "metadata_file": "/kaggle/input/datasets/jeanmidev/smart-meters-in-london/informations_households.csv",
+      "metadata_sha256": "aae66bc6f94f1949d1676e76a15934b89435ef48d68bac976aea8df8dcbe9bfe",
+      "metadata_rows": 5566,
+      "metadata_unique_ids": 5566,
+      "duplicate_nonempty_ids": 0,
+      "snapshot_unique_ids": 5561,
+      "metadata_only_ids": [
+        "MAC001150",
+        "MAC005556",
+        "MAC005559",
+        "MAC005560",
+        "MAC005563"
+      ],
+      "snapshot_only_ids": [],
+      "official_description_households": 5567,
+      "official_count_minus_snapshot": 6,
+      "absence_reasons_verified": false
+    },
+    "metadata_only_records": [
+      {
+        "LCLid": "MAC001150",
+        "stdorToU": "Std",
+        "Acorn": "ACORN-H",
+        "Acorn_grouped": "Comfortable",
+        "file": "block_66"
+      },
+      {
+        "LCLid": "MAC005559",
+        "stdorToU": "Std",
+        "Acorn": "ACORN-J",
+        "Acorn_grouped": "Comfortable",
+        "file": "block_73"
+      },
+      {
+        "LCLid": "MAC005560",
+        "stdorToU": "Std",
+        "Acorn": "ACORN-P",
+        "Acorn_grouped": "Adversity",
+        "file": "block_92"
+      },
+      {
+        "LCLid": "MAC005556",
+        "stdorToU": "Std",
+        "Acorn": "ACORN-Q",
+        "Acorn_grouped": "Adversity",
+        "file": "block_109"
+      },
+      {
+        "LCLid": "MAC005563",
+        "stdorToU": "Std",
+        "Acorn": "ACORN-Q",
+        "Acorn_grouped": "Adversity",
+        "file": "block_109"
+      }
+    ],
+    "diagnostic_records": 48,
+    "total_observed_rows": 2298,
+    "april1_corrected_counts": [
+      48,
+      48,
+      48,
+      48
+    ],
+    "other_observed_gap": [
+      {
+        "transition_date": "2013-10-27",
+        "day": "2013-10-28",
+        "meter_id": "MAC000015",
+        "source_partition_loaded": "True",
+        "observed_rows": "42",
+        "unique_timestamp_labels": "42",
+        "duplicate_labels": "0",
+        "expected_slots_if_UTC_day": "48",
+        "expected_slots_if_Europe_London_civil_day": "48",
+        "first_observed_label": "2013-10-28 00:00:00",
+        "last_observed_label": "2013-10-28 23:30:00"
+      }
+    ],
+    "source_clock_verified": false,
+    "absence_reasons_verified": false,
+    "limits": [
+      "Metadata-file membership is not proof of the reason a household is absent from a repackaged data snapshot.",
+      "Official source description says5567households; identifiers of all5567were not supplied, so compare counts separately.",
+      "Four fixed meters and four transition dates are diagnostics, not a full timezone/DST validation.",
+      "Silver timestamps have inherited UTC interpretation. Do not silently relabel or rebuild datasets based on counts.",
+      "Historical TEST dates may occur in data-engineering diagnostics; no model or predictive accuracy evaluation occurs."
+    ],
+    "supersedes_only": "V1adjacentdaycounts;oldinvalidApril1zerosretainedasdocumentedbug,notdata."
+  },
+  "raw_meter_trace_next": {
+    "status": "READY_NOT_NATIVE_EXECUTED",
+    "notebook": "notebooks/02c_raw_missing_meter_trace_cpu.ipynb",
+    "sha256": "69664f8026e959259eaa909208c2ee8888cd92470c9832fab696c3da70c31858",
+    "inputs": [
+      "jeanmidev/smart-meters-in-london"
+    ],
+    "raw_blocks": [
+      "block_109.csv",
+      "block_66.csv",
+      "block_73.csv",
+      "block_92.csv"
+    ],
+    "target_meter_ids": [
+      "MAC001150",
+      "MAC005556",
+      "MAC005559",
+      "MAC005560",
+      "MAC005563"
+    ],
+    "scope": "Only4metadata-assignedRAWblocks;exactacceptedSparkclassifier;no full112rescan claim",
+    "native_result": "PENDING"
+  },
+  "raw_meter_trace_acceptance": {
+    "status": "ACCEPTED_02C_ASSIGNED_RAW_BLOCK_TRACE",
+    "audit_date": "2026-10-28",
+    "source_zip": "PIPELINE_02C_RAW_METER_TRACE_20261028T074648_204020Z_EVIDENCE.zip",
+    "source_zip_sha256": "a4d9a39aff8496c7c161ea755c19980b10651ab870f16418ddb3cc9f988e2383",
+    "payload_files_verified": 11,
+    "checks": {
+      "PASS": 16,
+      "FAIL": 0
+    },
+    "raw_rows_scanned": 5710395,
+    "raw_files_scanned": 4,
+    "matched_rows": [
+      {
+        "raw_file": "block_109.csv",
+        "meter_id_raw": "MAC005556",
+        "timestamp_raw": "2012-12-19 12:32:39.0000000",
+        "energy_raw": "Null"
+      },
+      {
+        "raw_file": "block_109.csv",
+        "meter_id_raw": "MAC005563",
+        "timestamp_raw": "2012-12-19 12:32:41.0000000",
+        "energy_raw": "Null"
+      },
+      {
+        "raw_file": "block_66.csv",
+        "meter_id_raw": "MAC001150",
+        "timestamp_raw": "2012-12-18 15:18:21.0000000",
+        "energy_raw": "Null"
+      },
+      {
+        "raw_file": "block_73.csv",
+        "meter_id_raw": "MAC005559",
+        "timestamp_raw": "2012-12-19 12:32:39.0000000",
+        "energy_raw": "Null"
+      },
+      {
+        "raw_file": "block_92.csv",
+        "meter_id_raw": "MAC005560",
+        "timestamp_raw": "2012-12-19 12:32:40.0000000",
+        "energy_raw": "Null"
+      }
+    ],
+    "classified_rows": [
+      {
+        "meter_id": "MAC005556",
+        "timestamp": "2012-12-19 12:32:39",
+        "energy_kwh": "",
+        "_corrupt_record": "",
+        "reject_reason": "INVALID_ENERGY"
+      },
+      {
+        "meter_id": "MAC005563",
+        "timestamp": "2012-12-19 12:32:41",
+        "energy_kwh": "",
+        "_corrupt_record": "",
+        "reject_reason": "INVALID_ENERGY"
+      },
+      {
+        "meter_id": "MAC001150",
+        "timestamp": "2012-12-18 15:18:21",
+        "energy_kwh": "",
+        "_corrupt_record": "",
+        "reject_reason": "INVALID_ENERGY"
+      },
+      {
+        "meter_id": "MAC005559",
+        "timestamp": "2012-12-19 12:32:39",
+        "energy_kwh": "",
+        "_corrupt_record": "",
+        "reject_reason": "INVALID_ENERGY"
+      },
+      {
+        "meter_id": "MAC005560",
+        "timestamp": "2012-12-19 12:32:40",
+        "energy_kwh": "",
+        "_corrupt_record": "",
+        "reject_reason": "INVALID_ENERGY"
+      }
+    ],
+    "meter_traces": [
+      {
+        "meter_id": "MAC001150",
+        "metadata_assigned_file": "block_66.csv",
+        "matched_rows_in_four_blocks": 1,
+        "found_files": [
+          "block_66.csv"
+        ],
+        "reason_counts": {
+          "INVALID_ENERGY": 1
+        },
+        "conclusion_scope": "All matched rows rejected by accepted cleaning classifier"
+      },
+      {
+        "meter_id": "MAC005559",
+        "metadata_assigned_file": "block_73.csv",
+        "matched_rows_in_four_blocks": 1,
+        "found_files": [
+          "block_73.csv"
+        ],
+        "reason_counts": {
+          "INVALID_ENERGY": 1
+        },
+        "conclusion_scope": "All matched rows rejected by accepted cleaning classifier"
+      },
+      {
+        "meter_id": "MAC005560",
+        "metadata_assigned_file": "block_92.csv",
+        "matched_rows_in_four_blocks": 1,
+        "found_files": [
+          "block_92.csv"
+        ],
+        "reason_counts": {
+          "INVALID_ENERGY": 1
+        },
+        "conclusion_scope": "All matched rows rejected by accepted cleaning classifier"
+      },
+      {
+        "meter_id": "MAC005556",
+        "metadata_assigned_file": "block_109.csv",
+        "matched_rows_in_four_blocks": 1,
+        "found_files": [
+          "block_109.csv"
+        ],
+        "reason_counts": {
+          "INVALID_ENERGY": 1
+        },
+        "conclusion_scope": "All matched rows rejected by accepted cleaning classifier"
+      },
+      {
+        "meter_id": "MAC005563",
+        "metadata_assigned_file": "block_109.csv",
+        "matched_rows_in_four_blocks": 1,
+        "found_files": [
+          "block_109.csv"
+        ],
+        "reason_counts": {
+          "INVALID_ENERGY": 1
+        },
+        "conclusion_scope": "All matched rows rejected by accepted cleaning classifier"
+      }
+    ],
+    "conclusion": "In eachmetadataassignedblock,eachofthe5metadata-onlymetershas1rowwithliteralNullenergy,rejectedbytheacceptedINVALID_ENERGYpolicy. No validrows foundinthese4blocks.",
+    "scope_limits": [
+      "Only four metadata-assigned RAW blocks are newly inspected. Missing from these blocks does not prove absence from all other108blocks.",
+      "Cleaning reasons use the accepted Spark classifier on matched rows; no new cleaning policy is introduced.",
+      "No rows in assignedblock supports an upstream metadata/snapshot discrepancy, not a verified historical cause.",
+      "This trace does not establish original timezone/DST semantics or alter model results."
+    ],
+    "raw_to_silver_invalid_energy_decomposition": {
+      "previous_full_invalid_energy": 5560,
+      "these_five_rows": 5,
+      "arithmetic_remainder": 5555,
+      "note": "Remainder by subtraction, not a new rescan of all other blocks."
+    }
+  },
+  "test_cohort_next": {
+    "status": "READY_NOT_NATIVE_EXECUTED",
+    "notebook": "notebooks/08a_frozen_retrospective_test_cohort_cpu.ipynb",
+    "sha256": "e082d6f06d383606c3a9464e20cdad8fa3c9aed4721517b8f473cad89291fe6a",
+    "policy_file": "registry/evaluation_policy.json",
+    "policy_sha256": "03587c3f0f24d728b89b96ea9925d7a9a08857ddd865e6d9f9be1bb8b61bdb2c",
+    "inputs": [
+      "tuananh231/03b-silver-to-gold (actualParquet)"
+    ],
+    "phase": "Cohortconstructiononly;no modelpredictions",
+    "local_checks": [
+      "Exactfrozeneligibilitymodulehash",
+      "Technicaleligibilityfixturespass",
+      "Syntheticmeterhistory/featureparity",
+      "Shuffledroworderinvariance",
+      "Gaprejection",
+      "Splitboundaryguard",
+      "Pinnedrelativepathresolution",
+      "Notebookcompile/sourcehash/size"
+    ],
+    "native_result": "PENDING;no empiricaltestwindowcountorforecastmetricyet"
+  },
+  "source_documentation_review": {
+    "checked_date": "2026-10-30",
+    "london_official_url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+    "verified": [
+      "Half-hour interval andkWh units",
+      "Official description5567households andapproximately167Mrows",
+      "CreativeCommonsAttribution genericlabel; version notspecified on inspectedpage",
+      "Official168-file option differsfrom Kaggle112-block layout"
+    ],
+    "unknown": [
+      "Originaltimestamp timezone/DST convention",
+      "Specificlicenseversion and repackaged terms",
+      "OneID difference between source5567 and metadata5566"
+    ],
+    "impact_policy": "Do not re-label inherited UTC as verified physical local clock. Hour/day/seasonal-feature interpretation is conditional. If authoritative clock evidence conflicts, assess feature/eligibility impact before changing data or retraining. No blanket rebuild authorized by merely not finding documentation.",
+    "release_policy": "Public sample redistribution remains unaccepted; preserve source links/attribution and use access instructions pending clarification."
+  }
+}

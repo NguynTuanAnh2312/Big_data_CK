@@ -1,0 +1,7 @@
+{
+  "cache_root": "",
+  "bundle_source": "",
+  "search_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "threads": 4
+}

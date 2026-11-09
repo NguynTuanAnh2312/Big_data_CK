@@ -1,0 +1,43 @@
+{
+  "input_root": "/kaggle/input",
+  "data_root": "",
+  "output_root": "/kaggle/working",
+  "spark_master": "local[4]",
+  "shuffle_partitions": 96,
+  "io_repeats": 5,
+  "device": "auto",
+  "cpu_threads": 4,
+  "seed": 42,
+  "neural_kernels": [
+    "LSTM48_reference",
+    "MLP_shared_reference"
+  ],
+  "lstm_hidden": 64,
+  "batch_sizes": [
+    256,
+    512,
+    1024
+  ],
+  "warmup_steps": 3,
+  "compute_repeats": 5,
+  "steps_per_repeat": 10,
+  "tree_rows": [
+    20000,
+    100000
+  ],
+  "tree_features": [
+    66,
+    354
+  ],
+  "tree_rounds": 50,
+  "planning_rows": [
+    200000,
+    500000,
+    1000000,
+    2000000,
+    5000000,
+    10000000,
+    20000000
+  ],
+  "result_pointer_path": "/kaggle/working/renewal05_workers/latest_result.json"
+}

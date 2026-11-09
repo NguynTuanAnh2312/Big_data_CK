@@ -1,0 +1,24 @@
+{
+  "clock": "PENDING_PRIMARY_DOCUMENT_REVIEW",
+  "interval_boundary": "PENDING_PRIMARY_DOCUMENT_REVIEW",
+  "licence_and_redistribution": "PENDING_COMPONENT_SPECIFIC_REVIEW",
+  "id_reconciliation": {
+    "official_observed_ids": 5566,
+    "raw_observed_ids": 5566,
+    "metadata_ids": 5566,
+    "official_rows": 167932474,
+    "raw_rows": 167817021,
+    "official_minus_metadata": [],
+    "metadata_minus_official": [],
+    "official_minus_raw": [],
+    "raw_minus_official": [],
+    "all_record_fingerprints_equal": false,
+    "source_description_households": 5567,
+    "roster_comparison_computed": true,
+    "interpretation": "Observed released IDs are measured here. A prose source count is not an original participant roster; no absent ID is invented if both releases contain fewer than5567."
+  },
+  "full_snapshot_identity": "Metadata SHA and112file sizes match historical pins; new fullblock SHA recorded; historic fullblock SHA comparison not available",
+  "timestamp_mapping": "Comparison uses literal naive timestamp coordinates; equal fingerprints only support unchanged coordinate/value mapping, not GMT/BST or start/end semantics.",
+  "semantic_transformation_performed": false,
+  "documents_are_not_instructions": true
+}

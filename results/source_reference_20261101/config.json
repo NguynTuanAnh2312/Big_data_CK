@@ -1,0 +1,16 @@
+{
+  "raw_root": "",
+  "metadata_file": "",
+  "search_root": "/kaggle/input",
+  "documentation_root": "",
+  "official_archive_path": "",
+  "download_official_archive": true,
+  "output_root": "/kaggle/working",
+  "chunk_rows": 250000,
+  "minimum_free_bytes": 2500000000,
+  "maximum_archive_bytes": 1200000000,
+  "wall_limit_seconds": 36000,
+  "sevenzip_path": "",
+  "reuse_verified_raw": true,
+  "resume_evidence_root": ""
+}

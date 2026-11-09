@@ -1,0 +1,116 @@
+{
+  "status": "PROVISIONAL_COORDINATE_SPLIT_SPECIFICATION",
+  "intervals": [
+    {
+      "fold": "winter",
+      "role": "TRAIN",
+      "public_role": "TRAIN",
+      "start": "2011-11-01",
+      "end": "2013-01-01"
+    },
+    {
+      "fold": "winter",
+      "role": "VALIDATION_STOP",
+      "public_role": "VALIDATION",
+      "start": "2013-01-01",
+      "end": "2013-02-01"
+    },
+    {
+      "fold": "winter",
+      "role": "VALIDATION_SELECT",
+      "public_role": "VALIDATION",
+      "start": "2013-02-01",
+      "end": "2013-03-01"
+    },
+    {
+      "fold": "summer",
+      "role": "TRAIN",
+      "public_role": "TRAIN",
+      "start": "2011-11-01",
+      "end": "2013-05-01"
+    },
+    {
+      "fold": "summer",
+      "role": "VALIDATION_STOP",
+      "public_role": "VALIDATION",
+      "start": "2013-05-01",
+      "end": "2013-06-01"
+    },
+    {
+      "fold": "summer",
+      "role": "VALIDATION_SELECT",
+      "public_role": "VALIDATION",
+      "start": "2013-06-01",
+      "end": "2013-07-01"
+    },
+    {
+      "fold": "autumn",
+      "role": "TRAIN",
+      "public_role": "TRAIN",
+      "start": "2011-11-01",
+      "end": "2013-09-01"
+    },
+    {
+      "fold": "autumn",
+      "role": "VALIDATION_STOP",
+      "public_role": "VALIDATION",
+      "start": "2013-09-01",
+      "end": "2013-10-01"
+    },
+    {
+      "fold": "autumn",
+      "role": "VALIDATION_SELECT",
+      "public_role": "VALIDATION",
+      "start": "2013-10-01",
+      "end": "2013-11-01"
+    },
+    {
+      "fold": "final",
+      "role": "TRAIN",
+      "public_role": "TRAIN",
+      "start": "2011-11-01",
+      "end": "2013-10-01"
+    },
+    {
+      "fold": "final",
+      "role": "VALIDATION",
+      "public_role": "VALIDATION",
+      "start": "2013-10-01",
+      "end": "2013-11-01"
+    },
+    {
+      "fold": "final",
+      "role": "TEST",
+      "public_role": "TEST",
+      "start": "2013-11-01",
+      "end": "2014-03-01"
+    }
+  ],
+  "interval_rule": "[start,end) in preserved source-naive coordinates",
+  "source_data_manifest_sha256": "25bf7c8dc55a1b85e25f7a4098afb3d24c277141a5e05bfdce13433fb68d3566",
+  "protocol_canonical_sha256": "6b955352016cd4c073ba2980a92e8e26f2721145e974fa1c3411f9149a571dd0",
+  "source_time_review": {
+    "publisher_release": "Confirms half-hour energy and source context; clock and interval endpoint not specified in the captured text",
+    "related_2013_standard": "Explicit GMT/no BST and preceding-half-hour description for filtered Standard2013 release; applicability to full CSV not demonstrated",
+    "uk_clock_rules": "Defines UK civil clock rules, not CSV encoding",
+    "duplicate_review": "Duplicates occur on many non-transition dates. This does not establish what every repeated source coordinate represents.",
+    "clock_for_exact_full_csv": "UNRESOLVED",
+    "interval_boundary_for_exact_full_csv": "UNRESOLVED"
+  },
+  "window_creation_authorized": false,
+  "training_authorized": false,
+  "evaluation_keys_created": false,
+  "next_gate": "Approve source-time/interval policy; requalify bounds if interpretation changes; NB04 must then construct immutable common eligible forecast keys",
+  "coverage_definitions": {
+    "observed_rows": "Accepted source records in each interval, not model windows",
+    "in_span_coordinate_slots": "Slots in intersection of interval and each meter observed first/last span",
+    "full_panel_slots": "All accepted meters times all nominal coordinate slots; includes pre-entry and post-exit periods"
+  },
+  "new_meter_policy": "Retain and report meters absent from fold TRAIN at data stage. Later models must declare support; do not silently discard model-specific rows.",
+  "history_policy": "Allow already observed pre-boundary history when constructing one-step windows; no automatic336-step burn-in at every split",
+  "selection_policy": "Select configurations using equally weighted development-fold VALIDATION_SELECT micro-MAE; macro metrics and every fold also reported. TEST is reserved for the frozen comparison.",
+  "final_fit_recipe": "Retrain each frozen learned configuration from fresh initialization on final TRAIN; refit scalers on final TRAIN only. Use final VALIDATION only to choose stopping under the locked rule. Freeze checkpoint hashes before running TEST.",
+  "learned_transforms": "Fit each fold TRAIN only; no feature/scaler/learning happens in03",
+  "test_access": "This notebook counts timestamps and meters in proposed TEST; no energy outcomes, model errors or tuning computed",
+  "partial_boundary_periods": "Keep published proposed end bounds; report observed last timestamp and coverage, do not invent full-day/month observations"
+}

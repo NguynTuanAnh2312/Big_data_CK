@@ -1,0 +1,15 @@
+{
+  "status": "ACCEPTED_05_CPU_RESOURCE_CALIBRATION;REAL_WINDOW_PILOT_AND_BUDGET_LOCK_PENDING",
+  "zip_sha256": "db0348659854ca0b680c64174c4363a959ab695de0350f495378978f62f4e860",
+  "payload_hashes_verified": 23,
+  "worker_sources_match": true,
+  "io_repeats": 5,
+  "synthetic_neural_trial_rows": 30,
+  "synthetic_tree_trial_rows": 4,
+  "cuda_available": false,
+  "torch": "2.11.0+cpu",
+  "t4_performance_measured": false,
+  "final_budget_locked": false,
+  "time_policy_accepted": false,
+  "local_scope": "ZIP/hash/source and saved aggregate-statistic replay; no replay of native Kaggle performance locally."
+}

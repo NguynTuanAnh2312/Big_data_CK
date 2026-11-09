@@ -1,0 +1,8 @@
+{
+  "retrospective_zip": "",
+  "development_zip": "",
+  "search_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 20261030
+}
