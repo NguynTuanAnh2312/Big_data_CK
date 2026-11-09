@@ -1,267 +1,306 @@
 {
-  "id": "LONDON_V2_FORECAST_FACTORY_PROTOCOL",
-  "revision": 2,
-  "date": "2026-11-09",
-  "status": "FROZEN_AT_TAG_v2-protocol",
-  "design_document": "Thiết kế hệ thống dự báo.md (supersedes the earlier upgrade notes and protocol_v2 revision 1)",
-  "v1_record": "protocol.json stays frozen as the V1 record; V2 never edits it",
-  "time_contract": {
-    "ts_end": "Source label, TimestampNTZ read as UTC; spark.sql.session.timeZone=UTC",
-    "clock_hypothesis": "GMT all year (no BST shift); label marks the END of the half-hour",
-    "ts_start": "ts_end - 30 min; the reading belongs to date(ts_start), so label 00:00 belongs to the previous day",
-    "slot": "(hour(ts_start)*60 + minute(ts_start))/30 in 0..47 on the GMT grid",
-    "calendar_features": "From ts_start_local = from_utc_timestamp(ts_start, 'Europe/London')",
-    "verification": "NB17 A1 (no 46/50-slot days), A2 (behavioural +2/-2 step shift at the four transitions, with controls), A3 (only label 00:00 on 2014-02-28)",
-    "if_not_supported": "Calendar from source labels as in V1, clock reported as unresolved; logged as a protocol deviation"
+ "id": "LONDON_V2_FORECAST_FACTORY_PROTOCOL",
+ "revision": 2,
+ "date": "2026-11-09",
+ "status": "FROZEN_AT_TAG_v2-protocol",
+ "design_document": "Thiết kế hệ thống dự báo.md (supersedes the earlier upgrade notes and protocol_v2 revision 1)",
+ "v1_record": "protocol.json stays frozen as the V1 record; V2 never edits it",
+ "time_contract": {
+  "ts_end": "Source label, TimestampNTZ read as UTC; spark.sql.session.timeZone=UTC",
+  "clock_hypothesis": "GMT all year (no BST shift); label marks the END of the half-hour",
+  "ts_start": "ts_end - 30 min; the reading belongs to date(ts_start), so label 00:00 belongs to the previous day",
+  "slot": "(hour(ts_start)*60 + minute(ts_start))/30 in 0..47 on the GMT grid",
+  "calendar_features": "From ts_start_local = from_utc_timestamp(ts_start, 'Europe/London')",
+  "verification": "NB17 A1 (no 46/50-slot days), A2 (behavioural +2/-2 step shift at the four transitions, with controls), A3 (only label 00:00 on 2014-02-28)",
+  "if_not_supported": "Calendar from source labels as in V1, clock reported as unresolved; logged as a protocol deviation"
+ },
+ "clock_transitions": [
+  {
+   "date": "2012-03-25",
+   "kind": "spring_forward"
   },
-  "clock_transitions": [
-    {
-      "date": "2012-03-25",
-      "kind": "spring_forward"
-    },
-    {
-      "date": "2012-10-28",
-      "kind": "fall_back"
-    },
-    {
-      "date": "2013-03-31",
-      "kind": "spring_forward"
-    },
-    {
-      "date": "2013-10-27",
-      "kind": "fall_back"
-    }
-  ],
-  "panel": {
-    "window_ts_end": [
-      "2013-09-01 00:30",
-      "2014-02-28 00:00"
-    ],
-    "window_slots": 8640,
-    "sel_part_ts_end": [
-      "2013-09-01 00:30",
-      "2013-11-01 00:00"
-    ],
-    "sel_part_slots": 2928,
-    "min_coverage": 0.95,
-    "max_fill_gap_slots": 2,
-    "fill_rule": "Forward-fill at most 2 slots (rowsBetween(-2, 0)); every missing run must be at most 2 slots and have an observed predecessor (the observation may lie up to 2 slots before the window)",
-    "survivorship_measure": "Households that pass the rule on the SEL part alone but fail on the full window (excluded only because of EVAL)",
-    "rule_committed_before_counting": true,
-    "system_gap_share": 0.1,
-    "fallback_ladder": [
-      "F0 (primary): coverage >= 0.95 and every missing run <= 2 slots with an observed predecessor",
-      "F1 if F0 < 4500 households: slots missing for >= 10% of households whose data spans the window are 'system gaps' and are removed from EVERY series (common mask keeps coherence); re-evaluate F0 on the remaining slots",
-      "F2 if F1 < 4500: F1 with coverage relaxed to 0.90",
-      "Each step taken is logged as a protocol deviation; F1 is always computed and reported as a sensitivity"
-    ],
-    "note_from_local_evidence": "NB02 gap table bounds the F0 panel between 1,985 households (never a gap > 2 slots in their whole life) and 4,983 (data span covers the window); the median lifetime max gap is 14 slots, so the gap rule, not coverage, is the binding constraint"
+  {
+   "date": "2012-10-28",
+   "kind": "fall_back"
   },
-  "hierarchy": {
-    "levels": [
-      "L0 Total",
-      "L1 Tariff (Std, ToU)",
-      "L2 Tariff x ACORN group (Affluent, Comfortable, Adversity, Other/U)",
-      "L3 pseudo-feeder (proxy, NOT a real LV feeder)",
-      "L4 household"
-    ],
-    "acorn_groups": {
-      "Affluent": "ACORN-A..E",
-      "Comfortable": "ACORN-F..J",
-      "Adversity": "ACORN-K..Q",
-      "Other/U": "ACORN-U, ACORN-, missing"
-    },
-    "feeder_seed": 20131101,
-    "robustness_seeds": 2,
-    "feeder_size": 50,
-    "feeder_min": 25,
-    "feeder_rule": "rn = row_number() over (partition by tariff, acorn_grp order by xxhash64(LCLid, seed)); feeder = floor((rn-1)/50); a last feeder with fewer than 25 households is merged into the previous one; an L2 cell with fewer than 5 households is merged into Other/U of the same tariff",
-    "privacy_k": 5,
-    "public_rule": "is_public = level <= 3 AND n_households >= 5"
+  {
+   "date": "2013-03-31",
+   "kind": "spring_forward"
   },
-  "origins": {
-    "dayahead_origin": "D 00:00 UTC; information set ts_end <= origin; targets D 00:30 .. D+1 00:00, h = 1..48",
-    "intraday": "Every half hour o; information set ts_end <= o; h = 1..4",
-    "SEL": [
-      "2013-09-01",
-      "2013-10-31",
-      61
-    ],
-    "EVAL": [
-      "2013-11-01",
-      "2014-02-27",
-      119
-    ],
-    "excluded": "2014-02-28 origin (incomplete day)"
-  },
-  "scale_window_ts_end": [
-    "2013-03-01 00:30",
-    "2013-09-01 00:00"
-  ],
-  "gbm_training": {
-    "selection_fit": [
-      "2012-07-01",
-      "2013-09-01"
-    ],
-    "evaluation_refit": [
-      "2012-07-01",
-      "2013-11-01"
-    ],
-    "data_fractions": [
-      0.1,
-      0.3,
-      1.0
-    ],
-    "secondary": "monthly refit variant"
-  },
-  "metrics": {
-    "primary": "MASE48 per level (scale = in-sample seasonal-naive lag-48 MAE on the scale window) and pooled nMAE, day-ahead",
-    "per_level": [
-      "MAE",
-      "RMSE",
-      "nMAE",
-      "CV(RMSE)",
-      "MASE48",
-      "RMSSE48",
-      "Skill vs SN48",
-      "MAPE only L0-L2"
-    ],
-    "aggregation": "Equal mean of per-series MASE48 within a level; median added at L3/L4; WMASE (M5-style) secondary",
-    "probabilistic": [
-      "Coverage 80/95 with block bootstrap by day",
-      "Winkler80 / s48",
-      "Pinball over tau {0.025,0.1,0.5,0.9,0.975} / s48"
-    ],
-    "strata": [
-      "weekday/weekend",
-      "bank holiday",
-      "24/12-01/01",
-      "dToU event days",
-      "h bucket 01-12/13-24/25-36/37-48",
-      "month (coverage drift)"
-    ]
-  },
-  "hypotheses": {
-    "H1": "Aggregation curve: upper CI of p < 1 and sqrt(alpha1) of day-ahead > 0",
-    "H2": "Global GBM has lower MASE48 than SN48 at L4 (sign test over households, Holm)",
-    "H3": "MinT-wls_struct <= base at L3 (primary reconciliation test)"
-  },
-  "tests": {
-    "L0_L2": "DM with Newey-West HAC lag 7 on daily mean-loss differential (119 days), HLN correction, t(n-1)",
-    "L3_L4": "Share of series where A beats B with sign test; paired bootstrap over series B=2000; L4 adds weekly block bootstrap over days",
-    "multiplicity": "H1-H3 at alpha 0.05 each; secondary families Holm-adjusted"
-  },
-  "selection_rules": {
-    "R1": "Parsimony: choose SN48 unless the best candidate beats it by at least 1% MASE48 on SEL",
-    "R2": "Ties within 0.5%: choose the cheaper model by measured core-seconds",
-    "R3": "Fit failure -> SN48 (status fallback_sn48); no lag 48 -> SN336; neither -> SWA7",
-    "R4": "Flag for review when the 7-day rolling MAE of the chosen model exceeds SN48 during EVAL; no automatic switch",
-    "R5": "Secondary sel-online: each day choose the model with the lowest 7-day MAE using labels <= D-1"
-  },
-  "intervals": "statsforecast analytic levels [80,95]; GBM and reconciled forecasts use empirical quantiles of e/s48 pooled by (level x h bucket x model) on SEL. No coverage guarantee claimed; coverage reported by month.",
-  "reconciliation": {
-    "methods": [
-      "BU",
-      "TD forecast_proportions",
-      "MinT-ols",
-      "MinT-wls_struct",
-      "MinT-wls_var",
-      "MinT-shrink (pilot, 20 origins)"
-    ],
-    "residuals": "Day-ahead residuals of the 28 origins preceding each origin (SEL origins feed the first EVAL origins)",
-    "coherence": "max |parent - sum(children)| < 1e-6 at every origin"
-  },
-  "benchmark": {
-    "jobs": "J1-J6 (J6 = one origin, all series, chosen models, reconcile, write)",
-    "repeat": "At least 5 repetitions; median with CI95 within +/-5% or report min/median/max",
-    "scaling": [
-      "strong local[1/2/4]",
-      "weak",
-      "size-up"
-    ],
-    "karp_flatt": "Report for p=4 (logical) and p=2 (physical)",
-    "design_target": "J6 < 60 min on local[4] (target, not a benchmark claim)"
-  },
-  "test_lock": "Metrics refuse any origin >= 2013-11-01 unless PROTOCOL_TAG names an existing git tag; runs.protocol_tag records it",
-  "reuse_and_exposure": {
-    "eval_window": "2013-11..2014-02 was V1 TEST: design-level reuse, called the development test",
-    "secondary_window_check": "Checklist item 17 answered from V1 evidence: V1 renewal's winter fold used 2013-01 as VALIDATION_STOP and 2013-02 as VALIDATION_SELECT (results/03_splits_20261104/split_intervals.csv). The design's optional secondary window 2012-12-01..2013-02-28 is therefore NOT untouched. Months V1 never used for selection or scoring: before 2013-01, 2013-03..04, 2013-07..08.",
-    "pre_renewal_exploration": "London was explored before the renewal without month-level records; disclosed, not assumed absent"
-  },
-  "weather": "Main models use no weather. Ablation A1 (D-1 weather, valid) and A2 (target-hour ERA5, labelled 'oracle weather'). Open-Meteo ERA5 timezone=GMT; slot ds uses hour floor(ds - 30 min); no interpolation, no forward fill.",
-  "tariff": "dToU price level of the target slot is a valid future covariate (announced 08:00 D-1); ToU households in 2013 only. NB17 G settles the clock of Tariffs.xlsx (17,520 half-hours expected for 2013).",
-  "deviations": [
-    {
-      "id": "D1",
-      "what": "Panel F0 gave 3,931 < 4,500; pre-registered ladder applied: F1 masks the 48 slots of 2014-01-19 for every series; F2 adds nobody. Panel = 4,367 households, still below the 4,500 target; no further step exists, so the shortfall is reported, not fixed."
-    },
-    {
-      "id": "D2",
-      "what": "Masking 2014-01-19 removes the 48 targets of EVAL origin 2014-01-19 at every level; that origin is scored on no slots (118 effective EVAL origins) and day-ahead lags that fall on the masked day are missing for origins 2014-01-20..2014-01-26 (handled as missing features, never filled)."
-    },
-    {
-      "id": "D3",
-      "what": "NB17 clock decision rule revised AFTER the first run (any single 46/50 day -> local; +/-0.75 around +/-2). New rule: share of 46/50 meter-days < 1% AND correct-sign shifts >= 1 step AND flat controls. The first run printed LOCAL_CLOCK_SUPPORTED; under the revised rule the same numbers give GMT. Both are reported."
-    },
-    {
-      "id": "D4",
-      "what": "Holiday file parsed month-first in the first run (wrong); calendar source switched to the holidays package (England), file kept only as a cross-check."
-    },
-    {
-      "id": "D5",
-      "what": "Hierarchy size differs from the design estimate: ~4,467 series (89 pseudo-feeders) instead of ~5,680 (~110). Day-ahead forecast table per model ~ 4,467 x 119 x 48 = 25.5M rows instead of 32.4M."
-    },
-    {
-      "id": "D6",
-      "date": "2026-11-09",
-      "what": "Scale denominator for aggregate series. NB18 run V2_18_HIERARCHY_20261109T111452Z computed s48 on pairs where both slots were complete; in the scale window Total was complete on only 7% of slots and Total/Std got s48 22.55 > Total 16.67. Revised (before any model is scored): on slots with n_meters >= 95% of n_expected, s48 = n_expected * mean|ybar_t - ybar_{t-48}| with ybar = y/n_meters (same for q48, mean load, energy_28d). Denominator only; y and coherence unchanged; identical to the original definition at L4."
-    },
-    {
-      "id": "D7",
-      "date": "2026-11-09",
-      "what": "Households with s48 = 0 over the scale window (MAC003627, MAC004067: zero load Mar-Aug 2013) get mase_eligible = false: excluded from the L4 mean of MASE48, kept in pooled nMAE and in every aggregate."
-    }
-  ],
-  "nb17_result": {
-    "run_id": "V2_17_AUDIT_PANEL_20261109T103746Z",
-    "clock": "GMT fixed offset, end-of-interval labels (A1: 1 of 17,313 transition meter-days had 46 slots, 0 had 50; A2 shifts +1.89/-2.08/+1.27/-2.24 steps, controls within 0.17; A3 only 00:00 on 2014-02-28; G ToU response onset +1 step in GMT season)",
-    "tariffs_xlsx": "17,520 half-hours in 2013; levels Normal 15,072 / Low 1,660 / High 788; timestamps are LOCAL London clock (response onset -1 step in BST vs +1 in GMT) -> convert Europe/London -> UTC before joining",
-    "ids": "informations_households 5,566 IDs; Silver 5,561; the 5 missing (MAC001150, MAC005556, MAC005559, MAC005560, MAC005563) have no valid reading; 5,567 is the publisher description, unexplained",
-    "acorn": "Affluent 2,192 / Comfortable 1,505 / Adversity 1,813 / Other-U 51 (ACORN-U 49, ACORN- 2); tariff labels agree with Silver for every household",
-    "panel": {
-      "F0": 3931,
-      "F1": 4367,
-      "F2": 4367,
-      "used": "F2 (identical to F1; coverage relaxation added nobody)",
-      "households": 4367,
-      "below_4500_target": true,
-      "system_gap_slots": "48 = the whole day 2014-01-19 (ts_end 00:30 .. 2014-01-20 00:00), about 11-12% of households missing",
-      "excluded_only_because_of_eval": 568,
-      "forward_filled_pct": 0.0099,
-      "L1": {
-        "Std": 3478,
-        "ToU": 889
-      },
-      "L2": {
-        "Std/Affluent": 1293,
-        "Std/Comfortable": 959,
-        "Std/Adversity": 1195,
-        "Std/Other-U": 31,
-        "ToU/Affluent": 390,
-        "ToU/Comfortable": 258,
-        "ToU/Adversity": 236,
-        "ToU/Other-U": 5
-      },
-      "expected_pseudo_feeders": 89,
-      "expected_series": 4467,
-      "grid_rows_L4": 37521264
-    },
-    "holidays": "File is day-first and starts 2012-01-02; after correct parsing it matches the holidays package exactly for 2012-2014; 2011-12-26/27 come from the package",
-    "weather_darksky": "21,165 hourly rows 2011-11-01..2014-03-31, 2 missing hours, none at DST transitions -> UTC; covers the whole EVAL window (the design note said it stops mid-February)"
-  },
-  "panel_decision": {
-    "date": "2026-11-09",
-    "decision": "User accepted the 4,367-household panel (rule step F1/F2: 48 slots of 2014-01-19 masked, coverage >= 0.90). Shortfall versus the 4,500 target is disclosed, not fixed.",
-    "panel_file": "V2_17_AUDIT_PANEL_20261109T103746Z/panel.parquet (git-ignored; membership also in tables/D_panel_by_household.csv, column in_panel)"
+  {
+   "date": "2013-10-27",
+   "kind": "fall_back"
   }
+ ],
+ "panel": {
+  "window_ts_end": [
+   "2013-09-01 00:30",
+   "2014-02-28 00:00"
+  ],
+  "window_slots": 8640,
+  "sel_part_ts_end": [
+   "2013-09-01 00:30",
+   "2013-11-01 00:00"
+  ],
+  "sel_part_slots": 2928,
+  "min_coverage": 0.95,
+  "max_fill_gap_slots": 2,
+  "fill_rule": "Forward-fill at most 2 slots (rowsBetween(-2, 0)); every missing run must be at most 2 slots and have an observed predecessor (the observation may lie up to 2 slots before the window)",
+  "survivorship_measure": "Households that pass the rule on the SEL part alone but fail on the full window (excluded only because of EVAL)",
+  "rule_committed_before_counting": true,
+  "system_gap_share": 0.1,
+  "fallback_ladder": [
+   "F0 (primary): coverage >= 0.95 and every missing run <= 2 slots with an observed predecessor",
+   "F1 if F0 < 4500 households: slots missing for >= 10% of households whose data spans the window are 'system gaps' and are removed from EVERY series (common mask keeps coherence); re-evaluate F0 on the remaining slots",
+   "F2 if F1 < 4500: F1 with coverage relaxed to 0.90",
+   "Each step taken is logged as a protocol deviation; F1 is always computed and reported as a sensitivity"
+  ],
+  "note_from_local_evidence": "NB02 gap table bounds the F0 panel between 1,985 households (never a gap > 2 slots in their whole life) and 4,983 (data span covers the window); the median lifetime max gap is 14 slots, so the gap rule, not coverage, is the binding constraint"
+ },
+ "hierarchy": {
+  "levels": [
+   "L0 Total",
+   "L1 Tariff (Std, ToU)",
+   "L2 Tariff x ACORN group (Affluent, Comfortable, Adversity, Other/U)",
+   "L3 pseudo-feeder (proxy, NOT a real LV feeder)",
+   "L4 household"
+  ],
+  "acorn_groups": {
+   "Affluent": "ACORN-A..E",
+   "Comfortable": "ACORN-F..J",
+   "Adversity": "ACORN-K..Q",
+   "Other/U": "ACORN-U, ACORN-, missing"
+  },
+  "feeder_seed": 20131101,
+  "robustness_seeds": 2,
+  "feeder_size": 50,
+  "feeder_min": 25,
+  "feeder_rule": "rn = row_number() over (partition by tariff, acorn_grp order by xxhash64(LCLid, seed)); feeder = floor((rn-1)/50); a last feeder with fewer than 25 households is merged into the previous one; an L2 cell with fewer than 5 households is merged into Other/U of the same tariff",
+  "privacy_k": 5,
+  "public_rule": "is_public = level <= 3 AND n_households >= 5"
+ },
+ "origins": {
+  "dayahead_origin": "D 00:00 UTC; information set ts_end <= origin; targets D 00:30 .. D+1 00:00, h = 1..48",
+  "intraday": "Every half hour o; information set ts_end <= o; h = 1..4",
+  "SEL": [
+   "2013-09-01",
+   "2013-10-31",
+   61
+  ],
+  "EVAL": [
+   "2013-11-01",
+   "2014-02-27",
+   119
+  ],
+  "excluded": "2014-02-28 origin (incomplete day)"
+ },
+ "scale_window_ts_end": [
+  "2013-03-01 00:30",
+  "2013-09-01 00:00"
+ ],
+ "gbm_training": {
+  "selection_fit": [
+   "2012-07-01",
+   "2013-09-01"
+  ],
+  "evaluation_refit": [
+   "2012-07-01",
+   "2013-11-01"
+  ],
+  "data_fractions": [
+   0.1,
+   0.3,
+   1.0
+  ],
+  "secondary": "monthly refit variant"
+ },
+ "metrics": {
+  "primary": "MASE48 per level (scale = in-sample seasonal-naive lag-48 MAE on the scale window) and pooled nMAE, day-ahead",
+  "per_level": [
+   "MAE",
+   "RMSE",
+   "nMAE",
+   "CV(RMSE)",
+   "MASE48",
+   "RMSSE48",
+   "Skill vs SN48",
+   "MAPE only L0-L2"
+  ],
+  "aggregation": "Equal mean of per-series MASE48 within a level; median added at L3/L4; WMASE (M5-style) secondary",
+  "probabilistic": [
+   "Coverage 80/95 with block bootstrap by day",
+   "Winkler80 / s48",
+   "Pinball over tau {0.025,0.1,0.5,0.9,0.975} / s48"
+  ],
+  "strata": [
+   "weekday/weekend",
+   "bank holiday",
+   "24/12-01/01",
+   "dToU event days",
+   "h bucket 01-12/13-24/25-36/37-48",
+   "month (coverage drift)"
+  ]
+ },
+ "hypotheses": {
+  "H1": "Aggregation curve: upper CI of p < 1 and sqrt(alpha1) of day-ahead > 0",
+  "H2": "Global GBM has lower MASE48 than SN48 at L4 (sign test over households, Holm)",
+  "H3": "MinT-wls_struct <= base at L3 (primary reconciliation test)"
+ },
+ "tests": {
+  "L0_L2": "DM with Newey-West HAC lag 7 on daily mean-loss differential (119 days), HLN correction, t(n-1)",
+  "L3_L4": "Share of series where A beats B with sign test; paired bootstrap over series B=2000; L4 adds weekly block bootstrap over days",
+  "multiplicity": "H1-H3 at alpha 0.05 each; secondary families Holm-adjusted"
+ },
+ "selection_rules": {
+  "R1": "Parsimony: choose SN48 unless the best candidate beats it by at least 1% MASE48 on SEL",
+  "R2": "Ties within 0.5%: choose the cheaper model by measured core-seconds",
+  "R3": "Fit failure -> SN48 (status fallback_sn48); no lag 48 -> SN336; neither -> SWA7",
+  "R4": "Flag for review when the 7-day rolling MAE of the chosen model exceeds SN48 during EVAL; no automatic switch",
+  "R5": "Secondary sel-online: each day choose the model with the lowest 7-day MAE using labels <= D-1"
+ },
+ "intervals": "statsforecast analytic levels [80,95]; GBM and reconciled forecasts use empirical quantiles of e/s48 pooled by (level x h bucket x model) on SEL. No coverage guarantee claimed; coverage reported by month.",
+ "reconciliation": {
+  "methods": [
+   "BU",
+   "TD forecast_proportions",
+   "MinT-ols",
+   "MinT-wls_struct",
+   "MinT-wls_var",
+   "MinT-shrink (pilot, 20 origins)"
+  ],
+  "residuals": "Day-ahead residuals of the 28 origins preceding each origin (SEL origins feed the first EVAL origins)",
+  "coherence": "max |parent - sum(children)| < 1e-6 at every origin"
+ },
+ "benchmark": {
+  "jobs": "J1-J6 (J6 = one origin, all series, chosen models, reconcile, write)",
+  "repeat": "At least 5 repetitions; median with CI95 within +/-5% or report min/median/max",
+  "scaling": [
+   "strong local[1/2/4]",
+   "weak",
+   "size-up"
+  ],
+  "karp_flatt": "Report for p=4 (logical) and p=2 (physical)",
+  "design_target": "J6 < 60 min on local[4] (target, not a benchmark claim)"
+ },
+ "test_lock": "Metrics refuse any origin >= 2013-11-01 unless PROTOCOL_TAG names an existing git tag; runs.protocol_tag records it",
+ "reuse_and_exposure": {
+  "eval_window": "2013-11..2014-02 was V1 TEST: design-level reuse, called the development test",
+  "secondary_window_check": "Checklist item 17 answered from V1 evidence: V1 renewal's winter fold used 2013-01 as VALIDATION_STOP and 2013-02 as VALIDATION_SELECT (results/03_splits_20261104/split_intervals.csv). The design's optional secondary window 2012-12-01..2013-02-28 is therefore NOT untouched. Months V1 never used for selection or scoring: before 2013-01, 2013-03..04, 2013-07..08.",
+  "pre_renewal_exploration": "London was explored before the renewal without month-level records; disclosed, not assumed absent"
+ },
+ "weather": "Main models use no weather. Ablation A1 (D-1 weather, valid) and A2 (target-hour ERA5, labelled 'oracle weather'). Open-Meteo ERA5 timezone=GMT; slot ds uses hour floor(ds - 30 min); no interpolation, no forward fill.",
+ "tariff": "dToU price level of the target slot is a valid future covariate (announced 08:00 D-1); ToU households in 2013 only. NB17 G settles the clock of Tariffs.xlsx (17,520 half-hours expected for 2013).",
+ "deviations": [
+  {
+   "id": "D1",
+   "what": "Panel F0 gave 3,931 < 4,500; pre-registered ladder applied: F1 masks the 48 slots of 2014-01-19 for every series; F2 adds nobody. Panel = 4,367 households, still below the 4,500 target; no further step exists, so the shortfall is reported, not fixed."
+  },
+  {
+   "id": "D2",
+   "what": "Masking 2014-01-19 removes the 48 targets of EVAL origin 2014-01-19 at every level; that origin is scored on no slots (118 effective EVAL origins) and day-ahead lags that fall on the masked day are missing for origins 2014-01-20..2014-01-26 (handled as missing features, never filled)."
+  },
+  {
+   "id": "D3",
+   "what": "NB17 clock decision rule revised AFTER the first run (any single 46/50 day -> local; +/-0.75 around +/-2). New rule: share of 46/50 meter-days < 1% AND correct-sign shifts >= 1 step AND flat controls. The first run printed LOCAL_CLOCK_SUPPORTED; under the revised rule the same numbers give GMT. Both are reported."
+  },
+  {
+   "id": "D4",
+   "what": "Holiday file parsed month-first in the first run (wrong); calendar source switched to the holidays package (England), file kept only as a cross-check."
+  },
+  {
+   "id": "D5",
+   "what": "Hierarchy size differs from the design estimate: ~4,467 series (89 pseudo-feeders) instead of ~5,680 (~110). Day-ahead forecast table per model ~ 4,467 x 119 x 48 = 25.5M rows instead of 32.4M."
+  },
+  {
+   "id": "D6",
+   "date": "2026-11-09",
+   "what": "Scale denominator for aggregate series. NB18 run V2_18_HIERARCHY_20261109T111452Z computed s48 on pairs where both slots were complete; in the scale window Total was complete on only 7% of slots and Total/Std got s48 22.55 > Total 16.67. Revised (before any model is scored): on slots with n_meters >= 95% of n_expected, s48 = n_expected * mean|ybar_t - ybar_{t-48}| with ybar = y/n_meters (same for q48, mean load, energy_28d). Denominator only; y and coherence unchanged; identical to the original definition at L4."
+  },
+  {
+   "id": "D7",
+   "date": "2026-11-09",
+   "what": "Households with s48 = 0 over the scale window (MAC003627, MAC004067: zero load Mar-Aug 2013) get mase_eligible = false: excluded from the L4 mean of MASE48, kept in pooled nMAE and in every aggregate."
+  },
+  {
+   "id": "D8",
+   "date": "2026-11-09",
+   "what": "NB19 harness choices fixed before any model is scored. (a) Predictor inputs of aggregate series at slots before the panel window may be incomplete; a forecaster reads y * n_expected / n_meters when >= 95% of households are present (same rule as D6), else null, flagged inputs_rescaled; series y is never changed. Affects only SEL origins up to 2013-09-08; EVAL inputs are all complete. (b) Baselines never fill a missing lag: they switch model by R3 (SN48 -> SN336 -> SWA7, SN336 -> SN48 -> SWA7, Persistence -> SN48 -> SN336) and record status; SWA7 averages the lags it has (status partial_kof7). (c) Intraday baseline forecasts are not materialised (~150M trivial rows); their sufficient statistics go to eval, one row per series x origin day x h. (d) Store schema additions: forecasts.info_max_ds, forecasts.inputs_rescaled; eval.window, eval.n_missing_fc, eval.n_not_ok, eval.sape, eval.n_ape, eval.n_int. A forecast missing where y exists is counted, never dropped."
+  }
+ ],
+ "nb17_result": {
+  "run_id": "V2_17_AUDIT_PANEL_20261109T103746Z",
+  "clock": "GMT fixed offset, end-of-interval labels (A1: 1 of 17,313 transition meter-days had 46 slots, 0 had 50; A2 shifts +1.89/-2.08/+1.27/-2.24 steps, controls within 0.17; A3 only 00:00 on 2014-02-28; G ToU response onset +1 step in GMT season)",
+  "tariffs_xlsx": "17,520 half-hours in 2013; levels Normal 15,072 / Low 1,660 / High 788; timestamps are LOCAL London clock (response onset -1 step in BST vs +1 in GMT) -> convert Europe/London -> UTC before joining",
+  "ids": "informations_households 5,566 IDs; Silver 5,561; the 5 missing (MAC001150, MAC005556, MAC005559, MAC005560, MAC005563) have no valid reading; 5,567 is the publisher description, unexplained",
+  "acorn": "Affluent 2,192 / Comfortable 1,505 / Adversity 1,813 / Other-U 51 (ACORN-U 49, ACORN- 2); tariff labels agree with Silver for every household",
+  "panel": {
+   "F0": 3931,
+   "F1": 4367,
+   "F2": 4367,
+   "used": "F2 (identical to F1; coverage relaxation added nobody)",
+   "households": 4367,
+   "below_4500_target": true,
+   "system_gap_slots": "48 = the whole day 2014-01-19 (ts_end 00:30 .. 2014-01-20 00:00), about 11-12% of households missing",
+   "excluded_only_because_of_eval": 568,
+   "forward_filled_pct": 0.0099,
+   "L1": {
+    "Std": 3478,
+    "ToU": 889
+   },
+   "L2": {
+    "Std/Affluent": 1293,
+    "Std/Comfortable": 959,
+    "Std/Adversity": 1195,
+    "Std/Other-U": 31,
+    "ToU/Affluent": 390,
+    "ToU/Comfortable": 258,
+    "ToU/Adversity": 236,
+    "ToU/Other-U": 5
+   },
+   "expected_pseudo_feeders": 89,
+   "expected_series": 4467,
+   "grid_rows_L4": 37521264
+  },
+  "holidays": "File is day-first and starts 2012-01-02; after correct parsing it matches the holidays package exactly for 2012-2014; 2011-12-26/27 come from the package",
+  "weather_darksky": "21,165 hourly rows 2011-11-01..2014-03-31, 2 missing hours, none at DST transitions -> UTC; covers the whole EVAL window (the design note said it stops mid-February)"
+ },
+ "panel_decision": {
+  "date": "2026-11-09",
+  "decision": "User accepted the 4,367-household panel (rule step F1/F2: 48 slots of 2014-01-19 masked, coverage >= 0.90). Shortfall versus the 4,500 target is disclosed, not fixed.",
+  "panel_file": "V2_17_AUDIT_PANEL_20261109T103746Z/panel.parquet (git-ignored; membership also in tables/D_panel_by_household.csv, column in_panel)"
+ },
+ "harness": {
+  "module": "research_renewal/v2_harness.py (pasted verbatim into NB19-NB23)",
+  "forecasts": "partitionBy horizon_type/model/origin_month, ZSTD, dynamic overwrite; yhat float32",
+  "eval": "GROUPING SETS sufficient statistics per (run, horizon, model, reconciler, level, unique_id, origin, window, h_bucket) + all",
+  "h_buckets_dayahead": [
+   "01-12",
+   "13-24",
+   "25-36",
+   "37-48"
+  ],
+  "h_buckets_intraday": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "pinball_quantiles": {
+   "0.025": "lo95",
+   "0.1": "lo80",
+   "0.5": "yhat",
+   "0.9": "hi80",
+   "0.975": "hi95"
+  },
+  "tests": [
+   "FORECAST_ROWS",
+   "FORECAST_KEY_UNIQUE",
+   "NO_LOOKAHEAD (info_max_ds <= origin)",
+   "REFERENCE_EQUIVALENCE (pandas, data <= origin only)",
+   "STATSFORECAST_EQUIVALENCE",
+   "NO_MISSING_FORECASTS",
+   "MASKED_ORIGIN_UNSCORED",
+   "METRICS_RECOMPUTE_L0_L2"
+  ]
+ }
 }
