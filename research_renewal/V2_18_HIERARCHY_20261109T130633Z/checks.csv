@@ -1,0 +1,27 @@
+check,status,detail
+NB17_HASH_D_panel_by_household.csv,PASS,78da5d3b261ba4b295c34b932b5660f876e5a7eae5d04e77895df542281ffe61
+NB17_HASH_household_dims.csv,PASS,57f221752a49ee79c811562850894d34824da2d9ea25bd454b636356e34d18ed
+NB17_HASH_D_system_gap_slots.csv,PASS,078f6da7a67b8802262a766bc5ee839cbf37d130f03f8b0faf1813907fbcd41a
+PANEL_SIZE,PASS,4367
+PANEL_HAS_DIMS,PASS,4367
+FEEDER_SIZE_RULE,PASS,"{'count': 89.0, 'mean': 49.1, 'std': 5.7, 'min': 5.0, '25%': 50.0, '50%': 50.0, '75%': 50.0, 'max': 59.0}"
+FEEDER_IN_ONE_L2,PASS,
+L2_CELLS_AT_LEAST_K,PASS,"{('Std', 'Adversity'): 1195, ('Std', 'Affluent'): 1293, ('Std', 'Comfortable'): 959, ('Std', 'Other-U'): 31, ('ToU', 'Adversity'): 236, ('ToU', 'Affluent'): 390, ('ToU', 'Comfortable'): 258, ('ToU', 'Other-U'): 5}"
+FEEDER_COUNT_MAIN_SEED,PASS,89
+FEEDER_SIZE_RULE_SEED1,PASS,"{'count': 89.0, 'mean': 49.1, 'std': 5.7, 'min': 5.0, '25%': 50.0, '50%': 50.0, '75%': 50.0, 'max': 59.0}"
+FEEDER_SIZE_RULE_SEED2,PASS,"{'count': 89.0, 'mean': 49.1, 'std': 5.7, 'min': 5.0, '25%': 50.0, '50%': 50.0, '75%': 50.0, 'max': 59.0}"
+MASK_SLOTS,PASS,48
+L4_ROWS,PASS,127236912
+MASKED_ROWS,PASS,209616
+L4_WINDOW_COMPLETE_EXCEPT_MASK,PASS,0
+SERIES_COUNT,PASS,"(4467, 4467)"
+FULL_GRID,PASS,"[{'level': 0, 'series': 1, 'rows': 29136}, {'level': 1, 'series': 2, 'rows': 58272}, {'level': 2, 'series': 8, 'rows': 233088}, {'level': 3, 'series': 89, 'rows': 2593104}, {'level': 4, 'series': 4367, 'rows': 127236912}]"
+UNIQUE_KEY,PASS,0
+COHERENCE,PASS,"{'max_abs_err': 1.3642420526593924e-12, 'n_mismatch': 0, 'null_mismatch': 0, 'pairs': 2913600}"
+AGGREGATES_COMPLETE_IN_WINDOW,PASS,"{'incomplete': 0, 'rows': 859200}"
+MASK_NULL_EVERYWHERE,PASS,0
+SCALE_DEFINED_ALL_AGGREGATES,PASS,"{'count': 100.0, 'mean': 2.6598646492164306, 'std': 5.958169431486061, 'min': 0.2868942501681246, '25%': 1.2082896394329676, '50%': 1.3812504150500184, '75%': 1.519439095729819, 'max': 44.64404893510336}"
+SCALE_UNDEFINED_ONLY_FEW_L4,PASS,"2 chuỗi không có s48 > 0 (mase_eligible = false): ['Total/Std/Comfortable/F012/MAC003627', 'Total/Std/Other-U/F000/MAC004067']"
+SCALE_PAIRS_AGGREGATES,PASS,"[{'unique_id': 'Total', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Adversity', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Affluent', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Comfortable', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Other-U', 's48_pairs': 8630, 'eligible_share_scale': 0.9885643115942029}, {'unique_id': 'Total/ToU/Adversity', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU/Affluent', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU/Comfortable', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU/Other-U', 's48_pairs': 5948, 'eligible_share_scale': 0.6791213768115942}]"
+S_SHAPE,PASS,"((4467, 4367), 21835)"
+S_TIMES_BOTTOM_MATCHES_TABLE,PASS,5.230e-12 trên 67 khe đầy đủ

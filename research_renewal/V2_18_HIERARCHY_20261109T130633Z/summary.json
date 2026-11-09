@@ -1,0 +1,195 @@
+{
+  "run_id": "V2_18_HIERARCHY_20261109T130633Z",
+  "notebook": "18_hierarchy_build_cpu.ipynb",
+  "checks": [
+    {
+      "check": "NB17_HASH_D_panel_by_household.csv",
+      "status": "PASS",
+      "detail": "78da5d3b261ba4b295c34b932b5660f876e5a7eae5d04e77895df542281ffe61"
+    },
+    {
+      "check": "NB17_HASH_household_dims.csv",
+      "status": "PASS",
+      "detail": "57f221752a49ee79c811562850894d34824da2d9ea25bd454b636356e34d18ed"
+    },
+    {
+      "check": "NB17_HASH_D_system_gap_slots.csv",
+      "status": "PASS",
+      "detail": "078f6da7a67b8802262a766bc5ee839cbf37d130f03f8b0faf1813907fbcd41a"
+    },
+    {
+      "check": "PANEL_SIZE",
+      "status": "PASS",
+      "detail": "4367"
+    },
+    {
+      "check": "PANEL_HAS_DIMS",
+      "status": "PASS",
+      "detail": "4367"
+    },
+    {
+      "check": "FEEDER_SIZE_RULE",
+      "status": "PASS",
+      "detail": "{'count': 89.0, 'mean': 49.1, 'std': 5.7, 'min': 5.0, '25%': 50.0, '50%': 50.0, '75%': 50.0, 'max': 59.0}"
+    },
+    {
+      "check": "FEEDER_IN_ONE_L2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "L2_CELLS_AT_LEAST_K",
+      "status": "PASS",
+      "detail": "{('Std', 'Adversity'): 1195, ('Std', 'Affluent'): 1293, ('Std', 'Comfortable'): 959, ('Std', 'Other-U'): 31, ('ToU', 'Adversity'): 236, ('ToU', 'Affluent'): 390, ('ToU', 'Comfortable'): 258, ('ToU', 'Other-U'): 5}"
+    },
+    {
+      "check": "FEEDER_COUNT_MAIN_SEED",
+      "status": "PASS",
+      "detail": "89"
+    },
+    {
+      "check": "FEEDER_SIZE_RULE_SEED1",
+      "status": "PASS",
+      "detail": "{'count': 89.0, 'mean': 49.1, 'std': 5.7, 'min': 5.0, '25%': 50.0, '50%': 50.0, '75%': 50.0, 'max': 59.0}"
+    },
+    {
+      "check": "FEEDER_SIZE_RULE_SEED2",
+      "status": "PASS",
+      "detail": "{'count': 89.0, 'mean': 49.1, 'std': 5.7, 'min': 5.0, '25%': 50.0, '50%': 50.0, '75%': 50.0, 'max': 59.0}"
+    },
+    {
+      "check": "MASK_SLOTS",
+      "status": "PASS",
+      "detail": "48"
+    },
+    {
+      "check": "L4_ROWS",
+      "status": "PASS",
+      "detail": "127236912"
+    },
+    {
+      "check": "MASKED_ROWS",
+      "status": "PASS",
+      "detail": "209616"
+    },
+    {
+      "check": "L4_WINDOW_COMPLETE_EXCEPT_MASK",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "SERIES_COUNT",
+      "status": "PASS",
+      "detail": "(4467, 4467)"
+    },
+    {
+      "check": "FULL_GRID",
+      "status": "PASS",
+      "detail": "[{'level': 0, 'series': 1, 'rows': 29136}, {'level': 1, 'series': 2, 'rows': 58272}, {'level': 2, 'series': 8, 'rows': 233088}, {'level': 3, 'series': 89, 'rows': 2593104}, {'level': 4, 'series': 4367, 'rows': 127236912}]"
+    },
+    {
+      "check": "UNIQUE_KEY",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "COHERENCE",
+      "status": "PASS",
+      "detail": "{'max_abs_err': 1.3642420526593924e-12, 'n_mismatch': 0, 'null_mismatch': 0, 'pairs': 2913600}"
+    },
+    {
+      "check": "AGGREGATES_COMPLETE_IN_WINDOW",
+      "status": "PASS",
+      "detail": "{'incomplete': 0, 'rows': 859200}"
+    },
+    {
+      "check": "MASK_NULL_EVERYWHERE",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "SCALE_DEFINED_ALL_AGGREGATES",
+      "status": "PASS",
+      "detail": "{'count': 100.0, 'mean': 2.6598646492164306, 'std': 5.958169431486061, 'min': 0.2868942501681246, '25%': 1.2082896394329676, '50%': 1.3812504150500184, '75%': 1.519439095729819, 'max': 44.64404893510336}"
+    },
+    {
+      "check": "SCALE_UNDEFINED_ONLY_FEW_L4",
+      "status": "PASS",
+      "detail": "2 chuỗi không có s48 > 0 (mase_eligible = false): ['Total/Std/Comfortable/F012/MAC003627', 'Total/Std/Other-U/F000/MAC004067']"
+    },
+    {
+      "check": "SCALE_PAIRS_AGGREGATES",
+      "status": "PASS",
+      "detail": "[{'unique_id': 'Total', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Adversity', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Affluent', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Comfortable', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/Std/Other-U', 's48_pairs': 8630, 'eligible_share_scale': 0.9885643115942029}, {'unique_id': 'Total/ToU/Adversity', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU/Affluent', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU/Comfortable', 's48_pairs': 8832, 'eligible_share_scale': 1.0}, {'unique_id': 'Total/ToU/Other-U', 's48_pairs': 5948, 'eligible_share_scale': 0.6791213768115942}]"
+    },
+    {
+      "check": "S_SHAPE",
+      "status": "PASS",
+      "detail": "((4467, 4367), 21835)"
+    },
+    {
+      "check": "S_TIMES_BOTTOM_MATCHES_TABLE",
+      "status": "PASS",
+      "detail": "5.230e-12 trên 67 khe đầy đủ"
+    }
+  ],
+  "query_seconds": {
+    "J1a_L4_grid_fill": 472.33,
+    "J1b_L4_checks": 7.69,
+    "J1c_rollup_write": 304.17,
+    "J1d_robustness_L3": 119.89,
+    "T_counts": 10.66,
+    "T_unique": 163.23,
+    "T_coherence": 136.79,
+    "T_window": 0.61,
+    "T_mask": 1.64,
+    "J1e_scale": 36.5,
+    "T_S_sample": 17.79,
+    "F_top_levels": 0.9
+  },
+  "J1_wall_s": 1292.8988956780001,
+  "per_level": [
+    {
+      "level": 0,
+      "series": 1,
+      "rows": 29136
+    },
+    {
+      "level": 1,
+      "series": 2,
+      "rows": 58272
+    },
+    {
+      "level": 2,
+      "series": 8,
+      "rows": 233088
+    },
+    {
+      "level": 3,
+      "series": 89,
+      "rows": 2593104
+    },
+    {
+      "level": 4,
+      "series": 4367,
+      "rows": 127236912
+    }
+  ],
+  "coherence": {
+    "max_abs_err": 1.3642420526593924e-12,
+    "n_mismatch": 0,
+    "null_mismatch": 0,
+    "pairs": 2913600
+  },
+  "L4_stats": {
+    "rows": 127236912,
+    "filled": 15620,
+    "null_all": 3627513,
+    "null_window_unmasked": 0,
+    "filled_window": 3716,
+    "masked_rows": 209616
+  },
+  "merged_L2_cells": [],
+  "data_files_manifest_sha256": "2b45bef1099a0146bc14aa47582bfd72d85d1be418fcbc7c3158e723f18b85b1",
+  "data_bytes": 608941409
+}

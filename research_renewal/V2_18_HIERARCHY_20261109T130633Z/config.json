@@ -1,0 +1,20 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "silver_root": "",
+  "nb17_tables_root": "",
+  "verify_nb17_hashes": true,
+  "history_start": "2012-07-01 00:30",
+  "history_end": "2014-02-28 00:00",
+  "spark_master": "local[4]",
+  "driver_memory": "12g",
+  "shuffle_partitions": 64,
+  "output_files_per_level": 8,
+  "expected_panel_households": 4367,
+  "expected_masked_slots": 48,
+  "expected_feeders_main_seed": 89,
+  "coherence_tolerance": 1e-06,
+  "scale_min_present_share": 0.95,
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622"
+}
