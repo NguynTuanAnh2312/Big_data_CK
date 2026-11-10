@@ -242,6 +242,9 @@ def series_metrics(eval_df, dims):
     elig = per['mase_eligible'].fillna(False).astype(bool)
     per['mase48'] = (per['mae'] / per['s48_mae']).where(elig)
     per['rmsse48'] = np.sqrt((per['sse'] / n) / per['s48_mse']).where(elig)
+    ni = per['n_int'].where(per['n_int'] > 0)
+    per['winkler80_s48'] = (per['winkler80_sum'] / ni / per['s48_mae']).where(elig)
+    per['pinball_s48'] = (per['pinball_sum'] / (ni * len(QUANTILE_COLUMNS)) / per['s48_mae']).where(elig)
     return per
 
 
@@ -261,7 +264,10 @@ def level_metrics(per):
                   'WMASE48': float((w * e['mase48']).sum() / w.sum()) if w.sum() > 0 else np.nan,
                   'MAPE': g['sape'].sum() / g['n_ape'].sum() if key[-1] <= 2 and g['n_ape'].sum() > 0 else np.nan,
                   'n_series': len(g), 'n_series_mase': len(e), 'n_origins': int(g['n_origins'].max()), 'n': int(n),
-                  'n_missing_fc': int(g['n_missing_fc'].sum()), 'n_not_ok': int(g['n_not_ok'].sum())})
+                  'n_missing_fc': int(g['n_missing_fc'].sum()), 'n_not_ok': int(g['n_not_ok'].sum()),
+                  'Coverage80': g['cov80_hits'].sum() / g['n_int'].sum() if g['n_int'].sum() > 0 else np.nan,
+                  'Coverage95': g['cov95_hits'].sum() / g['n_int'].sum() if g['n_int'].sum() > 0 else np.nan,
+                  'Winkler80_s48': e['winkler80_s48'].mean(), 'Pinball_s48': e['pinball_s48'].mean()})
         rows.append(r)
     wide = pd.DataFrame(rows)
     ref_keys = [k for k in LEVEL_KEYS if k not in ('model', 'run_id')]
@@ -273,7 +279,7 @@ def level_metrics(per):
 
 
 METRICS = ['MAE', 'RMSE', 'nMAE', 'CV_RMSE', 'MASE48', 'MASE48_median', 'RMSSE48', 'WMASE48', 'MAPE',
-           'Skill_MAE_vs_SN48', 'Skill_MASE48_vs_SN48']
+           'Skill_MAE_vs_SN48', 'Skill_MASE48_vs_SN48', 'Coverage80', 'Coverage95', 'Winkler80_s48', 'Pinball_s48']
 
 
 def to_long(wide):
@@ -282,6 +288,123 @@ def to_long(wide):
     long = long[long['value'].notna()].assign(ci_lo=np.nan, ci_hi=np.nan)
     return long[['run_id', 'horizon_type', 'model', 'reconciler', 'level', 'h_bucket', 'window', 'metric', 'value',
                  'ci_lo', 'ci_hi', 'n_series', 'n_origins']].reset_index(drop=True)
+
+
+# ----------------------------------------------------------------------------- numpy input rule (same as input_value)
+def input_values_np(df, min_present_share):
+    """numpy twin of input_value(): x and the rescaled flag for a pandas frame of one series."""
+    complete = df['is_complete'].astype(bool).to_numpy()
+    yv, nm, ne = df['y'].to_numpy(float), df['n_meters'].to_numpy(float), df['n_expected'].to_numpy(float)
+    ok = (~df['is_masked'].astype(bool).to_numpy()) & ~np.isnan(yv) & (nm > 0) & (nm >= np.ceil(ne * min_present_share))
+    with np.errstate(invalid='ignore', divide='ignore'):
+        xv = np.where(complete, yv, np.where(ok, yv * ne / nm, np.nan))
+    return xv, ok & ~complete
+
+
+def impute_seasonal(x):
+    """Causal fill for models that need a gap-free input (deviation D9): x[t] <- x[t-336], else x[t-48].
+
+    Runs forward in time, so an imputed value only uses earlier slots. Returns the filled copy and the imputed flag.
+    """
+    x = np.array(x, dtype=float)
+    miss = np.isnan(x)
+    for i in np.flatnonzero(miss):
+        for lag in (SLOTS_PER_DAY * SWA_K, SLOTS_PER_DAY):
+            if i >= lag and not np.isnan(x[i - lag]):
+                x[i] = x[i - lag]
+                break
+    return x, miss & ~np.isnan(x)
+
+
+# ----------------------------------------------------------------------------- local statistical models (NB20)
+LOCAL_WINDOW = SLOTS_PER_DAY * 7 * 8          # 8 weeks of half hours
+
+
+def make_local_model(name):
+    from statsforecast.models import AutoETS, AutoTheta, MSTL
+    if name == 'AutoETS':
+        return AutoETS(season_length=SLOTS_PER_DAY)
+    if name == 'AutoTheta':
+        return AutoTheta(season_length=SLOTS_PER_DAY)
+    if name == 'MSTL':
+        return MSTL(season_length=[SLOTS_PER_DAY, SLOTS_PER_DAY * 7], trend_forecaster=AutoETS(model='ZZN'))
+    raise ValueError(name)
+
+
+def local_forecasts(pdf, origins, refit_days, models, min_present_share):
+    """Weekly-refit local models for ONE series (pandas; runs inside applyInPandas or on the driver).
+
+    pdf: rows of one series (ds as text or datetime) covering 8 weeks before the first origin.
+    At a refit day the model is fitted on the 8 weeks ending at that origin; every origin then calls forward()
+    on the 8 weeks ending at itself (state updated, parameters kept). Only rows with ds <= origin are read.
+    A failed fit/forward or a non-finite forecast falls back to SN48 (rule R3, status 'fallback_sn48').
+    """
+    import time as _time
+    df = pdf.assign(ds=pd.to_datetime(pdf['ds'])).sort_values('ds').reset_index(drop=True)
+    x_raw, rescaled = input_values_np(df, min_present_share)
+    x, imputed = impute_seasonal(x_raw)
+    pos = {d: i for i, d in enumerate(df['ds'])}
+    uid, level = df['unique_id'].iloc[0], int(df['level'].iloc[0])
+    refit_days = set(pd.Timestamp(r) for r in refit_days)
+    fitted, out = {}, []
+    steps = pd.to_timedelta(np.arange(1, DA_H + 1) * 30, unit='min')
+    for origin in sorted(pd.Timestamp(o) for o in origins):
+        i = pos.get(origin)
+        if i is None or i + 1 < LOCAL_WINDOW:
+            raise ValueError(f'{uid}: no 8-week history before {origin}')
+        sl = slice(i + 1 - LOCAL_WINDOW, i + 1)
+        win = x[sl]
+        flag_res, flag_imp = bool(rescaled[sl].any()), bool(imputed[sl].any())
+        ds_out = origin + steps
+        for name in models:
+            t0 = _time.perf_counter()
+            res, status, method = None, 'ok', 'statsforecast_analytic'
+            try:
+                if np.isnan(win).any():
+                    raise ValueError('gap left after imputation')
+                if origin in refit_days or name not in fitted:
+                    fitted[name] = make_local_model(name).fit(win)
+                res = fitted[name].forward(y=win, h=DA_H, level=[80, 95])
+                if not np.all(np.isfinite(res['mean'])):
+                    raise ValueError('non-finite forecast')
+                if flag_imp:
+                    status = 'imputed_inputs'
+            except Exception as error:
+                fitted.pop(name, None)
+                res, why = None, f'{type(error).__name__}: {error}'[:120]
+            cost = (_time.perf_counter() - t0) / DA_H
+            if res is None:
+                sn = win[-SLOTS_PER_DAY:]
+                nan = np.full(DA_H, np.nan)
+                res = {'mean': sn, 'lo-80': nan, 'hi-80': nan, 'lo-95': nan, 'hi-95': nan}
+                status = 'fallback_sn48' if np.all(np.isfinite(sn)) else 'missing'
+                method = 'error ' + why
+            out.append(pd.DataFrame({
+                'model': name, 'unique_id': uid, 'level': level, 'origin': origin.strftime('%Y-%m-%d %H:%M:%S'),
+                'ds': ds_out.strftime('%Y-%m-%d %H:%M:%S'), 'h': np.arange(1, DA_H + 1), 'yhat': np.asarray(res['mean'], float),
+                'lo80': np.asarray(res['lo-80'], float), 'hi80': np.asarray(res['hi-80'], float),
+                'lo95': np.asarray(res['lo-95'], float), 'hi95': np.asarray(res['hi-95'], float),
+                'interval_method': method,
+                'status': status, 'inputs_rescaled': flag_res, 'cost_s': cost}))
+    res = pd.concat(out, ignore_index=True)
+    for c in ('model', 'unique_id', 'origin', 'ds', 'interval_method', 'status'):
+        res[c] = res[c].astype(object)          # plain objects: Arrow-backed pandas strings break Spark's Arrow writer
+    return res
+
+
+LOCAL_OUT_SCHEMA = ('model string, unique_id string, level int, origin string, ds string, h int, yhat double, lo80 double, '
+                    'hi80 double, lo95 double, hi95 double, interval_method string, status string, inputs_rescaled boolean, cost_s double')
+
+
+def to_store(local_sdf, run_id):
+    """applyInPandas output -> forecast-store schema (+ cost_s = core-seconds per forecast row)."""
+    return local_sdf.select(
+        F.lit(run_id).alias('run_id'), F.lit('dayahead').alias('horizon_type'), 'model', F.lit('base').alias('reconciler'),
+        F.col('level').cast('tinyint').alias('level'), 'unique_id', F.col('origin').cast('timestamp_ntz').alias('origin'),
+        F.col('ds').cast('timestamp_ntz').alias('ds'), F.col('h').cast('smallint').alias('h'),
+        *[F.col(c).cast('float').alias(c) for c in ('yhat', 'lo80', 'hi80', 'lo95', 'hi95')],
+        'interval_method', 'status', F.col('origin').cast('timestamp_ntz').alias('info_max_ds'), 'inputs_rescaled',
+        F.substring('origin', 1, 7).alias('origin_month'), F.col('cost_s').cast('float').alias('cost_s'))
 
 
 # ----------------------------------------------------------------------------- reference implementation (tests)
@@ -293,11 +416,7 @@ def reference_dayahead(hist, origin, min_present_share):
     if len(hist) and hist['ds'].max() > origin:
         raise ValueError('reference_dayahead received data after the origin')
     h = hist.set_index('ds').sort_index()
-    complete = h['is_complete'].astype(bool).to_numpy()
-    yv, nm, ne = h['y'].to_numpy(float), h['n_meters'].to_numpy(float), h['n_expected'].to_numpy(float)
-    ok = (~h['is_masked'].astype(bool).to_numpy()) & ~np.isnan(yv) & (nm > 0) & (nm >= np.ceil(ne * min_present_share))
-    with np.errstate(invalid='ignore', divide='ignore'):
-        xv = np.where(complete, yv, np.where(ok, yv * ne / nm, np.nan))
+    xv, _ = input_values_np(h, min_present_share)
     x = pd.Series(xv, index=h.index)
     rows = []
     for step in range(1, DA_H + 1):

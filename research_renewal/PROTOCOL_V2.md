@@ -140,3 +140,8 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
    - (b) Baseline không bao giờ điền lag thiếu, mà đổi mô hình theo R3: SN48 → SN336 → SWA7, SN336 → SN48 → SWA7, Persistence → SN48 → SN336. Cột `status` ghi lại; SWA7 lấy trung bình các lag có sẵn (`partial_kof7`).
    - (c) Dự báo intraday của baseline không được ghi thành bảng (≈ 150 triệu dòng tầm thường); chỉ tổng đủ được ghi vào `eval`, mỗi dòng một chuỗi × ngày origin × h.
    - (d) Schema bổ sung: `forecasts.info_max_ds`, `forecasts.inputs_rescaled`; `eval.window`, `n_missing_fc`, `n_not_ok`, `sape`, `n_ape`, `n_int`. Dự báo thiếu ở khe có `y` được đếm, không bị bỏ qua.
+9. **D9, quy tắc của NB20** (chốt trước khi chấm mô hình local nào).
+   - (a) Mô hình trạng thái cần đầu vào liền mạch. Khe thiếu trong cửa sổ 8 tuần (ngày bị che 19/01/2014; khe tổng hợp < 95% hộ trước cửa sổ panel) được điền nhân quả bằng cùng khe tuần trước, nếu không có thì hôm trước. Chỉ áp cho đầu vào của mô hình; `status = imputed_inputs` (các origin EVAL từ 20/01/2014).
+   - (b) Ngày refit là origin đầu, mỗi 7 ngày sau đó, và 01/11/2013; các ngày khác gọi `forward()` trên 8 tuần kết thúc tại origin.
+   - (c) Hai quy tắc pilot của bản thiết kế được áp tự động từ chi phí đo được: MSTL > 2× core-giây của AutoETS thì bỏ MSTL; AutoETS ở L4 chỉ chạy nếu thời gian ngoại suy trên `local[4]` ≤ 6 giờ.
+   - (d) `forecasts` có thêm `cost_s` (core-giây mỗi dòng, đo trong hàm dự báo) cho quy tắc hòa R2; dòng dự phòng ghi lý do lỗi trong `interval_method`.

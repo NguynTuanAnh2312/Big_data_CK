@@ -225,6 +225,11 @@
    "id": "D8",
    "date": "2026-11-09",
    "what": "NB19 harness choices fixed before any model is scored. (a) Predictor inputs of aggregate series at slots before the panel window may be incomplete; a forecaster reads y * n_expected / n_meters when >= 95% of households are present (same rule as D6), else null, flagged inputs_rescaled; series y is never changed. Affects only SEL origins up to 2013-09-08; EVAL inputs are all complete. (b) Baselines never fill a missing lag: they switch model by R3 (SN48 -> SN336 -> SWA7, SN336 -> SN48 -> SWA7, Persistence -> SN48 -> SN336) and record status; SWA7 averages the lags it has (status partial_kof7). (c) Intraday baseline forecasts are not materialised (~150M trivial rows); their sufficient statistics go to eval, one row per series x origin day x h. (d) Store schema additions: forecasts.info_max_ds, forecasts.inputs_rescaled; eval.window, eval.n_missing_fc, eval.n_not_ok, eval.sape, eval.n_ape, eval.n_int. A forecast missing where y exists is counted, never dropped."
+  },
+  {
+   "id": "D9",
+   "date": "2026-11-10",
+   "what": "NB20 local models, fixed before any local model is scored. (a) State-space models need a gap-free input: missing slots in the 8-week window (the masked day 2014-01-19; aggregate slots below 95% present before the panel window) are filled causally with the same slot one week earlier, else one day earlier; model input only, status 'imputed_inputs' (EVAL origins 2014-01-20 onwards). (b) Weekly refit = first origin, every 7 days after it, and 2013-11-01; other days call forward() on the 8 weeks ending at the origin. (c) The design's pilot rules are applied automatically from measured cost: drop MSTL if core-seconds > 2x AutoETS; run AutoETS at L4 only if the extrapolated wall time on local[4] <= 6 h. (d) forecasts gains cost_s (core-seconds per row, measured in the forecasting function) for the R2 tie rule; a fallback row carries the error text in interval_method."
   }
  ],
  "nb17_result": {
