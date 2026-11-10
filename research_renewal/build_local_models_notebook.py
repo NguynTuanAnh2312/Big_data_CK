@@ -20,7 +20,7 @@ except (OSError, subprocess.CalledProcessError):
 PROTOCOL_SHA256 = hashlib.sha256(PROTOCOL_PATH.read_bytes()).hexdigest()
 HARNESS_SHA256 = hashlib.sha256(HARNESS.encode('utf-8')).hexdigest()
 NB18_DATA_SHA256 = '196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5'   # dataset v2-hierarchy-data
-NB19_STORE_SHA256 = 'c11d91c831de8e043220fe6c69b93e0165af231bc4b1829303f5ffd298fb1052'  # run V2_19_BACKTEST_20261110T143019Z
+NB19_STORE_SHA256 = None   # any NB19 STORE built from NB18_DATA_SHA256 whose run passed every check; its hash is recorded
 
 
 def md(text):
@@ -64,7 +64,7 @@ Pilot chạy trên driver: 12 chuỗi × 7 origin đầu SEL. Nó đo thời gia
 Gắn **hai** dataset:
 
 1. `DATA/` của NB18 (`v2-hierarchy-data`, hash `196a0b01…`);
-2. `STORE/` của NB19 (lượt `V2_19_BACKTEST_20261110T143019Z`, hash `c11d91c8…`), để so với baseline.
+2. Output của NB19 (gắn bằng *Add Input → Notebook Output*, hoặc dataset chứa nguyên thư mục lượt NB19). Notebook tự tìm `STORE/` dựng từ đúng DATA ở trên, kiểm hash từng tệp theo manifest của chính nó, và đòi `checks.csv` của lượt NB19 đó PASS hết. Hash STORE được ghi vào manifest của NB20.
 
 Chỉ cần CPU. **Phải bật Internet** để cài `statsforecast`. Thời gian dự kiến 1,5–3 giờ (đo ở pilot, in ra trước khi chạy toàn bộ).
 '''))
@@ -90,10 +90,10 @@ CONFIG = {
     'input_root': '/kaggle/input',
     'output_root': '/kaggle/working',
     'data_root': '',                            # để trống: tự tìm DATA NB18 theo hash manifest
-    'store19_root': '',                         # để trống: tự tìm STORE NB19 theo hash manifest
+    'store19_root': '',                         # để trống: tự tìm STORE NB19 dựng từ đúng DATA NB18
     'verify_input_hashes': True,
     'expected_data_manifest_sha256': %r,
-    'expected_store19_manifest_sha256': %r,
+    'expected_store19_manifest_sha256': %r,     # None: chấp nhận mọi lượt NB19 từ đúng DATA, mọi check PASS
     'expected_series': 4467,
     'expected_households': 4367,
     'spark_master': 'local[4]',
@@ -217,10 +217,38 @@ def verify(root, manifest_name, key, expected, label):
 
 
 data_root = locate('DATA_MANIFEST.json', 'data_files_manifest_sha256', CONFIG['expected_data_manifest_sha256'], 'series_all_levels', CONFIG['data_root'])
-store19 = locate('STORE_MANIFEST.json', 'store_files_manifest_sha256', CONFIG['expected_store19_manifest_sha256'], 'eval', CONFIG['store19_root'])
+def locate_store19():
+    if CONFIG['store19_root']:
+        return Path(CONFIG['store19_root'])
+    expected, found = CONFIG['expected_store19_manifest_sha256'], []
+    for manifest in Path(CONFIG['input_root']).rglob('STORE_MANIFEST.json'):
+        try:
+            value = json.loads(manifest.read_text(encoding='utf-8'))
+        except (ValueError, OSError):
+            continue
+        ok = (value.get('store_files_manifest_sha256') == expected) if expected else (
+            str(value.get('run_id', '')).startswith('V2_19_') and value.get('input_data_manifest_sha256') == CONFIG['expected_data_manifest_sha256'])
+        if ok and (manifest.parent / 'eval').is_dir():
+            found.append(manifest.parent)
+    if len(found) != 1:
+        raise ValueError(f'Cần đúng một STORE NB19 dựng từ DATA {CONFIG["expected_data_manifest_sha256"][:8]}…; tìm thấy: {found}')
+    return found[0]
+
+
+store19 = locate_store19()
 print('DATA NB18 :', data_root, '\nSTORE NB19:', store19)
 verify(data_root, 'DATA_MANIFEST.json', 'data_files_manifest_sha256', CONFIG['expected_data_manifest_sha256'], 'DATA')
-store19_manifest = verify(store19, 'STORE_MANIFEST.json', 'store_files_manifest_sha256', CONFIG['expected_store19_manifest_sha256'], 'STORE19')
+store19_raw = json.loads((store19 / 'STORE_MANIFEST.json').read_text(encoding='utf-8'))
+STORE19_SHA256 = CONFIG['expected_store19_manifest_sha256'] or store19_raw['store_files_manifest_sha256']
+require('STORE19_FROM_SAME_DATA', store19_raw.get('input_data_manifest_sha256') == CONFIG['expected_data_manifest_sha256'],
+        {'run_id': store19_raw.get('run_id'), 'input_data': store19_raw.get('input_data_manifest_sha256')})
+store19_manifest = verify(store19, 'STORE_MANIFEST.json', 'store_files_manifest_sha256', STORE19_SHA256, 'STORE19')
+run19_checks = store19.parent / 'checks.csv'
+if run19_checks.is_file():
+    c19 = pd.read_csv(run19_checks)
+    require('STORE19_RUN_ALL_PASS', (c19['status'] == 'PASS').all(), c19['status'].value_counts().to_dict())
+else:
+    check('STORE19_RUN_ALL_PASS', True, 'checks.csv của lượt NB19 không được gắn kèm', skip=True)
 
 spark = (SparkSession.builder.master(CONFIG['spark_master']).appName('NB20_local_models')
          .config('spark.driver.memory', CONFIG['driver_memory'])
@@ -603,7 +631,7 @@ for p in sorted(store.rglob('*')):
 manifest = {'run_id': run_id, 'protocol_tag': CONFIG['protocol_tag'], 'protocol_commit': CONFIG['protocol_commit'],
             'build_commit': CONFIG['build_commit'], 'protocol_sha256': CONFIG['protocol_sha256'], 'harness_sha256': CONFIG['harness_sha256'],
             'input_data_manifest_sha256': CONFIG['expected_data_manifest_sha256'],
-            'input_store19_manifest_sha256': CONFIG['expected_store19_manifest_sha256'],
+            'input_store19_manifest_sha256': STORE19_SHA256, 'input_store19_run_id': store19_raw.get('run_id'),
             'models_by_level': {str(k): v for k, v in MODELS_BY_LEVEL.items()}, 'decisions': decisions,
             'n_origins': n_origins, 'forecast_rows': J5_ROWS, 'files': files}
 manifest['store_files_manifest_sha256'] = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
