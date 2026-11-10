@@ -39,9 +39,11 @@ Notebook **Pha 2** của nhà máy dự báo V2 (`Thiết kế hệ thống dự
 
 | Mô hình | Cấu hình |
 |---|---|
-| `AutoETS(season_length=48)` | Cửa sổ 8 tuần, refit hằng tuần, `forward()` hằng ngày |
+| `AutoETS(season_length=48, model='ZZA')` = **AutoETS_ZZA** | Cửa sổ 8 tuần, refit hằng tuần, `forward()` hằng ngày; mùa vụ cộng bắt buộc (D10) |
 | `AutoTheta(season_length=48)` | như trên |
 | `MSTL(season_length=[48, 336], trend_forecaster=AutoETS(model='ZZN'))` | như trên; **chỉ giữ nếu chi phí ≤ 2× AutoETS** |
+
+**Vì sao `model='ZZA'` (độ lệch D10).** Lượt NB20 đầu (`V2_20_LOCAL_20261110T170212Z`) dùng đúng đặc tả thiết kế `AutoETS(season_length=48)`. Với chu kỳ 48, bước tự chọn của `statsforecast` chọn mô hình **không mùa vụ** (`ETS(A,N,N)`, `ETS(M,A,N)`), nên dự báo phẳng hoặc kéo theo xu hướng; nMAE ở L0 là 40%. Điều này kiểm được mà không cần nhìn độ chính xác: chỉ cần đọc mô hình được chọn. Bằng chứng chọn cách sửa lấy từ một chuỗi tải thật **ngoài LCL** (`MT_062`): `ZZA` cho nMAE 0,082, đặc tả gốc 0,264, SN48 0,090. Kết quả của lượt đầu được giữ trong hồ sơ và báo cáo. Lượt này thêm kiểm tra **`SEASONAL_COMPONENT`**: mọi lần fit ETS phải có thành phần mùa vụ.
 
 ### Pilot trước, quyết định theo quy tắc đã đăng ký
 
@@ -104,12 +106,13 @@ CONFIG = {
     'forecast_write_partitions': 8,
     'eval_write_partitions': 4,
     'windows': ['SEL', 'EVAL'],
-    'candidate_models': ['AutoETS', 'AutoTheta', 'MSTL'],
+    'candidate_models': ['AutoETS_ZZA', 'AutoTheta', 'MSTL'],
+    'ets_model': 'AutoETS_ZZA',                 # D10
     'max_level_default': 3,                     # L0-L3; L4 only if the pilot rule allows AutoETS there
-    'l4_models': ['AutoETS'],
+    'l4_models': ['AutoETS_ZZA'],
     'mstl_max_cost_ratio': 2.0,                 # thiết kế mục 9: MSTL > 2x AutoETS -> bỏ MSTL
     'l4_max_wall_hours': 6.0,                   # thiết kế mục 9: AutoETS L4 > 6 giờ trên local[4] -> không chạy L4
-    'cost_overhead': 1.15,
+    'cost_overhead': 2.0,                       # đo ở lượt 170212Z: thực tế / ước tính = 2,42 h / 1,29 h = 1,88 (4 task trên 2 lõi vật lý)
     'pilot_l3': 6,
     'pilot_origins': 7,
     'history_start': '2013-06-28 00:30',        # 8 tuần trước origin đầu + đệm cho phép điền theo tuần
@@ -290,7 +293,7 @@ n_origins = len(cal)
 
 INK, INK2, GRID = '#1f2328', '#59636e', '#e6e8eb'
 LEVEL_COLORS = ['#2a78d6', '#eb6834', '#2f9e6e', '#8a5cd1', '#59636e']
-MODEL_COLORS = {'SN48': '#2a78d6', 'SN336': '#eb6834', 'SWA7': '#2f9e6e', 'AutoETS': '#8a5cd1', 'AutoTheta': '#c2408a', 'MSTL': '#a37a00'}
+MODEL_COLORS = {'SN48': '#2a78d6', 'SN336': '#eb6834', 'SWA7': '#2f9e6e', 'AutoETS_ZZA': '#8a5cd1', 'AutoTheta': '#c2408a', 'MSTL': '#a37a00'}
 plt.rcParams.update({'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': INK2,
                      'axes.grid': True, 'grid.color': GRID, 'grid.linewidth': 0.8, 'font.size': 9.5})
 SERIES_COLS = ['unique_id', 'level', F.col('ds').cast('string').alias('ds'), 'y', 'n_meters', 'n_expected', 'is_masked', 'is_complete']
@@ -314,7 +317,7 @@ CELLS.append(md(r'''
 
 Pilot chạy `local_forecasts` (đúng hàm dùng cho lượt chính) trên driver, một lõi: 12 chuỗi (Total, 2 L1, 3 L2, 6 L3 ngẫu nhiên) × 7 origin đầu SEL. Trước đó một lần fit "khởi động" được bỏ khỏi số đo, vì `statsforecast` biên dịch numba ở lần gọi đầu.
 
-Từ `cost_s`, mỗi mô hình có hai con số: **fit** (origin refit trừ forward) và **forward** (các origin còn lại). Chi phí toàn bộ của một chuỗi = số ngày refit × fit + số origin × forward. Thời gian tường = số chuỗi × chi phí / số lõi × 1,15 (overhead).
+Từ `cost_s`, mỗi mô hình có hai con số: **fit** (origin refit trừ forward) và **forward** (các origin còn lại). Chi phí toàn bộ của một chuỗi = số ngày refit × fit + số origin × forward. Thời gian tường = số chuỗi × chi phí / số lõi × 2,0. Hệ số 2,0 lấy từ lượt NB20 đầu: thực tế 2,42 giờ so với ước tính 1,29 giờ, vì 4 task chạy trên 2 lõi vật lý.
 '''))
 
 CELLS.append(code(r'''
@@ -347,9 +350,13 @@ cost['pilot_status'] = pilot.groupby('model')['status'].agg(lambda s: s.value_co
 display(cost.round(3))
 cost.to_csv(out / 'tables' / 'pilot_cost.csv')
 
-ratio = float(cost.loc['MSTL', 'core_s_per_series'] / cost.loc['AutoETS', 'core_s_per_series']) if 'MSTL' in cost.index else None
+ETS = CONFIG['ets_model']
+ets_specs = pilot.loc[pilot['model'] == ETS, 'fitted_spec']
+ets_specs = ets_specs[ets_specs != '']
+require('SEASONAL_COMPONENT_PILOT', len(ets_specs) > 0 and ets_specs.str.match(r'^ETS\(.,.+,[AM]\)$').all(), ets_specs.value_counts().to_dict())
+ratio = float(cost.loc['MSTL', 'core_s_per_series'] / cost.loc[ETS, 'core_s_per_series']) if 'MSTL' in cost.index else None
 models_main = [m for m in CONFIG['candidate_models'] if m != 'MSTL' or (ratio is not None and ratio <= CONFIG['mstl_max_cost_ratio'])]
-l4_hours = float(cost.loc['AutoETS', 'wall_h_L4'])
+l4_hours = float(cost.loc[ETS, 'wall_h_L4'])
 run_l4 = l4_hours <= CONFIG['l4_max_wall_hours']
 decisions = {'mstl_cost_ratio_vs_autoets': ratio, 'keep_mstl': 'MSTL' in models_main, 'models_L0_L3': models_main,
              'autoets_L4_wall_hours': l4_hours, 'run_L4': run_l4,
@@ -418,6 +425,11 @@ errors = (fcs.filter(F.col('status') == 'fallback_sn48').groupBy('model', 'inter
 errors.to_csv(out / 'tables' / 'fallback_reasons.csv', index=False)
 check('FALLBACK_SHARE_BELOW_5PCT', bool((fb['fb'] / fb['rows'] < 0.05).all()),
       {'share': (fb['fb'] / fb['rows']).round(5).to_dict(), 'reasons': errors.head(3).to_dict('records')})
+spec_counts = (fcs.filter((F.col('model') == ETS) & (F.col('h') == 1)).groupBy('fitted_spec').count().toPandas())
+spec_counts.to_csv(out / 'tables' / 'ets_fitted_specs.csv', index=False)
+fitted_only = spec_counts[spec_counts['fitted_spec'] != '']
+require('SEASONAL_COMPONENT', len(fitted_only) > 0 and fitted_only['fitted_spec'].str.match(r'^ETS\(.,.+,[AM]\)$').all(),
+        spec_counts.set_index('fitted_spec')['count'].to_dict())
 check('INTERVALS_ORDERED', int(audit['bad_interval_order'].sum()) == 0,
       {'bad': int(audit['bad_interval_order'].sum()), 'rows_without_interval': int(audit['no_interval'].sum())})
 J5_ROWS = int(rows_per_model.sum())

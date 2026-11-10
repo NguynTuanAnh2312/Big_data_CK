@@ -322,8 +322,10 @@ LOCAL_WINDOW = SLOTS_PER_DAY * 7 * 8          # 8 weeks of half hours
 
 def make_local_model(name):
     from statsforecast.models import AutoETS, AutoTheta, MSTL
-    if name == 'AutoETS':
+    if name == 'AutoETS':          # D10 original spec: selects NON-seasonal models on load data with m = 48; kept for the record
         return AutoETS(season_length=SLOTS_PER_DAY)
+    if name == 'AutoETS_ZZA':      # D10: additive season forced, error and trend still chosen by AICc
+        return AutoETS(season_length=SLOTS_PER_DAY, model='ZZA')
     if name == 'AutoTheta':
         return AutoTheta(season_length=SLOTS_PER_DAY)
     if name == 'MSTL':
@@ -346,7 +348,7 @@ def local_forecasts(pdf, origins, refit_days, models, min_present_share):
     pos = {d: i for i, d in enumerate(df['ds'])}
     uid, level = df['unique_id'].iloc[0], int(df['level'].iloc[0])
     refit_days = set(pd.Timestamp(r) for r in refit_days)
-    fitted, out = {}, []
+    fitted, spec, out = {}, {}, []
     steps = pd.to_timedelta(np.arange(1, DA_H + 1) * 30, unit='min')
     for origin in sorted(pd.Timestamp(o) for o in origins):
         i = pos.get(origin)
@@ -364,6 +366,8 @@ def local_forecasts(pdf, origins, refit_days, models, min_present_share):
                     raise ValueError('gap left after imputation')
                 if origin in refit_days or name not in fitted:
                     fitted[name] = make_local_model(name).fit(win)
+                    m_ = getattr(fitted[name], 'model_', None)
+                    spec[name] = str(m_.get('method', '')) if isinstance(m_, dict) else ''
                 res = fitted[name].forward(y=win, h=DA_H, level=[80, 95])
                 if not np.all(np.isfinite(res['mean'])):
                     raise ValueError('non-finite forecast')
@@ -385,15 +389,17 @@ def local_forecasts(pdf, origins, refit_days, models, min_present_share):
                 'lo80': np.asarray(res['lo-80'], float), 'hi80': np.asarray(res['hi-80'], float),
                 'lo95': np.asarray(res['lo-95'], float), 'hi95': np.asarray(res['hi-95'], float),
                 'interval_method': method,
-                'status': status, 'inputs_rescaled': flag_res, 'cost_s': cost}))
+                'status': status, 'inputs_rescaled': flag_res, 'cost_s': cost,
+                'fitted_spec': spec.get(name, '') if res is not None and status != 'fallback_sn48' else ''}))
     res = pd.concat(out, ignore_index=True)
-    for c in ('model', 'unique_id', 'origin', 'ds', 'interval_method', 'status'):
+    for c in ('model', 'unique_id', 'origin', 'ds', 'interval_method', 'status', 'fitted_spec'):
         res[c] = res[c].astype(object)          # plain objects: Arrow-backed pandas strings break Spark's Arrow writer
     return res
 
 
 LOCAL_OUT_SCHEMA = ('model string, unique_id string, level int, origin string, ds string, h int, yhat double, lo80 double, '
-                    'hi80 double, lo95 double, hi95 double, interval_method string, status string, inputs_rescaled boolean, cost_s double')
+                    'hi80 double, lo95 double, hi95 double, interval_method string, status string, inputs_rescaled boolean, cost_s double, '
+                    'fitted_spec string')
 
 
 def to_store(local_sdf, run_id):
@@ -404,7 +410,7 @@ def to_store(local_sdf, run_id):
         F.col('ds').cast('timestamp_ntz').alias('ds'), F.col('h').cast('smallint').alias('h'),
         *[F.col(c).cast('float').alias(c) for c in ('yhat', 'lo80', 'hi80', 'lo95', 'hi95')],
         'interval_method', 'status', F.col('origin').cast('timestamp_ntz').alias('info_max_ds'), 'inputs_rescaled',
-        F.substring('origin', 1, 7).alias('origin_month'), F.col('cost_s').cast('float').alias('cost_s'))
+        F.substring('origin', 1, 7).alias('origin_month'), F.col('cost_s').cast('float').alias('cost_s'), 'fitted_spec')
 
 
 # ----------------------------------------------------------------------------- reference implementation (tests)

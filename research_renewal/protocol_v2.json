@@ -230,6 +230,11 @@
    "id": "D9",
    "date": "2026-11-10",
    "what": "NB20 local models, fixed before any local model is scored. (a) State-space models need a gap-free input: missing slots in the 8-week window (the masked day 2014-01-19; aggregate slots below 95% present before the panel window) are filled causally with the same slot one week earlier, else one day earlier; model input only, status 'imputed_inputs' (EVAL origins 2014-01-20 onwards). (b) Weekly refit = first origin, every 7 days after it, and 2013-11-01; other days call forward() on the 8 weeks ending at the origin. (c) The design's pilot rules are applied automatically from measured cost: drop MSTL if core-seconds > 2x AutoETS; run AutoETS at L4 only if the extrapolated wall time on local[4] <= 6 h. (d) forecasts gains cost_s (core-seconds per row, measured in the forecasting function) for the R2 tie rule; a fallback row carries the error text in interval_method."
+  },
+  {
+   "id": "D10",
+   "date": "2026-11-11",
+   "what": "AutoETS specification changed AFTER the first NB20 run (V2_20_LOCAL_20261110T170212Z) had scored SEL and EVAL. With season_length=48, statsforecast 2.1.1 AutoETS selected non-seasonal models (ETS(A,N,N), ETS(M,A,N)) on load series, giving L0 nMAE 0.40 vs SN48 0.055. The failure is a specification failure visible from the selected model alone. Replacement chosen on a non-LCL real load series (MT_062, 21 origins): model='ZZA' (additive season forced, error/trend by AICc) nMAE 0.082 vs original 0.264 and SN48 0.090; ZNA 0.081; MSTL[48,336] 0.082 at higher cost. New name AutoETS_ZZA. The first run's results stay in the record and are reported as the outcome of the design spec. A check SEASONAL_COMPONENT requires every ETS fit to contain a seasonal term; forecasts gains fitted_spec. The MSTL and L4 cost rules are re-evaluated against AutoETS_ZZA."
   }
  ],
  "nb17_result": {
