@@ -1,0 +1,22 @@
+check,status,detail
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+STORE19_FROM_SAME_DATA,PASS,"{'run_id': 'V2_19_BACKTEST_20261110T154501Z', 'input_data': '196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5'}"
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,{'PASS': 19}
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+FULL_CALENDAR,PASS,"{'EVAL': {'origins': 119, 'refits': 18}, 'SEL': {'origins': 61, 'refits': 9}}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+PILOT_DECISIONS,PASS,"{'mstl_cost_ratio_vs_autoets': 4.7918107348891485, 'keep_mstl': False, 'models_L0_L3': ['AutoETS', 'AutoTheta'], 'autoets_L4_wall_hours': 37.770815721408134, 'run_L4': False, 'expected_wall_hours': 1.2924661795073027}"
+FORECAST_ROWS,PASS,"{'got': {'AutoETS': 864000, 'AutoTheta': 864000}, 'expected': {'AutoTheta': 864000, 'AutoETS': 864000}}"
+FORECAST_KEY_UNIQUE,PASS,0
+NO_LOOKAHEAD,PASS,"{'lookahead': 0, 'bad_ds': 0}"
+NO_MISSING_STATUS,PASS,0
+FALLBACK_SHARE_BELOW_5PCT,PASS,"{'share': {'AutoETS': 0.0, 'AutoTheta': 0.0}, 'reasons': []}"
+INTERVALS_ORDERED,PASS,"{'bad': 0, 'rows_without_interval': 0}"
+TRUNCATED_EQUIVALENCE,PASS,"{'rows': 576, 'max_rel_diff': {'yhat': 0.0, 'lo80': 0.0, 'hi95': 0.0}, 'statuses': {'ok': 288, 'imputed_inputs': 288}}"
+EVAL_ROWS,PASS,"{'got': {'AutoTheta': 90000, 'AutoETS': 90000}, 'expected': {'AutoTheta': 90000, 'AutoETS': 90000}}"
+NO_MISSING_FORECASTS,PASS,"[{'model': 'AutoTheta', 'missing_all': 0}, {'model': 'AutoETS', 'missing_all': 0}]"
+MASKED_ORIGIN_UNSCORED,PASS,"{'masked_origin': {'rows': 1000, 'n': 0}, 'effective_EVAL_origins': {'SN336': 118, 'SN48': 118, 'SWA7': 118, 'AutoETS': 118, 'AutoTheta': 118}, 'expected': 118}"
+METRICS_RECOMPUTE_L0_L2,PASS,"{'rows': 44, 'max_rel_err': 4.111117747464198e-16}"

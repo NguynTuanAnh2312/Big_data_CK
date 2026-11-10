@@ -1,0 +1,8 @@
+,Coverage80,Coverage80,Coverage80,Coverage80,Coverage95,Coverage95,Coverage95,Coverage95
+window,EVAL,EVAL,SEL,SEL,EVAL,EVAL,SEL,SEL
+model,AutoETS,AutoTheta,AutoETS,AutoTheta,AutoETS,AutoTheta,AutoETS,AutoTheta
+level,,,,,,,,
+0,0.775,0.819,0.554,0.802,0.978,0.918,0.922,0.922
+1,0.736,0.851,0.554,0.85,0.974,0.936,0.932,0.946
+2,0.847,0.905,0.68,0.904,0.97,0.968,0.902,0.972
+3,0.843,0.94,0.748,0.928,0.956,0.986,0.873,0.984

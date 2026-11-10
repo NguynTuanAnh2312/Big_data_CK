@@ -1,0 +1,135 @@
+{
+  "run_id": "V2_20_LOCAL_20261110T170212Z",
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "3c640474e955d13afd84b026e3bd5fb4a716bb00",
+  "protocol_sha256": "d12eea2ca08ded6dd72b0ced9c5632ee1d15785879dcef2f1216ef9f5250e84e",
+  "harness_sha256": "e7dfd4706d513868dababbfec756c6900242b444a4336869d78ca1d98af33905",
+  "input_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "input_store19_manifest_sha256": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b",
+  "input_store19_run_id": "V2_19_BACKTEST_20261110T154501Z",
+  "models_by_level": {
+    "0": [
+      "AutoETS",
+      "AutoTheta"
+    ],
+    "1": [
+      "AutoETS",
+      "AutoTheta"
+    ],
+    "2": [
+      "AutoETS",
+      "AutoTheta"
+    ],
+    "3": [
+      "AutoETS",
+      "AutoTheta"
+    ]
+  },
+  "decisions": {
+    "mstl_cost_ratio_vs_autoets": 4.7918107348891485,
+    "keep_mstl": false,
+    "models_L0_L3": [
+      "AutoETS",
+      "AutoTheta"
+    ],
+    "autoets_L4_wall_hours": 37.770815721408134,
+    "run_L4": false,
+    "expected_wall_hours": 1.2924661795073027
+  },
+  "n_origins": 180,
+  "forecast_rows": 1728000,
+  "files": [
+    {
+      "path": "eval/horizon_type=dayahead/model=AutoETS/part-00003-18c122a0-d800-4509-b129-724064a00fdf.c000.zstd.parquet",
+      "bytes": 4646782,
+      "sha256": "295dadce77ec0f1e260900d5ff89c0f8f454544bb1afe328a858a26915100df4"
+    },
+    {
+      "path": "eval/horizon_type=dayahead/model=AutoTheta/part-00003-18c122a0-d800-4509-b129-724064a00fdf.c000.zstd.parquet",
+      "bytes": 4565229,
+      "sha256": "42c9bf2f4b037d7e2e99d0d2919dd5a540c12f324759a92acd6a05d27a42eee8"
+    },
+    {
+      "path": "eval_level.parquet",
+      "bytes": 29573,
+      "sha256": "faa7d3a704a3753d6d974402e35c1429ddb2361ecfe314b921f98abdfd24f15a"
+    },
+    {
+      "path": "eval_series.parquet",
+      "bytes": 585001,
+      "sha256": "a4060af083249bc074c256ace6e54ec7f51caa5e3164353d82cba67857e9c2f1"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoETS/origin_month=2013-09/part-00001-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2578631,
+      "sha256": "b4d16b4d8b796eb16d2d42b0d73084e48279bb2ec7e6a6207f6858f4d3228450"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoETS/origin_month=2013-10/part-00004-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2709063,
+      "sha256": "fff354b6f42e18ee2e7115272db9d6d38103cfe2533ce7630d510521e72395be"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoETS/origin_month=2013-11/part-00003-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2594279,
+      "sha256": "28317c2707df92fe2b5308cea7ea61945a603b04c249b2928259848f5ee2d56b"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoETS/origin_month=2013-12/part-00007-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2698393,
+      "sha256": "39e217fd08e37c0b5f552391397ebb0c9a88c6a7fe15df2241b7d5b1544c68da"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoETS/origin_month=2014-01/part-00007-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2700965,
+      "sha256": "0d5c7517d92fbe5f55f62cc5c0c97b04cbc98420d6f600f2672f719d5593f71a"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoETS/origin_month=2014-02/part-00002-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2351983,
+      "sha256": "ea0bb1f4022b2273ea4c14a6806f474d6b7c6c36480ac6df14488f990188290e"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoTheta/origin_month=2013-09/part-00003-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2551489,
+      "sha256": "aca15cfee8e0ed11b3feaea9e066175ab1c21ae79229764368f425e871775579"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoTheta/origin_month=2013-10/part-00004-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2676885,
+      "sha256": "7f8b5bee1048efe27ddfb2cc30786100a023cccad6f4380f421d6ec0832c4664"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoTheta/origin_month=2013-11/part-00004-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2561083,
+      "sha256": "0fc30a12cf2ed9266a8db5fa782064580d96e470285fe5069a146443fa5e04a4"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoTheta/origin_month=2013-12/part-00007-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2679571,
+      "sha256": "014c135e1701ba36b642847f56599cbe31d790c5dda342fc15406671c6b261be"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoTheta/origin_month=2014-01/part-00002-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2685934,
+      "sha256": "fa1e43a889877bf1001756f3667eb9c349d451404747f000edb2cb6a1d343d55"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=AutoTheta/origin_month=2014-02/part-00006-28fac760-225a-48fe-ae41-d542766d922e.c000.zstd.parquet",
+      "bytes": 2340335,
+      "sha256": "68f2963671b755cabf377bee1e3618b7c83fda6a5f0a3e8ef437251480255095"
+    },
+    {
+      "path": "origins.parquet",
+      "bytes": 8570,
+      "sha256": "caef7df624d49bb900bc6c4ba7b2f41636d0dd764fad0ddf5e5aab01f71c3cab"
+    },
+    {
+      "path": "runs.parquet",
+      "bytes": 15152,
+      "sha256": "2503624f9605750b6f1e322b5d679511529e78cf2bafc380fa2b242463c625e9"
+    }
+  ],
+  "store_files_manifest_sha256": "5ba65a1b53f52c82a7283886b2f833235877341a5a44c9857a83b7640201fe25"
+}
