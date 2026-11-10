@@ -18,7 +18,7 @@ try:
 except (OSError, subprocess.CalledProcessError):
     PROTOCOL_COMMIT = BUILD_COMMIT = 'unknown'
 PROTOCOL_SHA256 = hashlib.sha256(PROTOCOL_PATH.read_bytes()).hexdigest()
-NB18_DATA_SHA256 = '2b45bef1099a0146bc14aa47582bfd72d85d1be418fcbc7c3158e723f18b85b1'
+NB18_DATA_SHA256 = '196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5'  # Kaggle dataset v2-hierarchy-data = NB18 run 141121Z (same content as 130633Z)
 
 
 def md(text):
@@ -56,7 +56,7 @@ Notebook **Pha 2** của nhà máy dự báo V2 (`Thiết kế hệ thống dự
 
 ### Chạy trên Kaggle
 
-Gắn **một** dataset: thư mục `DATA/` của NB18 lượt `V2_18_HIERARCHY_20261109T130633Z` (notebook tự tìm theo hash manifest `2b45bef1…` và kiểm hash từng tệp). Chỉ cần CPU, nên bật Internet để cài `statsforecast` cho phép kiểm chéo (không có thì kiểm tra đó ghi SKIP). Thời gian dự kiến 25–45 phút.
+Gắn **một** dataset: thư mục `DATA/` của NB18 (dataset `v2-hierarchy-data`, lượt `V2_18_HIERARCHY_20261109T141121Z`; notebook tự tìm theo hash manifest `196a0b01…` và kiểm hash từng tệp). Chỉ cần CPU, nên bật Internet để cài `statsforecast` cho phép kiểm chéo (không có thì kiểm tra đó ghi SKIP). Thời gian dự kiến 25–45 phút.
 '''))
 
 CELLS.append(code(r'''

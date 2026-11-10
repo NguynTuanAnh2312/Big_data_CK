@@ -1,0 +1,13 @@
+model,window,status,rows,lookahead,bad_ds,bad_h,null_yhat,rescaled,last_rescaled_origin
+SWA7,EVAL,partial_6of7,1500912,0,0,0,0,0,
+SWA7,EVAL,ok,24014592,0,0,0,0,0,
+SWA7,SEL,ok,13078843,0,0,0,0,1483,2013-09-07
+SN336,SEL,ok,13079237,0,0,0,0,508,2013-09-07
+SWA7,SEL,partial_6of7,533,0,0,0,0,0,
+SN48,SEL,ok,13079365,0,0,0,0,44,2013-09-01
+SN336,EVAL,fallback_sn48,214416,0,0,0,0,0,
+SN336,SEL,fallback_sn48,139,0,0,0,0,0,
+SN48,EVAL,ok,25301088,0,0,0,0,0,
+SN336,EVAL,ok,25301088,0,0,0,0,0,
+SN48,EVAL,fallback_sn336,214416,0,0,0,0,0,
+SN48,SEL,fallback_sn336,11,0,0,0,0,0,
