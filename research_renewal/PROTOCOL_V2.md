@@ -204,3 +204,15 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
        - (F2) DM-HLN (mất mát tuyệt đối trung bình theo ngày, Newey–West lag 7, nhân √((n−1)/n), so với t(n−1)) trên 11 chuỗi L0–L2, mọi reconciler so với bản gốc, cho từng nền;
        - (F3) hệ thống cuối so với SN48 và so với `GBM_agg`, DM-HLN ở L0–L2.
    - (j) Intraday được chọn mô hình theo (c)–(e) nhưng không reconcile.
+15. **D15, quy tắc của NB24** (đường cong tổng hợp, H1; chốt trước khi NB24 chấm bất kỳ thứ gì).
+   - (a) Pool là 4.367 hộ của panel. Lưới 19 cỡ N theo log: 1, 2, 3, 5, 7, 10, 20, 30, 50, 70, 100, 200, 300, 500, 700, 1.000, 2.000, 3.000, 4.000 (cỡ 5.000 của thiết kế vượt pool nên thay bằng 4.000). R = 50 nhóm mỗi cỡ, tổng 950 nhóm.
+     - Trong một nhóm lấy không hoàn lại; các nhóm lấy độc lập, bằng `numpy default_rng(2024)` theo thứ tự lưới; không phân tầng theo tariff hay ACORN.
+     - Bảng thành viên được lưu. Chuỗi tải của nhóm không bao giờ được lưu hay công bố (riêng tư, mục 5 của thiết kế).
+   - (b) Cộng nhóm: mỗi ngày một tác vụ `groupBy(ngày).applyInPandas` nhân ma trận thành viên thưa với ma trận hộ. Kết quả theo đúng lược đồ và quy tắc `series_all_levels` của NB18: `y` là tổng các hộ có mặt, `n_meters`, `n_expected = N`, `is_masked` nếu có hộ bị mặt nạ, `is_complete = (n_meters = N và không bị mặt nạ)`.
+     - 100 nút của phân cấp đi qua cùng đường này làm đối chứng, và phải tái tạo `y` đã lưu, s48, cùng các tổng `eval` đã lưu của SN48 và BU.
+     - Một phép `explode`–`join`–`groupBy(nhóm, ds).sum` nguyên văn bằng Spark trên hai ngày phải cho kết quả bằng đường ma trận.
+   - (c) Mô hình: SN48 (`dayahead_baselines` của harness, có fallback R3) và `GBM_L4_kwh_BU`, tức tổng dự báo `GBM_L4_kwh` cấp hộ của NB21b trên các thành viên. Đây là họ BU được D12(b) chọn và được NB23 chọn ở L0, L1 và phần lớn L3. Một khe BU chỉ được tính khi mọi thành viên đều có dự báo.
+   - (d) Chỉ số theo nhóm, gộp qua 119 origin EVAL: CV(RMSE) = √(sse/n)/(sy/n), nMAE, MASE48 (s48 theo quy tắc NB18 trên cửa sổ thang đo). W = tải trung bình của nhóm trên EVAL, đơn vị kWh mỗi nửa giờ (×2 thành kWh/h khi chồng lên đường Sevlian). Nhóm có W ≤ 0 bị loại và được đếm. SEL được tính và báo, không kiểm định.
+   - (e) Fit CV(W) = √(α₀/W^p + α₁) bằng bình phương tối thiểu trên log CV (`scipy least_squares`, ràng buộc p ∈ [0,01; 3], α₀, α₁ ≥ 0, lấy kết quả tốt nhất từ một lưới điểm khởi đầu nhỏ). Bootstrap B = 1.000: lấy lại nhóm có hoàn lại trong từng N rồi fit lại; CI phân vị 95% cho p, √α₁ và W* = (α₀/α₁)^{1/p} (W* = ∞ khi α₁ = 0).
+   - (f) H1 (chính: `GBM_L4_kwh_BU`, EVAL, CV(RMSE)) được ủng hộ khi cận 97,5% của p < 1 và cận 2,5% của √α₁ > 0. Chỉ báo, không kiểm định: fit của SN48, fit theo nMAE, MASE48 theo N, mức lợi của mô hình so với SN48 theo N.
+   - (g) Độ vững (mục 4 của thiết kế, kiểm tra b): CV của mỗi pseudo-feeder L3 được xếp hạng so với các nhóm ngẫu nhiên ở cỡ N gần nhất trong lưới; báo tỷ lệ feeder nằm trong dải 5–95%. Hình có cảnh báo chồng lấn (các nhóm N ≥ 1.000 chồng lấn rất nhiều).
