@@ -837,6 +837,109 @@ def bottom_up(spark, fc_l4, hh, model_name):
                       F.lit(False).alias('inputs_rescaled'), 'origin_month', 'n_children')
 
 
+# ----------------------------------------------------------------------------- reconciliation (NB23, numpy)
+RECONCILERS = ('BU', 'TD', 'MinT-ols', 'MinT-wls', 'MinT-wlsvar', 'MinT-shrink')
+
+
+def hierarchy_arrays(dims, hh):
+    """Series order (aggregates by level, then households), aggregation matrix C (n_agg x n_bottom, CSR 0/1),
+    parent index of every series (-1 for Total) and the level of every series."""
+    import scipy.sparse as sp
+    agg = dims[dims['level'] < 4].sort_values(['level', 'unique_id'])['unique_id'].tolist()
+    bot = dims[dims['level'] == 4].sort_values('unique_id')['unique_id'].tolist()
+    order = agg + bot
+    pos = {u: i for i, u in enumerate(order)}
+    total = dims.loc[dims['level'] == 0, 'unique_id'].iloc[0]
+    rows, cols = [], []
+    b = np.array([pos[u] - len(agg) for u in hh['l4_id']])
+    for col in ('l3_id', 'l2_id', 'l1_id'):
+        rows.append(np.array([pos[u] for u in hh[col]]))
+        cols.append(b)
+    rows.append(np.full(len(hh), pos[total]))
+    cols.append(b)
+    C = sp.csr_matrix((np.ones(sum(len(r) for r in rows)), (np.concatenate(rows), np.concatenate(cols))), shape=(len(agg), len(bot)))
+    d = dims.set_index('unique_id').loc[order]
+    parent = np.array([pos[p] if isinstance(p, str) and p in pos else -1 for p in d['parent_id']])
+    return order, C, parent, d['level'].to_numpy()
+
+
+def mint_general(yhat, C, d, lam=1.0, X=None):
+    """MinT on one origin without an n x n matrix.
+
+    yhat (n x H, aggregates first), W = lam*diag(d) + (1-lam)*X'X/T. With U' = [I | -C] (U'S = 0) and J = [0 | I]:
+    b = yhat_b - (J W U)(U' W U)^-1 (yhat_a - C yhat_b); returns S b. U'WU is only n_agg x n_agg.
+    """
+    na = C.shape[0]
+    ya, yb = yhat[:na], yhat[na:]
+    da, db = d[:na], d[na:]
+    CT = C.T.tocsr()
+    JWU = -lam * (CT.multiply(db[:, None])).toarray()                       # m x na
+    UWU = lam * (np.diag(da) + (C.multiply(db[None, :])).dot(CT).toarray())
+    if X is not None and lam < 1.0:
+        T = X.shape[0]
+        XU = X[:, :na] - (C @ X[:, na:].T).T                                # T x na
+        JWU += (1.0 - lam) / T * (X[:, na:].T @ XU)
+        UWU += (1.0 - lam) / T * (XU.T @ XU)
+    b = yb - JWU @ np.linalg.solve(UWU, ya - C @ yb)
+    return np.vstack([C @ b, b])
+
+
+def shrink_lambda(X):
+    """Schafer-Strimmer target-diagonal shrinkage intensity of the uncentred covariance X'X/T (as hts shrink.estim),
+    computed from the T x T Gram matrix of the standardised residuals: O(T^2 n), never n x n."""
+    T = X.shape[0]
+    s = (X * X).mean(axis=0)
+    keep = s > 0
+    Z = X[:, keep] / np.sqrt(s[keep])
+    G = Z @ Z.T                                                            # T x T
+    col2 = (Z * Z).sum(axis=0)                                             # = T for every kept column
+    frob = float((G * G).sum())
+    off_r2 = (frob - float((col2 ** 2).sum())) / T ** 2                    # sum_{i != j} corr_ij^2
+    row = (Z * Z).sum(axis=1)
+    sum_w2 = float((row ** 2).sum() - (Z ** 4).sum())                      # sum_{i != j} sum_t z_ti^2 z_tj^2
+    sum_v = (sum_w2 - (frob - float((col2 ** 2).sum())) / T) / (T * (T - 1))
+    lam = sum_v / off_r2 if off_r2 > 0 else 1.0
+    return float(min(max(lam, 0.0), 1.0)), s
+
+
+def top_down_fp(yhat, parent, level):
+    """Top-down with forecast proportions, level by level: child = parent_reconciled * yhat_child / sum(yhat_siblings)."""
+    rec = np.full_like(yhat, np.nan)
+    rec[level == 0] = yhat[level == 0]
+    for lvl in range(1, int(level.max()) + 1):
+        idx = np.flatnonzero(level == lvl)
+        p = parent[idx]
+        sums = np.zeros((len(yhat), yhat.shape[1]))
+        np.add.at(sums, p, yhat[idx])
+        cnt = np.bincount(p, minlength=len(yhat)).astype(float)
+        share = np.where(sums[p] > 0, yhat[idx] / np.where(sums[p] > 0, sums[p], 1.0), 1.0 / cnt[p][:, None])
+        rec[idx] = rec[p] * share
+    return rec
+
+
+def reconcile_origin(yhat, C, parent, level, n_households, X=None, min_rows=48 * 7):
+    """All reconcilers for one origin. X = residual rows (T x n) of the same base model at earlier origins, or None.
+    Returns {name: (n x H array, status)}; variance-based methods fall back to MinT-wls when X has < min_rows rows."""
+    na = C.shape[0]
+    out = {'BU': (np.vstack([C @ yhat[na:], yhat[na:]]), 'ok'), 'TD': (None, 'ok')}
+    td = top_down_fp(yhat, parent, level)
+    out['TD'] = (np.vstack([C @ td[na:], td[na:]]), 'ok')
+    n = len(yhat)
+    out['MinT-ols'] = (mint_general(yhat, C, np.ones(n)), 'ok')
+    wls = mint_general(yhat, C, n_households.astype(float))
+    out['MinT-wls'] = (wls, 'ok')
+    if X is None or X.shape[0] < min_rows:
+        out['MinT-wlsvar'] = (wls, 'fallback_wls_struct')
+        out['MinT-shrink'] = (wls, 'fallback_wls_struct')
+        return out, np.nan
+    lam, s = shrink_lambda(X)
+    floor = max(float(s[s > 0].mean()) * 1e-9, 1e-12) if (s > 0).any() else 1e-12
+    s = np.maximum(s, floor)
+    out['MinT-wlsvar'] = (mint_general(yhat, C, s), 'ok')
+    out['MinT-shrink'] = (mint_general(yhat, C, s, lam=lam, X=X), 'ok')
+    return out, lam
+
+
 # ----------------------------------------------------------------------------- reference implementation (tests)
 def reference_dayahead(hist, origin, min_present_share):
     """Plain pandas SN48/SN336/SWA7 for one series and one origin, given ONLY rows with ds <= origin.

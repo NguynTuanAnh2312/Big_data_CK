@@ -173,3 +173,34 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
    - (d′) Nếu kho NB21b được gắn không có dự báo `GBM_ID` cấp hộ (run `V2_21B_GBMID_20261111T133333Z` dùng build `9a761ed`, trước `2b143f5`): `GBM_ID` chỉ vào qua `eval_series`, tức MAE theo hộ ở EVAL, h = 1 trên mọi khóa EVAL, so với MAE của gate V1 trên khóa V1; sign test ghi rõ “khóa không chung”. Bảng tập chung khi đó không có cột `GBM_ID`.
    - (e) BU lên L0–L3: dự báo V1, nếu không có thì Persistence, SN48, SN336 (R3). Hộ con không có giá trị nào thì cấp cha để trống, không cộng thiếu; tỷ lệ dự phòng được báo theo cấp.
    - (f) Các kiểm tra chỉ mô tả cách train của notebook trước (`DISTRIBUTED_TRAINING`, `PILOT_NUM_WORKERS`, `OOM_SHIELD`, `*_FRACTION_TRAINED`) không chặn đầu vào; SKIP được tính là đạt.
+14. **D14, quy tắc của NB23** (chọn mô hình, reconciliation, khoảng dự báo, kiểm định; chốt trước khi NB23 chấm bất kỳ thứ gì).
+   - (a) Đầu vào: DATA, STORE19, STORE20 run 2 (`AutoETS_ZZA`, `AutoTheta`; `AutoETS` của run 1 bị loại theo D10), STORE21, STORE21b, STORE22 (chỉ `eval`, để báo cáo).
+   - (b) Ứng viên.
+     - Day-ahead L0–L3: SN48, SN336, SWA7, `AutoETS_ZZA`, `AutoTheta`, `GBM_agg` và bản BU được D12(b) chọn (`GBM_L4_kwh_BU`).
+     - Day-ahead L4: SN48, SN336, SWA7, `GBM_L4`, `GBM_L4_kwh`.
+     - Bị loại theo D12(b): `GBM_L4_mean`, `GBM_L4_BU`, `GBM_L4_BU_med`.
+     - Intraday L0–L3: Persistence, SN48, `GBM_ID_agg`, `GBM_ID_kwh_BU`. Intraday L4: Persistence, SN48, `GBM_ID`, `GBM_ID_kwh`. V1 bị loại theo D13(c).
+     - Một ứng viên chỉ hợp lệ cho một chuỗi khi số điểm được chấm trên SEL đạt ≥ 99% của SN48.
+   - (c) Điểm = MAE theo chuỗi trên SEL, gộp qua mọi origin, `h_bucket = 'all'` (trong một chuỗi, xếp hạng theo MAE trùng với xếp hạng theo MASE48).
+     - R1: giữ SN48 trừ khi ứng viên tốt nhất thắng SN48 ít nhất 1%.
+     - R2: trong các ứng viên cách ứng viên tốt nhất dưới 0,5%, chọn cái rẻ nhất theo bậc chi phí: SN48 < Persistence < SN336 < SWA7 < GBM global (một mô hình dùng chung cho mọi chuỗi) < `AutoTheta` < `AutoETS_ZZA` (fit riêng từng chuỗi, theo các run NB20).
+     - Điểm của bản chọn lấy từ các dòng `eval` của ứng viên được chọn (`SEL_DA`, `SEL_ID`). Thứ cấp: `SEL_level`, cùng quy tắc nhưng áp trên MASE48 trung bình của cả cấp.
+   - (d) R4: trong EVAL, một chuỗi bị gắn cờ ở ngày D khi MAE của mô hình được chọn trên các origin D−7..D−1 vượt MAE của SN48. Cờ chỉ được báo, không kích hoạt việc đổi mô hình.
+   - (e) R5 `sel-online` (thứ cấp): tại origin D, mỗi chuỗi dùng ứng viên có MAE thấp nhất trên các origin D−7..D−1; hòa thì xét bậc chi phí. Nếu có ít hơn 7 origin trước đó thì dùng lựa chọn R1/R2.
+   - (f) Reconciliation day-ahead trên hai nền.
+     - Hai nền: `RB_GBM` = `GBM_agg` (L0–L3) + `GBM_L4_kwh` (L4); `RB_SEL` = lựa chọn theo chuỗi của R1/R2. Chỗ trống trong nền được lấp theo R3: SN48, rồi SN336, rồi SWA7.
+     - Phương pháp: BU; TD (forecast proportions, từng cấp); MinT-ols; MinT-wls (W = `n_households`); MinT-wlsvar; MinT-shrink (Schäfer–Strimmer, không trừ trung bình).
+     - Cách tính, cho từng origin: b = ŷ_b − (JWU)(U′WU)⁻¹(ŷ_a − Cŷ_b), với U′ = [I | −C]. U′WU chỉ có cỡ n_agg × n_agg, nên MinT-shrink không bao giờ phải dựng ma trận n × n. Vì thế MinT-shrink đủ rẻ để chạy trên mọi origin, thay cho pilot 20 origin.
+     - Residual = y − ŷ của chính nền đó trên 28 origin trước; bỏ các khe có `y` thiếu ở bất kỳ chuỗi nào. Nếu có ít hơn 7 origin residual, MinT-wlsvar và MinT-shrink dùng MinT-wls (`status = fallback_wls_struct`).
+     - Không cắt giá trị âm, để coherence giữ chính xác; tỷ lệ giá trị âm được báo.
+     - Chạy bằng `groupBy(khối origin).applyInPandas`. Dự báo L0–L3 được ghi vào kho; L4 được chấm ngay trong UDF và không ghi, như D8(c).
+   - (g) Hệ thống day-ahead cuối cùng: cặp (nền, reconciler), kể cả bản gốc chưa reconcile, có trung bình đều qua L0–L4 của MASE48 cấp **trên SEL** thấp nhất.
+   - (h) Khoảng dự báo cho dự báo L0–L3 đã ghi: quantile thực nghiệm 0,025/0,1/0,9/0,975 của (y − ŷ)/s48 trên SEL theo (cấp, `h_bucket`, mô hình, reconciler), nhân với s48 của chuỗi; cận dưới cắt tại 0. Coverage được báo theo tháng.
+   - (i) Kiểm định trên EVAL.
+     - H2: `GBM_L4` so với SN48 ở L4. Gồm sign test theo hộ, paired bootstrap theo hộ (B = 2.000) và block bootstrap theo tuần trên các ngày (B = 2.000) cho chênh lệch MASE48 trung bình. H2 được ủng hộ khi A thắng ở đa số hộ với p < 0,05 và cả hai cận trên 95% < 0.
+     - H3: MinT-wls của `RB_GBM` so với bản gốc của `RB_GBM` ở L3. Gồm sign test và paired bootstrap theo feeder. H3 được ủng hộ khi cận trên 95% của chênh lệch MASE48 trung bình < 0.
+     - Thứ cấp, Holm trong từng họ:
+       - (F1) mọi reconciler so với bản gốc, sign test ở L3 và L4, cho từng nền;
+       - (F2) DM-HLN (mất mát tuyệt đối trung bình theo ngày, Newey–West lag 7, nhân √((n−1)/n), so với t(n−1)) trên 11 chuỗi L0–L2, mọi reconciler so với bản gốc, cho từng nền;
+       - (F3) hệ thống cuối so với SN48 và so với `GBM_agg`, DM-HLN ở L0–L2.
+   - (j) Intraday được chọn mô hình theo (c)–(e) nhưng không reconcile.
