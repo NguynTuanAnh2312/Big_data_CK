@@ -436,7 +436,11 @@ def series_static(dims):
     s['norm'] = np.where(s['mean_load_scale'].fillna(0) > 0, s['mean_load_scale'], s['scale'])
     s['mean_rel'] = s['norm'] / s['scale']
     s['weight'] = s['norm'] / s['scale']
-    return s[['unique_id', 'scale', 'norm', 'weight', 'log_n_households', 'tariff_code', 'acorn_code', 'mean_rel']]
+    # D12: squared error on y/norm weighted by norm^2 is squared error in kWh, so household errors add up like the
+    # aggregate's; scaled to mean 1 over households so min_child_weight keeps its meaning.
+    l4 = s['level'] == 4
+    s['weight_kwh'] = s['norm'] ** 2 / float((s.loc[l4, 'norm'] ** 2).mean() if l4.any() else (s['norm'] ** 2).mean())
+    return s[['unique_id', 'scale', 'norm', 'weight', 'weight_kwh', 'log_n_households', 'tariff_code', 'acorn_code', 'mean_rel']]
 
 
 def dayahead_features(spark, series, static_pdf, start, end, min_present_share, holidays=ENGLAND_BANK_HOLIDAYS):
@@ -480,7 +484,7 @@ def dayahead_features(spark, series, static_pdf, start, end, min_present_share, 
            .withColumn('is_holiday', F.date_format(ldate, 'yyyy-MM-dd').isin(list(holidays)).cast('int'))
            .withColumn('is_xmas', (((F.month(ldate) == 12) & (F.dayofmonth(ldate) >= 24)) | ((F.month(ldate) == 1) & (F.dayofmonth(ldate) == 1))).cast('int'))
            .withColumn('label', F.col('y') / F.col('norm')))
-    return out.select('unique_id', F.col('level').cast('int').alias('level'), 'ds', 'origin', 'h', 'y', 'scale', 'norm', 'weight', 'label',
+    return out.select('unique_id', F.col('level').cast('int').alias('level'), 'ds', 'origin', 'h', 'y', 'scale', 'norm', 'weight', 'weight_kwh', 'label',
                       *[F.col(c).cast('float').alias(c) for c in GBM_FEATURES if c not in ('h', 'level')])
 
 
@@ -555,11 +559,17 @@ def jvm_alive(spark):
 WORKER_DIED = ('exited unexpectedly', 'crashed', 'MemoryError', 'OutOfMemory', 'Killed', 'SIGKILL', 'killed')
 
 
+def weight_column(weighted):
+    """weighted=True -> 'weight' (D11a, |y - yhat|/s48), a string -> that column (e.g. 'weight_kwh', D12), falsy -> none."""
+    return 'weight' if weighted is True else (weighted or None)
+
+
 def fit_xgb(spark, train_df, params, num_workers, timeout_s, job, weighted=True):
     """SparkXGBRegressor.fit in a thread; a hang past timeout_s cancels the Spark job group (barrier stages can hang)."""
     import threading
     from xgboost.spark import SparkXGBRegressor
-    extra = {'weight_col': 'weight'} if weighted else {}
+    wcol = weight_column(weighted)
+    extra = {'weight_col': wcol} if wcol else {}
     est = SparkXGBRegressor(features_col='features', label_col='label', num_workers=num_workers, missing=float('nan'), **extra, **params)
     box = {}
 
@@ -626,7 +636,8 @@ def fit_xgb_local(train_df, params, nthread, path, features=GBM_FEATURES, batch_
     """
     import pyarrow.dataset as pads
     import xgboost as xgb
-    cols = list(features) + ['label', 'weight']
+    wcol = weight_column(weighted)
+    cols = list(features) + ['label'] + ([wcol] if wcol else [])
     train_df.select(*cols).write.mode('overwrite').parquet(str(path))
     dset = pads.dataset(str(path), format='parquet')
 
@@ -646,7 +657,7 @@ def fit_xgb_local(train_df, params, nthread, path, features=GBM_FEATURES, batch_
                 return 0
             pdf = b.to_pandas()
             input_data(data=pdf[list(features)].astype('float32').to_numpy(), label=pdf['label'].to_numpy(),
-                       weight=pdf['weight'].to_numpy() if weighted else None)
+                       weight=pdf[wcol].to_numpy() if wcol else None)
             return 1
 
     dm = xgb.QuantileDMatrix(Batches(), max_bin=params.get('max_bin', 256), missing=np.nan)
@@ -657,6 +668,146 @@ def fit_xgb_local(train_df, params, nthread, path, features=GBM_FEATURES, batch_
                       'nthread': nthread}
     booster = xgb.train(booster_params, dm, num_boost_round=params['n_estimators'])
     return LocalXGBModel(booster, features), dm.num_row()
+
+
+# ----------------------------------------------------------------------------- multi-booster prediction (NB21b)
+def predict_boosters(df, boosters, features, keep):
+    """One pass over df: every booster in {name: model} predicts column `p_<name>` (normalised scale, before * norm).
+
+    Works for SparkXGB models and LocalXGBModel alike (both expose get_booster(); feature order = training order).
+    """
+    raws = {n: bytes(m.get_booster().save_raw('ubj')) for n, m in boosters.items()}
+    feats = list(features)
+    sdf = df.select(*keep, *[c for c in feats if c not in keep])
+    schema = sdf.select(*keep).schema
+    for n in raws:
+        schema = schema.add(f'p_{n}', 'double')
+
+    def run(batches):
+        import xgboost as xgb
+        bs = {}
+        for n, raw in raws.items():
+            b = xgb.Booster()
+            b.load_model(bytearray(raw))
+            b.set_param({'nthread': 1})
+            bs[n] = b
+        for pdf in batches:
+            res = pdf[list(keep)].copy()
+            X = pdf[feats].astype('float32').to_numpy()
+            for n, b in bs.items():
+                res[f'p_{n}'] = b.inplace_predict(X, missing=np.nan) if len(pdf) else np.zeros(0)
+            yield res
+
+    return sdf.mapInPandas(run, schema)
+
+
+# ----------------------------------------------------------------------------- intraday GBM features (NB21b)
+ID_HORIZON = 4
+ID_ORIGIN_FEATURES = ['o_x0', 'o_x1', 'o_x2', 'o_x3', 'o_m4', 'o_m48', 'o_d48', 'o_d48m4']
+ID_TARGET_FEATURES = ['t_lag48', 't_lag336', 't_sw_mean', 't_sw_std']
+ID_DATA_FEATURES = ID_ORIGIN_FEATURES + ID_TARGET_FEATURES
+ID_FEATURES = ID_DATA_FEATURES + ['slot_local', 'dow_local', 'is_weekend', 'is_holiday', 'is_xmas', 'h', 'level',
+                                  'log_n_households', 'tariff_code', 'acorn_code', 'mean_rel']
+ID_STATIC = ['scale', 'norm', 'weight', 'weight_kwh', 'log_n_households', 'tariff_code', 'acorn_code', 'mean_rel']
+
+
+def intraday_wide(spark, series, static_pdf, start, end, min_present_share, horizon=ID_HORIZON):
+    """One row per (series, intraday origin o) with o in (start, end]: origin features plus, for h = 1..horizon, the
+    target slot t = o + h (ds_h, y_h) and its target-side features.
+
+    Origin side (values with ts_end <= o): x(o), x(o-1), x(o-2), x(o-3), mean of the last 4 and 48 slots ending at o,
+    and today's offset from yesterday: x(o) - x(o-48) and mean(last 4) - mean(same 4 slots one day earlier) (D12).
+    Target side for t = o + h: x(t-48), x(t-336), mean/std of x(t-48k), k = 1..7; all have ts_end <= t-48 <= o.
+    x = D8 input value / series mean load (norm). Row offsets are slots because NB18 guarantees a gap-free grid.
+    """
+    lo = pd.Timestamp(start) - pd.Timedelta(days=SWA_K + 1)
+    hi = pd.Timestamp(end) + pd.Timedelta(minutes=30 * horizon)
+    x, _ = input_value(min_present_share)
+    st = F.broadcast(spark.createDataFrame(static_pdf[['unique_id'] + ID_STATIC]))
+    w = Window.partitionBy('unique_id').orderBy('ds')
+    base = (series.filter((F.col('ds') > ntz(lo)) & (F.col('ds') <= ntz(hi)))
+            .select('unique_id', 'level', 'ds', 'y', x.alias('x'))
+            .join(st, 'unique_id')
+            .withColumn('xs', F.col('x') / F.col('norm')))
+    for k in range(1, SWA_K + 1):
+        base = base.withColumn(f'_l{k}', F.lag('xs', SLOTS_PER_DAY * k).over(w))
+    lc = [F.col(f'_l{k}') for k in range(1, SWA_K + 1)]
+    cnt = sum(c.isNotNull().cast('int') for c in lc)
+    s1 = sum(F.coalesce(c, F.lit(0.0)) for c in lc)
+    s2 = sum(F.coalesce(c, F.lit(0.0)) ** 2 for c in lc)
+    base = (base.withColumn('t_lag48', F.col('_l1')).withColumn('t_lag336', F.col(f'_l{SWA_K}'))
+            .withColumn('t_sw_mean', F.when(cnt > 0, s1 / cnt))
+            .withColumn('t_sw_std', F.when(cnt > 1, F.sqrt(F.greatest(F.lit(0.0), (s2 - s1 * s1 / cnt) / (cnt - 1)))))
+            .drop(*[f'_l{k}' for k in range(1, SWA_K + 1)]))
+    base = base.withColumn('_m4', F.avg('xs').over(w.rowsBetween(-3, 0)))
+    origin_cols = [F.col('xs').alias('o_x0')] + [F.lag('xs', k).over(w).alias(f'o_x{k}') for k in (1, 2, 3)] + [
+        F.col('_m4').alias('o_m4'),
+        F.avg('xs').over(w.rowsBetween(-(SLOTS_PER_DAY - 1), 0)).alias('o_m48'),
+        (F.col('xs') - F.lag('xs', SLOTS_PER_DAY).over(w)).alias('o_d48'),
+        (F.col('_m4') - F.lag('_m4', SLOTS_PER_DAY).over(w)).alias('o_d48m4')]
+    target_cols = []
+    for k in range(1, horizon + 1):
+        target_cols += [F.lead('ds', k).over(w).alias(f'ds_{k}'), F.lead('y', k).over(w).alias(f'y_{k}')]
+        target_cols += [F.lead(c, k).over(w).alias(f'{c}_{k}') for c in ID_TARGET_FEATURES]
+    wide = base.select('unique_id', 'level', F.col('ds').alias('o'), *ID_STATIC, *origin_cols, *target_cols)
+    wide = wide.filter((F.col('o') > ntz(start)) & (F.col('o') <= ntz(end)))
+    return wide.select('unique_id', F.col('level').cast('int').alias('level'), 'o', *ID_STATIC,
+                       *[F.col(c).cast('float').alias(c) for c in ID_ORIGIN_FEATURES],
+                       *[f'ds_{k}' for k in range(1, horizon + 1)], *[f'y_{k}' for k in range(1, horizon + 1)],
+                       *[F.col(f'{c}_{k}').cast('float').alias(f'{c}_{k}') for k in range(1, horizon + 1) for c in ID_TARGET_FEATURES])
+
+
+def intraday_explode(wide, horizon=ID_HORIZON, holidays=ENGLAND_BANK_HOLIDAYS):
+    """Wide origin rows -> one row per (series, o, h): target ds, y, label = y/norm, calendar of ds, origin DAY."""
+    arr = F.array(*[F.struct(F.lit(k).alias('h'), F.col(f'ds_{k}').alias('ds'), F.col(f'y_{k}').alias('y'),
+                             *[F.col(f'{c}_{k}').alias(c) for c in ID_TARGET_FEATURES]) for k in range(1, horizon + 1)])
+    keep = ['unique_id', 'level', 'o', *ID_STATIC, *ID_ORIGIN_FEATURES]
+    t = wide.select(*keep, F.explode(arr).alias('e')).select(*keep, 'e.*')
+    local = F.from_utc_timestamp((F.col('ds') - F.expr('INTERVAL 30 MINUTES')).cast('timestamp'), 'Europe/London')
+    ldate = F.to_date(local)
+    return (t.withColumn('slot_local', (F.hour(local) * 2 + F.floor(F.minute(local) / 30)).cast('int'))
+            .withColumn('dow_local', F.dayofweek(local))
+            .withColumn('is_weekend', F.dayofweek(local).isin(1, 7).cast('int'))
+            .withColumn('is_holiday', F.date_format(ldate, 'yyyy-MM-dd').isin(list(holidays)).cast('int'))
+            .withColumn('is_xmas', (((F.month(ldate) == 12) & (F.dayofmonth(ldate) >= 24))
+                                    | ((F.month(ldate) == 1) & (F.dayofmonth(ldate) == 1))).cast('int'))
+            .withColumn('origin', F.to_date('o').cast('timestamp_ntz'))       # eval key = origin DAY, as NB19 intraday
+            .withColumn('label', F.col('y') / F.col('norm')))
+
+
+def reference_intraday(hist, o, norm, min_present_share, horizon=ID_HORIZON):
+    """pandas twin of the intraday data features for ONE series and ONE origin o, given only rows with ds <= o."""
+    if len(hist) and hist['ds'].max() > o:
+        raise ValueError('reference_intraday received data after the origin')
+    h = hist.sort_values('ds').set_index('ds')
+    xv, _ = input_values_np(h, min_present_share)
+    xs = pd.Series(xv / norm, index=h.index)
+    step = pd.Timedelta(minutes=30)
+    get = lambda t: xs.get(t, np.nan)
+    last = lambda n: np.array([get(o - step * j) for j in range(n)], dtype=float)
+    m4, m48 = last(4), last(SLOTS_PER_DAY)
+    day = pd.Timedelta(days=1)
+    m4y = np.array([get(o - day - step * j) for j in range(4)], dtype=float)
+    mean_ = lambda a: np.nanmean(a) if (~np.isnan(a)).any() else np.nan
+    org = {'o_x0': get(o), 'o_x1': get(o - step), 'o_x2': get(o - 2 * step), 'o_x3': get(o - 3 * step),
+           'o_m4': mean_(m4), 'o_m48': mean_(m48), 'o_d48': get(o) - get(o - day), 'o_d48m4': mean_(m4) - mean_(m4y)}
+    rows = []
+    for k in range(1, horizon + 1):
+        t = o + step * k
+        v = np.array([get(t - pd.Timedelta(days=d)) for d in range(1, SWA_K + 1)], dtype=float)
+        ok = ~np.isnan(v)
+        rows.append({'ds': t, 'h': k, **org, 't_lag48': v[0], 't_lag336': v[-1],
+                     't_sw_mean': v[ok].mean() if ok.any() else np.nan, 't_sw_std': v[ok].std(ddof=1) if ok.sum() > 1 else np.nan})
+    return pd.DataFrame(rows)
+
+
+def intraday_eval_rows(pred, run_id, model_name, cal_s, pcol='yhat'):
+    """Intraday prediction rows (unique_id, level, origin day, ds, h, y, pcol) -> input rows of aggregate_eval."""
+    return (pred.join(cal_s.select('origin', 'window'), 'origin')
+            .select(F.lit(run_id).alias('run_id'), F.lit('intraday').alias('horizon_type'), F.lit(model_name).alias('model'),
+                    F.lit('base').alias('reconciler'), F.col('level').cast('tinyint').alias('level'), 'unique_id', 'origin', 'window',
+                    'ds', F.col('h').cast('smallint').alias('h'), 'y', F.col(pcol).cast('float').alias('yhat'),
+                    *[F.lit(None).cast('float').alias(c) for c in ('lo80', 'hi80', 'lo95', 'hi95')], F.lit('ok').alias('status')))
 
 
 def gbm_forecasts(model, feat_df, run_id, model_name):
