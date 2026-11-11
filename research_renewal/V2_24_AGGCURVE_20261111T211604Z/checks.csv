@@ -1,0 +1,31 @@
+check,status,detail
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+STORE19_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE']
+STORE21B_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE']
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+DATA_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 26}, 'blocking': []}"
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 19}, 'blocking': []}"
+STORE21B_MANIFEST_HASH,PASS,cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee
+STORE21B_FILES_INTACT,PASS,"34 tệp, lệch: []"
+STORE21B_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 41}, 'blocking': []}"
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+CURVE_GRID_FITS_POOL,PASS,"{'max_N': 4000, 'pool': 4367}"
+GROUPS_SAMPLED,PASS,"{'random_groups': 950, 'control_nodes': 100, 'memberships': 617368}"
+CONTROL_NODES_MATCH_HIERARCHY,PASS,100
+AGG_ROWS,PASS,"{'household_rows': 76509840, 'group_rows': 18396000, 'G': 1050}"
+CONTROL_SERIES_MATCH,PASS,"{'control_rows': 1752000, 'mismatches': 0}"
+EXPLODE_JOIN_MATCHES_MATRIX,PASS,"{'rows': 91200, 'mismatches': 0, 'days': ['2013-11-01', '2014-01-20']}"
+CONTROL_S48_MATCH,PASS,"{'nodes': 100, 'max_rel': 3.3092905366249932e-15}"
+BU_FORECASTS_COMPLETE,PASS,"{'rows': 9072000, 'origins': 180, 'incomplete': 0}"
+CURVE_EVAL_ROWS,PASS,"[{'model': 'GBM_L4_kwh_BU', 'rows': 189000, 'n': 9021600}, {'model': 'SN48', 'rows': 189000, 'n': 9021600}]"
+CONTROL_EVAL_SN48_MATCH,PASS,"{'rows': 200, 'max_rel_sae': 9.175385760606523e-16, 'max_rel_sse': 1.9965412081377535e-15}"
+CONTROL_EVAL_BU_MATCH,PASS,"{'rows': 200, 'max_rel_sae': 2.262154482216469e-15, 'max_rel_sse': 2.6798978472833792e-15}"
+GROUPS_POSITIVE_LOAD,PASS,"{'dropped': 0, 'of': 3800, 'ids': []}"
+FIT_CONVERGED,PASS,"[{'model': 'SN48', 'window': 'SEL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'SN48', 'window': 'SEL', 'metric': 'nmae', 'ok': True}, {'model': 'SN48', 'window': 'EVAL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'SN48', 'window': 'EVAL', 'metric': 'nmae', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'SEL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'SEL', 'metric': 'nmae', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'EVAL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'EVAL', 'metric': 'nmae', 'ok': True}]"
+BOOTSTRAP_FITS_OK,PASS,"[{'model': 'SN48', 'metric': 'cv_rmse', 'boot_ok': 1000.0, 'B': 1000.0}, {'model': 'SN48', 'metric': 'nmae', 'boot_ok': 1000.0, 'B': 1000.0}, {'model': 'GBM_L4_kwh_BU', 'metric': 'cv_rmse', 'boot_ok': 1000.0, 'B': 1000.0}, {'model': 'GBM_L4_kwh_BU', 'metric': 'nmae', 'boot_ok': 1000.0, 'B': 1000.0}]"
+H1_EVALUATED,PASS,"{'model': 'GBM_L4_kwh_BU', 'window': 'EVAL', 'metric': 'CV(RMSE)', 'p': np.float64(0.884182027763917), 'p_lo': np.float64(0.858794984116801), 'p_hi': np.float64(0.909025464263842), 'sqrt_a1': np.float64(0.04143156666783678), 'sqrt_a1_lo': np.float64(0.04041171628418964), 'sqrt_a1_hi': np.float64(0.04238970625334927), 'W_star_kwh_per_h': np.float64(309.628777860427), 'W_star_households': np.float64(655.0236924610723), 'households_lo': np.float64(572.1862734101835), 'households_hi': np.float64(760.2660973369842), 'p_below_1': True, 'floor_positive': True, 'supported': True}"
+NO_GROUP_LOAD_PUBLISHED,PASS,[]

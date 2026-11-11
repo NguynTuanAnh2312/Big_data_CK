@@ -1,0 +1,52 @@
+{
+  "run_id": "V2_24_AGGCURVE_20261111T211604Z",
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "d0807ac6e7e25c6f6c3d446dce81ee414b58620d",
+  "protocol_sha256": "127d72e6e57f73b2f39a8fb5d3dc27a0cd9ba19f39c9df882814ac769d3da7a1",
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725",
+  "input_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "input_store19_manifest_sha256": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b",
+  "input_store21b_manifest_sha256": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee",
+  "h1": {
+    "model": "GBM_L4_kwh_BU",
+    "window": "EVAL",
+    "metric": "CV(RMSE)",
+    "p": 0.884182027763917,
+    "p_lo": 0.858794984116801,
+    "p_hi": 0.909025464263842,
+    "sqrt_a1": 0.04143156666783678,
+    "sqrt_a1_lo": 0.04041171628418964,
+    "sqrt_a1_hi": 0.04238970625334927,
+    "W_star_kwh_per_h": 309.628777860427,
+    "W_star_households": 655.0236924610723,
+    "households_lo": 572.1862734101835,
+    "households_hi": 760.2660973369842,
+    "p_below_1": true,
+    "floor_positive": true,
+    "supported": true
+  },
+  "files": [
+    {
+      "path": "agg_curve.parquet",
+      "bytes": 192058,
+      "sha256": "a58ef3c3e897553c60cf37e551483945893576fa82d8b9000e47de58cf9db002"
+    },
+    {
+      "path": "agg_groups.parquet",
+      "bytes": 1042295,
+      "sha256": "47aa94414f6425a9790f91dadf451a0734276687f4564a5ababb9f06627a6c49"
+    },
+    {
+      "path": "curve_bootstrap.parquet",
+      "bytes": 240014,
+      "sha256": "ae137bf43b17e42287934a0e12b0db08ffcf5f75c1ed023a6e088c710b76f83e"
+    },
+    {
+      "path": "runs.parquet",
+      "bytes": 14447,
+      "sha256": "fdb389f086f703aab6645c738410484bffe10e6b508832dd06529c4b56c75966"
+    }
+  ],
+  "store_files_manifest_sha256": "d18224891ced6c014d2030ea3103b66ae93ae7d5c9d8a1d8fa2e5e10514b20ff"
+}

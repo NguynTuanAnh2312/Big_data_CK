@@ -1,0 +1,404 @@
+{
+  "run_id": "V2_24_AGGCURVE_20261111T211604Z",
+  "notebook": "24_aggregation_curve_cpu.ipynb",
+  "checks": [
+    {
+      "check": "DATA_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]"
+    },
+    {
+      "check": "STORE19_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE']"
+    },
+    {
+      "check": "STORE21B_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE']"
+    },
+    {
+      "check": "DATA_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5"
+    },
+    {
+      "check": "DATA_FILES_INTACT",
+      "status": "PASS",
+      "detail": "32 tệp, lệch: []"
+    },
+    {
+      "check": "DATA_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 26}, 'blocking': []}"
+    },
+    {
+      "check": "STORE19_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b"
+    },
+    {
+      "check": "STORE19_FILES_INTACT",
+      "status": "PASS",
+      "detail": "28 tệp, lệch: []"
+    },
+    {
+      "check": "STORE19_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 19}, 'blocking': []}"
+    },
+    {
+      "check": "STORE21B_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee"
+    },
+    {
+      "check": "STORE21B_FILES_INTACT",
+      "status": "PASS",
+      "detail": "34 tệp, lệch: []"
+    },
+    {
+      "check": "STORE21B_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 41}, 'blocking': []}"
+    },
+    {
+      "check": "SERIES_IN_DIMS",
+      "status": "PASS",
+      "detail": "{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+    },
+    {
+      "check": "TEST_LOCK",
+      "status": "PASS",
+      "detail": "v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622"
+    },
+    {
+      "check": "CURVE_GRID_FITS_POOL",
+      "status": "PASS",
+      "detail": "{'max_N': 4000, 'pool': 4367}"
+    },
+    {
+      "check": "GROUPS_SAMPLED",
+      "status": "PASS",
+      "detail": "{'random_groups': 950, 'control_nodes': 100, 'memberships': 617368}"
+    },
+    {
+      "check": "CONTROL_NODES_MATCH_HIERARCHY",
+      "status": "PASS",
+      "detail": "100"
+    },
+    {
+      "check": "AGG_ROWS",
+      "status": "PASS",
+      "detail": "{'household_rows': 76509840, 'group_rows': 18396000, 'G': 1050}"
+    },
+    {
+      "check": "CONTROL_SERIES_MATCH",
+      "status": "PASS",
+      "detail": "{'control_rows': 1752000, 'mismatches': 0}"
+    },
+    {
+      "check": "EXPLODE_JOIN_MATCHES_MATRIX",
+      "status": "PASS",
+      "detail": "{'rows': 91200, 'mismatches': 0, 'days': ['2013-11-01', '2014-01-20']}"
+    },
+    {
+      "check": "CONTROL_S48_MATCH",
+      "status": "PASS",
+      "detail": "{'nodes': 100, 'max_rel': 3.3092905366249932e-15}"
+    },
+    {
+      "check": "BU_FORECASTS_COMPLETE",
+      "status": "PASS",
+      "detail": "{'rows': 9072000, 'origins': 180, 'incomplete': 0}"
+    },
+    {
+      "check": "CURVE_EVAL_ROWS",
+      "status": "PASS",
+      "detail": "[{'model': 'GBM_L4_kwh_BU', 'rows': 189000, 'n': 9021600}, {'model': 'SN48', 'rows': 189000, 'n': 9021600}]"
+    },
+    {
+      "check": "CONTROL_EVAL_SN48_MATCH",
+      "status": "PASS",
+      "detail": "{'rows': 200, 'max_rel_sae': 9.175385760606523e-16, 'max_rel_sse': 1.9965412081377535e-15}"
+    },
+    {
+      "check": "CONTROL_EVAL_BU_MATCH",
+      "status": "PASS",
+      "detail": "{'rows': 200, 'max_rel_sae': 2.262154482216469e-15, 'max_rel_sse': 2.6798978472833792e-15}"
+    },
+    {
+      "check": "GROUPS_POSITIVE_LOAD",
+      "status": "PASS",
+      "detail": "{'dropped': 0, 'of': 3800, 'ids': []}"
+    },
+    {
+      "check": "FIT_CONVERGED",
+      "status": "PASS",
+      "detail": "[{'model': 'SN48', 'window': 'SEL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'SN48', 'window': 'SEL', 'metric': 'nmae', 'ok': True}, {'model': 'SN48', 'window': 'EVAL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'SN48', 'window': 'EVAL', 'metric': 'nmae', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'SEL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'SEL', 'metric': 'nmae', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'EVAL', 'metric': 'cv_rmse', 'ok': True}, {'model': 'GBM_L4_kwh_BU', 'window': 'EVAL', 'metric': 'nmae', 'ok': True}]"
+    },
+    {
+      "check": "BOOTSTRAP_FITS_OK",
+      "status": "PASS",
+      "detail": "[{'model': 'SN48', 'metric': 'cv_rmse', 'boot_ok': 1000.0, 'B': 1000.0}, {'model': 'SN48', 'metric': 'nmae', 'boot_ok': 1000.0, 'B': 1000.0}, {'model': 'GBM_L4_kwh_BU', 'metric': 'cv_rmse', 'boot_ok': 1000.0, 'B': 1000.0}, {'model': 'GBM_L4_kwh_BU', 'metric': 'nmae', 'boot_ok': 1000.0, 'B': 1000.0}]"
+    },
+    {
+      "check": "H1_EVALUATED",
+      "status": "PASS",
+      "detail": "{'model': 'GBM_L4_kwh_BU', 'window': 'EVAL', 'metric': 'CV(RMSE)', 'p': np.float64(0.884182027763917), 'p_lo': np.float64(0.858794984116801), 'p_hi': np.float64(0.909025464263842), 'sqrt_a1': np.float64(0.04143156666783678), 'sqrt_a1_lo': np.float64(0.04041171628418964), 'sqrt_a1_hi': np.float64(0.04238970625334927), 'W_star_kwh_per_h': np.float64(309.628777860427), 'W_star_households': np.float64(655.0236924610723), 'households_lo': np.float64(572.1862734101835), 'households_hi': np.float64(760.2660973369842), 'p_below_1': True, 'floor_positive': True, 'supported': True}"
+    },
+    {
+      "check": "NO_GROUP_LOAD_PUBLISHED",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ],
+  "query_seconds": {
+    "AGGREGATE_GROUPS": 91.1,
+    "CONTROL_SERIES": 8.49,
+    "EXPLODE_JOIN_CHECK": 25.99,
+    "SCALE": 9.42,
+    "BU_GROUPS": 32.69,
+    "SCORE": 109.59,
+    "FIT_BOOTSTRAP": 35.39
+  },
+  "h1": {
+    "model": "GBM_L4_kwh_BU",
+    "window": "EVAL",
+    "metric": "CV(RMSE)",
+    "p": 0.884182027763917,
+    "p_lo": 0.858794984116801,
+    "p_hi": 0.909025464263842,
+    "sqrt_a1": 0.04143156666783678,
+    "sqrt_a1_lo": 0.04041171628418964,
+    "sqrt_a1_hi": 0.04238970625334927,
+    "W_star_kwh_per_h": 309.628777860427,
+    "W_star_households": 655.0236924610723,
+    "households_lo": 572.1862734101835,
+    "households_hi": 760.2660973369842,
+    "p_below_1": true,
+    "floor_positive": true,
+    "supported": true
+  },
+  "fit": [
+    {
+      "model": "SN48",
+      "window": "SEL",
+      "metric": "cv_rmse",
+      "groups": 950,
+      "a0": 0.23891525635438732,
+      "p": 0.8747095794544074,
+      "a1": 0.0075505319201829655,
+      "cost": 10.905174536430659,
+      "ok": true,
+      "sqrt_a1": 0.08689379678770497,
+      "W_star": 51.89904599345983,
+      "boot_ok": NaN,
+      "B": NaN,
+      "p_lo": NaN,
+      "sqrt_a1_lo": NaN,
+      "W_star_lo": NaN,
+      "p_hi": NaN,
+      "sqrt_a1_hi": NaN,
+      "W_star_hi": NaN,
+      "W_star_kwh_per_h": 103.79809198691966,
+      "W_star_households": 219.5862088579326,
+      "households_lo": NaN,
+      "households_hi": NaN
+    },
+    {
+      "model": "SN48",
+      "window": "SEL",
+      "metric": "nmae",
+      "groups": 950,
+      "a0": 0.10276026511529393,
+      "p": 0.7455637728858954,
+      "a1": 0.002454376393915767,
+      "cost": 10.822268506505809,
+      "ok": true,
+      "sqrt_a1": 0.049541663213055,
+      "W_star": 149.75432374690496,
+      "boot_ok": NaN,
+      "B": NaN,
+      "p_lo": NaN,
+      "sqrt_a1_lo": NaN,
+      "W_star_lo": NaN,
+      "p_hi": NaN,
+      "sqrt_a1_hi": NaN,
+      "W_star_hi": NaN,
+      "W_star_kwh_per_h": 299.5086474938099,
+      "W_star_households": 633.6144255100619,
+      "households_lo": NaN,
+      "households_hi": NaN
+    },
+    {
+      "model": "SN48",
+      "window": "EVAL",
+      "metric": "cv_rmse",
+      "groups": 950,
+      "a0": 0.26686541159411836,
+      "p": 0.8728649927305102,
+      "a1": 0.006850206645325508,
+      "cost": 10.811308514837727,
+      "ok": true,
+      "sqrt_a1": 0.0827659751668855,
+      "W_star": 66.41434519086012,
+      "boot_ok": 1000.0,
+      "B": 1000.0,
+      "p_lo": 0.8411192869211935,
+      "sqrt_a1_lo": 0.08116806339309357,
+      "W_star_lo": 58.171455813494404,
+      "p_hi": 0.9045788390446569,
+      "sqrt_a1_hi": 0.08425996085131877,
+      "W_star_hi": 76.57253620127746,
+      "W_star_kwh_per_h": 132.82869038172024,
+      "W_star_households": 281.0008160088499,
+      "households_lo": 246.12493739175244,
+      "households_hi": 323.98038548134787
+    },
+    {
+      "model": "SN48",
+      "window": "EVAL",
+      "metric": "nmae",
+      "groups": 950,
+      "a0": 0.11482064468538089,
+      "p": 0.7454314192740381,
+      "a1": 0.002060745049324065,
+      "cost": 11.155375087279973,
+      "ok": true,
+      "sqrt_a1": 0.04539542982860791,
+      "W_star": 219.91863875973385,
+      "boot_ok": 1000.0,
+      "B": 1000.0,
+      "p_lo": 0.7178192011215216,
+      "sqrt_a1_lo": 0.043671335081198755,
+      "W_star_lo": 177.29035512777233,
+      "p_hi": 0.771169186446047,
+      "sqrt_a1_hi": 0.0469048784320743,
+      "W_star_hi": 279.84355731774093,
+      "W_star_kwh_per_h": 439.8372775194677,
+      "W_star_households": 930.4814610375046,
+      "households_lo": 750.1200880357218,
+      "households_hi": 1184.025344752272
+    },
+    {
+      "model": "GBM_L4_kwh_BU",
+      "window": "SEL",
+      "metric": "cv_rmse",
+      "groups": 950,
+      "a0": 0.13118391406832552,
+      "p": 0.8814065764705233,
+      "a1": 0.002678824695111029,
+      "cost": 10.685317614089639,
+      "ok": true,
+      "sqrt_a1": 0.051757363680069994,
+      "W_star": 82.66421425119375,
+      "boot_ok": NaN,
+      "B": NaN,
+      "p_lo": NaN,
+      "sqrt_a1_lo": NaN,
+      "W_star_lo": NaN,
+      "p_hi": NaN,
+      "sqrt_a1_hi": NaN,
+      "W_star_hi": NaN,
+      "W_star_kwh_per_h": 165.3284285023875,
+      "W_star_households": 349.7544332111033,
+      "households_lo": NaN,
+      "households_hi": NaN
+    },
+    {
+      "model": "GBM_L4_kwh_BU",
+      "window": "SEL",
+      "metric": "nmae",
+      "groups": 950,
+      "a0": 0.059079082988847106,
+      "p": 0.7824998336935348,
+      "a1": 0.0009252145125439593,
+      "cost": 11.314286028418454,
+      "ok": true,
+      "sqrt_a1": 0.03041733901155654,
+      "W_star": 202.74690826709977,
+      "boot_ok": NaN,
+      "B": NaN,
+      "p_lo": NaN,
+      "sqrt_a1_lo": NaN,
+      "W_star_lo": NaN,
+      "p_hi": NaN,
+      "sqrt_a1_hi": NaN,
+      "W_star_hi": NaN,
+      "W_star_kwh_per_h": 405.49381653419954,
+      "W_star_households": 857.8274242198944,
+      "households_lo": NaN,
+      "households_hi": NaN
+    },
+    {
+      "model": "GBM_L4_kwh_BU",
+      "window": "EVAL",
+      "metric": "cv_rmse",
+      "groups": 950,
+      "a0": 0.14820215795774572,
+      "p": 0.884182027763917,
+      "a1": 0.0017165747165514037,
+      "cost": 10.750250888724398,
+      "ok": true,
+      "sqrt_a1": 0.04143156666783678,
+      "W_star": 154.8143889302135,
+      "boot_ok": 1000.0,
+      "B": 1000.0,
+      "p_lo": 0.858794984116801,
+      "sqrt_a1_lo": 0.04041171628418964,
+      "W_star_lo": 135.23582321034604,
+      "p_hi": 0.909025464263842,
+      "sqrt_a1_hi": 0.04238970625334927,
+      "W_star_hi": 179.6883572888141,
+      "W_star_kwh_per_h": 309.628777860427,
+      "W_star_households": 655.0236924610723,
+      "households_lo": 572.1862734101835,
+      "households_hi": 760.2660973369842
+    },
+    {
+      "model": "GBM_L4_kwh_BU",
+      "window": "EVAL",
+      "metric": "nmae",
+      "groups": 950,
+      "a0": 0.06799390329750865,
+      "p": 0.7922566403815785,
+      "a1": 0.0006317890901671414,
+      "cost": 11.894038221093178,
+      "ok": true,
+      "sqrt_a1": 0.02513541505858102,
+      "W_star": 367.0257402122321,
+      "boot_ok": 1000.0,
+      "B": 1000.0,
+      "p_lo": 0.7682439925529436,
+      "sqrt_a1_lo": 0.024092567524275608,
+      "W_star_lo": 298.2967199076966,
+      "p_hi": 0.8152531259879355,
+      "sqrt_a1_hi": 0.026103031765079793,
+      "W_star_hi": 459.3087610764192,
+      "W_star_kwh_per_h": 734.0514804244642,
+      "W_star_households": 1552.8954204020768,
+      "households_lo": 1262.101153989267,
+      "households_hi": 1943.3472737189559
+    }
+  ],
+  "robustness_l3": [
+    {
+      "model": "GBM_L4_kwh_BU",
+      "feeders": 89,
+      "inside_share": 0.9325842696629213,
+      "median_pct_rank": 0.44,
+      "below_band": 5,
+      "above_band": 1
+    },
+    {
+      "model": "SN48",
+      "feeders": 89,
+      "inside_share": 0.8426966292134831,
+      "median_pct_rank": 0.58,
+      "below_band": 4,
+      "above_band": 10
+    }
+  ],
+  "store_files_manifest_sha256": "d18224891ced6c014d2030ea3103b66ae93ae7d5c9d8a1d8fa2e5e10514b20ff"
+}

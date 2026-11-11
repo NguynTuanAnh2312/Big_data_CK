@@ -1,0 +1,3 @@
+model,feeders,inside_share,median_pct_rank,below_band,above_band
+GBM_L4_kwh_BU,89,0.9325842696629213,0.44,5,1
+SN48,89,0.8426966292134831,0.58,4,10
