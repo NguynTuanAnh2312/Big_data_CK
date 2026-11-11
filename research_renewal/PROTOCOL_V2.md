@@ -246,3 +246,19 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
      - speedup S(k) = T(1)/T(k), hiệu suất, Karp–Flatt e = (1/S − 1/p)/(1 − 1/p) với p = k (lõi logic) và p = min(k, số lõi vật lý đọc từ `/proc/cpuinfo`); cận Amdahl với f = e(4);
      - hiệu suất weak scaling T(1, n₁)/T(k, n_k); a và b của size-up.
      - Mục tiêu thiết kế (không phải phép kiểm định): trung vị J6 < 60 phút trên `local[4]`.
+17. **D17, quy tắc của NB26/NB27** (phục vụ; chốt trước khi chạy trên output thật).
+   - (a) `serve/` chỉ chứa chuỗi L0–L3 có `n_households` ≥ 5.
+     - Bảng theo chuỗi phủ 119 origin EVAL; số thực có thêm 29 ngày trước EVAL để tính ngưỡng cảnh báo.
+     - Năm phương án dự báo: hệ thống cuối của NB23 (D14g), `RB_GBM`/MinT-shrink (phương án coherent), `RB_GBM`/base, `RB_GBM`/BU và SN48. Đi kèm khoảng thực nghiệm của NB23.
+     - Được phép đưa thống kê theo cấp, kể cả L4 gộp trên mọi hộ. Không bao giờ đưa chuỗi của từng hộ hay chuỗi tải của nhóm ngẫu nhiên.
+   - (b) `eval_level` trong `serve/` được tính lại từ `eval_series` của NB23, gộp lại theo chuỗi mà bỏ qua `run_id` (theo `CORRECTION.md` của NB23).
+   - (c) Kiểm tra:
+     - hàm chặn riêng tư của chính app phải qua trên bản trích, và phải chặn được hai bản sao bị cài lỗi (một dòng L4; một nút 3 hộ);
+     - DuckDB tính lại tổng |y − ŷ| của hệ thống cuối từ bản trích, kết quả phải bằng `eval` của NB23;
+     - bản trích nhỏ hơn 100 MB;
+     - cả 8 trang chạy được dưới `streamlit.testing` mà không có exception; báo thời gian tải lần đầu và lần sau, cùng RSS của tiến trình.
+   - (d) Cảnh báo đỉnh (trong app): một pseudo-feeder bị cảnh báo khi P90 (`hi80`) của hệ thống cuối ở bất kỳ nửa giờ nào của ngày D vượt quantile q (mặc định 0,95) của số thực 28 ngày trước D. Ngưỡng được tính tại chỗ bằng DuckDB.
+   - (e) NB27:
+     - Các endpoint FastAPI không bao giờ liệt kê hay trả chuỗi L4 (trả 403/404). Độ trễ p50/p95 đo trong tiến trình trên 300 request ngẫu nhiên.
+     - Streaming replay 7 ngày EVAL đầu: mỗi ngày một tệp Parquet, `maxFilesPerTrigger` = 1, `availableNow`, `foreachBatch`. Dừng sau 4 ngày rồi chạy tiếp trên cùng checkpoint.
+     - Tổng theo ngày của từng chuỗi phải bằng `eval` của NB23, mỗi ngày đúng một lần (không trùng, không sót). Số lần vượt P90 phải bằng số đếm batch.
