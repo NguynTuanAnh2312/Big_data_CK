@@ -1,0 +1,11 @@
+horizon_type,level,chosen_model,rule,runner_up
+dayahead,0,GBM_L4_kwh_BU,best,GBM_agg
+dayahead,1,GBM_L4_kwh_BU,best,GBM_agg
+dayahead,2,GBM_agg,best,GBM_L4_kwh_BU
+dayahead,3,GBM_L4_kwh_BU,best,GBM_agg
+dayahead,4,GBM_L4,best,GBM_L4_kwh
+intraday,0,GBM_ID_agg,best,GBM_ID_kwh_BU
+intraday,1,GBM_ID_agg,best,GBM_ID_kwh_BU
+intraday,2,GBM_ID_kwh_BU,best,GBM_ID_agg
+intraday,3,GBM_ID_kwh_BU,best,GBM_ID_agg
+intraday,4,GBM_ID,best,GBM_ID_kwh

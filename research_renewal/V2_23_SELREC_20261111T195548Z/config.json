@@ -1,0 +1,91 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "scratch_root": "/tmp",
+  "data_root": "",
+  "store19_root": "",
+  "store20_root": "",
+  "store21_root": "",
+  "store21b_root": "",
+  "store22_root": "",
+  "verify_input_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_series": 4467,
+  "expected_households": 4367,
+  "candidates": {
+    "dayahead": {
+      "agg": [
+        "SN48",
+        "SN336",
+        "SWA7",
+        "AutoETS_ZZA",
+        "AutoTheta",
+        "GBM_agg",
+        "<BU>"
+      ],
+      "l4": [
+        "SN48",
+        "SN336",
+        "SWA7",
+        "GBM_L4",
+        "GBM_L4_kwh"
+      ]
+    },
+    "intraday": {
+      "agg": [
+        "Persistence",
+        "SN48",
+        "GBM_ID_agg",
+        "GBM_ID_kwh_BU"
+      ],
+      "l4": [
+        "Persistence",
+        "SN48",
+        "GBM_ID",
+        "GBM_ID_kwh"
+      ]
+    }
+  },
+  "cost_tier": {
+    "SN48": 0,
+    "Persistence": 1,
+    "SN336": 2,
+    "SWA7": 3,
+    "GBM_agg": 4,
+    "GBM_L4": 4,
+    "GBM_L4_kwh": 4,
+    "GBM_L4_kwh_BU": 4,
+    "GBM_L4_BU": 4,
+    "GBM_ID": 4,
+    "GBM_ID_kwh": 4,
+    "GBM_ID_agg": 4,
+    "GBM_ID_kwh_BU": 4,
+    "AutoTheta": 5,
+    "AutoETS_ZZA": 6
+  },
+  "r1_margin": 0.01,
+  "r2_tie": 0.005,
+  "min_sel_coverage": 0.99,
+  "online_window": 7,
+  "recon_chunk": 14,
+  "resid_origins": 28,
+  "resid_min_origins": 7,
+  "bootstrap_B": 2000,
+  "seed": 23,
+  "dm_lag": 7,
+  "spark_master": "local[4]",
+  "cores": 4,
+  "driver_memory": "10g",
+  "shuffle_partitions": 64,
+  "forecast_write_partitions": 8,
+  "eval_write_partitions": 16,
+  "windows": [
+    "SEL",
+    "EVAL"
+  ],
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "e4177190649047d5dbd1db2eb09c729e6363d88f",
+  "protocol_sha256": "3463c2b5e4e69ce7ed1fb3d893daabafe206d9af01d2c8e6e38212ca93fea8d7",
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725"
+}

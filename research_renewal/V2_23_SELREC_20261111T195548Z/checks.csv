@@ -1,0 +1,50 @@
+check,status,detail
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+STORE19_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE']
+STORE20_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/v2-20-local/V2_20_LOCAL_20261110T203647Z/STORE']
+STORE21_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/STORE']
+STORE21B_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE']
+STORE22_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/22-v1-intraday-component/V2_22_V1ID_20261111T185419Z/STORE']
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+DATA_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 26}, 'blocking': []}"
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 19}, 'blocking': []}"
+STORE20_MANIFEST_HASH,PASS,b6422bba8523adcaf4b41b97a7ab2519822b4dafbf7731e6bf118b13eec16c20
+STORE20_FILES_INTACT,PASS,"18 tệp, lệch: []"
+STORE20_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 23}, 'blocking': []}"
+STORE21_MANIFEST_HASH,PASS,d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9
+STORE21_FILES_INTACT,PASS,"39 tệp, lệch: []"
+STORE21_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 37}, 'blocking': []}"
+STORE21B_MANIFEST_HASH,PASS,cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee
+STORE21B_FILES_INTACT,PASS,"34 tệp, lệch: []"
+STORE21B_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 41}, 'blocking': []}"
+STORE22_MANIFEST_HASH,PASS,b28a5d5719c254633fa1f880d2138a08c32b2e48aa965c85605ceeb35610552a
+STORE22_FILES_INTACT,PASS,"16 tệp, lệch: []"
+STORE22_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 45, 'SKIP': 1}, 'blocking': []}"
+BU_MODEL_FROM_D12B,PASS,GBM_L4_kwh_BU
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+CANDIDATE_EVAL_PRESENT,PASS,"{'missing': [], 'found': [('dayahead', 'AutoETS_ZZA'), ('dayahead', 'AutoTheta'), ('dayahead', 'GBM_L4'), ('dayahead', 'GBM_L4_BU'), ('dayahead', 'GBM_L4_BU_med'), ('dayahead', 'GBM_L4_kwh'), ('dayahead', 'GBM_L4_kwh_BU'), ('dayahead', 'GBM_L4_mean'), ('dayahead', 'GBM_agg'), ('dayahead', 'SN336'), ('dayahead', 'SN48'), ('dayahead', 'SWA7'), ('intraday', 'GBM_ID'), ('intraday', 'GBM_ID_agg'), ('intraday', 'GBM_ID_kwh'), ('intraday', 'GBM_ID_kwh_BU'), ('intraday', 'Persistence'), ('intraday', 'SN48')]}"
+SELECTION_COMPLETE,PASS,"{'dayahead': 4467, 'intraday': 4467}"
+SELECTED_EVAL_ROWS,PASS,"[{'model': 'SEL_ID', 'window': 'EVAL', 'series': 4467, 'rows': 531573}, {'model': 'SEL_level_ID', 'window': 'SEL', 'series': 4467, 'rows': 272487}, {'model': 'SEL_level_DA', 'window': 'SEL', 'series': 4467, 'rows': 272487}, {'model': 'SEL_DA', 'window': 'EVAL', 'series': 4467, 'rows': 531573}, {'model': 'SEL_online_DA', 'window': 'EVAL', 'series': 4467, 'rows': 531573}, {'model': 'SEL_level_DA', 'window': 'EVAL', 'series': 4467, 'rows': 531573}, {'model': 'SEL_online_ID', 'window': 'EVAL', 'series': 4467, 'rows': 531573}, {'model': 'SEL_online_DA', 'window': 'SEL', 'series': 4467, 'rows': 272487}, {'model': 'SEL_DA', 'window': 'SEL', 'series': 4467, 'rows': 272487}, {'model': 'SEL_online_ID', 'window': 'SEL', 'series': 4467, 'rows': 272487}, {'model': 'SEL_level_ID', 'window': 'EVAL', 'series': 4467, 'rows': 531573}, {'model': 'SEL_ID', 'window': 'SEL', 'series': 4467, 'rows': 272487}]"
+HIERARCHY_MATRIX,PASS,"{'n_agg': 100, 'n_bottom': 4367, 'nnz': 17468}"
+BASE_FORECASTS_STORED,PASS,"{'GBM_L4': '21', 'GBM_L4_kwh': '21b', 'GBM_L4_kwh_BU': '21b', 'GBM_agg': '21', 'SN336': '19', 'SN48': '19', 'SWA7': '19'}"
+BASE_GRID_COMPLETE,PASS,"[{'base': 0, 'rows': 38594880, 'filled': 0, 'null_after_fill': 0}, {'base': 1, 'rows': 38594880, 'filled': 0, 'null_after_fill': 0}]"
+RECONCILED_EVERY_ORIGIN,PASS,"{('RB_GBM', 'BU'): 180, ('RB_GBM', 'MinT-ols'): 180, ('RB_GBM', 'MinT-shrink'): 180, ('RB_GBM', 'MinT-wls'): 180, ('RB_GBM', 'MinT-wlsvar'): 180, ('RB_GBM', 'TD'): 180, ('RB_GBM', 'base'): 180, ('RB_SEL', 'BU'): 180, ('RB_SEL', 'MinT-ols'): 180, ('RB_SEL', 'MinT-shrink'): 180, ('RB_SEL', 'MinT-wls'): 180, ('RB_SEL', 'MinT-wlsvar'): 180, ('RB_SEL', 'TD'): 180, ('RB_SEL', 'base'): 180}"
+RECON_COHERENT,PASS,{'max_abs_coherence_error': 0.0}
+RECON_BASE_COMPLETE,PASS,0.0
+VAR_METHODS_FALLBACK_ONLY_EARLY_SEL,PASS,"[{'model': 'RB_GBM', 'variant': 'MinT-shrink', 'origins': 7, 'last': Timestamp('2013-09-07 00:00:00')}, {'model': 'RB_GBM', 'variant': 'MinT-wlsvar', 'origins': 7, 'last': Timestamp('2013-09-07 00:00:00')}, {'model': 'RB_SEL', 'variant': 'MinT-shrink', 'origins': 7, 'last': Timestamp('2013-09-07 00:00:00')}, {'model': 'RB_SEL', 'variant': 'MinT-wlsvar', 'origins': 7, 'last': Timestamp('2013-09-07 00:00:00')}]"
+RB_GBM_BASE_MATCHES_SOURCE_EVAL,PASS,"{'max_rel': 1.685615395402425e-14, 'same_n': True}"
+RB_GBM_BU_MATCHES_STORED_BU,PASS,"{'max_rel': 1.534733155178004e-08, 'same_n': True}"
+RB_SEL_BASE_MATCHES_SEL_DA,PASS,"{'max_rel': 8.664018884998458e-15, 'same_n': True}"
+RECON_MATCHES_DENSE_MINT,PASS,"{'MinT-ols': 5.534611146339774e-13, 'MinT-wls': 2.971795912123703e-14, 'MinT-wlsvar': 5.352150660324554e-15, 'MinT-shrink': 8.005569523539483e-13, 'lambda': 0.46829724302478665, 'resid_rows': 1344}"
+INTERVAL_QUANTILES_COMPLETE,PASS,224
+FORECAST_ROWS,PASS,"{'expected_each': 864000, 'got': [{'model': 'RB_GBM', 'reconciler': 'TD', 'count': 864000}, {'model': 'RB_GBM', 'reconciler': 'MinT-shrink', 'count': 864000}, {'model': 'RB_GBM', 'reconciler': 'base', 'count': 864000}, {'model': 'RB_GBM', 'reconciler': 'MinT-wls', 'count': 864000}, {'model': 'RB_SEL', 'reconciler': 'MinT-wls', 'count': 864000}, {'model': 'RB_GBM', 'reconciler': 'MinT-wlsvar', 'count': 864000}, {'model': 'RB_SEL', 'reconciler': 'base', 'count': 864000}, {'model': 'RB_SEL', 'reconciler': 'BU', 'count': 864000}, {'model': 'RB_GBM', 'reconciler': 'BU', 'count': 864000}, {'model': 'RB_SEL', 'reconciler': 'TD', 'count': 864000}, {'model': 'RB_SEL', 'reconciler': 'MinT-wlsvar', 'count': 864000}, {'model': 'RB_SEL', 'reconciler': 'MinT-ols', 'count': 864000}, {'model': 'RB_SEL', 'reconciler': 'MinT-shrink', 'count': 864000}, {'model': 'RB_GBM', 'reconciler': 'MinT-ols', 'count': 864000}]}"
+FORECAST_KEY_UNIQUE,PASS,0
+METRICS_RECOMPUTE_L0_L3,PASS,"{'max_rel': 2.156202004661124e-08, 'rows': 112}"
+FINAL_SYSTEM_CHOSEN_ON_SEL,PASS,"{'model': 'RB_SEL', 'reconciler': 'base', 'SEL': 0.7125693666952132, 'EVAL': 0.8218857443522072}"
+H2_RESULT,PASS,"[{'a_better': 4339, 'a_worse': 26, 'sign_p': 0.0, 'mean_diff': -0.30811246675103027, 'boot_hi': -0.29575218384507423, 'week_hi': -0.3004478995045455, 'supported': True}]"
+H3_RESULT,PASS,"[{'a_better': 88, 'a_worse': 1, 'sign_p': 2.908056841006738e-25, 'mean_diff': -0.01242486253246503, 'boot_lo': -0.015381180521469409, 'boot_hi': -0.00794234651057762, 'supported': True}]"
+DM_HLN_RUN,PASS,"{'tests': 154, 'finite_p_share': 0.987012987012987}"
