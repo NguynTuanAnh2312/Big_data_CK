@@ -163,5 +163,5 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
    - (c) GBM intraday (thiết kế 3.4): origin mỗi nửa giờ o, h = 1..4; đặc trưng x(o), x(o−1..o−3), trung bình 4 và 48 khe gần nhất, độ lệch so với hôm qua x(o) − x(o−48) và trung bình 4 khe trừ cùng trung bình đó của hôm qua; với t = o + h: x(t−48), x(t−336), trung bình và độ lệch chuẩn của x(t−48k), k = 1..7; lịch của t; tĩnh; chia cho norm. Ba mô hình: `GBM_ID` (L4, MAE, trọng số norm/s48), `GBM_ID_kwh` (L4, bình phương theo kWh; BU thành `GBM_ID_kwh_BU`), `GBM_ID_agg` (100 chuỗi L0–L3, MAE; thêm vào thiết kế vì GBM_agg thắng BU ở NB21).
    - (d) Đường cong intraday L4: 3% → 10% số origin trên SEL; mức lớn nhất train được dùng cho mọi fit intraday L4. `GBM_ID_agg` dùng 100%.
    - (e) Siêu tham số giống D11(b).
-   - (f) Dự báo intraday cấp hộ được chấm nhưng không ghi vào kho (như D8(c)); dự báo intraday L0–L3 được ghi, với origin = o.
+   - (f) Dự báo intraday cấp hộ được chấm nhưng không ghi vào kho (như D8(c)), trừ `GBM_ID` ở h = 1 (để NB22 so cặp với V1); dự báo intraday L0–L3 được ghi, với origin = o.
    - (g) Khóa origin của `eval` intraday là ngày origin, như NB19.

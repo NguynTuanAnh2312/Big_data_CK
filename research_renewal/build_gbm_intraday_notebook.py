@@ -56,7 +56,7 @@ Giá trị tải được chia cho `norm` như NB21. Có ba mô hình intraday:
 
 `GBM_ID_agg` không có trong bảng của thiết kế, vốn lấy intraday cấp tổng hợp bằng BU. Nó được thêm vào vì ở NB21, mô hình riêng cho các chuỗi tổng hợp (GBM_agg) thắng BU rất xa.
 
-So sánh với baseline intraday của NB19 (Persistence, SN48) bằng cùng harness: một dòng `eval` cho mỗi chuỗi × ngày origin × h. Dự báo intraday cấp hộ (khoảng 151 triệu dòng mỗi mô hình) không được ghi vào kho, giống baseline (D8(c)); dự báo intraday L0–L3 thì được ghi.
+So sánh với baseline intraday của NB19 (Persistence, SN48) bằng cùng harness: một dòng `eval` cho mỗi chuỗi × ngày origin × h. Dự báo intraday cấp hộ (khoảng 151 triệu dòng mỗi mô hình) không được ghi đủ vào kho, giống baseline (D8(c)); chỉ `GBM_ID` ở h = 1 được ghi, để NB22 so cặp với V1. Dự báo intraday L0–L3 được ghi đủ.
 
 ### Train (D12)
 - Siêu tham số giống NB21 (D11(b)), không tune.
@@ -580,7 +580,7 @@ CELLS.append(md(r'''
 - **L4:** một lượt `mapInPandas` dự báo cả `GBM_ID` và `GBM_ID_kwh` (mô hình SEL cho ngày SEL, mô hình EVAL cho ngày EVAL). Bảng tạm ở `/tmp`, không vào kho.
 - **BU intraday:** tổng `GBM_ID_kwh` của các hộ lên feeder (L3), rồi từ feeder lên L2, L1, Total. Mỗi dòng phải cộng đúng `n_households` hộ.
 - **L0–L3:** `GBM_ID_agg`.
-- **Kho:** dự báo intraday L0–L3 của `GBM_ID_agg` và `GBM_ID_kwh_BU` (origin = nửa giờ `o`), cùng dự báo day-ahead `GBM_L4_kwh` và `GBM_L4_kwh_BU`.
+- **Kho:** dự báo intraday L0–L3 của `GBM_ID_agg` và `GBM_ID_kwh_BU` (origin = nửa giờ `o`); `GBM_ID` cấp hộ **chỉ ở h = 1** (để NB22 so cặp với LSTM/gate V1 trên cùng khóa); cùng dự báo day-ahead `GBM_L4_kwh` và `GBM_L4_kwh_BU`.
 
 **Kiểm tra:** đủ dòng, khóa không trùng, `ds = o + 30·h` và `info_max_ds = o` (không nhìn trước), không có dự báo âm hoặc rỗng.
 '''))
@@ -640,6 +640,7 @@ fc_path = store / 'forecasts'
 B5_T0 = time.perf_counter()
 timed('B5_write_store', lambda: write_forecasts(
     id_store_rows(pagg, 'GBM_ID_agg', 'yhat_GBM_ID_agg').unionByName(id_store_rows(bu_id, 'GBM_ID_kwh_BU', 'yhat'))
+    .unionByName(id_store_rows(pl4.filter(F.col('h') == 1), 'GBM_ID', 'yhat_GBM_ID'))
     .unionByName(da_l4).unionByName(da_bu.select(*FORECAST_COLUMNS)), fc_path, CONFIG['forecast_write_partitions']))
 fcs = spark.read.parquet(str(fc_path))
 audit = fcs.groupBy('horizon_type', 'model', 'level').agg(
@@ -652,8 +653,10 @@ audit.to_csv(out / 'tables' / 'forecast_audit.csv', index=False)
 n_by_level = dims.groupby('level').size()
 n_l4, n_agg = int(n_by_level[4]), int(n_by_level.loc[:3].sum())
 tail = int(pagg.filter(F.col('ds').isNull()).count())          # targets after the last data slot (end of Feb 27, h > 0)
+tail_l4_h1 = int(pl4.filter((F.col('h') == 1) & F.col('ds').isNull()).count())
 expected = {('dayahead', 'GBM_L4_kwh'): n_l4 * len(cal) * 48, ('dayahead', 'GBM_L4_kwh_BU'): n_agg * len(cal) * 48,
-            ('intraday', 'GBM_ID_agg'): n_agg * len(cal) * 48 * 4 - tail, ('intraday', 'GBM_ID_kwh_BU'): n_agg * len(cal) * 48 * 4 - tail}
+            ('intraday', 'GBM_ID_agg'): n_agg * len(cal) * 48 * 4 - tail, ('intraday', 'GBM_ID_kwh_BU'): n_agg * len(cal) * 48 * 4 - tail,
+            ('intraday', 'GBM_ID'): n_l4 * len(cal) * 48 - tail_l4_h1}
 got_rows = {k: int(v) for k, v in audit.groupby(['horizon_type', 'model'])['rows'].sum().items()}
 require('FORECAST_ROWS', got_rows == expected, {'got': got_rows, 'expected': expected, 'tail_without_data': tail})
 dups = fcs.groupBy('horizon_type', 'model', 'unique_id', 'origin', 'h').count().filter('count > 1').count()
