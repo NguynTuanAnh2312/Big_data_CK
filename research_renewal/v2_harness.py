@@ -413,6 +413,239 @@ def to_store(local_sdf, run_id):
         F.substring('origin', 1, 7).alias('origin_month'), F.col('cost_s').cast('float').alias('cost_s'), 'fitted_spec')
 
 
+# ----------------------------------------------------------------------------- global GBM: day-ahead features (NB21)
+ENGLAND_BANK_HOLIDAYS = ['2012-08-27', '2012-12-25', '2012-12-26', '2013-01-01', '2013-03-29', '2013-04-01', '2013-05-06',
+                         '2013-05-27', '2013-08-26', '2013-12-25', '2013-12-26', '2014-01-01']
+LAG_FEATURES = [f'lag{k}' for k in range(1, SWA_K + 1)]
+GBM_FEATURES = LAG_FEATURES + ['sw_mean', 'sw_std', 'd1_mean', 'd1_max', 'd7_mean', 'slot_local', 'dow_local', 'is_weekend',
+                               'is_holiday', 'is_xmas', 'h', 'level', 'log_n_households', 'tariff_code', 'acorn_code', 'mean_rel']
+DATA_FEATURES = LAG_FEATURES + ['sw_mean', 'sw_std', 'd1_mean', 'd1_max', 'd7_mean']
+
+
+def series_static(dims):
+    """Per-series static inputs, the normaliser `norm` (series mean load) and the MASE scale (s48).
+
+    Features and target are divided by norm, so every series lives around 1 and one model can share patterns across
+    households and aggregates; the training weight norm/scale makes the MAE loss equal |y - yhat| / s48 (MASE48 numerator).
+    """
+    s = dims[['unique_id', 'level', 'n_households', 's48_mae', 'mean_load_scale', 'tariff', 'acorn_grp']].copy()
+    s['scale'] = np.where(s['s48_mae'].fillna(0) > 0, s['s48_mae'], np.maximum(s['mean_load_scale'].fillna(0), 1e-3))
+    s['log_n_households'] = np.log(s['n_households'].astype(float))
+    s['tariff_code'] = s['tariff'].map({'Std': 0, 'ToU': 1}).fillna(2).astype(int)
+    s['acorn_code'] = s['acorn_grp'].map({'Affluent': 0, 'Comfortable': 1, 'Adversity': 2, 'Other-U': 3}).fillna(4).astype(int)
+    s['norm'] = np.where(s['mean_load_scale'].fillna(0) > 0, s['mean_load_scale'], s['scale'])
+    s['mean_rel'] = s['norm'] / s['scale']
+    s['weight'] = s['norm'] / s['scale']
+    return s[['unique_id', 'scale', 'norm', 'weight', 'log_n_households', 'tariff_code', 'acorn_code', 'mean_rel']]
+
+
+def dayahead_features(spark, series, static_pdf, start, end, min_present_share, holidays=ENGLAND_BANK_HOLIDAYS):
+    """One row per (series, target ds) with ds in (start, end]: label y/scale and day-ahead features.
+
+    Origin = D 00:00 of the target's day (D = date(ds - 30 min)); every data feature reads ds <= origin:
+    lag k = same slot k days earlier (k = 1..7), sw_* = mean/std of those 7 lags, d1_* = mean/max of day D-1,
+    d7_mean = mean of the daily means D-7..D-1. Values are D8 inputs divided by the series mean load (norm), so one
+    model serves households and aggregates. Calendar features use Europe/London time of ts_start.
+    """
+    lo = pd.Timestamp(start) - pd.Timedelta(days=SWA_K + 1)
+    x, _ = input_value(min_present_share)
+    st = F.broadcast(spark.createDataFrame(static_pdf))
+    base = (series.filter((F.col('ds') > ntz(lo)) & (F.col('ds') <= ntz(end)))
+            .select('unique_id', 'level', 'ds', 'y', x.alias('x'))
+            .join(st, 'unique_id')
+            .withColumn('xs', F.col('x') / F.col('norm'))
+            .withColumn('day', F.to_date(F.col('ds') - F.expr('INTERVAL 30 MINUTES'))))
+    dw = Window.partitionBy('unique_id').orderBy('day')
+    daily = (base.groupBy('unique_id', 'day').agg(F.avg('xs').alias('dm'), F.max('xs').alias('dx'))
+             .withColumn('d7_mean', F.avg('dm').over(dw.rowsBetween(-(SWA_K - 1), 0)))
+             .select('unique_id', F.date_add('day', 1).alias('day'), F.col('dm').alias('d1_mean'), F.col('dx').alias('d1_max'), 'd7_mean'))
+    w = Window.partitionBy('unique_id').orderBy('ds')
+    for k in range(1, SWA_K + 1):
+        base = base.withColumn(f'lag{k}', F.lag('xs', SLOTS_PER_DAY * k).over(w))
+    lags = [F.col(c) for c in LAG_FEATURES]
+    cnt = sum(c.isNotNull().cast('int') for c in lags)
+    s1 = sum(F.coalesce(c, F.lit(0.0)) for c in lags)
+    s2 = sum(F.coalesce(c, F.lit(0.0)) ** 2 for c in lags)
+    local = F.from_utc_timestamp((F.col('ds') - F.expr('INTERVAL 30 MINUTES')).cast('timestamp'), 'Europe/London')
+    ldate = F.to_date(local)
+    out = (base.filter(F.col('ds') > ntz(start))
+           .join(F.broadcast(daily), ['unique_id', 'day'], 'left')
+           .withColumn('origin', F.col('day').cast('timestamp_ntz'))
+           .withColumn('h', (F.expr('timestampdiff(MINUTE, origin, ds)') / 30).cast('int'))
+           .withColumn('sw_mean', F.when(cnt > 0, s1 / cnt))
+           .withColumn('sw_std', F.when(cnt > 1, F.sqrt(F.greatest(F.lit(0.0), (s2 - s1 * s1 / cnt) / (cnt - 1)))))
+           .withColumn('slot_local', (F.hour(local) * 2 + F.floor(F.minute(local) / 30)).cast('int'))
+           .withColumn('dow_local', F.dayofweek(local))
+           .withColumn('is_weekend', F.dayofweek(local).isin(1, 7).cast('int'))
+           .withColumn('is_holiday', F.date_format(ldate, 'yyyy-MM-dd').isin(list(holidays)).cast('int'))
+           .withColumn('is_xmas', (((F.month(ldate) == 12) & (F.dayofmonth(ldate) >= 24)) | ((F.month(ldate) == 1) & (F.dayofmonth(ldate) == 1))).cast('int'))
+           .withColumn('label', F.col('y') / F.col('norm')))
+    return out.select('unique_id', F.col('level').cast('int').alias('level'), 'ds', 'origin', 'h', 'y', 'scale', 'norm', 'weight', 'label',
+                      *[F.col(c).cast('float').alias(c) for c in GBM_FEATURES if c not in ('h', 'level')])
+
+
+def reference_features(hist, origin, scale, min_present_share):
+    """pandas twin of dayahead_features() for ONE series and ONE origin, given only rows with ds <= origin."""
+    if len(hist) and hist['ds'].max() > origin:
+        raise ValueError('reference_features received data after the origin')
+    h = hist.sort_values('ds').set_index('ds')
+    xv, _ = input_values_np(h, min_present_share)
+    xs = pd.Series(xv / scale, index=h.index)
+    day = (xs.index - pd.Timedelta(minutes=30)).normalize()
+    dm = xs.groupby(day).mean()
+    dx = xs.groupby(day).max()
+    d = origin.normalize()
+    prev = [d - pd.Timedelta(days=k) for k in range(1, SWA_K + 1)]
+    rows = []
+    for step in range(1, DA_H + 1):
+        ds = origin + pd.Timedelta(minutes=30 * step)
+        lag = [xs.get(ds - pd.Timedelta(days=k), np.nan) for k in range(1, SWA_K + 1)]
+        v = np.array(lag, dtype=float)
+        ok = ~np.isnan(v)
+        r = {'ds': ds, **{f'lag{k}': lag[k - 1] for k in range(1, SWA_K + 1)},
+             'sw_mean': v[ok].mean() if ok.any() else np.nan, 'sw_std': v[ok].std(ddof=1) if ok.sum() > 1 else np.nan,
+             'd1_mean': dm.get(prev[0], np.nan), 'd1_max': dx.get(prev[0], np.nan),
+             'd7_mean': np.nanmean([dm.get(p, np.nan) for p in prev]) if any(not np.isnan(dm.get(p, np.nan)) for p in prev) else np.nan}
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def assemble(df, features=GBM_FEATURES):
+    from pyspark.ml.feature import VectorAssembler
+    return VectorAssembler(inputCols=list(features), outputCol='features', handleInvalid='keep').transform(df)
+
+
+def fit_xgb(spark, train_df, params, num_workers, timeout_s, job, weighted=True):
+    """SparkXGBRegressor.fit in a thread; a hang past timeout_s cancels the Spark job group (barrier stages can hang)."""
+    import threading
+    from xgboost.spark import SparkXGBRegressor
+    extra = {'weight_col': 'weight'} if weighted else {}
+    est = SparkXGBRegressor(features_col='features', label_col='label', num_workers=num_workers, missing=float('nan'), **extra, **params)
+    box = {}
+
+    def run():
+        spark.sparkContext.setJobGroup(job, f'xgboost fit num_workers={num_workers}', interruptOnCancel=True)
+        try:
+            box['model'] = est.fit(train_df)
+        except BaseException as error:  # OOM in a Python worker, barrier failure, ...
+            box['error'] = f'{type(error).__name__}: {str(error)[:300]}'
+
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(timeout_s)
+    if t.is_alive():
+        spark.sparkContext.cancelJobGroup(job)
+        t.join(120)
+        return None, f'timeout after {timeout_s} s (job group cancelled)'
+    return box.get('model'), box.get('error')
+
+
+class LocalXGBModel:
+    """Single-node booster with the same transform()/get_booster()/write() surface as a SparkXGB model.
+
+    Inference stays distributed: the booster is serialised once and every Spark task predicts its partition.
+    """
+
+    def __init__(self, booster, features):
+        self.booster, self.features = booster, list(features)
+
+    def get_booster(self):
+        return self.booster
+
+    def transform(self, df):
+        raw, feats = bytes(self.booster.save_raw('ubj')), self.features
+        cols = [c for c in df.columns if c != 'features']
+        schema = df.select(*cols).schema.add('prediction', 'double')
+
+        def run(batches):
+            import xgboost as xgb
+            b = xgb.Booster()
+            b.load_model(bytearray(raw))
+            for pdf in batches:
+                pdf['prediction'] = b.inplace_predict(pdf[feats].astype('float32').to_numpy()) if len(pdf) else np.zeros(0)
+                yield pdf
+
+        return df.select(*cols).mapInPandas(run, schema)
+
+    def save(self, path):
+        Path(str(path)).mkdir(parents=True, exist_ok=True)
+        self.booster.save_model(str(Path(str(path)) / 'booster.ubj'))
+
+
+def save_model(model, path):
+    if isinstance(model, LocalXGBModel):
+        model.save(path)
+    else:
+        model.write().overwrite().save(str(path))
+
+
+def fit_xgb_local(train_df, params, nthread, path, features=GBM_FEATURES, batch_rows=2_000_000, weighted=True):
+    """Design fallback (section 9): single-machine XGBoost reading the Spark-written Parquet in batches.
+
+    QuantileDMatrix keeps only binned values (about 1 byte per feature value), so memory stays far below a pandas copy.
+    """
+    import pyarrow.dataset as pads
+    import xgboost as xgb
+    cols = list(features) + ['label', 'weight']
+    train_df.select(*cols).write.mode('overwrite').parquet(str(path))
+    dset = pads.dataset(str(path), format='parquet')
+
+    class Batches(xgb.DataIter):
+        def __init__(self):
+            self._it = None
+            super().__init__()
+
+        def reset(self):
+            self._it = iter(dset.to_batches(columns=cols, batch_size=batch_rows))
+
+        def next(self, input_data):
+            if self._it is None:
+                self.reset()
+            b = next(self._it, None)
+            if b is None:
+                return 0
+            pdf = b.to_pandas()
+            input_data(data=pdf[list(features)].astype('float32').to_numpy(), label=pdf['label'].to_numpy(),
+                       weight=pdf['weight'].to_numpy() if weighted else None)
+            return 1
+
+    dm = xgb.QuantileDMatrix(Batches(), max_bin=params.get('max_bin', 256), missing=np.nan)
+    booster_params = {'objective': params['objective'], 'max_depth': params['max_depth'], 'eta': params['learning_rate'],
+                      'min_child_weight': params['min_child_weight'], 'subsample': params['subsample'],
+                      'colsample_bytree': params['colsample_bytree'], 'max_bin': params.get('max_bin', 256),
+                      'lambda': params.get('reg_lambda', 1.0), 'tree_method': 'hist', 'seed': params.get('random_state', 0),
+                      'nthread': nthread}
+    booster = xgb.train(booster_params, dm, num_boost_round=params['n_estimators'])
+    return LocalXGBModel(booster, features), dm.num_row()
+
+
+def gbm_forecasts(model, feat_df, run_id, model_name):
+    """Predict on feature rows and map to the forecast-store schema; yhat = max(0, prediction) * norm."""
+    pred = model.transform(assemble(feat_df))
+    return pred.select(
+        F.lit(run_id).alias('run_id'), F.lit('dayahead').alias('horizon_type'), F.lit(model_name).alias('model'),
+        F.lit('base').alias('reconciler'), F.col('level').cast('tinyint').alias('level'), 'unique_id', 'origin', 'ds',
+        F.col('h').cast('smallint').alias('h'), (F.greatest(F.col('prediction'), F.lit(0.0)) * F.col('norm')).cast('float').alias('yhat'),
+        *[F.lit(None).cast('float').alias(c) for c in ('lo80', 'hi80', 'lo95', 'hi95')], F.lit(None).cast('string').alias('interval_method'),
+        F.lit('ok').alias('status'), F.col('origin').alias('info_max_ds'), F.lit(False).alias('inputs_rescaled'),
+        F.date_format('origin', 'yyyy-MM').alias('origin_month'))
+
+
+def bottom_up(spark, fc_l4, hh, model_name):
+    """Sum household forecasts to every ancestor (L3 feeder, L2, L1, Total): BU of a bottom-level model."""
+    m = pd.concat([pd.DataFrame({'unique_id': hh['l4_id'], 'anc': hh[c], 'anc_level': lvl})
+                   for c, lvl in (('l3_id', 3), ('l2_id', 2), ('l1_id', 1))] +
+                  [pd.DataFrame({'unique_id': hh['l4_id'], 'anc': 'Total', 'anc_level': 0})], ignore_index=True)
+    mp = F.broadcast(spark.createDataFrame(m))
+    agg = (fc_l4.join(mp, 'unique_id').groupBy('anc', 'anc_level', 'origin', 'ds', 'h', 'origin_month', 'run_id')
+           .agg(F.sum('yhat').alias('yhat'), F.count('*').alias('n_children'), F.max('info_max_ds').alias('info_max_ds')))
+    return agg.select('run_id', F.lit('dayahead').alias('horizon_type'), F.lit(model_name).alias('model'), F.lit('base').alias('reconciler'),
+                      F.col('anc_level').cast('tinyint').alias('level'), F.col('anc').alias('unique_id'), 'origin', 'ds', 'h',
+                      F.col('yhat').cast('float').alias('yhat'), *[F.lit(None).cast('float').alias(c) for c in ('lo80', 'hi80', 'lo95', 'hi95')],
+                      F.lit(None).cast('string').alias('interval_method'), F.lit('ok').alias('status'), 'info_max_ds',
+                      F.lit(False).alias('inputs_rescaled'), 'origin_month', 'n_children')
+
+
 # ----------------------------------------------------------------------------- reference implementation (tests)
 def reference_dayahead(hist, origin, min_present_share):
     """Plain pandas SN48/SN336/SWA7 for one series and one origin, given ONLY rows with ds <= origin.

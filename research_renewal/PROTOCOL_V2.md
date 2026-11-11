@@ -146,3 +146,10 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
    - (c) Hai quy tắc pilot của bản thiết kế được áp tự động từ chi phí đo được: MSTL > 2× core-giây của AutoETS thì bỏ MSTL; AutoETS ở L4 chỉ chạy nếu thời gian ngoại suy trên `local[4]` ≤ 6 giờ.
    - (d) `forecasts` có thêm `cost_s` (core-giây mỗi dòng, đo trong hàm dự báo) cho quy tắc hòa R2; dòng dự phòng ghi lý do lỗi trong `interval_method`.
 10. **D10, đặc tả AutoETS đổi SAU lượt NB20 đầu** (`V2_20_LOCAL_20261110T170212Z`, đã chấm cả SEL và EVAL). Với `season_length=48`, AutoETS của statsforecast 2.1.1 chọn mô hình **không mùa vụ** (`ETS(A,N,N)`, `ETS(M,A,N)`), nên nMAE ở L0 là 0,40 so với 0,055 của SN48. Đây là lỗi đặc tả, nhận ra được chỉ từ mô hình được chọn. Cách sửa được chọn trên một chuỗi tải thật **ngoài LCL** (`MT_062`, 21 origin): `model='ZZA'` (bắt buộc mùa vụ cộng; sai số và xu hướng vẫn chọn theo AICc) cho nMAE 0,082, đặc tả gốc 0,264, SN48 0,090. Tên mới là `AutoETS_ZZA`. Kết quả của lượt đầu được giữ và báo cáo như kết quả của đặc tả thiết kế. Kiểm tra `SEASONAL_COMPONENT` bắt buộc mọi lần fit ETS có thành phần mùa vụ; `forecasts` có thêm `fitted_spec`. Quy tắc chi phí MSTL và L4 được tính lại so với `AutoETS_ZZA`.
+11. **D11, quy tắc của NB21** (chốt trước khi chấm GBM nào).
+   - (a) Mục tiêu và mọi đặc trưng tải được chia cho s48 của chuỗi; bản thiết kế dùng y/n_hộ cho GBM-agg. Hàm mất mát `reg:absoluteerror`, nên train tối thiểu hóa đúng tử số của MASE48. Dự báo = max(0, ŷ) · s48.
+   - (b) Siêu tham số cố định, không tune: 300 cây, sâu 8, eta 0,1, `min_child_weight` 100, subsample/colsample 0,8, `max_bin` 256.
+   - (c) `num_workers` chọn bằng pilot 4 → 2 → 1 có giới hạn thời gian. Đường cong dữ liệu 10/30/100% chạy trên fit chọn mô hình (SEL); mức lớn nhất train được dùng cho dự báo SEL và refit EVAL.
+   - (d) Đặc trưng thiếu giữ NaN (XGBoost tự xử lý), không điền.
+   - (e) Hoãn sang notebook sau: đặc trưng giá dToU (chưa có bảng Tariffs sạch; EVAL chỉ có dToU ở tháng 11–12/2013), ablation thời tiết A1/A2, GBM intraday (NB21b).
+   - (f) Ngày lễ England được cố định trong mã và đối chiếu với gói `holidays`.
