@@ -1,0 +1,988 @@
+{
+  "run_id": "V2_21_GBM_20261111T075233Z",
+  "notebook": "21_global_gbm_spark_cpu.ipynb",
+  "checks": [
+    {
+      "check": "DATA_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]"
+    },
+    {
+      "check": "STORE19_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE')]"
+    },
+    {
+      "check": "DATA_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5"
+    },
+    {
+      "check": "DATA_FILES_INTACT",
+      "status": "PASS",
+      "detail": "32 tệp, lệch: []"
+    },
+    {
+      "check": "DATA_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'PASS': 26}"
+    },
+    {
+      "check": "STORE19_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b"
+    },
+    {
+      "check": "STORE19_FILES_INTACT",
+      "status": "PASS",
+      "detail": "28 tệp, lệch: []"
+    },
+    {
+      "check": "STORE19_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'PASS': 19}"
+    },
+    {
+      "check": "STORE20_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "b6422bba8523adcaf4b41b97a7ab2519822b4dafbf7731e6bf118b13eec16c20"
+    },
+    {
+      "check": "STORE20_FILES_INTACT",
+      "status": "PASS",
+      "detail": "18 tệp, lệch: []"
+    },
+    {
+      "check": "STORE20_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'PASS': 23}"
+    },
+    {
+      "check": "SERIES_IN_DIMS",
+      "status": "PASS",
+      "detail": "{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+    },
+    {
+      "check": "TEST_LOCK",
+      "status": "PASS",
+      "detail": "v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622"
+    },
+    {
+      "check": "TRAIN_BEFORE_SCORE",
+      "status": "PASS",
+      "detail": "{'selection_train_end': '2013-09-01 00:00', 'first_SEL_origin': '2013-09-01 00:00:00', 'evaluation_train_end': '2013-11-01 00:00', 'first_EVAL_origin': '2013-11-01 00:00:00'}"
+    },
+    {
+      "check": "HOLIDAYS_MATCH_PACKAGE",
+      "status": "PASS",
+      "detail": "['2012-08-27', '2012-12-25', '2012-12-26', '2013-01-01', '2013-03-29', '2013-04-01', '2013-05-06', '2013-05-27', '2013-08-26', '2013-12-25', '2013-12-26', '2014-01-01']"
+    },
+    {
+      "check": "FEATURE_ROWS",
+      "status": "PASS",
+      "detail": "{'rows': 130150512, 'expected': 130150512}"
+    },
+    {
+      "check": "LABEL_MATCHES_Y",
+      "status": "PASS",
+      "detail": "[{'grp': 'L4', 'no_label': 3627513, 'label_mismatch': 0}, {'grp': 'AGG', 'no_label': 4800, 'label_mismatch': 0}]"
+    },
+    {
+      "check": "FEATURES_MATCH_REFERENCE",
+      "status": "PASS",
+      "detail": "{'values_compared': 6336, 'nan_mismatch': 0, 'max_rel_diff': 5.860757601023088e-08}"
+    },
+    {
+      "check": "OOM_SHIELD",
+      "status": "PASS",
+      "detail": "{'status': 'ok', 'workers_marked': 2, 'jvm_oom_score_adj': '0'}"
+    },
+    {
+      "check": "PILOT_NUM_WORKERS",
+      "status": "PASS",
+      "detail": "{'rows': 1721857, 'log': [{'num_workers': 4, 'seconds': 44.5, 'ok': True, 'error': None}], 'fallback': None}"
+    },
+    {
+      "check": "FRACTION_CURVE_HAS_A_MODEL",
+      "status": "PASS",
+      "detail": "[{'fraction': 0.1, 'train_path': 'spark_xgb_nw4', 'train_s': 347.3, 'ok': True, 'errors': [], 'predict_s': 160.3, 'rows_train': 8612837, 'mase48_L4_SEL': 0.7573697660117439, 'nmae_L4_SEL': 0.4336219070250225}, {'fraction': 0.3, 'train_path': 'spark_xgb_nw4', 'train_s': 1019.0, 'ok': True, 'errors': [], 'predict_s': 162.5, 'rows_train': 25829115, 'mase48_L4_SEL': 0.7574366893614418, 'nmae_L4_SEL': 0.4335430860936122}, {'fraction': 1.0, 'train_path': 'spark_xgb_nw4', 'train_s': 3320.9, 'ok': True, 'errors': [], 'predict_s': 165.2, 'rows_train': 86088135, 'mase48_L4_SEL': 0.7581988020010655, 'nmae_L4_SEL': 0.43361198331331746}]"
+    },
+    {
+      "check": "FULL_DATA_TRAINED",
+      "status": "PASS",
+      "detail": "mức lớn nhất chạy được = 1.0 (spark_xgb_nw4)"
+    },
+    {
+      "check": "DISTRIBUTED_TRAINING",
+      "status": "PASS",
+      "detail": "GBM_L4 cuối train bằng spark_xgb_nw4"
+    },
+    {
+      "check": "REFIT_L4",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': ['Py4JJavaError: An error occurred while calling o3417.collectToPython.\\n: org.apache.spark.SparkException: Job aborted due to stage failure: Could not recover from a failed barrier ResultStage. Most recent failure reason: Stage failed because barrier task ResultTask(138, 3) finished unsuccessfully.\\norg.apache.spark.']}"
+    },
+    {
+      "check": "FIT_L4_MEAN_SEL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_L4_MEAN_EVAL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_AGG_SEL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_AGG_EVAL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "BU_SUMS_ALL_CHILDREN",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "FORECAST_ROWS",
+      "status": "PASS",
+      "detail": "{'got': {'GBM_L4': 37730880, 'GBM_L4_BU': 864000, 'GBM_L4_BU_med': 864000, 'GBM_L4_mean': 37730880, 'GBM_agg': 864000}, 'expected': {'GBM_L4': 37730880, 'GBM_L4_mean': 37730880, 'GBM_agg': 864000, 'GBM_L4_BU': 864000, 'GBM_L4_BU_med': 864000}}"
+    },
+    {
+      "check": "FORECAST_KEY_UNIQUE",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "NO_LOOKAHEAD",
+      "status": "PASS",
+      "detail": "{'lookahead': 0, 'bad_ds': 0}"
+    },
+    {
+      "check": "NO_NULL_OR_NEGATIVE",
+      "status": "PASS",
+      "detail": "{'null': 0, 'min_yhat': 0.0}"
+    },
+    {
+      "check": "EVAL_ROWS",
+      "status": "PASS",
+      "detail": "{'got': {'GBM_L4': 3930300, 'GBM_L4_mean': 3930300, 'GBM_L4_BU': 90000, 'GBM_L4_BU_med': 90000, 'GBM_agg': 90000}, 'expected': {'GBM_L4': 3930300, 'GBM_L4_mean': 3930300, 'GBM_agg': 90000, 'GBM_L4_BU': 90000, 'GBM_L4_BU_med': 90000}}"
+    },
+    {
+      "check": "NO_MISSING_FORECASTS",
+      "status": "PASS",
+      "detail": "[{'model': 'GBM_L4', 'rows': 3930300, 'missing_all': 0}, {'model': 'GBM_L4_mean', 'rows': 3930300, 'missing_all': 0}, {'model': 'GBM_L4_BU', 'rows': 90000, 'missing_all': 0}, {'model': 'GBM_L4_BU_med', 'rows': 90000, 'missing_all': 0}, {'model': 'GBM_agg', 'rows': 90000, 'missing_all': 0}]"
+    },
+    {
+      "check": "MASKED_ORIGIN_UNSCORED",
+      "status": "PASS",
+      "detail": "{'masked': {'rows': 45170, 'n': 0}, 'effective': {'GBM_L4': 118, 'GBM_L4_BU': 118, 'GBM_L4_BU_med': 118, 'GBM_L4_mean': 118, 'GBM_agg': 118}}"
+    },
+    {
+      "check": "METRICS_RECOMPUTE_L0_L2",
+      "status": "PASS",
+      "detail": "{'rows': 66, 'max_rel_err': 4.056326086924245e-16}"
+    }
+  ],
+  "query_seconds": {
+    "J7_features": 746.54,
+    "J7_audit": 16.23,
+    "J8_predict_eval_L4": 272.14,
+    "J9_bu_check": 54.36,
+    "J9_write_store": 361.99,
+    "J9_audit": 25.07,
+    "J9_unique": 103.69,
+    "J10_metrics": 457.25,
+    "T_series_metrics": 137.87
+  },
+  "num_workers": 4,
+  "train_paths": {
+    "GBM_L4_sel": "spark_xgb_nw4",
+    "GBM_L4_eval": "spark_xgb_nw4",
+    "GBM_L4_mean_sel": "spark_xgb_nw4",
+    "GBM_L4_mean_eval": "spark_xgb_nw4",
+    "GBM_agg_sel": "spark_xgb_nw4",
+    "GBM_agg_eval": "spark_xgb_nw4"
+  },
+  "pilot": [
+    {
+      "num_workers": 4,
+      "seconds": 44.5,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "oom_shield": [
+    {
+      "fit": "pilot_nw4",
+      "status": "ok",
+      "workers_marked": 1,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_fit_10_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_fit_30_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_fit_100_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_refit_L4_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_refit_L4_a2",
+      "status": "ok",
+      "workers_marked": 5,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_mean_sel_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_mean_eval_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_agg_sel_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "J8_agg_eval_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    }
+  ],
+  "fraction_curve": [
+    {
+      "fraction": 0.1,
+      "train_path": "spark_xgb_nw4",
+      "train_s": 347.3,
+      "ok": true,
+      "errors": [],
+      "predict_s": 160.3,
+      "rows_train": 8612837,
+      "mase48_L4_SEL": 0.7573697660117439,
+      "nmae_L4_SEL": 0.4336219070250225
+    },
+    {
+      "fraction": 0.3,
+      "train_path": "spark_xgb_nw4",
+      "train_s": 1019.0,
+      "ok": true,
+      "errors": [],
+      "predict_s": 162.5,
+      "rows_train": 25829115,
+      "mase48_L4_SEL": 0.7574366893614418,
+      "nmae_L4_SEL": 0.4335430860936122
+    },
+    {
+      "fraction": 1.0,
+      "train_path": "spark_xgb_nw4",
+      "train_s": 3320.9,
+      "ok": true,
+      "errors": [],
+      "predict_s": 165.2,
+      "rows_train": 86088135,
+      "mase48_L4_SEL": 0.7581988020010655,
+      "nmae_L4_SEL": 0.43361198331331746
+    }
+  ],
+  "fraction_used": 1.0,
+  "forecast_rows": 78053760,
+  "store_files_manifest_sha256": "d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9",
+  "store_bytes": 608767508,
+  "headline": [
+    {
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2040009572669468,
+      "nMAE": 0.052077832660998975,
+      "Skill_MAE_vs_SN48": 0.05608352622320578,
+      "n_origins": 118
+    },
+    {
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.1884619589146102,
+      "nMAE": 0.05470697869292169,
+      "Skill_MAE_vs_SN48": 0.05451683814307495,
+      "n_origins": 118
+    },
+    {
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.187789267097877,
+      "nMAE": 0.0632123730306897,
+      "Skill_MAE_vs_SN48": 0.053494925347873035,
+      "n_origins": 118
+    },
+    {
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.1959088376489901,
+      "nMAE": 0.13877016965127542,
+      "Skill_MAE_vs_SN48": 0.007027450780024869,
+      "n_origins": 118
+    },
+    {
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2632120100932491,
+      "nMAE": 0.5793293831159809,
+      "Skill_MAE_vs_SN48": -0.017468912376517265,
+      "n_origins": 118
+    },
+    {
+      "model": "SN336",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.1257546021950562,
+      "nMAE": 0.06081044881020586,
+      "Skill_MAE_vs_SN48": -0.027579099516030103,
+      "n_origins": 61
+    },
+    {
+      "model": "SN336",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0592491068809484,
+      "nMAE": 0.06330215722713203,
+      "Skill_MAE_vs_SN48": -0.01183602869410838,
+      "n_origins": 61
+    },
+    {
+      "model": "SN336",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.0391814104988608,
+      "nMAE": 0.07177417640683363,
+      "Skill_MAE_vs_SN48": -0.004060491666186827,
+      "n_origins": 61
+    },
+    {
+      "model": "SN336",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.0081263929796698,
+      "nMAE": 0.14601257549715468,
+      "Skill_MAE_vs_SN48": -0.0023549997913645537,
+      "n_origins": 61
+    },
+    {
+      "model": "SN336",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0443589516489147,
+      "nMAE": 0.5959839346540784,
+      "Skill_MAE_vs_SN48": -0.012650347991336464,
+      "n_origins": 61
+    },
+    {
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.275537603925381,
+      "nMAE": 0.05517207730534185,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.2561217072883877,
+      "nMAE": 0.05786139922944519,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.2323008861180036,
+      "nMAE": 0.06678503340716098,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.2072157333660458,
+      "nMAE": 0.13975227186319059,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2436376688599002,
+      "nMAE": 0.5693828834168827,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "model": "SN48",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.0955405795283932,
+      "nMAE": 0.05917836285191709,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "model": "SN48",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0858357852458198,
+      "nMAE": 0.06256167544145547,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "model": "SN48",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.062473432724661,
+      "nMAE": 0.07148391655937789,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "model": "SN48",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.0097477355513769,
+      "nMAE": 0.1456695237989999,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "model": "SN48",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0276218430646324,
+      "nMAE": 0.5885387151016682,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2561607966616648,
+      "nMAE": 0.05433395328218918,
+      "Skill_MAE_vs_SN48": 0.015191090567683085,
+      "n_origins": 118
+    },
+    {
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.1746997640988215,
+      "nMAE": 0.05576717269562357,
+      "Skill_MAE_vs_SN48": 0.03619384532194081,
+      "n_origins": 118
+    },
+    {
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.0848790966037294,
+      "nMAE": 0.061531531960129046,
+      "Skill_MAE_vs_SN48": 0.07866285571803933,
+      "n_origins": 118
+    },
+    {
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.9829237014829258,
+      "nMAE": 0.11391576959578462,
+      "Skill_MAE_vs_SN48": 0.18487357609970334,
+      "n_origins": 118
+    },
+    {
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.0488487509846705,
+      "nMAE": 0.4780771421891125,
+      "Skill_MAE_vs_SN48": 0.1603591254444493,
+      "n_origins": 118
+    },
+    {
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.1522631047879723,
+      "nMAE": 0.06224237183927329,
+      "Skill_MAE_vs_SN48": -0.05177583224164706,
+      "n_origins": 61
+    },
+    {
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0605314657181717,
+      "nMAE": 0.06366444156084253,
+      "Skill_MAE_vs_SN48": -0.0176268635966923,
+      "n_origins": 61
+    },
+    {
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.9597676057307812,
+      "nMAE": 0.06935993343211312,
+      "Skill_MAE_vs_SN48": 0.029712741403871923,
+      "n_origins": 61
+    },
+    {
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.8341661816340745,
+      "nMAE": 0.12058231009987948,
+      "Skill_MAE_vs_SN48": 0.17222005705007082,
+      "n_origins": 61
+    },
+    {
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.8624504029547015,
+      "nMAE": 0.49318252751535385,
+      "Skill_MAE_vs_SN48": 0.16202194543793413,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.4197536971127176,
+      "nMAE": 0.06140999723613803,
+      "Skill_MAE_vs_SN48": -0.11306298829883299,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.31294968014873,
+      "nMAE": 0.06267945122859367,
+      "Skill_MAE_vs_SN48": -0.08326884699146042,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.1591023929599706,
+      "nMAE": 0.06761918435519691,
+      "Skill_MAE_vs_SN48": -0.01249008805536489,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.9979886680123535,
+      "nMAE": 0.11570847428032496,
+      "Skill_MAE_vs_SN48": 0.17204584413771196,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.282842633822948,
+      "nMAE": 0.06929595150091461,
+      "Skill_MAE_vs_SN48": -0.17096770105511205,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.1756744898888565,
+      "nMAE": 0.0706153206046384,
+      "Skill_MAE_vs_SN48": -0.12873128966501945,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.0246242922080628,
+      "nMAE": 0.07582147815132896,
+      "Skill_MAE_vs_SN48": -0.0606788463856498,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoETS_ZZA",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.8509589222683223,
+      "nMAE": 0.12303850992543328,
+      "Skill_MAE_vs_SN48": 0.15535860407420365,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoTheta",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.9816611998318236,
+      "nMAE": 0.08571473281042824,
+      "Skill_MAE_vs_SN48": -0.5535890072808478,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoTheta",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.8514888727045071,
+      "nMAE": 0.08771850135974256,
+      "Skill_MAE_vs_SN48": -0.5160107174716115,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoTheta",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.5941934996511566,
+      "nMAE": 0.09364351596956492,
+      "Skill_MAE_vs_SN48": -0.4021631972340083,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoTheta",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.2931940623576514,
+      "nMAE": 0.15039641116563576,
+      "Skill_MAE_vs_SN48": -0.07616433822889945,
+      "n_origins": 118
+    },
+    {
+      "model": "AutoTheta",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.6149561281568483,
+      "nMAE": 0.08723589205899988,
+      "Skill_MAE_vs_SN48": -0.4741180366427433,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoTheta",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.5264642043962904,
+      "nMAE": 0.08954436718863755,
+      "Skill_MAE_vs_SN48": -0.4312974605744406,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoTheta",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.295174567754868,
+      "nMAE": 0.09600252004740534,
+      "Skill_MAE_vs_SN48": -0.3429946856319934,
+      "n_origins": 61
+    },
+    {
+      "model": "AutoTheta",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.0376374249306852,
+      "nMAE": 0.15065353044928917,
+      "Skill_MAE_vs_SN48": -0.03421447754004059,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 0.9355252021088701,
+      "nMAE": 0.4266012415695099,
+      "Skill_MAE_vs_SN48": 0.2507656025599788,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.7581988020010655,
+      "nMAE": 0.43361198331331746,
+      "Skill_MAE_vs_SN48": 0.26323966089739337,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 4.490654811655177,
+      "nMAE": 0.19423869093140328,
+      "Skill_MAE_vs_SN48": -2.5205977446964245,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 5.0945638483489795,
+      "nMAE": 0.2019908041951579,
+      "Skill_MAE_vs_SN48": -2.490942266953794,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 3.5383752962231565,
+      "nMAE": 0.21853770967143926,
+      "Skill_MAE_vs_SN48": -2.272255751361302,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 2.545137194690422,
+      "nMAE": 0.2979634203576973,
+      "Skill_MAE_vs_SN48": -1.1320828376184555,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.535320577529763,
+      "nMAE": 0.08293417873227803,
+      "Skill_MAE_vs_SN48": -0.4014273923022418,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.7634681846783664,
+      "nMAE": 0.08782029113821824,
+      "Skill_MAE_vs_SN48": -0.4037394382188424,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.4352419995144334,
+      "nMAE": 0.09979438768903119,
+      "Skill_MAE_vs_SN48": -0.3960397316246278,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.146151009338948,
+      "nMAE": 0.16562402654311245,
+      "Skill_MAE_vs_SN48": -0.13698474618236922,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 3.6129366517742993,
+      "nMAE": 0.1562738876827779,
+      "Skill_MAE_vs_SN48": -1.8324814891036776,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 3.2694980316757967,
+      "nMAE": 0.15631440704449248,
+      "Skill_MAE_vs_SN48": -1.7015317487335384,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 2.357580985474901,
+      "nMAE": 0.1569676545294561,
+      "Skill_MAE_vs_SN48": -1.3503417835024298,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.4634369944507992,
+      "nMAE": 0.17047637225997322,
+      "Skill_MAE_vs_SN48": -0.21984687609844178,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 3.0275775450981315,
+      "nMAE": 0.16354216892929813,
+      "Skill_MAE_vs_SN48": -1.7635466925391654,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 2.721522920444814,
+      "nMAE": 0.16356906974022786,
+      "Skill_MAE_vs_SN48": -1.6145250840235894,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.966411638361457,
+      "nMAE": 0.16409491454903866,
+      "Skill_MAE_vs_SN48": -1.29555013836901,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.2056095632125108,
+      "nMAE": 0.17520915445892193,
+      "Skill_MAE_vs_SN48": -0.20278524903178718,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_L4_mean",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 2.089030847335764,
+      "nMAE": 0.6703625061744223,
+      "Skill_MAE_vs_SN48": -0.1773492419574645,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_L4_mean",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.2397758663204115,
+      "nMAE": 0.5396164856979285,
+      "Skill_MAE_vs_SN48": 0.08312491285350443,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 0.7635755620634767,
+      "nMAE": 0.033027681668490017,
+      "Skill_MAE_vs_SN48": 0.40136961880729793,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 0.7643607313266313,
+      "nMAE": 0.03455943121144931,
+      "Skill_MAE_vs_SN48": 0.4027204376028587,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 0.8153013646386364,
+      "nMAE": 0.04149816672708992,
+      "Skill_MAE_vs_SN48": 0.37863074090129456,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.8795668055794058,
+      "nMAE": 0.10200280238781051,
+      "Skill_MAE_vs_SN48": 0.2701170361819566,
+      "n_origins": 118
+    },
+    {
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 0.6892287259185411,
+      "nMAE": 0.03723041244892093,
+      "Skill_MAE_vs_SN48": 0.3708779585186709,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 0.6861106260018357,
+      "nMAE": 0.03974438224130336,
+      "Skill_MAE_vs_SN48": 0.3647167861018088,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.7133967013967725,
+      "nMAE": 0.046176964360043676,
+      "Skill_MAE_vs_SN48": 0.35402302248384876,
+      "n_origins": 61
+    },
+    {
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.7392619843292814,
+      "nMAE": 0.10687534464220771,
+      "Skill_MAE_vs_SN48": 0.2663163724645782,
+      "n_origins": 61
+    }
+  ]
+}

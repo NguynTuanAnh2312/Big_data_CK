@@ -1,0 +1,70 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "scratch_root": "/tmp",
+  "data_root": "",
+  "store19_root": "",
+  "store20_root": "",
+  "verify_input_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_series": 4467,
+  "expected_households": 4367,
+  "spark_master": "local[4]",
+  "cores": 4,
+  "driver_memory": "8g",
+  "shuffle_partitions": 64,
+  "feature_files": 64,
+  "forecast_write_partitions": 16,
+  "eval_write_partitions": 8,
+  "windows": [
+    "SEL",
+    "EVAL"
+  ],
+  "train_start": "2012-07-01 00:00",
+  "selection_train_end": "2013-09-01 00:00",
+  "evaluation_train_end": "2013-11-01 00:00",
+  "input_min_present_share": 0.95,
+  "num_workers_try": [
+    4,
+    2,
+    1
+  ],
+  "pilot_fraction": 0.02,
+  "pilot_timeout_s": 1200,
+  "fractions": [
+    0.1,
+    0.3,
+    1.0
+  ],
+  "fit_timeout_s": 10800,
+  "spark_max_rows_without_shield": 90000000,
+  "xgb_params": {
+    "n_estimators": 300,
+    "max_depth": 8,
+    "learning_rate": 0.1,
+    "min_child_weight": 100,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "max_bin": 256,
+    "reg_lambda": 1.0,
+    "objective": "reg:absoluteerror",
+    "tree_method": "hist",
+    "random_state": 20131101
+  },
+  "xgb_params_mean": {
+    "objective": "reg:squarederror"
+  },
+  "sample_seed": 20131101,
+  "masked_origin": "2014-01-19",
+  "reference_origins": [
+    "2013-09-01",
+    "2013-11-15",
+    "2014-01-20",
+    "2014-01-26"
+  ],
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "b54b5007a5f9e659e7ed2d61a8f76fde772f94a9",
+  "protocol_sha256": "85b63a30c958252a06e3098ac8c2c49f47574682e258da41e212cbf8e9748973",
+  "harness_sha256": "2ec217e65e348f1308b518c443d8ebbc00e4a057132ef332146f35b767e65d63"
+}

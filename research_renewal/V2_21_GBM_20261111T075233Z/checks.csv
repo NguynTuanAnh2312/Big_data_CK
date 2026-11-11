@@ -1,0 +1,38 @@
+check,status,detail
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+STORE19_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE')]
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+DATA_RUN_ALL_PASS,PASS,{'PASS': 26}
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,{'PASS': 19}
+STORE20_MANIFEST_HASH,PASS,b6422bba8523adcaf4b41b97a7ab2519822b4dafbf7731e6bf118b13eec16c20
+STORE20_FILES_INTACT,PASS,"18 tệp, lệch: []"
+STORE20_RUN_ALL_PASS,PASS,{'PASS': 23}
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+TRAIN_BEFORE_SCORE,PASS,"{'selection_train_end': '2013-09-01 00:00', 'first_SEL_origin': '2013-09-01 00:00:00', 'evaluation_train_end': '2013-11-01 00:00', 'first_EVAL_origin': '2013-11-01 00:00:00'}"
+HOLIDAYS_MATCH_PACKAGE,PASS,"['2012-08-27', '2012-12-25', '2012-12-26', '2013-01-01', '2013-03-29', '2013-04-01', '2013-05-06', '2013-05-27', '2013-08-26', '2013-12-25', '2013-12-26', '2014-01-01']"
+FEATURE_ROWS,PASS,"{'rows': 130150512, 'expected': 130150512}"
+LABEL_MATCHES_Y,PASS,"[{'grp': 'L4', 'no_label': 3627513, 'label_mismatch': 0}, {'grp': 'AGG', 'no_label': 4800, 'label_mismatch': 0}]"
+FEATURES_MATCH_REFERENCE,PASS,"{'values_compared': 6336, 'nan_mismatch': 0, 'max_rel_diff': 5.860757601023088e-08}"
+OOM_SHIELD,PASS,"{'status': 'ok', 'workers_marked': 2, 'jvm_oom_score_adj': '0'}"
+PILOT_NUM_WORKERS,PASS,"{'rows': 1721857, 'log': [{'num_workers': 4, 'seconds': 44.5, 'ok': True, 'error': None}], 'fallback': None}"
+FRACTION_CURVE_HAS_A_MODEL,PASS,"[{'fraction': 0.1, 'train_path': 'spark_xgb_nw4', 'train_s': 347.3, 'ok': True, 'errors': [], 'predict_s': 160.3, 'rows_train': 8612837, 'mase48_L4_SEL': 0.7573697660117439, 'nmae_L4_SEL': 0.4336219070250225}, {'fraction': 0.3, 'train_path': 'spark_xgb_nw4', 'train_s': 1019.0, 'ok': True, 'errors': [], 'predict_s': 162.5, 'rows_train': 25829115, 'mase48_L4_SEL': 0.7574366893614418, 'nmae_L4_SEL': 0.4335430860936122}, {'fraction': 1.0, 'train_path': 'spark_xgb_nw4', 'train_s': 3320.9, 'ok': True, 'errors': [], 'predict_s': 165.2, 'rows_train': 86088135, 'mase48_L4_SEL': 0.7581988020010655, 'nmae_L4_SEL': 0.43361198331331746}]"
+FULL_DATA_TRAINED,PASS,mức lớn nhất chạy được = 1.0 (spark_xgb_nw4)
+DISTRIBUTED_TRAINING,PASS,GBM_L4 cuối train bằng spark_xgb_nw4
+REFIT_L4,PASS,"{'path': 'spark_xgb_nw4', 'errors': ['Py4JJavaError: An error occurred while calling o3417.collectToPython.\n: org.apache.spark.SparkException: Job aborted due to stage failure: Could not recover from a failed barrier ResultStage. Most recent failure reason: Stage failed because barrier task ResultTask(138, 3) finished unsuccessfully.\norg.apache.spark.']}"
+FIT_L4_MEAN_SEL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_L4_MEAN_EVAL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_AGG_SEL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_AGG_EVAL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+BU_SUMS_ALL_CHILDREN,PASS,0
+FORECAST_ROWS,PASS,"{'got': {'GBM_L4': 37730880, 'GBM_L4_BU': 864000, 'GBM_L4_BU_med': 864000, 'GBM_L4_mean': 37730880, 'GBM_agg': 864000}, 'expected': {'GBM_L4': 37730880, 'GBM_L4_mean': 37730880, 'GBM_agg': 864000, 'GBM_L4_BU': 864000, 'GBM_L4_BU_med': 864000}}"
+FORECAST_KEY_UNIQUE,PASS,0
+NO_LOOKAHEAD,PASS,"{'lookahead': 0, 'bad_ds': 0}"
+NO_NULL_OR_NEGATIVE,PASS,"{'null': 0, 'min_yhat': 0.0}"
+EVAL_ROWS,PASS,"{'got': {'GBM_L4': 3930300, 'GBM_L4_mean': 3930300, 'GBM_L4_BU': 90000, 'GBM_L4_BU_med': 90000, 'GBM_agg': 90000}, 'expected': {'GBM_L4': 3930300, 'GBM_L4_mean': 3930300, 'GBM_agg': 90000, 'GBM_L4_BU': 90000, 'GBM_L4_BU_med': 90000}}"
+NO_MISSING_FORECASTS,PASS,"[{'model': 'GBM_L4', 'rows': 3930300, 'missing_all': 0}, {'model': 'GBM_L4_mean', 'rows': 3930300, 'missing_all': 0}, {'model': 'GBM_L4_BU', 'rows': 90000, 'missing_all': 0}, {'model': 'GBM_L4_BU_med', 'rows': 90000, 'missing_all': 0}, {'model': 'GBM_agg', 'rows': 90000, 'missing_all': 0}]"
+MASKED_ORIGIN_UNSCORED,PASS,"{'masked': {'rows': 45170, 'n': 0}, 'effective': {'GBM_L4': 118, 'GBM_L4_BU': 118, 'GBM_L4_BU_med': 118, 'GBM_L4_mean': 118, 'GBM_agg': 118}}"
+METRICS_RECOMPUTE_L0_L2,PASS,"{'rows': 66, 'max_rel_err': 4.056326086924245e-16}"
