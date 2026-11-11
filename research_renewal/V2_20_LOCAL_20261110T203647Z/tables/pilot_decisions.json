@@ -1,0 +1,11 @@
+{
+  "mstl_cost_ratio_vs_autoets": 8.075473526485679,
+  "keep_mstl": false,
+  "models_L0_L3": [
+    "AutoETS_ZZA",
+    "AutoTheta"
+  ],
+  "autoets_L4_wall_hours": 38.20265340712411,
+  "run_L4": false,
+  "expected_wall_hours": 1.5975384252013902
+}

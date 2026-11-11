@@ -1,0 +1,51 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "data_root": "",
+  "store19_root": "",
+  "verify_input_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_store19_manifest_sha256": null,
+  "expected_series": 4467,
+  "expected_households": 4367,
+  "spark_master": "local[4]",
+  "cores": 4,
+  "driver_memory": "12g",
+  "shuffle_partitions": 64,
+  "max_local_partitions": 400,
+  "forecast_write_partitions": 8,
+  "eval_write_partitions": 4,
+  "windows": [
+    "SEL",
+    "EVAL"
+  ],
+  "candidate_models": [
+    "AutoETS_ZZA",
+    "AutoTheta",
+    "MSTL"
+  ],
+  "ets_model": "AutoETS_ZZA",
+  "max_level_default": 3,
+  "l4_models": [
+    "AutoETS_ZZA"
+  ],
+  "mstl_max_cost_ratio": 2.0,
+  "l4_max_wall_hours": 6.0,
+  "cost_overhead": 2.0,
+  "pilot_l3": 6,
+  "pilot_origins": 7,
+  "history_start": "2013-06-28 00:30",
+  "input_min_present_share": 0.95,
+  "masked_origin": "2014-01-19",
+  "reference_origins": [
+    "2013-09-03",
+    "2014-01-22"
+  ],
+  "seed": 20131101,
+  "debug_origin_ranges": null,
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "722c9fb1fe58de677b5a38d70566034d99dd6bc6",
+  "protocol_sha256": "d549f509e376320d743ed4b698cf0fe802d62114ee11657c141814644327133f",
+  "harness_sha256": "4c065bfa8d8a0afea2931a0f3645aef72bc4f45915aa53b4e387520ac0718b75"
+}
