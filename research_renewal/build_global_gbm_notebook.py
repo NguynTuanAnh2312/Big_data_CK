@@ -120,6 +120,7 @@ CONFIG = {
     'pilot_timeout_s': 1200,
     'fractions': [0.1, 0.3, 1.0],
     'fit_timeout_s': 3 * 3600,
+    'spark_max_rows_without_shield': 90_000_000,   # run 1: 86 triệu dòng train được bằng SparkXGB 4 worker, ~98 triệu thì hết RAM
     'xgb_params': {'n_estimators': 300, 'max_depth': 8, 'learning_rate': 0.1, 'min_child_weight': 100, 'subsample': 0.8,
                    'colsample_bytree': 0.8, 'max_bin': 256, 'reg_lambda': 1.0, 'objective': 'reg:absoluteerror',
                    'tree_method': 'hist', 'random_state': 20131101},
@@ -410,8 +411,14 @@ check('PILOT_NUM_WORKERS', NUM_WORKERS is not None, {'rows': pilot_n, 'log': pil
 def fit_any(df, tag, params=None, weighted=True):
     """SparkXGB (one retry for a transient barrier failure) -> design fallback: single-node XGBoost on Parquet."""
     params = params or CONFIG['xgb_params']
-    errors = []
-    if NUM_WORKERS:
+    errors, use_spark = [], bool(NUM_WORKERS)
+    shield = protect_jvm_from_oom()
+    if use_spark and shield['status'] not in ('ok', 'not_linux'):
+        n = df.count()                      # no shield: losing the JVM ends the run, so stay within the size run 1 proved
+        if n > CONFIG['spark_max_rows_without_shield']:
+            use_spark = False
+            errors.append(f"spark skipped: {n} rows > {CONFIG['spark_max_rows_without_shield']} and no OOM shield ({shield})")
+    if use_spark:
         for attempt in (1, 2):
             OOM_SHIELD_LOG.append({'fit': f'{tag}_a{attempt}', **protect_jvm_from_oom()})
             t0 = time.perf_counter()
