@@ -421,6 +421,7 @@ online = (online.join(F.broadcast(ch.withColumnRenamed('model', 'r1_model')), ['
 sel_ev = sel_ev.unionByName(ev_src.join(online.select('horizon_type', 'unique_id', 'origin', 'model'),
                                         ['horizon_type', 'unique_id', 'origin', 'model']).withColumn('model', name_col('SEL_online_')))
 sel_ev_path = scratch / 'sel_ev'
+sel_ev = sel_ev.withColumn('run_id', F.lit(run_id))  # one row per series in series_metrics (it groups by run_id)
 timed('SEL_EV', lambda: sel_ev.select(*EV_COLS).write.mode('overwrite').parquet(str(sel_ev_path)))
 sel_ev = spark.read.parquet(str(sel_ev_path))
 cnt_sel = sel_ev.filter(F.col('h_bucket') == 'all').groupBy('model', 'window').agg(F.countDistinct('unique_id').alias('series'),
@@ -745,6 +746,8 @@ ev_rep = ev23.select(*EV_COLS).unionByName(ev_src.select(*EV_COLS))
 if store22 is not None:
     ev_rep = ev_rep.unionByName(spark.read.parquet(str(store22 / 'eval')).select(*EV_COLS))
 per = timed('SERIES_METRICS', lambda: series_metrics(ev_rep, dims))
+dup_series = int(per.groupby(['horizon_type', 'model', 'reconciler', 'window', 'h_bucket', 'unique_id']).size().max())
+require('SERIES_ROWS_UNIQUE', dup_series == 1, dup_series)
 per.to_parquet(store / 'eval_series.parquet', index=False)
 wide = level_metrics(per)
 to_long(wide).to_parquet(store / 'eval_level.parquet', index=False)
@@ -984,7 +987,7 @@ for jx, m in enumerate(t.columns):
                edgecolor='white', linewidth=0.8)
 ax.set_yticks(range(5), LEVEL_NAMES); ax.invert_yaxis(); ax.set_xscale('log')
 ax.set_xlabel('MASE48 (thang log), day-ahead, EVAL'); ax.set_title('G1 — Hệ thống cuối so với các mô hình đơn', loc='left', fontsize=10)
-ax.legend(frameon=False, fontsize=8, ncol=2, loc='lower right')
+ax.legend(frameon=False, fontsize=8, loc='upper left', bbox_to_anchor=(1.01, 1.0))
 fig.tight_layout(); fig.savefig(out / 'figures' / 'G1_dayahead_by_level.png', dpi=150, bbox_inches='tight'); plt.show(); plt.close(fig)
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.4), sharey=True)
