@@ -227,12 +227,23 @@ if store21b is None:
 v1_manifest = read_json(v1_root / 'test_prediction_manifest.json')
 MODEL_ORDER = v1_manifest['months'][0]['model_order']
 months = {}
+# NB10 writes the arrays to <run>_DATA/<month>/predictions/ next to PREDICTION_MANIFEST.json (the evidence copy has no .npy)
+npy_dirs = sorted({p.parent for p in Path(CONFIG['input_root']).rglob('predictions.npy')})
+def month_manifest(d):
+    for name in ('PREDICTION_MANIFEST.json', 'prediction_manifest.json'):
+        if (d / name).is_file():
+            return read_json(d / name) or {}
+    return {}
+def sizes_match(d, m):
+    return all((d / f['path']).is_file() and (d / f['path']).stat().st_size == f['bytes'] for f in m['files'])
+print('thư mục có predictions.npy:', [str(d) for d in npy_dirs])
 for m in v1_manifest['months']:
     require(f"V1_MODEL_ORDER_{m['month']}", m['model_order'] == MODEL_ORDER, m['model_order'])
-    cands = [p.parent for p in Path(CONFIG['input_root']).rglob('prediction_manifest.json')
-             if (read_json(p) or {}).get('month') == m['month'] and (read_json(p) or {}).get('key_sha256') == m['key_sha256']
-             and (p.parent / 'predictions.npy').is_file()]
-    require(f"V1_MONTH_FOUND_{m['month']}", len(cands) >= 1, cands)
+    cands = [d for d in npy_dirs if sizes_match(d, m) and month_manifest(d).get('key_sha256', m['key_sha256']) == m['key_sha256']
+             and month_manifest(d).get('month', m['month']) == m['month']]
+    require(f"V1_MONTH_FOUND_{m['month']}", len(cands) >= 1,
+            {'found': [str(c) for c in cands], 'dirs_with_predictions_npy': [str(d) for d in npy_dirs],
+             'hint': 'gắn thư mục <run>_DATA của NB10 (chứa <tháng>/predictions/*.npy)'})
     d = cands[0]
     if CONFIG['verify_input_hashes']:
         bad = [f['path'] for f in m['files'] if sha256(d / f['path']) != f['sha256']]
@@ -312,7 +323,7 @@ for month, (d, rows) in months.items():
                         **{CONFIG['v1_models'][name]: np.asarray(pred[a:b, i], dtype=np.float32) for name, i in use.items()}})
         pq.write_table(tbl, v1_path / f'{month}_{a:09d}.parquet', compression='zstd')
     n_all += rows
-    ex_path = d / 'prediction_examples.csv'
+    ex_path = next((x for x in (d / 'prediction_examples.csv', v1_root / month / 'prediction_examples.csv') if x.is_file()), d / 'prediction_examples.csv')
     if ex_path.is_file():
         ex = pd.read_csv(ex_path, encoding='utf-8-sig')
         kk = np.asarray(keys, dtype=np.uint64)
