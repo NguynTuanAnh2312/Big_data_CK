@@ -1,0 +1,47 @@
+check,status,detail
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+STORE19_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE')]
+V1_FOUND,PASS,"[PosixPath('/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z'), PosixPath('/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_EVIDENCE/RENEWAL_FINAL_TEST_20261107T081811_723003Z')]"
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+DATA_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 26}, 'blocking': []}"
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 19}, 'blocking': []}"
+STORE21B_MANIFEST_HASH,PASS,cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee
+STORE21B_FILES_INTACT,PASS,"34 tệp, lệch: []"
+STORE21B_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 41}, 'blocking': []}"
+V1_MODEL_ORDER_2013-11,PASS,"['Persistence', 'Seasonal Naïve 48', 'Seasonal Naïve 336', 'Trung bình trượt 6', 'Trung bình trượt 48', 'Trung vị trượt 48', 'Ridge', 'Linear L1', 'LightGBM', 'LSTM gốc', 'MLP', 'LSTM attention', 'Trung bình đều', 'Phối hợp thích nghi LSTM–LightGBM']"
+V1_MONTH_FOUND_2013-11,PASS,"{'found': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-11/predictions'], 'dirs_with_predictions_npy': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-11/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-12/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-01/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-02/predictions'], 'hint': 'gắn thư mục <run>_DATA của NB10 (chứa <tháng>/predictions/*.npy)'}"
+V1_MONTH_FILES_INTACT_2013-11,PASS,/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-11/predictions: lệch []
+V1_MODEL_ORDER_2013-12,PASS,"['Persistence', 'Seasonal Naïve 48', 'Seasonal Naïve 336', 'Trung bình trượt 6', 'Trung bình trượt 48', 'Trung vị trượt 48', 'Ridge', 'Linear L1', 'LightGBM', 'LSTM gốc', 'MLP', 'LSTM attention', 'Trung bình đều', 'Phối hợp thích nghi LSTM–LightGBM']"
+V1_MONTH_FOUND_2013-12,PASS,"{'found': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-12/predictions'], 'dirs_with_predictions_npy': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-11/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-12/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-01/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-02/predictions'], 'hint': 'gắn thư mục <run>_DATA của NB10 (chứa <tháng>/predictions/*.npy)'}"
+V1_MONTH_FILES_INTACT_2013-12,PASS,/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-12/predictions: lệch []
+V1_MODEL_ORDER_2014-01,PASS,"['Persistence', 'Seasonal Naïve 48', 'Seasonal Naïve 336', 'Trung bình trượt 6', 'Trung bình trượt 48', 'Trung vị trượt 48', 'Ridge', 'Linear L1', 'LightGBM', 'LSTM gốc', 'MLP', 'LSTM attention', 'Trung bình đều', 'Phối hợp thích nghi LSTM–LightGBM']"
+V1_MONTH_FOUND_2014-01,PASS,"{'found': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-01/predictions'], 'dirs_with_predictions_npy': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-11/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-12/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-01/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-02/predictions'], 'hint': 'gắn thư mục <run>_DATA của NB10 (chứa <tháng>/predictions/*.npy)'}"
+V1_MONTH_FILES_INTACT_2014-01,PASS,/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-01/predictions: lệch []
+V1_MODEL_ORDER_2014-02,PASS,"['Persistence', 'Seasonal Naïve 48', 'Seasonal Naïve 336', 'Trung bình trượt 6', 'Trung bình trượt 48', 'Trung vị trượt 48', 'Ridge', 'Linear L1', 'LightGBM', 'LSTM gốc', 'MLP', 'LSTM attention', 'Trung bình đều', 'Phối hợp thích nghi LSTM–LightGBM']"
+V1_MONTH_FOUND_2014-02,PASS,"{'found': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-02/predictions'], 'dirs_with_predictions_npy': ['/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-11/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2013-12/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-01/predictions', '/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-02/predictions'], 'hint': 'gắn thư mục <run>_DATA của NB10 (chứa <tháng>/predictions/*.npy)'}"
+V1_MONTH_FILES_INTACT_2014-02,PASS,/kaggle/input/datasets/nguyentuananh2312/10-final/RENEWAL_FINAL_TEST_20261107T081811_723003Z_DATA/2014-02/predictions: lệch []
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+V1_SHAPES_2013-11,PASS,"{'keys': (7172075,), 'pred': (7172075, 14), 'target': (7172075,), 'dtypes': ['uint64', 'float32', 'float64']}"
+V1_SHAPES_2013-12,PASS,"{'keys': (7273136,), 'pred': (7273136, 14), 'target': (7273136,), 'dtypes': ['uint64', 'float32', 'float64']}"
+V1_SHAPES_2014-01,PASS,"{'keys': (6986435,), 'pred': (6986435, 14), 'target': (6986435,), 'dtypes': ['uint64', 'float32', 'float64']}"
+V1_SHAPES_2014-02,PASS,"{'keys': (6265952,), 'pred': (6265952, 14), 'target': (6265952,), 'dtypes': ['uint64', 'float32', 'float64']}"
+V1_ROWS,PASS,27697598
+V1_MAE_REPRODUCED,PASS,"{'gate_MAE': 0.07395329407805198, 'max_abs_diff': 6.361577931102147e-14}"
+V1_KEYS_DECODE_MATCH_EXAMPLES,PASS,"[{'month': '2013-11', 'examples': 8, 'found': 8, 'max_target_diff': 0.0, 'max_pred_diff': 9.020562075079397e-17}, {'month': '2013-12', 'examples': 8, 'found': 8, 'max_target_diff': 0.0, 'max_pred_diff': 9.71445146547012e-17}, {'month': '2014-01', 'examples': 8, 'found': 8, 'max_target_diff': 0.0, 'max_pred_diff': 9.71445146547012e-17}, {'month': '2014-02', 'examples': 8, 'found': 8, 'max_target_diff': 0.0, 'max_pred_diff': 9.324138683375338e-17}]"
+V1_HOUSEHOLDS_IN_PANEL,PASS,"{'rows': 23973628, 'households': 4367}"
+V1_TARGET_MATCHES_V2_Y,PASS,"{'match_ds_share': 1.0, 'match_ds_minus_30_share': 0.036943, 'match_ds_plus_30_share': 0.037024}"
+V1_PERSISTENCE_MATCHES_V2,PASS,1.0
+V1_ROWS_OUTSIDE_EVAL_GRID,PASS,4226 dòng V1 của hộ panel nằm ngoài lưới EVAL (vd. 01/11 00:00 thuộc ngày origin 31/10)
+GBM_ID_H1_IN_STORE21B,SKIP,"kho NB21b không có GBM_ID cấp hộ: so qua eval_series (MAE theo hộ, khóa không chung)"
+COMMON_SET_SIZE,PASS,"{'common_rows': 23611124, 'v1_rows_with_y': 23790076, 'models': ['V1_Persistence', 'V1_SN48', 'V1_LightGBM', 'V1_LSTM', 'V1_gate', 'Persistence', 'SN48']}"
+GBM_ID_EVAL_SERIES_HOUSEHOLDS,PASS,"{'households': 4367, 'v1_households': 4367}"
+BU_SUMS_ALL_CHILDREN,PASS,0
+BU_COMPLETE_WHERE_SCORED,PASS,"[{'level': 0, 'fallback_share': 0.039083151007139744, 'rows_missing': 0, 'rows_missing_with_y': 0}, {'level': 1, 'fallback_share': 0.039083151007139744, 'rows_missing': 0, 'rows_missing_with_y': 0}, {'level': 2, 'fallback_share': 0.039083151007139744, 'rows_missing': 0, 'rows_missing_with_y': 0}, {'level': 3, 'fallback_share': 0.039083151007139744, 'rows_missing': 0, 'rows_missing_with_y': 0}]"
+FORECAST_ROWS,PASS,"{'got': {'V1_LSTM_BU': 571200, 'V1_gate_BU': 571200}, 'expected_each': 571200}"
+FORECAST_KEY_UNIQUE,PASS,0
+NO_LOOKAHEAD,PASS,0
+EVAL_HAS_ALL_MODELS,PASS,"{'V1_LightGBM': 1003286, 'V1_gate': 1003286, 'V1_LSTM': 1003286, 'V1_LSTM_BU': 23800, 'V1_gate_BU': 23800}"

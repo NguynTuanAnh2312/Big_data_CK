@@ -1,0 +1,43 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "scratch_root": "/tmp",
+  "data_root": "",
+  "store19_root": "",
+  "v1_root": "",
+  "store21b_root": "",
+  "verify_input_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_series": 4467,
+  "expected_households": 4367,
+  "v1_test_rows": 27697598,
+  "v1_gate_mae": 0.07395329407805246,
+  "v1_models": {
+    "Persistence": "V1_Persistence",
+    "Seasonal Naïve 48": "V1_SN48",
+    "LightGBM": "V1_LightGBM",
+    "LSTM gốc": "V1_LSTM",
+    "Phối hợp thích nghi LSTM–LightGBM": "V1_gate"
+  },
+  "bu_models": [
+    "V1_gate",
+    "V1_LSTM"
+  ],
+  "spark_master": "local[4]",
+  "cores": 4,
+  "driver_memory": "8g",
+  "shuffle_partitions": 64,
+  "forecast_write_partitions": 8,
+  "eval_write_partitions": 8,
+  "windows": [
+    "EVAL"
+  ],
+  "input_min_present_share": 0.95,
+  "match_tol": 1e-06,
+  "min_match_share": 0.99,
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "08c89966013bad4cdd2b25c310103f18ceb3e2c8",
+  "protocol_sha256": "438fa52f18ae15e94a66c68c04134c77ba8cffc0916c65ec5c7f2157a595ec95",
+  "harness_sha256": "48a1b2a00db70ccb35b0c3524a0d9ef57acce2bdfa9f1a5ed0cc67583b2b7c3e"
+}

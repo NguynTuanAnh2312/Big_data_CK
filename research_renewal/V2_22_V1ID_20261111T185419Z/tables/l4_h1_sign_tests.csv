@@ -1,0 +1,8 @@
+reference,gate_better_households,gate_worse_households,ties,share_gate_better,sign_test_p
+V1_Persistence,4300,64,3,0.9853345554537122,0.0
+V1_SN48,4354,10,3,0.9977085242896425,0.0
+V1_LightGBM,3584,783,0,0.8207007098694756,0.0
+V1_LSTM,4094,273,0,0.937485688115411,0.0
+Persistence,4300,64,3,0.9853345554537122,0.0
+SN48,4354,10,3,0.9977085242896425,0.0
+"GBM_ID (eval_series, MAE theo hộ, khóa không chung)",4065,10,0,0.9975460122699387,0.0

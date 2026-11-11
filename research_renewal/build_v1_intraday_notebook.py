@@ -483,7 +483,7 @@ if store21b is not None and not gid_stored:
     gx = per_hh[['unique_id', 'n', 'sae_V1_gate']].merge(esg[['unique_id', 'n', 'sae']].rename(columns={'n': 'n_gbm', 'sae': 'sae_gbm'}),
                                                         on='unique_id', how='inner')
     d = gx['sae_V1_gate'] / gx['n'] - gx['sae_gbm'] / gx['n_gbm']
-    wins, lossesg = int((d < 0).sum()), int((d > 0).sum())
+    wins, losses = int((d < 0).sum()), int((d > 0).sum())
     signs.append({'reference': 'GBM_ID (eval_series, MAE theo hộ, khóa không chung)', 'gate_better_households': wins,
                   'gate_worse_households': losses, 'ties': int((d == 0).sum()), 'share_gate_better': wins / max(wins + losses, 1),
                   'sign_test_p': stats.binomtest(wins, wins + losses, 0.5).pvalue if wins + losses else np.nan})
