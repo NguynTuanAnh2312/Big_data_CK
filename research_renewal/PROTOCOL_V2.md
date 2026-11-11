@@ -217,3 +217,32 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
    - (f) H1 (chính: `GBM_L4_kwh_BU`, EVAL, CV(RMSE)) được ủng hộ khi cận 97,5% của p < 1 và cận 2,5% của √α₁ > 0. Chỉ báo, không kiểm định: fit của SN48, fit theo nMAE, MASE48 theo N, mức lợi của mô hình so với SN48 theo N.
    - (g) Độ vững (mục 4 của thiết kế, kiểm tra b): CV của mỗi pseudo-feeder L3 được xếp hạng so với các nhóm ngẫu nhiên ở cỡ N gần nhất trong lưới; báo tỷ lệ feeder nằm trong dải 5–95%. Hình có cảnh báo chồng lấn (các nhóm N ≥ 1.000 chồng lấn rất nhiều).
    - **Bổ sung ngày 12/11/2026, sau khi chạy fixture và trước mọi lần chạy dữ liệu thật:** α₁ fit được nhỏ hơn 1e−10 (√α₁ < 0,001% CV) là số 0 về mặt số học và được đặt bằng 0. Nhờ vậy một fit nằm trên biên α₁ = 0 không thể qua điều kiện √α₁ > 0.
+16. **D16, quy tắc của NB25** (throughput và scaling; chốt trước khi NB25 đo bất kỳ thứ gì).
+   - (a) **J6 "ngày mai"** = một origin D = 27/02/2014 (origin EVAL cuối), toàn bộ 4.467 chuỗi. Gồm năm bước được đo giờ, mỗi bước ghi kết quả xuống đĩa:
+     - S1: đặc trưng day-ahead (`dayahead_features`);
+     - S2: chấm GBM bằng các booster refit EVAL đã lưu (`GBM_agg` ở L0–L3; `GBM_L4` và `GBM_L4_kwh` ở L4), qua `mapInPandas`;
+     - S3: SN48, SN336, SWA7;
+     - S4: bottom-up của `GBM_L4_kwh` và lắp hệ thống cuối (lựa chọn theo chuỗi của NB23, `RB_SEL`/base, D14g), cùng bản gốc `RB_GBM`;
+     - S5: reconcile `RB_GBM` cho D, với residual của 28 origin trước đọc từ kho NB21/NB21b. Tính cả sáu reconciler; ghi MinT-shrink làm phương án coherent.
+     - Số dự báo = 4.467 × 48. J4 = S1 + S2; J5 = S5.
+     - Một lượt tham chiếu ngay trong notebook phải tái tạo các dự báo đã lưu cho D, với sai lệch |a − b| ≤ 1e−4 · max(|b|, 1e−3). Các dự báo được so gồm: baseline của NB19; GBM và BU của NB21/NB21b; `RB_SEL`/base và `RB_GBM`/MinT-shrink của NB23 ở L0–L3.
+   - (b) **J2 local** = `AutoETS_ZZA` fit mới tại D cho 100 chuỗi tổng (cửa sổ 8 tuần), qua `groupBy(chuỗi).applyInPandas`.
+     - Baseline phụ là một vòng lặp pandas thuần trên driver, 1 lõi, không có Spark (quy tắc 1 của Hoefler).
+     - J1 và J3 không chạy lại. Số đo đơn lẻ của chúng được gom từ bảng `runs` của các kho được gắn (T9).
+   - (c) **Cấu hình**, theo thứ tự ưu tiên:
+     1. J6 strong scaling trên `local[1/2/4]`, 8 shuffle partition;
+     2. J2 strong scaling trên `local[1/2/4]`, cộng bản pandas;
+     3. size-up của pipeline hộ J6_L4 (S1 + S2, chỉ `GBM_L4`, chỉ hộ) với n = 500, 1.000, 2.500, 4.367 trên `local[4]`, fit T = a + b·n;
+     4. weak scaling của J6_L4 với n = 1.092 / 2.184 / 4.367 trên `local[1/2/4]` (pool là 4.367 hộ, không phải 5.561);
+     5. quét partition của J6 trên `local[4]` với 4, 16, 32 partition.
+     - Mỗi cấu hình chạy trong một tiến trình Python và một SparkSession riêng, driver memory 10g. Thiết lập: shuffle partitions = P, tắt gộp partition của AQE, bật Arrow, bật tái dùng Python worker, `clearCache` trước mỗi lần lặp.
+     - SparkSession của chính notebook được dừng trong lúc đo.
+   - (d) **Lặp**, theo Hoefler & Belli:
+     - 1 lần khởi động bị bỏ (lần cold: JVM, Python worker, numba), rồi 5 đến 10 lần đo. Dừng sớm khi CI95 hạng của median nằm trong ±5% của median.
+     - Cận dưới của CI là hạng ⌊(n − 1,96√n)/2⌋, cận trên là hạng ⌈1 + (n + 1,96√n)/2⌉. CI chỉ xác định từ n = 8, khi hạng dưới ≥ 1. Dưới mức đó chỉ báo min/median/max và đánh dấu "không có CI".
+     - Mỗi cấu hình có ngân sách 30 phút; hết ngân sách thì ngừng lặp nếu đã đủ 5 lần. Tổng ngân sách 7 giờ; khi vượt, các cấu hình ưu tiên thấp còn lại bị bỏ và báo SKIP.
+   - (e) **Các đại lượng báo cáo:**
+     - wall time trung vị; series/s và forecasts/s (tổng công việc chia tổng thời gian); core-giây cho 1.000 dự báo = wall × k / (số dự báo / 1.000);
+     - speedup S(k) = T(1)/T(k), hiệu suất, Karp–Flatt e = (1/S − 1/p)/(1 − 1/p) với p = k (lõi logic) và p = min(k, số lõi vật lý đọc từ `/proc/cpuinfo`); cận Amdahl với f = e(4);
+     - hiệu suất weak scaling T(1, n₁)/T(k, n_k); a và b của size-up.
+     - Mục tiêu thiết kế (không phải phép kiểm định): trung vị J6 < 60 phút trên `local[4]`.
