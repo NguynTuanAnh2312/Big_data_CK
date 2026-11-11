@@ -1,0 +1,14 @@
+horizon_type,model,level,rows,series,lookahead,bad_ds,null_yhat,min_yhat
+dayahead,GBM_L4_kwh_BU,1,17280,2,0,0,0,76.67207
+intraday,GBM_ID_agg,2,276432,8,0,0,0,0.24991755
+intraday,GBM_ID_agg,1,69108,2,0,0,0,74.20509
+intraday,GBM_ID_agg,3,3075306,89,0,0,0,0.24764669
+intraday,GBM_ID_kwh_BU,1,69108,2,0,0,0,73.36202
+dayahead,GBM_L4_kwh_BU,2,69120,8,0,0,0,0.2973817
+intraday,GBM_ID_kwh_BU,0,34554,1,0,0,0,401.7352
+intraday,GBM_ID_kwh_BU,2,276432,8,0,0,0,0.28105226
+dayahead,GBM_L4_kwh_BU,3,768960,89,0,0,0,0.2973817
+dayahead,GBM_L4_kwh_BU,0,8640,1,0,0,0,417.2857
+dayahead,GBM_L4_kwh,4,37730880,4367,0,0,0,0.0
+intraday,GBM_ID_agg,0,34554,1,0,0,0,402.254
+intraday,GBM_ID_kwh_BU,3,3075306,89,0,0,0,0.28105226

@@ -1,0 +1,1417 @@
+{
+  "run_id": "V2_21B_GBMID_20261111T133333Z",
+  "notebook": "21b_gbm_intraday_kwh_cpu.ipynb",
+  "checks": [
+    {
+      "check": "DATA_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]"
+    },
+    {
+      "check": "STORE19_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE')]"
+    },
+    {
+      "check": "DATA_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5"
+    },
+    {
+      "check": "DATA_FILES_INTACT",
+      "status": "PASS",
+      "detail": "32 tệp, lệch: []"
+    },
+    {
+      "check": "DATA_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'PASS': 26}"
+    },
+    {
+      "check": "STORE19_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b"
+    },
+    {
+      "check": "STORE19_FILES_INTACT",
+      "status": "PASS",
+      "detail": "28 tệp, lệch: []"
+    },
+    {
+      "check": "STORE19_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'PASS': 19}"
+    },
+    {
+      "check": "STORE21_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9"
+    },
+    {
+      "check": "STORE21_EVAL_FILES_INTACT",
+      "status": "PASS",
+      "detail": "5 tệp eval, lệch: []"
+    },
+    {
+      "check": "STORE21_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'PASS': 37}"
+    },
+    {
+      "check": "SERIES_IN_DIMS",
+      "status": "PASS",
+      "detail": "{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+    },
+    {
+      "check": "TEST_LOCK",
+      "status": "PASS",
+      "detail": "v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622"
+    },
+    {
+      "check": "TRAIN_BEFORE_SCORE",
+      "status": "PASS",
+      "detail": "{'selection_train_end': '2013-09-01 00:00', 'evaluation_train_end': '2013-11-01 00:00'}"
+    },
+    {
+      "check": "KWH_WEIGHT_MEAN_1",
+      "status": "PASS",
+      "detail": "{'count': 4367.0, 'mean': 1.0, 'std': 2.175, 'min': 0.0, '25%': 0.198, '50%': 0.477, '75%': 1.099, 'max': 70.92}"
+    },
+    {
+      "check": "DA_FEATURE_ROWS",
+      "status": "PASS",
+      "detail": "{'rows': 130150512, 'expected': 130150512}"
+    },
+    {
+      "check": "OOM_SHIELD",
+      "status": "PASS",
+      "detail": "{'status': 'ok', 'workers_marked': 2, 'jvm_oom_score_adj': '0'}"
+    },
+    {
+      "check": "PILOT_NUM_WORKERS",
+      "status": "PASS",
+      "detail": "{'rows': 1721857, 'log': [{'num_workers': 4, 'seconds': 46.1, 'ok': True, 'error': None}], 'fallback': None}"
+    },
+    {
+      "check": "FIT_L4_KWH_SEL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_L4_KWH_EVAL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "ID_FEATURE_ROWS",
+      "status": "PASS",
+      "detail": "{'rows': 130150512, 'expected': 130150512}"
+    },
+    {
+      "check": "ID_FEATURES_MATCH_REFERENCE",
+      "status": "PASS",
+      "detail": "{'values_compared': 564, 'nan_mismatch': 0, 'max_rel_diff': 5.362102254990201e-08}"
+    },
+    {
+      "check": "ID_CURVE_HAS_A_MODEL",
+      "status": "PASS",
+      "detail": "[{'fraction': 0.03, 'train_path': 'spark_xgb_nw4', 'train_s': 505.3, 'ok': True, 'errors': [], 'predict_s': 575.1, 'rows_train': 10330518, 'mase48_L4_SEL': 0.6956690873679798, 'nmae_L4_SEL': 0.39428419671261655}, {'fraction': 0.1, 'train_path': 'spark_xgb_nw4', 'train_s': 1529.6, 'ok': True, 'errors': [], 'predict_s': 579.4, 'rows_train': 34448057, 'mase48_L4_SEL': 0.695778884008304, 'nmae_L4_SEL': 0.3942326721526016}]"
+    },
+    {
+      "check": "ID_LARGEST_FRACTION_TRAINED",
+      "status": "PASS",
+      "detail": "F_ID = 0.1 (spark_xgb_nw4)"
+    },
+    {
+      "check": "DISTRIBUTED_TRAINING",
+      "status": "PASS",
+      "detail": "{'A2_fit_L4_kwh_sel': 'spark_xgb_nw4', 'A2_fit_L4_kwh_eval': 'spark_xgb_nw4', 'B2_fit_ID_sel': 'spark_xgb_nw4'}"
+    },
+    {
+      "check": "REFIT_ID_EVAL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_ID_KWH_SEL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_ID_AGG_SEL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_ID_KWH_EVAL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "FIT_ID_AGG_EVAL",
+      "status": "PASS",
+      "detail": "{'path': 'spark_xgb_nw4', 'errors': []}"
+    },
+    {
+      "check": "ID_BU_SUMS_ALL_CHILDREN",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "DA_BU_SUMS_ALL_CHILDREN",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "FORECAST_ROWS",
+      "status": "PASS",
+      "detail": "{'got': {('dayahead', 'GBM_L4_kwh'): 37730880, ('dayahead', 'GBM_L4_kwh_BU'): 864000, ('intraday', 'GBM_ID_agg'): 3455400, ('intraday', 'GBM_ID_kwh_BU'): 3455400}, 'expected': {('dayahead', 'GBM_L4_kwh'): 37730880, ('dayahead', 'GBM_L4_kwh_BU'): 864000, ('intraday', 'GBM_ID_agg'): 3455400, ('intraday', 'GBM_ID_kwh_BU'): 3455400}, 'tail_without_data': 600}"
+    },
+    {
+      "check": "FORECAST_KEY_UNIQUE",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "NO_LOOKAHEAD",
+      "status": "PASS",
+      "detail": "{'lookahead': 0, 'bad_ds': 0}"
+    },
+    {
+      "check": "ID_L4_TARGETS_AFTER_ORIGIN",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "NO_NULL_OR_NEGATIVE",
+      "status": "PASS",
+      "detail": "{'null': 0, 'min_yhat': 0.0}"
+    },
+    {
+      "check": "EVAL_ROWS",
+      "status": "PASS",
+      "detail": "{'got': {('intraday', 'GBM_ID'): 3930300, ('dayahead', 'GBM_L4_kwh'): 3930300, ('intraday', 'GBM_ID_kwh'): 3930300, ('intraday', 'GBM_ID_agg'): 90000, ('dayahead', 'GBM_L4_kwh_BU'): 90000, ('intraday', 'GBM_ID_kwh_BU'): 90000}, 'expected': {('dayahead', 'GBM_L4_kwh'): 3930300, ('dayahead', 'GBM_L4_kwh_BU'): 90000, ('intraday', 'GBM_ID'): 3930300, ('intraday', 'GBM_ID_kwh'): 3930300, ('intraday', 'GBM_ID_agg'): 90000, ('intraday', 'GBM_ID_kwh_BU'): 90000}}"
+    },
+    {
+      "check": "NO_MISSING_FORECASTS",
+      "status": "PASS",
+      "detail": "[{'horizon_type': 'intraday', 'model': 'GBM_ID', 'rows': 3930300, 'missing_all': 0}, {'horizon_type': 'dayahead', 'model': 'GBM_L4_kwh', 'rows': 3930300, 'missing_all': 0}, {'horizon_type': 'intraday', 'model': 'GBM_ID_kwh', 'rows': 3930300, 'missing_all': 0}, {'horizon_type': 'intraday', 'model': 'GBM_ID_agg', 'rows': 90000, 'missing_all': 0}, {'horizon_type': 'dayahead', 'model': 'GBM_L4_kwh_BU', 'rows': 90000, 'missing_all': 0}, {'horizon_type': 'intraday', 'model': 'GBM_ID_kwh_BU', 'rows': 90000, 'missing_all': 0}]"
+    },
+    {
+      "check": "METRICS_RECOMPUTE_TOTAL_ID",
+      "status": "PASS",
+      "detail": "{'pandas': {'EVAL': 21.533342365383717, 'SEL': 23.286491815760535}, 'store': {'EVAL': 21.533342365383714, 'SEL': 23.286491815760538}, 'max_rel_err': 1.649866341470391e-16}"
+    },
+    {
+      "check": "BU_MEAN_MODEL_CHOSEN_ON_SEL",
+      "status": "PASS",
+      "detail": "{'SEL_L0_MASE48': {'GBM_L4_BU': 1.535320577529763, 'GBM_L4_kwh_BU': 0.6889556790592298}, 'chosen': 'GBM_L4_kwh_BU'}"
+    }
+  ],
+  "query_seconds": {
+    "A1_features": 843.17,
+    "A2_predict_sel": 181.88,
+    "A2_predict_eval": 290.38,
+    "B1_features": 1336.64,
+    "B4_predict_L4_SEL": 790.55,
+    "B4_predict_AGG_SEL": 17.1,
+    "B4_predict_L4_EVAL": 1527.18,
+    "B4_predict_AGG_EVAL": 25.27,
+    "B4_bu": 124.28,
+    "B5_write_store": 216.73,
+    "C1_metrics": 748.65,
+    "C1_series_metrics": 279.6
+  },
+  "num_workers": 4,
+  "train_paths": {
+    "A2_fit_L4_kwh_sel": "spark_xgb_nw4",
+    "A2_fit_L4_kwh_eval": "spark_xgb_nw4",
+    "B2_fit_ID_sel": "spark_xgb_nw4",
+    "B3_refit_ID_eval": "spark_xgb_nw4",
+    "B3_fit_ID_kwh_sel": "spark_xgb_nw4",
+    "B3_fit_ID_agg_sel": "spark_xgb_nw4",
+    "B3_fit_ID_kwh_eval": "spark_xgb_nw4",
+    "B3_fit_ID_agg_eval": "spark_xgb_nw4"
+  },
+  "pilot": [
+    {
+      "num_workers": 4,
+      "seconds": 46.1,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "oom_shield": [
+    {
+      "fit": "pilot_nw4",
+      "status": "ok",
+      "workers_marked": 1,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "A2_fit_L4_kwh_sel_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "A2_fit_L4_kwh_eval_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "B2_fit_ID_0.03_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "B2_fit_ID_0.1_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "B3_refit_ID_eval_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "B3_fit_ID_kwh_sel_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "B3_fit_ID_agg_sel_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "B3_fit_ID_kwh_eval_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    },
+    {
+      "fit": "B3_fit_ID_agg_eval_a1",
+      "status": "ok",
+      "workers_marked": 2,
+      "jvm_oom_score_adj": "0"
+    }
+  ],
+  "id_fraction_curve": [
+    {
+      "fraction": 0.03,
+      "train_path": "spark_xgb_nw4",
+      "train_s": 505.3,
+      "ok": true,
+      "errors": [],
+      "predict_s": 575.1,
+      "rows_train": 10330518,
+      "mase48_L4_SEL": 0.6956690873679798,
+      "nmae_L4_SEL": 0.39428419671261655
+    },
+    {
+      "fraction": 0.1,
+      "train_path": "spark_xgb_nw4",
+      "train_s": 1529.6,
+      "ok": true,
+      "errors": [],
+      "predict_s": 579.4,
+      "rows_train": 34448057,
+      "mase48_L4_SEL": 0.695778884008304,
+      "nmae_L4_SEL": 0.3942326721526016
+    }
+  ],
+  "id_fraction_used": 0.1,
+  "bu_mean_model_chosen_on_sel": "GBM_L4_kwh_BU",
+  "forecast_rows": 45505680,
+  "store_files_manifest_sha256": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee",
+  "store_bytes": 655626172,
+  "headline": [
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2040009572669468,
+      "nMAE": 0.05207783266099896,
+      "Skill_MAE_vs_SN48": 0.05608352622320567,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.1884619589146102,
+      "nMAE": 0.05470697869292168,
+      "Skill_MAE_vs_SN48": 0.054516838143075064,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.1877892670978767,
+      "nMAE": 0.06321237303068969,
+      "Skill_MAE_vs_SN48": 0.05349492534787326,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.1959088376489901,
+      "nMAE": 0.13877016965127542,
+      "Skill_MAE_vs_SN48": 0.00702745078002498,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2632120100932491,
+      "nMAE": 0.5793293831159809,
+      "Skill_MAE_vs_SN48": -0.017468912376517487,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.1257546021950564,
+      "nMAE": 0.06081044881020587,
+      "Skill_MAE_vs_SN48": -0.027579099516030103,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0592491068809484,
+      "nMAE": 0.06330215722713203,
+      "Skill_MAE_vs_SN48": -0.011836028694108824,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.0391814104988608,
+      "nMAE": 0.0717741764068336,
+      "Skill_MAE_vs_SN48": -0.004060491666186383,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.0081263929796698,
+      "nMAE": 0.14601257549715468,
+      "Skill_MAE_vs_SN48": -0.0023549997913645537,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0443589516489147,
+      "nMAE": 0.5959839346540784,
+      "Skill_MAE_vs_SN48": -0.012650347991336464,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.275537603925381,
+      "nMAE": 0.055172077305341835,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.256121707288388,
+      "nMAE": 0.05786139922944522,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.2323008861180036,
+      "nMAE": 0.066785033407161,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.2072157333660456,
+      "nMAE": 0.1397522718631906,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2436376688599002,
+      "nMAE": 0.5693828834168826,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.0955405795283935,
+      "nMAE": 0.059178362851917105,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0858357852458194,
+      "nMAE": 0.06256167544145544,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.062473432724661,
+      "nMAE": 0.07148391655937791,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.0097477355513769,
+      "nMAE": 0.14566952379899986,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0276218430646322,
+      "nMAE": 0.5885387151016682,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2561607966616648,
+      "nMAE": 0.05433395328218918,
+      "Skill_MAE_vs_SN48": 0.015191090567683085,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.174699764098821,
+      "nMAE": 0.05576717269562355,
+      "Skill_MAE_vs_SN48": 0.036193845321941365,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.0848790966037294,
+      "nMAE": 0.06153153196012906,
+      "Skill_MAE_vs_SN48": 0.078662855718039,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.9829237014829258,
+      "nMAE": 0.11391576959578462,
+      "Skill_MAE_vs_SN48": 0.18487357609970345,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.0488487509846705,
+      "nMAE": 0.4780771421891125,
+      "Skill_MAE_vs_SN48": 0.1603591254444492,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.1522631047879723,
+      "nMAE": 0.06224237183927329,
+      "Skill_MAE_vs_SN48": -0.05177583224164706,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0605314657181717,
+      "nMAE": 0.06366444156084253,
+      "Skill_MAE_vs_SN48": -0.017626863596692743,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.9597676057307812,
+      "nMAE": 0.06935993343211314,
+      "Skill_MAE_vs_SN48": 0.029712741403872145,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.8341661816340745,
+      "nMAE": 0.12058231009987944,
+      "Skill_MAE_vs_SN48": 0.17222005705007104,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.8624504029547015,
+      "nMAE": 0.49318252751535374,
+      "Skill_MAE_vs_SN48": 0.16202194543793424,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 2.864062112122713,
+      "nMAE": 0.1238706307865154,
+      "Skill_MAE_vs_SN48": -1.2448608865342652,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 2.652231979538957,
+      "nMAE": 0.12498769045952467,
+      "Skill_MAE_vs_SN48": -1.159864853514998,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 2.071203112161046,
+      "nMAE": 0.1296948465864345,
+      "Skill_MAE_vs_SN48": -0.9417736532026519,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.522897192199858,
+      "nMAE": 0.17671841716269546,
+      "Skill_MAE_vs_SN48": -0.26448737359598695,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.160763231970479,
+      "nMAE": 0.5219623012326379,
+      "Skill_MAE_vs_SN48": 0.08331894440660836,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 2.3569538866449125,
+      "nMAE": 0.1273044482224302,
+      "Skill_MAE_vs_SN48": -1.1514236886507776,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 2.1600537773782627,
+      "nMAE": 0.12861102854129614,
+      "Skill_MAE_vs_SN48": -1.0559094577881813,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.7109537065810865,
+      "nMAE": 0.13386954393716882,
+      "Skill_MAE_vs_SN48": -0.8728580913468369,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.2714124712304542,
+      "nMAE": 0.18418976461509148,
+      "Skill_MAE_vs_SN48": -0.2644323749317905,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.9731533227734251,
+      "nMAE": 0.5463662752668806,
+      "Skill_MAE_vs_SN48": 0.07164481922564536,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2758305556048968,
+      "nMAE": 0.05517964677880478,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.2563902832133194,
+      "nMAE": 0.05786829220176334,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.2325106046366563,
+      "nMAE": 0.0667919488826739,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.2073507857887906,
+      "nMAE": 0.1397549875568455,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2437995643070308,
+      "nMAE": 0.5694044815781187,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.0955321813543055,
+      "nMAE": 0.05917218858097944,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0858524013461324,
+      "nMAE": 0.06255675708582048,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.0625003229931786,
+      "nMAE": 0.0714787439345704,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.009848698150695,
+      "nMAE": 0.1456699213550488,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0277038699597099,
+      "nMAE": 0.588531508825263,
+      "Skill_MAE_vs_SN48": 0.0,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.0078879442793929,
+      "nMAE": 0.45837680047210944,
+      "Skill_MAE_vs_SN48": 0.19495858793404974,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.817284238507046,
+      "nMAE": 0.4673421350725688,
+      "Skill_MAE_vs_SN48": 0.2059279651775553,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 0.7431259242315074,
+      "nMAE": 0.03214315345398694,
+      "Skill_MAE_vs_SN48": 0.4174017904728269,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 0.7581005952206854,
+      "nMAE": 0.03430435157188521,
+      "Skill_MAE_vs_SN48": 0.4071288971797279,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 0.8109752370480008,
+      "nMAE": 0.04154552055219946,
+      "Skill_MAE_vs_SN48": 0.37792169244097784,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.8723869898238147,
+      "nMAE": 0.10112090121116843,
+      "Skill_MAE_vs_SN48": 0.2764274965765142,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 0.6889556790592298,
+      "nMAE": 0.03721566314029845,
+      "Skill_MAE_vs_SN48": 0.37112719333882604,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 0.6824133708435345,
+      "nMAE": 0.039486831803063956,
+      "Skill_MAE_vs_SN48": 0.36883353068101055,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.7163724711587103,
+      "nMAE": 0.04693098585207623,
+      "Skill_MAE_vs_SN48": 0.3434748946206221,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_kwh_BU",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.7309007719086997,
+      "nMAE": 0.10559993027420286,
+      "Skill_MAE_vs_SN48": 0.27507190577547636,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 0.8409662378409405,
+      "nMAE": 0.37913618298757906,
+      "Skill_MAE_vs_SN48": 0.33415314551653397,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.695778884008304,
+      "nMAE": 0.3942326721526015,
+      "Skill_MAE_vs_SN48": 0.3301417744998755,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 0.48233399252575787,
+      "nMAE": 0.020860935819461763,
+      "Skill_MAE_vs_SN48": 0.6219451004627541,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 0.5278115253961364,
+      "nMAE": 0.023251685563179397,
+      "Skill_MAE_vs_SN48": 0.5981964443998076,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 0.664575718206021,
+      "nMAE": 0.0316003745118628,
+      "Skill_MAE_vs_SN48": 0.5268834786154883,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.7891267057343495,
+      "nMAE": 0.09128442890116512,
+      "Skill_MAE_vs_SN48": 0.346825251127191,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 0.5216034918698985,
+      "nMAE": 0.028172992734241894,
+      "Skill_MAE_vs_SN48": 0.5238811777988227,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 0.5450371521568727,
+      "nMAE": 0.030798133877698097,
+      "Skill_MAE_vs_SN48": 0.5076769431086925,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.6188213464080728,
+      "nMAE": 0.03832542619383562,
+      "Skill_MAE_vs_SN48": 0.4638206537468311,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_agg",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.6802780719784162,
+      "nMAE": 0.09817035248757684,
+      "Skill_MAE_vs_SN48": 0.32607671113996695,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 0.9016266742456293,
+      "nMAE": 0.40410184152399237,
+      "Skill_MAE_vs_SN48": 0.29030793645316244,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.7516011401906488,
+      "nMAE": 0.4244919526300293,
+      "Skill_MAE_vs_SN48": 0.27872688842550586,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 0.6267301769646172,
+      "nMAE": 0.027106067995157107,
+      "Skill_MAE_vs_SN48": 0.5087669171965614,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 0.645866191308754,
+      "nMAE": 0.02906280139622459,
+      "Skill_MAE_vs_SN48": 0.4977767566581306,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 0.7093415249742488,
+      "nMAE": 0.035824553025956725,
+      "Skill_MAE_vs_SN48": 0.4636396508075279,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.7851363469001587,
+      "nMAE": 0.09082271034701803,
+      "Skill_MAE_vs_SN48": 0.3501290226935494,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 0.5368740851953512,
+      "nMAE": 0.028997792263982865,
+      "Skill_MAE_vs_SN48": 0.5099422049549807,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 0.5465401599577289,
+      "nMAE": 0.031127866559451687,
+      "Skill_MAE_vs_SN48": 0.5024060068083782,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.612130418632868,
+      "nMAE": 0.03830221250384441,
+      "Skill_MAE_vs_SN48": 0.46414541728789793,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "GBM_ID_kwh_BU",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.6624437200827477,
+      "nMAE": 0.09550873427177335,
+      "Skill_MAE_vs_SN48": 0.34434828148918273,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 0.9355252021088701,
+      "nMAE": 0.42660124156951,
+      "Skill_MAE_vs_SN48": 0.2507656025599786,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.7581988020010656,
+      "nMAE": 0.43361198331331746,
+      "Skill_MAE_vs_SN48": 0.26323966089739337,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 4.490654811655179,
+      "nMAE": 0.19423869093140325,
+      "Skill_MAE_vs_SN48": -2.520597744696426,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 5.094563848348979,
+      "nMAE": 0.20199080419515789,
+      "Skill_MAE_vs_SN48": -2.490942266953793,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 3.5383752962231565,
+      "nMAE": 0.21853770967143918,
+      "Skill_MAE_vs_SN48": -2.272255751361302,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 2.5451371946904224,
+      "nMAE": 0.2979634203576974,
+      "Skill_MAE_vs_SN48": -1.132082837618456,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.535320577529763,
+      "nMAE": 0.08293417873227804,
+      "Skill_MAE_vs_SN48": -0.40142739230224156,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.7634681846783664,
+      "nMAE": 0.08782029113821824,
+      "Skill_MAE_vs_SN48": -0.40373943821884284,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.4352419995144337,
+      "nMAE": 0.09979438768903122,
+      "Skill_MAE_vs_SN48": -0.3960397316246278,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.146151009338948,
+      "nMAE": 0.16562402654311245,
+      "Skill_MAE_vs_SN48": -0.13698474618236922,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 3.6129366517742993,
+      "nMAE": 0.1562738876827779,
+      "Skill_MAE_vs_SN48": -1.8324814891036776,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 3.269498031675796,
+      "nMAE": 0.15631440704449234,
+      "Skill_MAE_vs_SN48": -1.7015317487335366,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 2.3575809854749004,
+      "nMAE": 0.15696765452945607,
+      "Skill_MAE_vs_SN48": -1.3503417835024294,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.4634369944507992,
+      "nMAE": 0.17047637225997325,
+      "Skill_MAE_vs_SN48": -0.21984687609844178,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 3.0275775450981315,
+      "nMAE": 0.16354216892929807,
+      "Skill_MAE_vs_SN48": -1.763546692539165,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 2.7215229204448144,
+      "nMAE": 0.16356906974022792,
+      "Skill_MAE_vs_SN48": -1.6145250840235916,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.966411638361457,
+      "nMAE": 0.16409491454903868,
+      "Skill_MAE_vs_SN48": -1.2955501383690096,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_BU_med",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.2056095632125108,
+      "nMAE": 0.17520915445892188,
+      "Skill_MAE_vs_SN48": -0.20278524903178674,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_mean",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 2.089030847335764,
+      "nMAE": 0.6703625061744223,
+      "Skill_MAE_vs_SN48": -0.1773492419574647,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_L4_mean",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.2397758663204115,
+      "nMAE": 0.5396164856979285,
+      "Skill_MAE_vs_SN48": 0.08312491285350443,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 0.7635755620634763,
+      "nMAE": 0.033027681668489996,
+      "Skill_MAE_vs_SN48": 0.40136961880729816,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 0.7643607313266316,
+      "nMAE": 0.03455943121144932,
+      "Skill_MAE_vs_SN48": 0.40272043760285847,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 0.8153013646386364,
+      "nMAE": 0.041498166727089905,
+      "Skill_MAE_vs_SN48": 0.37863074090129456,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.8795668055794061,
+      "nMAE": 0.1020028023878105,
+      "Skill_MAE_vs_SN48": 0.2701170361819567,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 0.6892287259185409,
+      "nMAE": 0.03723041244892092,
+      "Skill_MAE_vs_SN48": 0.3708779585186712,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 0.6861106260018357,
+      "nMAE": 0.039744382241303354,
+      "Skill_MAE_vs_SN48": 0.3647167861018087,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.7133967013967726,
+      "nMAE": 0.046176964360043676,
+      "Skill_MAE_vs_SN48": 0.354023022483849,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "GBM_agg",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.7392619843292811,
+      "nMAE": 0.10687534464220769,
+      "Skill_MAE_vs_SN48": 0.2663163724645783,
+      "n_origins": 61
+    }
+  ]
+}

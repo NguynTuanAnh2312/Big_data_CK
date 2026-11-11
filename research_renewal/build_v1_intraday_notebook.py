@@ -430,7 +430,11 @@ cmp_df = l4.filter(F.col('target').isNotNull() & F.col('y').isNotNull()).select(
     'unique_id', 'ds', 'y', *[F.col(m).cast('double').alias(m) for m in V1M],
     F.col('p1').alias('Persistence'), F.col('s48').alias('SN48'))
 CMP = V1M + ['Persistence', 'SN48']
-if store21b is not None:
+# NB21b builds before 2b143f5 did not store household GBM_ID; then compare per household through its eval_series (D13d')
+gid_stored = store21b is not None and (store21b / 'forecasts' / 'horizon_type=intraday' / 'model=GBM_ID').is_dir()
+if store21b is not None and not gid_stored:
+    check('GBM_ID_H1_IN_STORE21B', True, 'kho NB21b không có GBM_ID cấp hộ: so qua eval_series (MAE theo hộ, khóa không chung)', skip=True)
+if gid_stored:
     gid = (spark.read.parquet(str(store21b / 'forecasts'))
            .filter((F.col('horizon_type') == 'intraday') & (F.col('model') == 'GBM_ID') & (F.col('h') == 1))
            .select('unique_id', 'ds', F.col('yhat').cast('double').alias('GBM_ID')))
@@ -462,6 +466,23 @@ for m in [c for c in CMP if c != 'V1_gate']:
     p = stats.binomtest(wins, wins + losses, 0.5).pvalue if wins + losses else np.nan
     signs.append({'reference': m, 'gate_better_households': wins, 'gate_worse_households': losses, 'ties': int((d == 0).sum()),
                   'share_gate_better': wins / max(wins + losses, 1), 'sign_test_p': p})
+if store21b is not None and not gid_stored:
+    esg = pd.read_parquet(store21b / 'eval_series.parquet')
+    esg = esg[(esg['model'] == 'GBM_ID') & (esg['window'] == 'EVAL') & (esg['h_bucket'] == '1') & (esg['level'] == 4)]
+    gx = per_hh[['unique_id', 'n', 'sae_V1_gate']].merge(esg[['unique_id', 'n', 'sae']].rename(columns={'n': 'n_gbm', 'sae': 'sae_gbm'}),
+                                                        on='unique_id', how='inner')
+    d = gx['sae_V1_gate'] / gx['n'] - gx['sae_gbm'] / gx['n_gbm']
+    wins, lossesg = int((d < 0).sum()), int((d > 0).sum())
+    signs.append({'reference': 'GBM_ID (eval_series, MAE theo hộ, khóa không chung)', 'gate_better_households': wins,
+                  'gate_worse_households': losses, 'ties': int((d == 0).sum()), 'share_gate_better': wins / max(wins + losses, 1),
+                  'sign_test_p': stats.binomtest(wins, wins + losses, 0.5).pvalue if wins + losses else np.nan})
+    approx = pd.DataFrame([{'model': 'V1_gate (khóa V1)', 'rows': int(gx['n'].sum()), 'households': len(gx),
+                            'MAE_kwh': gx['sae_V1_gate'].sum() / gx['n'].sum()},
+                           {'model': 'GBM_ID (mọi khóa EVAL)', 'rows': int(gx['n_gbm'].sum()), 'households': len(gx),
+                            'MAE_kwh': gx['sae_gbm'].sum() / gx['n_gbm'].sum()}])
+    display(approx)
+    approx.to_csv(out / 'tables' / 'l4_h1_vs_gbm_id_eval_series.csv', index=False)
+    check('GBM_ID_EVAL_SERIES_HOUSEHOLDS', len(gx) > 0.9 * len(per_hh), {'households': len(gx), 'v1_households': len(per_hh)})
 signs = pd.DataFrame(signs)
 display(signs)
 signs.to_csv(out / 'tables' / 'l4_h1_sign_tests.csv', index=False)

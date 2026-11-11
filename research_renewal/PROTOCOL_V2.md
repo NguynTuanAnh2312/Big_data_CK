@@ -170,5 +170,6 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
    - (b) Khóa = (số MAC << 32) | giây của nhãn nguồn. Nhãn nguồn = `ts_end` = `ds` của V2 (NB17). Kiểm chứng: `target` V1 = `y` V2 tại `ds` ở ≥ 99% số khóa và cao hơn hẳn khi dịch ±30 phút; Persistence V1 = x(ds−1) của V2.
    - (c) Chỉ giữ hộ trong panel V2. V1 chỉ có EVAL, nên mô hình V1 không tham gia chọn mô hình theo SEL (NB23); chúng được báo như thành phần so sánh.
    - (d) So ở cấp hộ, h = 1, trên tập khóa chung (V1 có, `y` có, mọi mô hình so sánh có): gate/LSTM/LightGBM của V1 so với Persistence, SN48 của V2 và `GBM_ID` của NB21b; sign test theo hộ.
+   - (d′) Nếu kho NB21b được gắn không có dự báo `GBM_ID` cấp hộ (run `V2_21B_GBMID_20261111T133333Z` dùng build `9a761ed`, trước `2b143f5`): `GBM_ID` chỉ vào qua `eval_series`, tức MAE theo hộ ở EVAL, h = 1 trên mọi khóa EVAL, so với MAE của gate V1 trên khóa V1; sign test ghi rõ “khóa không chung”. Bảng tập chung khi đó không có cột `GBM_ID`.
    - (e) BU lên L0–L3: dự báo V1, nếu không có thì Persistence, SN48, SN336 (R3). Hộ con không có giá trị nào thì cấp cha để trống, không cộng thiếu; tỷ lệ dự phòng được báo theo cấp.
    - (f) Các kiểm tra chỉ mô tả cách train của notebook trước (`DISTRIBUTED_TRAINING`, `PILOT_NUM_WORKERS`, `OOM_SHIELD`, `*_FRACTION_TRAINED`) không chặn đầu vào; SKIP được tính là đạt.

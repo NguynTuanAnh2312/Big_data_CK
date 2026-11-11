@@ -1,0 +1,42 @@
+check,status,detail
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+STORE19_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE')]
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+DATA_RUN_ALL_PASS,PASS,{'PASS': 26}
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,{'PASS': 19}
+STORE21_MANIFEST_HASH,PASS,d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9
+STORE21_EVAL_FILES_INTACT,PASS,"5 tệp eval, lệch: []"
+STORE21_RUN_ALL_PASS,PASS,{'PASS': 37}
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+TRAIN_BEFORE_SCORE,PASS,"{'selection_train_end': '2013-09-01 00:00', 'evaluation_train_end': '2013-11-01 00:00'}"
+KWH_WEIGHT_MEAN_1,PASS,"{'count': 4367.0, 'mean': 1.0, 'std': 2.175, 'min': 0.0, '25%': 0.198, '50%': 0.477, '75%': 1.099, 'max': 70.92}"
+DA_FEATURE_ROWS,PASS,"{'rows': 130150512, 'expected': 130150512}"
+OOM_SHIELD,PASS,"{'status': 'ok', 'workers_marked': 2, 'jvm_oom_score_adj': '0'}"
+PILOT_NUM_WORKERS,PASS,"{'rows': 1721857, 'log': [{'num_workers': 4, 'seconds': 46.1, 'ok': True, 'error': None}], 'fallback': None}"
+FIT_L4_KWH_SEL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_L4_KWH_EVAL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+ID_FEATURE_ROWS,PASS,"{'rows': 130150512, 'expected': 130150512}"
+ID_FEATURES_MATCH_REFERENCE,PASS,"{'values_compared': 564, 'nan_mismatch': 0, 'max_rel_diff': 5.362102254990201e-08}"
+ID_CURVE_HAS_A_MODEL,PASS,"[{'fraction': 0.03, 'train_path': 'spark_xgb_nw4', 'train_s': 505.3, 'ok': True, 'errors': [], 'predict_s': 575.1, 'rows_train': 10330518, 'mase48_L4_SEL': 0.6956690873679798, 'nmae_L4_SEL': 0.39428419671261655}, {'fraction': 0.1, 'train_path': 'spark_xgb_nw4', 'train_s': 1529.6, 'ok': True, 'errors': [], 'predict_s': 579.4, 'rows_train': 34448057, 'mase48_L4_SEL': 0.695778884008304, 'nmae_L4_SEL': 0.3942326721526016}]"
+ID_LARGEST_FRACTION_TRAINED,PASS,F_ID = 0.1 (spark_xgb_nw4)
+DISTRIBUTED_TRAINING,PASS,"{'A2_fit_L4_kwh_sel': 'spark_xgb_nw4', 'A2_fit_L4_kwh_eval': 'spark_xgb_nw4', 'B2_fit_ID_sel': 'spark_xgb_nw4'}"
+REFIT_ID_EVAL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_ID_KWH_SEL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_ID_AGG_SEL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_ID_KWH_EVAL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+FIT_ID_AGG_EVAL,PASS,"{'path': 'spark_xgb_nw4', 'errors': []}"
+ID_BU_SUMS_ALL_CHILDREN,PASS,0
+DA_BU_SUMS_ALL_CHILDREN,PASS,0
+FORECAST_ROWS,PASS,"{'got': {('dayahead', 'GBM_L4_kwh'): 37730880, ('dayahead', 'GBM_L4_kwh_BU'): 864000, ('intraday', 'GBM_ID_agg'): 3455400, ('intraday', 'GBM_ID_kwh_BU'): 3455400}, 'expected': {('dayahead', 'GBM_L4_kwh'): 37730880, ('dayahead', 'GBM_L4_kwh_BU'): 864000, ('intraday', 'GBM_ID_agg'): 3455400, ('intraday', 'GBM_ID_kwh_BU'): 3455400}, 'tail_without_data': 600}"
+FORECAST_KEY_UNIQUE,PASS,0
+NO_LOOKAHEAD,PASS,"{'lookahead': 0, 'bad_ds': 0}"
+ID_L4_TARGETS_AFTER_ORIGIN,PASS,0
+NO_NULL_OR_NEGATIVE,PASS,"{'null': 0, 'min_yhat': 0.0}"
+EVAL_ROWS,PASS,"{'got': {('intraday', 'GBM_ID'): 3930300, ('dayahead', 'GBM_L4_kwh'): 3930300, ('intraday', 'GBM_ID_kwh'): 3930300, ('intraday', 'GBM_ID_agg'): 90000, ('dayahead', 'GBM_L4_kwh_BU'): 90000, ('intraday', 'GBM_ID_kwh_BU'): 90000}, 'expected': {('dayahead', 'GBM_L4_kwh'): 3930300, ('dayahead', 'GBM_L4_kwh_BU'): 90000, ('intraday', 'GBM_ID'): 3930300, ('intraday', 'GBM_ID_kwh'): 3930300, ('intraday', 'GBM_ID_agg'): 90000, ('intraday', 'GBM_ID_kwh_BU'): 90000}}"
+NO_MISSING_FORECASTS,PASS,"[{'horizon_type': 'intraday', 'model': 'GBM_ID', 'rows': 3930300, 'missing_all': 0}, {'horizon_type': 'dayahead', 'model': 'GBM_L4_kwh', 'rows': 3930300, 'missing_all': 0}, {'horizon_type': 'intraday', 'model': 'GBM_ID_kwh', 'rows': 3930300, 'missing_all': 0}, {'horizon_type': 'intraday', 'model': 'GBM_ID_agg', 'rows': 90000, 'missing_all': 0}, {'horizon_type': 'dayahead', 'model': 'GBM_L4_kwh_BU', 'rows': 90000, 'missing_all': 0}, {'horizon_type': 'intraday', 'model': 'GBM_ID_kwh_BU', 'rows': 90000, 'missing_all': 0}]"
+METRICS_RECOMPUTE_TOTAL_ID,PASS,"{'pandas': {'EVAL': 21.533342365383717, 'SEL': 23.286491815760535}, 'store': {'EVAL': 21.533342365383714, 'SEL': 23.286491815760538}, 'max_rel_err': 1.649866341470391e-16}"
+BU_MEAN_MODEL_CHOSEN_ON_SEL,PASS,"{'SEL_L0_MASE48': {'GBM_L4_BU': 1.535320577529763, 'GBM_L4_kwh_BU': 0.6889556790592298}, 'chosen': 'GBM_L4_kwh_BU'}"

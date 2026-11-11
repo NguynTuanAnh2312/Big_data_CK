@@ -1,0 +1,237 @@
+{
+  "run_id": "V2_21B_GBMID_20261111T133333Z",
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "9a761ede040f0611b8686989b3164497d65bf697",
+  "protocol_sha256": "be9612bc0e5e81e5a5348854588793c828e27b2ee729165ac254ca5f7f6b67e8",
+  "harness_sha256": "48a1b2a00db70ccb35b0c3524a0d9ef57acce2bdfa9f1a5ed0cc67583b2b7c3e",
+  "input_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "input_store19_manifest_sha256": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b",
+  "input_store21_manifest_sha256": "d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9",
+  "num_workers": 4,
+  "train_paths": {
+    "A2_fit_L4_kwh_sel": "spark_xgb_nw4",
+    "A2_fit_L4_kwh_eval": "spark_xgb_nw4",
+    "B2_fit_ID_sel": "spark_xgb_nw4",
+    "B3_refit_ID_eval": "spark_xgb_nw4",
+    "B3_fit_ID_kwh_sel": "spark_xgb_nw4",
+    "B3_fit_ID_agg_sel": "spark_xgb_nw4",
+    "B3_fit_ID_kwh_eval": "spark_xgb_nw4",
+    "B3_fit_ID_agg_eval": "spark_xgb_nw4"
+  },
+  "id_fraction_used": 0.1,
+  "da_kwh_fraction": 0.3,
+  "bu_mean_model_chosen_on_sel": "GBM_L4_kwh_BU",
+  "xgb_params": {
+    "n_estimators": 300,
+    "max_depth": 8,
+    "learning_rate": 0.1,
+    "min_child_weight": 100,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "max_bin": 256,
+    "reg_lambda": 1.0,
+    "objective": "reg:absoluteerror",
+    "tree_method": "hist",
+    "random_state": 20131101
+  },
+  "id_features": [
+    "o_x0",
+    "o_x1",
+    "o_x2",
+    "o_x3",
+    "o_m4",
+    "o_m48",
+    "o_d48",
+    "o_d48m4",
+    "t_lag48",
+    "t_lag336",
+    "t_sw_mean",
+    "t_sw_std",
+    "slot_local",
+    "dow_local",
+    "is_weekend",
+    "is_holiday",
+    "is_xmas",
+    "h",
+    "level",
+    "log_n_households",
+    "tariff_code",
+    "acorn_code",
+    "mean_rel"
+  ],
+  "forecast_rows": 45505680,
+  "files": [
+    {
+      "path": "eval/horizon_type=dayahead/model=GBM_L4_kwh/part-00000-819c3ce2-97b9-460c-8423-4454fcec2c49.c000.zstd.parquet",
+      "bytes": 127200936,
+      "sha256": "e86c663b6bce0c42f7ed29e5667d2b93b000a822ee1e68cd0e60000419363cae"
+    },
+    {
+      "path": "eval/horizon_type=dayahead/model=GBM_L4_kwh_BU/part-00004-819c3ce2-97b9-460c-8423-4454fcec2c49.c000.zstd.parquet",
+      "bytes": 3268651,
+      "sha256": "acc02b9c557191a249796ff581c8cf7807fbf8d92e12f03208f2f85d091e3650"
+    },
+    {
+      "path": "eval/horizon_type=intraday/model=GBM_ID/part-00001-819c3ce2-97b9-460c-8423-4454fcec2c49.c000.zstd.parquet",
+      "bytes": 134644894,
+      "sha256": "ad907cb3c920359ddcd99d35367c060d04a50b9d01a8950ce08eb526bd2e5d0e"
+    },
+    {
+      "path": "eval/horizon_type=intraday/model=GBM_ID_agg/part-00002-819c3ce2-97b9-460c-8423-4454fcec2c49.c000.zstd.parquet",
+      "bytes": 3405541,
+      "sha256": "0e497265fdcf24bd676de7d004bff90b75278c68c5e4a1f6cff7499c895e54a9"
+    },
+    {
+      "path": "eval/horizon_type=intraday/model=GBM_ID_kwh/part-00007-819c3ce2-97b9-460c-8423-4454fcec2c49.c000.zstd.parquet",
+      "bytes": 134578169,
+      "sha256": "341f7e3e60816a4e3a56d3f92562648994cf76b4bf446567fb55fe965d964805"
+    },
+    {
+      "path": "eval/horizon_type=intraday/model=GBM_ID_kwh_BU/part-00004-819c3ce2-97b9-460c-8423-4454fcec2c49.c000.zstd.parquet",
+      "bytes": 3371837,
+      "sha256": "f526dbbf01ca1c8796ef570c213d3b61baf2c5e37ae9ba35deab709c070e7898"
+    },
+    {
+      "path": "eval_level.parquet",
+      "bytes": 59037,
+      "sha256": "243c7bdb8e28ef3252ffdd70d04f204dbbdddbe02c5e0caf6731103301ccfebc"
+    },
+    {
+      "path": "eval_series.parquet",
+      "bytes": 41486446,
+      "sha256": "8e58f00fe26e42463baad8e3fb3957b2a7af07fbc20de4df581c12cffd378ec4"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh/origin_month=2013-09/part-00000-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 24727929,
+      "sha256": "aaa9079d829e1a4da20a86ee1a0bf138c869255eaee1433b5d4d2ffb5e4126ab"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh/origin_month=2013-10/part-00009-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 25623502,
+      "sha256": "2f769b4d53d924fe94ea28d9b7cc3c7ae1243e40a01b770d42f8bf42f5dad943"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh/origin_month=2013-11/part-00005-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 25534764,
+      "sha256": "6ea51eeee95693a45f59d4dd194b9696f960e016e462dbc1404103267328916d"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh/origin_month=2013-12/part-00014-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 27165521,
+      "sha256": "c148a88009b0c2c10cc476c1764452c8b956efc98c844f16bb63d78a0964ffb7"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh/origin_month=2014-01/part-00007-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 27159800,
+      "sha256": "332cfe6bf9747ee5298e43a731eb6ed40f220a06e3367cb9bb7e3e397c48a6bb"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh/origin_month=2014-02/part-00012-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 23033236,
+      "sha256": "f008bd8f7a67406a0f33faf46c6079ea1be4f00821a5f1b860868ee5d5d7b7ee"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh_BU/origin_month=2013-09/part-00007-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 1046549,
+      "sha256": "ff4add6949ab9d7900ada6d6e6a73dc42dde7c75f5464d838def3492bc86ae1c"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh_BU/origin_month=2013-10/part-00003-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 1079025,
+      "sha256": "ca1e6689f669d6ba0a4d4a3397ab0c818591c77b04b53246bbec0b7b5cfcac22"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh_BU/origin_month=2013-11/part-00015-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 1093504,
+      "sha256": "ffab863101b2d1b92c650c2d19107dc600ad606757dd96957317d832a8f44e23"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh_BU/origin_month=2013-12/part-00008-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 1131041,
+      "sha256": "d8f63216a6c06103146a226414acda595857787858aa1e314c648312893b7d99"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh_BU/origin_month=2014-01/part-00003-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 1129921,
+      "sha256": "bc00bd590e3427d44863c12b51c699c643120295464603824b2e4de012cf41e0"
+    },
+    {
+      "path": "forecasts/horizon_type=dayahead/model=GBM_L4_kwh_BU/origin_month=2014-02/part-00004-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 964696,
+      "sha256": "0e3886a4588498f1a428f33cd0d76f57e68b51b8f74f1b701099390a35929b33"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_agg/origin_month=2013-09/part-00005-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 2694176,
+      "sha256": "8447328dbe00ecbe6cc0721b8ff5725525765a447fb24814068662422981a8b2"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_agg/origin_month=2013-10/part-00008-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 2807071,
+      "sha256": "575e2fb49ad7c29b094127313eaefb3104a4fef76f541411901e4fe47811dd5f"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_agg/origin_month=2013-11/part-00009-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 2692041,
+      "sha256": "3143b5ee137dc52fb873ff0158da8bb860a52a09737458f80258da55f17db82e"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_agg/origin_month=2013-12/part-00005-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 2798326,
+      "sha256": "798e45b827f6cf8b31e48c802a014952743d18a14d77a3f575439e9c5919f389"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_agg/origin_month=2014-01/part-00001-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 2798473,
+      "sha256": "84daf5d26abf0f0a52d0ce468ad2bb01117cd975602265def913b81ff0e6bf6c"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_agg/origin_month=2014-02/part-00005-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 3364747,
+      "sha256": "5dff1dd6f0d142cf057416e715cf718ca627effd2e6ca826df0c448af2fbc267"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_kwh_BU/origin_month=2013-09/part-00005-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 5136932,
+      "sha256": "02628ba59c1ab3d938d58355294db4e29127e9786a29312ebcd8034e7f3206c4"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_kwh_BU/origin_month=2013-10/part-00010-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 5302481,
+      "sha256": "06e7c9f4fd39bbcd506d8cc7e5185f6ec217be0e4a6d229a91e652193bb542f2"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_kwh_BU/origin_month=2013-11/part-00001-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 5120147,
+      "sha256": "b739cd31107dd0a558d8d90f7b7c504e0277c50d126355fb60a7be395802b445"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_kwh_BU/origin_month=2013-12/part-00006-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 5281881,
+      "sha256": "16498c563f4e528ee45bb56a4599e334bd728dc87becaf8cd7edf099435fb89e"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_kwh_BU/origin_month=2014-01/part-00001-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 5290071,
+      "sha256": "bce332887ad5004d887f80bc248b5385334839481ba1dc1474407759ff53cd87"
+    },
+    {
+      "path": "forecasts/horizon_type=intraday/model=GBM_ID_kwh_BU/origin_month=2014-02/part-00003-dff679e4-9431-4f2f-b376-1bac800c35bc.c000.zstd.parquet",
+      "bytes": 4611718,
+      "sha256": "44a1f058c371b54568aed3aa50ce47cf5ff391cdf15845449554064912698fdf"
+    },
+    {
+      "path": "origins.parquet",
+      "bytes": 8113,
+      "sha256": "9862deda277979c09eb430680902bf0c5c4a6f889067dad83da08346b03105a3"
+    },
+    {
+      "path": "runs.parquet",
+      "bytes": 14996,
+      "sha256": "15d9b3c0c0bf468dcce20ed7e79f4e9ea02a481faba3628f0170600a584cd795"
+    }
+  ],
+  "store_files_manifest_sha256": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee"
+}

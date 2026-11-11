@@ -1,0 +1,3 @@
+fraction,train_path,train_s,ok,errors,predict_s,rows_train,mase48_L4_SEL,nmae_L4_SEL
+0.03,spark_xgb_nw4,505.3,True,[],575.1,10330518,0.6956690873679798,0.39428419671261655
+0.1,spark_xgb_nw4,1529.6,True,[],579.4,34448057,0.695778884008304,0.3942326721526016
