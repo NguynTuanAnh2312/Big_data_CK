@@ -105,7 +105,7 @@ CONFIG = {
     'expected_households': 4367,
     'spark_master': 'local[4]',
     'cores': 4,
-    'driver_memory': '10g',
+    'driver_memory': '8g',                      # run 1: JVM 10g + 4 SparkXGB workers vượt RAM Kaggle
     'shuffle_partitions': 64,
     'feature_files': 64,
     'forecast_write_partitions': 16,
@@ -390,8 +390,9 @@ def train_rows(grp, end, fraction, seed=CONFIG['sample_seed']):
 pilot_params = dict(CONFIG['xgb_params'], n_estimators=100)
 pilot_df = train_rows('L4', CONFIG['selection_train_end'], CONFIG['pilot_fraction']).cache()
 pilot_n = pilot_df.count()
-NUM_WORKERS, pilot_log = None, []
+NUM_WORKERS, pilot_log, OOM_SHIELD_LOG = None, [], []
 for nw in [n for n in CONFIG['num_workers_try'] if n <= CONFIG['cores']]:
+    OOM_SHIELD_LOG.append({'fit': f'pilot_nw{nw}', **protect_jvm_from_oom()})
     t0 = time.perf_counter()
     model, error = fit_xgb(spark, pilot_df, pilot_params, nw, CONFIG['pilot_timeout_s'], f'pilot_nw{nw}')
     pilot_log.append({'num_workers': nw, 'seconds': round(time.perf_counter() - t0, 1), 'ok': model is not None, 'error': error})
@@ -401,6 +402,8 @@ for nw in [n for n in CONFIG['num_workers_try'] if n <= CONFIG['cores']]:
         break
 pilot_df.unpersist()
 pd.DataFrame(pilot_log).to_csv(out / 'tables' / 'pilot_num_workers.csv', index=False)
+shield = protect_jvm_from_oom()
+check('OOM_SHIELD', shield['status'] in ('ok', 'not_linux'), shield)
 check('PILOT_NUM_WORKERS', NUM_WORKERS is not None, {'rows': pilot_n, 'log': pilot_log, 'fallback': None if NUM_WORKERS else 'single_node_xgb'})
 
 
@@ -410,13 +413,16 @@ def fit_any(df, tag, params=None, weighted=True):
     errors = []
     if NUM_WORKERS:
         for attempt in (1, 2):
+            OOM_SHIELD_LOG.append({'fit': f'{tag}_a{attempt}', **protect_jvm_from_oom()})
             t0 = time.perf_counter()
             m, err = fit_xgb(spark, df, params, NUM_WORKERS, CONFIG['fit_timeout_s'], f'{tag}_a{attempt}', weighted=weighted)
             if m is not None:
                 return m, f'spark_xgb_nw{NUM_WORKERS}', time.perf_counter() - t0, errors
             errors.append(err)
-            if str(err).startswith('timeout'):
-                break
+            if not jvm_alive(spark):
+                raise RuntimeError(f'{tag}: JVM của Spark đã chết khi train SparkXGB ({err}); không thể chuyển sang dự phòng')
+            if str(err).startswith('timeout') or any(k in str(err) for k in WORKER_DIED):
+                break                                      # hang or out-of-memory: retrying the same fit cannot help
     t0 = time.perf_counter()
     try:
         m, n_rows = fit_xgb_local(df, params, CONFIG['cores'], scratch / f'train_{tag}', weighted=weighted)
@@ -739,7 +745,7 @@ manifest = {'run_id': run_id, 'protocol_tag': CONFIG['protocol_tag'], 'protocol_
 manifest['store_files_manifest_sha256'] = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
 (store / 'STORE_MANIFEST.json').write_text(json.dumps(manifest, indent=2, default=str), encoding='utf-8')
 summary = {'run_id': run_id, 'notebook': '21_global_gbm_spark_cpu.ipynb', 'checks': checks, 'query_seconds': query_seconds,
-           'num_workers': NUM_WORKERS, 'train_paths': train_paths, 'pilot': pilot_log, 'fraction_curve': curve, 'fraction_used': F_STAR, 'forecast_rows': FC_ROWS,
+           'num_workers': NUM_WORKERS, 'train_paths': train_paths, 'pilot': pilot_log, 'oom_shield': OOM_SHIELD_LOG, 'fraction_curve': curve, 'fraction_used': F_STAR, 'forecast_rows': FC_ROWS,
            'store_files_manifest_sha256': manifest['store_files_manifest_sha256'], 'store_bytes': sum(f['bytes'] for f in files),
            'headline': allw[['model', 'window', 'level', 'MASE48', 'nMAE', 'Skill_MAE_vs_SN48', 'n_origins']].to_dict('records')}
 (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding='utf-8')

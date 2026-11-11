@@ -515,6 +515,46 @@ def assemble(df, features=GBM_FEATURES):
     return VectorAssembler(inputCols=list(features), outputCol='features', handleInvalid='keep').transform(df)
 
 
+def protect_jvm_from_oom():
+    """Linux: make Spark's Python workers the OOM killer's first victims (oom_score_adj 1000; raising needs no privilege).
+
+    Without this a SparkXGB worker that runs out of memory can get the JVM killed instead (Kaggle NB21 run 1: the whole
+    Spark session died, so even the single-node fallback could not run). Forked workers inherit the daemon's value.
+    """
+    from pathlib import Path
+    if not Path('/proc/self/oom_score_adj').exists():
+        return {'status': 'not_linux'}
+    import psutil
+    marked, jvm = [], None
+    for p in psutil.process_iter(['pid', 'cmdline']):
+        cmd = ' '.join(p.info['cmdline'] or [])
+        if 'pyspark.daemon' in cmd or 'pyspark.worker' in cmd:
+            try:
+                Path(f'/proc/{p.pid}/oom_score_adj').write_text('1000')
+                marked.append(p.pid)
+            except OSError:
+                pass
+        elif 'org.apache.spark' in cmd and 'java' in cmd:
+            jvm = p.pid
+            try:                                   # lowering needs CAP_SYS_RESOURCE; best effort
+                Path(f'/proc/{p.pid}/oom_score_adj').write_text('-500')
+            except OSError:
+                pass
+    read = lambda pid: Path(f'/proc/{pid}/oom_score_adj').read_text().strip() if pid else None
+    return {'status': 'ok' if marked else 'no_python_daemon', 'workers_marked': len(marked), 'jvm_oom_score_adj': read(jvm)}
+
+
+def jvm_alive(spark):
+    try:
+        spark.sparkContext._jvm.java.lang.System.currentTimeMillis()
+        return True
+    except Exception:
+        return False
+
+
+WORKER_DIED = ('exited unexpectedly', 'crashed', 'MemoryError', 'OutOfMemory', 'Killed', 'SIGKILL', 'killed')
+
+
 def fit_xgb(spark, train_df, params, num_workers, timeout_s, job, weighted=True):
     """SparkXGBRegressor.fit in a thread; a hang past timeout_s cancels the Spark job group (barrier stages can hang)."""
     import threading
@@ -524,8 +564,8 @@ def fit_xgb(spark, train_df, params, num_workers, timeout_s, job, weighted=True)
     box = {}
 
     def run():
-        spark.sparkContext.setJobGroup(job, f'xgboost fit num_workers={num_workers}', interruptOnCancel=True)
         try:
+            spark.sparkContext.setJobGroup(job, f'xgboost fit num_workers={num_workers}', interruptOnCancel=True)
             box['model'] = est.fit(train_df)
         except BaseException as error:  # OOM in a Python worker, barrier failure, ...
             box['error'] = f'{type(error).__name__}: {str(error)[:300]}'
@@ -537,7 +577,7 @@ def fit_xgb(spark, train_df, params, num_workers, timeout_s, job, weighted=True)
         spark.sparkContext.cancelJobGroup(job)
         t.join(120)
         return None, f'timeout after {timeout_s} s (job group cancelled)'
-    return box.get('model'), box.get('error')
+    return box.get('model'), box.get('error', None if 'model' in box else 'fit thread ended without a result')
 
 
 class LocalXGBModel:
