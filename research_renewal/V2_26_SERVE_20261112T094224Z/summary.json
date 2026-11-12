@@ -1,0 +1,482 @@
+{
+  "run_id": "V2_26_SERVE_20261112T094224Z",
+  "notebook": "26_serving_dashboard_cpu.ipynb",
+  "checks": [
+    {
+      "check": "DATA_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]"
+    },
+    {
+      "check": "STORE19_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE']"
+    },
+    {
+      "check": "STORE23_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/23-select-reconcile-stats/V2_23_SELREC_20261111T195548Z_EVIDENCE/V2_23_SELREC_20261111T195548Z/STORE', '/kaggle/input/datasets/nguyentuananh2312/23-select-reconcile-stats/V2_23_SELREC_20261111T195548Z/STORE']"
+    },
+    {
+      "check": "STORE23B_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/23b-final-system/V2_23B_FINAL_20261112T080352Z_EVIDENCE/V2_23B_FINAL_20261112T080352Z/STORE', '/kaggle/input/datasets/nguyentuananh2312/23b-final-system/V2_23B_FINAL_20261112T080352Z/STORE']"
+    },
+    {
+      "check": "STORE24_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/24-aggregation-curve/V2_24_AGGCURVE_20261111T211604Z_EVIDENCE/V2_24_AGGCURVE_20261111T211604Z/STORE', '/kaggle/input/datasets/nguyentuananh2312/24-aggregation-curve/V2_24_AGGCURVE_20261111T211604Z/STORE']"
+    },
+    {
+      "check": "STORE25_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/25-scaling-throughput/V2_25_SCALING_20261112T041015Z_EVIDENCE/V2_25_SCALING_20261112T041015Z/STORE', '/kaggle/input/datasets/nguyentuananh2312/25-scaling-throughput/V2_25_SCALING_20261112T041015Z/STORE']"
+    },
+    {
+      "check": "DATA_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5"
+    },
+    {
+      "check": "DATA_FILES_INTACT",
+      "status": "PASS",
+      "detail": "32 tệp, lệch: []"
+    },
+    {
+      "check": "DATA_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 26}, 'blocking': []}"
+    },
+    {
+      "check": "STORE19_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b"
+    },
+    {
+      "check": "STORE19_FILES_INTACT",
+      "status": "PASS",
+      "detail": "28 tệp, lệch: []"
+    },
+    {
+      "check": "STORE19_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 19}, 'blocking': []}"
+    },
+    {
+      "check": "STORE23_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "f93be9700a333ac3bc33e294b377ab641df8c6917e5661fc01233a8d8aa00dea"
+    },
+    {
+      "check": "STORE23_FILES_INTACT",
+      "status": "PASS",
+      "detail": "25 tệp, lệch: []"
+    },
+    {
+      "check": "STORE23_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 49}, 'blocking': []}"
+    },
+    {
+      "check": "STORE23B_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "7547d5c4d6032d3e6c9d120b0f4a16d74601d1ea373862555ca51cf373a9ab63"
+    },
+    {
+      "check": "STORE23B_FILES_INTACT",
+      "status": "PASS",
+      "detail": "13 tệp, lệch: []"
+    },
+    {
+      "check": "STORE23B_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 35}, 'blocking': []}"
+    },
+    {
+      "check": "STORE24_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "d18224891ced6c014d2030ea3103b66ae93ae7d5c9d8a1d8fa2e5e10514b20ff"
+    },
+    {
+      "check": "STORE24_FILES_INTACT",
+      "status": "PASS",
+      "detail": "4 tệp, lệch: []"
+    },
+    {
+      "check": "STORE24_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 30}, 'blocking': []}"
+    },
+    {
+      "check": "STORE25_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "856d7549708feaee9093225a570980807f75d950df3f22def80b5945c2da8319"
+    },
+    {
+      "check": "STORE25_FILES_INTACT",
+      "status": "PASS",
+      "detail": "1 tệp, lệch: []"
+    },
+    {
+      "check": "STORE25_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 52}, 'blocking': []}"
+    },
+    {
+      "check": "SERIES_IN_DIMS",
+      "status": "PASS",
+      "detail": "4467"
+    },
+    {
+      "check": "PUBLIC_FLAG_CONSISTENT",
+      "status": "PASS",
+      "detail": "{'public': 100}"
+    },
+    {
+      "check": "SERVE_FORECAST_ROWS",
+      "status": "PASS",
+      "detail": "{'expected_each': 571200, 'got': {'bu': 571200, 'd14g': 571200, 'final': 571200, 'rbgbm': 571200, 'sn48': 571200}}"
+    },
+    {
+      "check": "SERVE_INTERVALS_PRESENT",
+      "status": "PASS",
+      "detail": "{'lo80': 0, 'hi80': 0}"
+    },
+    {
+      "check": "EVAL_DAILY_SERIES_ROWS",
+      "status": "PASS",
+      "detail": "{'bu': 11900, 'd14g': 11900, 'final': 11900, 'rbgbm': 11900, 'sn48': 11900}"
+    },
+    {
+      "check": "SEL_LEVEL_FIX_APPLIED",
+      "status": "PASS",
+      "detail": "[{'window': 'EVAL', 'level': 0, 'SEL_DA': 0.7431, 'RB_SEL_base': 0.7431}, {'window': 'EVAL', 'level': 1, 'SEL_DA': 0.7581, 'RB_SEL_base': 0.7581}, {'window': 'EVAL', 'level': 2, 'SEL_DA': 0.8043, 'RB_SEL_base': 0.8043}, {'window': 'EVAL', 'level': 3, 'SEL_DA': 0.8738, 'RB_SEL_base': 0.8738}, {'window': 'EVAL', 'level': 4, 'SEL_DA': 0.9302, 'RB_SEL_base': 0.9302}, {'window': 'SEL', 'level': 0, 'SEL_DA': 0.689, 'RB_SEL_base': 0.689}, {'window': 'SEL', 'level': 1, 'SEL_DA': 0.6824, 'RB_SEL_base': 0.6824}, {'window': 'SEL', 'level': 2, 'SEL_DA': 0.7063, 'RB_SEL_base': 0.7063}, {'window': 'SEL', 'level': 3, 'SEL_DA': 0.7297, 'RB_SEL_base': 0.7297}, {'window': 'SEL', 'level': 4, 'SEL_DA': 0.7555, 'RB_SEL_base': 0.7555}]"
+    },
+    {
+      "check": "SCALING_TABLES",
+      "status": "PASS",
+      "detail": "{'scaling_summary': 16, 'scaling_strong': 6, 'sizeup': 1, 'scaling_weak': 3, 'partition_sweep': 4}"
+    },
+    {
+      "check": "SERVE_SIZE_UNDER_LIMIT",
+      "status": "PASS",
+      "detail": "{'MB': 79.86, 'limit': 100}"
+    },
+    {
+      "check": "PRIVACY_GUARD_PASSES",
+      "status": "PASS",
+      "detail": "{'tables': ['dim_public', 'agg_actuals', 'agg_forecasts', 'eval_daily_level', 'eval_daily_series', 'eval_level', 'selection_public', 'selection_share', 'tests', 'recon_delta', 'curve_groups', 'curve_fit', 'curve_by_N', 'scaling_summary', 'scaling_strong', 'sizeup', 'scaling_weak', 'partition_sweep', 'runs', 'interval_calibration']}"
+    },
+    {
+      "check": "SERVE_NO_RANDOM_GROUP_LOADS",
+      "status": "PASS",
+      "detail": "{'curve_groups': [], 'curve_fit': [], 'curve_by_N': []}"
+    },
+    {
+      "check": "SERVE_NO_L4_SERIES",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "PRIVACY_GUARD_TRIPS_L4_ROW",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "PRIVACY_GUARD_TRIPS_SMALL_NODE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "SERVE_EVAL_RECOMPUTE",
+      "status": "PASS",
+      "detail": "{'series_origins': 11900, 'max_rel_sae': 1.0610187408338412e-15, 'masked_series_days': 100, 'n_mismatch': 0}"
+    },
+    {
+      "check": "APP_PAGES_RUN",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "APP_PAGE_LOAD_SECONDS",
+      "status": "PASS",
+      "detail": "{'cold': {'views/alerts.py': 0.39, 'views/drilldown.py': 2.36, 'views/heatmap.py': 0.17, 'views/lineage.py': 0.01, 'views/monitoring.py': 0.66, 'views/overview.py': 2.5, 'views/scale.py': 0.08, 'views/throughput.py': 0.13}, 'warm': {'views/alerts.py': 0.03, 'views/drilldown.py': 0.21, 'views/heatmap.py': 0.07, 'views/lineage.py': 0.01, 'views/monitoring.py': 0.33, 'views/overview.py': 0.04, 'views/scale.py': 0.04, 'views/throughput.py': 0.08}}"
+    },
+    {
+      "check": "APP_MEMORY",
+      "status": "PASS",
+      "detail": "{'rss_start_mb': 2166.7, 'rss_max_mb': 2166.7, 'note': 'RSS của tiến trình notebook (gồm pandas/pyarrow), là cận trên của RAM app'}"
+    }
+  ],
+  "query_seconds": {
+    "FORECASTS_TO_PANDAS": 16.18,
+    "SERIES_TABLES": 35.11,
+    "EVAL_DAILY_LEVEL": 22.53,
+    "METRIC_TABLES": 45.08
+  },
+  "serve_tables": [
+    {
+      "table": "agg_actuals",
+      "rows": 710400,
+      "bytes": 10060448
+    },
+    {
+      "table": "agg_forecasts",
+      "rows": 2856000,
+      "bytes": 67614181
+    },
+    {
+      "table": "curve_by_N",
+      "rows": 76,
+      "bytes": 12840
+    },
+    {
+      "table": "curve_fit",
+      "rows": 8,
+      "bytes": 14264
+    },
+    {
+      "table": "curve_groups",
+      "rows": 4200,
+      "bytes": 158153
+    },
+    {
+      "table": "dim_public",
+      "rows": 100,
+      "bytes": 8640
+    },
+    {
+      "table": "eval_daily_level",
+      "rows": 23220,
+      "bytes": 432559
+    },
+    {
+      "table": "eval_daily_series",
+      "rows": 59500,
+      "bytes": 1289694
+    },
+    {
+      "table": "eval_level",
+      "rows": 1762,
+      "bytes": 160251
+    },
+    {
+      "table": "interval_calibration",
+      "rows": 84,
+      "bytes": 6076
+    },
+    {
+      "table": "partition_sweep",
+      "rows": 4,
+      "bytes": 15050
+    },
+    {
+      "table": "recon_delta",
+      "rows": 120,
+      "bytes": 4666
+    },
+    {
+      "table": "runs",
+      "rows": 193,
+      "bytes": 20047
+    },
+    {
+      "table": "scaling_strong",
+      "rows": 6,
+      "bytes": 9665
+    },
+    {
+      "table": "scaling_summary",
+      "rows": 16,
+      "bytes": 16598
+    },
+    {
+      "table": "scaling_weak",
+      "rows": 3,
+      "bytes": 15436
+    },
+    {
+      "table": "selection_public",
+      "rows": 200,
+      "bytes": 5236
+    },
+    {
+      "table": "selection_share",
+      "rows": 22,
+      "bytes": 3186
+    },
+    {
+      "table": "sizeup",
+      "rows": 1,
+      "bytes": 3002
+    },
+    {
+      "table": "tests",
+      "rows": 28,
+      "bytes": 8669
+    }
+  ],
+  "serve_mb": 79.86,
+  "pages": [
+    {
+      "page": "views/overview.py",
+      "round": "cold",
+      "seconds": 2.5,
+      "exceptions": [],
+      "n_elements": 23,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/drilldown.py",
+      "round": "cold",
+      "seconds": 2.359,
+      "exceptions": [],
+      "n_elements": 28,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/alerts.py",
+      "round": "cold",
+      "seconds": 0.394,
+      "exceptions": [],
+      "n_elements": 25,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/heatmap.py",
+      "round": "cold",
+      "seconds": 0.169,
+      "exceptions": [],
+      "n_elements": 9,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/monitoring.py",
+      "round": "cold",
+      "seconds": 0.664,
+      "exceptions": [],
+      "n_elements": 31,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/scale.py",
+      "round": "cold",
+      "seconds": 0.079,
+      "exceptions": [],
+      "n_elements": 21,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/throughput.py",
+      "round": "cold",
+      "seconds": 0.134,
+      "exceptions": [],
+      "n_elements": 33,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/lineage.py",
+      "round": "cold",
+      "seconds": 0.014,
+      "exceptions": [],
+      "n_elements": 8,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/overview.py",
+      "round": "warm",
+      "seconds": 0.041,
+      "exceptions": [],
+      "n_elements": 23,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/drilldown.py",
+      "round": "warm",
+      "seconds": 0.206,
+      "exceptions": [],
+      "n_elements": 28,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/alerts.py",
+      "round": "warm",
+      "seconds": 0.028,
+      "exceptions": [],
+      "n_elements": 25,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/heatmap.py",
+      "round": "warm",
+      "seconds": 0.069,
+      "exceptions": [],
+      "n_elements": 9,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/monitoring.py",
+      "round": "warm",
+      "seconds": 0.329,
+      "exceptions": [],
+      "n_elements": 31,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/scale.py",
+      "round": "warm",
+      "seconds": 0.044,
+      "exceptions": [],
+      "n_elements": 21,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/throughput.py",
+      "round": "warm",
+      "seconds": 0.08,
+      "exceptions": [],
+      "n_elements": 33,
+      "rss_max_mb": 2166.67578125
+    },
+    {
+      "page": "views/lineage.py",
+      "round": "warm",
+      "seconds": 0.014,
+      "exceptions": [],
+      "n_elements": 8,
+      "rss_max_mb": 2166.67578125
+    }
+  ],
+  "final_system": {
+    "name": "D18 two-product",
+    "model": "FINAL",
+    "reconciler": "two_product",
+    "product_A": {
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "model": "RB_GBM",
+      "reconciler": "MinT-shrink"
+    },
+    "product_B": {
+      "levels": [
+        4
+      ],
+      "model": "RB_SEL",
+      "reconciler": "base",
+      "note": "per-household NB23 selection; not for summing"
+    },
+    "interval_method": "r28_series (fallback r28_level, static_sel)",
+    "window_origins": 28,
+    "min_z": 168,
+    "replaces": {
+      "model": "RB_SEL",
+      "reconciler": "base",
+      "rule": "D14g"
+    }
+  },
+  "serve_manifest_sha256": "8a753b0a7a58db891c7749647e57bbe424dcfe6c9ee4fb92022de38aa9878c1a"
+}

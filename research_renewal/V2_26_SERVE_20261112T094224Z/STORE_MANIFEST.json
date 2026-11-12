@@ -1,0 +1,123 @@
+{
+  "run_id": "V2_26_SERVE_20261112T094224Z",
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "1837eae11f8f99d8e9731aa159fd0c3e544f697a",
+  "protocol_sha256": "8a41e4cd00789962a6e3c74e1e5fd05a8410fa8fc338e6aa665bf717c18019db",
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725",
+  "app_sha256": "787ffa425366391a3c8866d38cc8d3926594234fac2972ad390b3f0f9587277e",
+  "input_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "input_store19_manifest_sha256": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b",
+  "input_store23_manifest_sha256": "f93be9700a333ac3bc33e294b377ab641df8c6917e5661fc01233a8d8aa00dea",
+  "input_store23b_manifest_sha256": "7547d5c4d6032d3e6c9d120b0f4a16d74601d1ea373862555ca51cf373a9ab63",
+  "input_store24_manifest_sha256": "d18224891ced6c014d2030ea3103b66ae93ae7d5c9d8a1d8fa2e5e10514b20ff",
+  "input_store25_manifest_sha256": "856d7549708feaee9093225a570980807f75d950df3f22def80b5945c2da8319",
+  "files": [
+    {
+      "path": "agg_actuals.parquet",
+      "bytes": 10060448,
+      "sha256": "b4afe37390397b953c0f96efa5dca445a68374306f06c0e58e6a53ba2f88bc58"
+    },
+    {
+      "path": "agg_forecasts.parquet",
+      "bytes": 67614181,
+      "sha256": "fabb50d5ec360cf033215e814bcde7fa479ea7b798a5112f6baf0d82a60f0b91"
+    },
+    {
+      "path": "curve_by_N.parquet",
+      "bytes": 12840,
+      "sha256": "2bb07b8c60271dbb3320b9399d876be5754462456d3c6a5f71d2764d1d99e5d0"
+    },
+    {
+      "path": "curve_fit.parquet",
+      "bytes": 14264,
+      "sha256": "a7e48785ccdfe40e135020b9c257690991744389444e258ee34f46550aba361a"
+    },
+    {
+      "path": "curve_groups.parquet",
+      "bytes": 158153,
+      "sha256": "53157af488053358ae568cfabc55306dc7bae51875a6e3dadcbe66b8191099ab"
+    },
+    {
+      "path": "dim_public.parquet",
+      "bytes": 8640,
+      "sha256": "55aae7789f9d2383dbcbdb0a59606c713047a4ee8c49d2d490b11c1e51cd368a"
+    },
+    {
+      "path": "eval_daily_level.parquet",
+      "bytes": 432559,
+      "sha256": "a3b380b4d078022cfe9b770310fc921e27994707a142a1ad0d66c6da83c1d33a"
+    },
+    {
+      "path": "eval_daily_series.parquet",
+      "bytes": 1289694,
+      "sha256": "069549fc827614654ef92e692a175d1434352935f468e7078dc8dc1a9eddd15c"
+    },
+    {
+      "path": "eval_level.parquet",
+      "bytes": 160251,
+      "sha256": "37c6d7b2f434e9d658b003760c57e4f97e6a3d123b67adcc778457acc659533b"
+    },
+    {
+      "path": "interval_calibration.parquet",
+      "bytes": 6076,
+      "sha256": "1b37760667e1fc666eea0437036d46adee93b6140b8b013d168cc5c1a33e3462"
+    },
+    {
+      "path": "lineage.json",
+      "bytes": 5496,
+      "sha256": "9fc0af9ab32382d2a22903e32a9eb3e634d05c890fcba524e5a37716c66e96b8"
+    },
+    {
+      "path": "partition_sweep.parquet",
+      "bytes": 15050,
+      "sha256": "cda0cf847299fa2ff66089efdb25faa6f8ee42c73081ac485b7f5e78732300ff"
+    },
+    {
+      "path": "recon_delta.parquet",
+      "bytes": 4666,
+      "sha256": "0f8cc3f7bd26299e8eb88d5f7012d9fcc51e86ce876484c9da8dd24bf74077c3"
+    },
+    {
+      "path": "runs.parquet",
+      "bytes": 20047,
+      "sha256": "4ab85ecca71c89ad03ccc3a09a7e7cdc9f378faef096bde0c73b73812baefc25"
+    },
+    {
+      "path": "scaling_strong.parquet",
+      "bytes": 9665,
+      "sha256": "d4efdb41ca429109a5349dffd6aba0250b6a67f2b91f05bc818b9a116994a392"
+    },
+    {
+      "path": "scaling_summary.parquet",
+      "bytes": 16598,
+      "sha256": "f2c0d5663563e0ce0b81d9b086e4b9cf3aaaceeaa7b734802ac704b321054893"
+    },
+    {
+      "path": "scaling_weak.parquet",
+      "bytes": 15436,
+      "sha256": "55c357cc73f94cc3463055691a75de03d05abd189ad6d1203842d66c92c5b66f"
+    },
+    {
+      "path": "selection_public.parquet",
+      "bytes": 5236,
+      "sha256": "2048f9e24142f02e5a2b0606d5c517e3505bfcbe4d777e5eb70221c1ca5fd27b"
+    },
+    {
+      "path": "selection_share.parquet",
+      "bytes": 3186,
+      "sha256": "6137a1304362799372996e1885d96b446109906ceb3ef88b27757935db62e8c6"
+    },
+    {
+      "path": "sizeup.parquet",
+      "bytes": 3002,
+      "sha256": "0a1ee25eaceb95b72daa23d7ad795080cd830f41052853d1d9ed4255f8773fa1"
+    },
+    {
+      "path": "tests.parquet",
+      "bytes": 8669,
+      "sha256": "39988a8824c7394a02642b9d5a8748159db7ed04895eb2a85465892ee1ac5b92"
+    }
+  ],
+  "store_files_manifest_sha256": "8a753b0a7a58db891c7749647e57bbe424dcfe6c9ee4fb92022de38aa9878c1a"
+}

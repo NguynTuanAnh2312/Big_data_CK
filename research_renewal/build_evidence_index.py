@@ -20,9 +20,11 @@ NOTE = {  # why a run is not the one used downstream (protocol deviations)
     'V2_20_LOCAL_20261110T170212Z': 'giữ trong hồ sơ; AutoETS chọn mô hình không mùa vụ, thay bằng AutoETS_ZZA (D10)',
     'V2_17_AUDIT_PANEL_20261109T103746Z': 'FAIL đã xử lý theo protocol: panel 4.367 < 4.500 hộ (D1, báo cáo chứ không sửa); tệp ngày lễ đọc sai định dạng, chuyển sang gói holidays (D4)',
     'V2_18_HIERARCHY_20261109T130633Z': 'cùng nội dung với run 141121Z trên Kaggle (DATA 196a0b01), là DATA mà NB19 trở đi dùng',
+    'V2_26_SERVE_20261112T090846Z': 'thay bởi run 094224Z: cùng dữ liệu serve, app nhúng trang Cảnh báo đã sửa (bổ sung D17d)',
     'V2_22_V1ID_20261111T185419Z': 'SKIP: store NB21b được build trước khi lưu GBM_ID h=1 cấp hộ, nên phép so cặp h=1 với GBM_ID bị bỏ',
 }
-SUPERSEDED = {'V2_18_HIERARCHY_20261109T111452Z', 'V2_19_BACKTEST_20261110T143019Z', 'V2_20_LOCAL_20261110T170212Z'}
+SUPERSEDED = {'V2_18_HIERARCHY_20261109T111452Z', 'V2_19_BACKTEST_20261110T143019Z', 'V2_20_LOCAL_20261110T170212Z',
+              'V2_26_SERVE_20261112T090846Z'}
 
 
 def read(p):

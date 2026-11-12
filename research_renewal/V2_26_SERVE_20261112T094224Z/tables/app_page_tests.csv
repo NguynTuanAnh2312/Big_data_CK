@@ -1,0 +1,17 @@
+page,round,seconds,exceptions,n_elements,rss_max_mb
+views/overview.py,cold,2.5,[],23,2166.67578125
+views/drilldown.py,cold,2.359,[],28,2166.67578125
+views/alerts.py,cold,0.394,[],25,2166.67578125
+views/heatmap.py,cold,0.169,[],9,2166.67578125
+views/monitoring.py,cold,0.664,[],31,2166.67578125
+views/scale.py,cold,0.079,[],21,2166.67578125
+views/throughput.py,cold,0.134,[],33,2166.67578125
+views/lineage.py,cold,0.014,[],8,2166.67578125
+views/overview.py,warm,0.041,[],23,2166.67578125
+views/drilldown.py,warm,0.206,[],28,2166.67578125
+views/alerts.py,warm,0.028,[],25,2166.67578125
+views/heatmap.py,warm,0.069,[],9,2166.67578125
+views/monitoring.py,warm,0.329,[],31,2166.67578125
+views/scale.py,warm,0.044,[],21,2166.67578125
+views/throughput.py,warm,0.08,[],33,2166.67578125
+views/lineage.py,warm,0.014,[],8,2166.67578125
