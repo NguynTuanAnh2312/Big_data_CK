@@ -1,0 +1,54 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "scratch_root": "/tmp",
+  "data_root": "",
+  "store19_root": "",
+  "store23_root": "",
+  "store23b_root": "",
+  "store24_root": "",
+  "store25_root": "",
+  "verify_input_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_series": 4467,
+  "k_min": 5,
+  "variants": {
+    "final": null,
+    "d14g": null,
+    "rbgbm": {
+      "model": "RB_GBM",
+      "reconciler": "base",
+      "store": "23",
+      "label": "GBM gốc (RB_GBM)"
+    },
+    "bu": {
+      "model": "RB_GBM",
+      "reconciler": "BU",
+      "store": "23",
+      "label": "Bottom-up (RB_GBM)"
+    },
+    "sn48": {
+      "model": "SN48",
+      "reconciler": "base",
+      "store": "19",
+      "label": "SN48 (baseline)"
+    }
+  },
+  "actuals_lookback_days": 29,
+  "max_serve_mb": 100,
+  "row_group_rows": 5712,
+  "app_page_timeout_s": 180,
+  "spark_master": "local[4]",
+  "driver_memory": "10g",
+  "shuffle_partitions": 16,
+  "windows": [
+    "SEL",
+    "EVAL"
+  ],
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "4598f0b629ab4bb2890b82defb575b94b59ad3f6",
+  "protocol_sha256": "f17cf5a1089659f650e699353ba199072bd7cf95db069c089889bb18e26aee16",
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725",
+  "app_sha256": "a4c5d25d1c56de6597246119a3cd144ef7dd5bd8eca44f4ffc4c219fbbf1bca1"
+}

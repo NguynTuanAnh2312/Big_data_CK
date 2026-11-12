@@ -16,8 +16,9 @@ Tệp này do `build_evidence_index.py` sinh ra từ các thư mục `V2_*` đã
 | 23_select_reconcile_stats_cpu | `V2_23_SELREC_20261111T195548Z` | 49 | 0 | 0 | — | 46.8 | dùng | CORRECTION.md |  |
 | 24_aggregation_curve_cpu | `V2_24_AGGCURVE_20261111T211604Z` | 30 | 0 | 0 | — | 5.6 | dùng | — |  |
 | 25_scaling_throughput_cpu | `V2_25_SCALING_20261112T041015Z` | 52 | 0 | 0 | — | 174.2 | dùng | CORRECTION.md |  |
+| 26_serving_dashboard_cpu | `V2_26_SERVE_20261112T090846Z` | 41 | 0 | 0 | — | 1.8 | dùng | — |  |
 
-Tổng: 12 run, 374 check PASS, 4 FAIL, 1 SKIP.
+Tổng: 13 run, 415 check PASS, 4 FAIL, 1 SKIP.
 
 ## Input được dùng nhưng không có thư mục run trên máy
 
@@ -27,6 +28,7 @@ Các hash dưới đây được một run kiểm khi đọc input, nhưng thư 
 |---|---|
 | data | `196a0b014bbb` |
 | store19 | `63a0487bb787` |
+| store23b | `7547d5c4d603` |
 
 ## Các tệp hiệu chỉnh
 
