@@ -1,0 +1,70 @@
+{
+ "config": {
+  "name": "ETL_k2_r2",
+  "k": 2,
+  "rep": 2,
+  "master": "local[2]",
+  "work": "/tmp/V2_25B_ETL_20261112T082157Z_scratch/work/ETL_k2_r2/data",
+  "result": "/kaggle/working/V2_25B_ETL_20261112T082157Z/logs/ETL_k2_r2.json",
+  "spark_conf": {
+   "spark.local.dir": "/tmp/V2_25B_ETL_20261112T082157Z_scratch/work/ETL_k2_r2/tmp",
+   "spark.eventLog.dir": "file:///kaggle/working/V2_25B_ETL_20261112T082157Z/eventlog/ETL_k2_r2"
+  }
+ },
+ "stages": {
+  "E1a_csv_to_keys": 941.9191953560003,
+  "E1b_keys_to_silver": 183.89744556000005,
+  "E1c_quarantine": 390.094217115,
+  "E2_l4_grid_fill": 468.95581329800007,
+  "E3_rollup_write": 290.1005507790014
+ },
+ "error": null,
+ "boot_s": 12.879514422000284,
+ "default_parallelism": 2,
+ "n_slots": 29136,
+ "etl_s": 2274.967222108002,
+ "verify": {
+  "ledger": {
+   "raw_rows": 167932474,
+   "rejected_rows": 5560,
+   "conflict_rows": 0,
+   "collapsed_duplicate_rows": 115453,
+   "silver_rows": 167811461,
+   "rejected_by_reason": {
+    "invalid_energy": 5560
+   }
+  },
+  "ledger_ok": true,
+  "fp_l4": {
+   "rows": 127236912,
+   "hash": "-4978354244406584632384",
+   "n_y": 123609399
+  },
+  "l4_ok": true,
+  "agg_compare": {
+   "rows": 2913600,
+   "only_ref": 0,
+   "only_ours": 0,
+   "max_abs_dy": 0.0,
+   "null_mismatch": 0,
+   "int_mismatch": 0
+  },
+  "agg_ok": true,
+  "rows_by_level": {
+   "4": 127236912,
+   "3": 2593104,
+   "0": 29136,
+   "2": 233088,
+   "1": 58272
+  },
+  "ok": true
+ },
+ "verify_s": 42.29009809500167,
+ "bytes": {
+  "keys": 1577548922,
+  "silver": 538676513,
+  "l4": 1012983654,
+  "series_all_levels": 577155177
+ },
+ "total_s": 2337.490429272999
+}

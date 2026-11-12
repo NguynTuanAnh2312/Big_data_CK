@@ -1,0 +1,20 @@
+check,status,detail
+CSV_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/02e-original-source/PIPELINE_02E_SOURCE_REFERENCE_20261102T180450_144165Z_DATA/LCL-FullData/CC_LCL-FullData.csv']
+CSV_BYTES,PASS,8542818238
+CSV_CRC32,PASS,2906900970
+CSV_HEADER,PASS,"['LCLid', 'stdorToU', 'DateTime', 'KWH/hh (per half hour) ']"
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+CORES_DETECTED,PASS,"{'logical': 4, 'physical': 2}"
+REFERENCE_FINGERPRINT,PASS,"{'4': {'rows': 127236912, 'hash': '-4978354244406584632384', 'n_y': 123609399}, '3': {'rows': 2593104, 'hash': '-6869721077500590396793', 'n_y': 2588832}, '1': {'rows': 58272, 'hash': '-140601432863383561213', 'n_y': 58176}, '2': {'rows': 233088, 'hash': '296834294494305687497', 'n_y': 232704}, '0': {'rows': 29136, 'hash': '238245952967458232054', 'n_y': 29088}}"
+MASK_SLOTS,PASS,"{'slots': 48, 'first': ['2014-01-19 00:30:00']}"
+RUN_ETL_k4_r1,PASS,"{'etl_s': 1658.6, 'stages': {'E1a_csv_to_keys': 690.4, 'E1b_keys_to_silver': 141.0, 'E1c_quarantine': 274.9, 'E2_l4_grid_fill': 326.0, 'E3_rollup_write': 226.3}, 'ledger_ok': True, 'l4_ok': True, 'agg_ok': True, 'wall_s': 1707.8, 'error': ''}"
+RUN_ETL_k2_r1,PASS,"{'etl_s': 2151.0, 'stages': {'E1a_csv_to_keys': 866.9, 'E1b_keys_to_silver': 174.1, 'E1c_quarantine': 342.2, 'E2_l4_grid_fill': 426.1, 'E3_rollup_write': 341.8}, 'ledger_ok': True, 'l4_ok': True, 'agg_ok': True, 'wall_s': 2211.7, 'error': ''}"
+RUN_ETL_k1_r1,PASS,"{'etl_s': 3670.3, 'stages': {'E1a_csv_to_keys': 1503.5, 'E1b_keys_to_silver': 307.6, 'E1c_quarantine': 672.2, 'E2_l4_grid_fill': 710.0, 'E3_rollup_write': 477.0}, 'ledger_ok': True, 'l4_ok': True, 'agg_ok': True, 'wall_s': 3758.3, 'error': ''}"
+RUN_ETL_k1_r2,PASS,"{'etl_s': 3868.7, 'stages': {'E1a_csv_to_keys': 1564.0, 'E1b_keys_to_silver': 285.4, 'E1c_quarantine': 685.4, 'E2_l4_grid_fill': 831.3, 'E3_rollup_write': 502.5}, 'ledger_ok': True, 'l4_ok': True, 'agg_ok': True, 'wall_s': 3961.7, 'error': ''}"
+RUN_ETL_k2_r2,PASS,"{'etl_s': 2275.0, 'stages': {'E1a_csv_to_keys': 941.9, 'E1b_keys_to_silver': 183.9, 'E1c_quarantine': 390.1, 'E2_l4_grid_fill': 469.0, 'E3_rollup_write': 290.1}, 'ledger_ok': True, 'l4_ok': True, 'agg_ok': True, 'wall_s': 2340.4, 'error': ''}"
+RUN_ETL_k4_r2,PASS,"{'etl_s': 1774.4, 'stages': {'E1a_csv_to_keys': 729.9, 'E1b_keys_to_silver': 152.9, 'E1c_quarantine': 316.4, 'E2_l4_grid_fill': 324.8, 'E3_rollup_write': 250.5}, 'ledger_ok': True, 'l4_ok': True, 'agg_ok': True, 'wall_s': 1835.0, 'error': ''}"
+ALL_RUNS_PARITY,PASS,"{'runs': 6, 'ok': 6}"
+SCALING_TABLE,PASS,"{'k': [1, 2, 4]}"
+CLUSTER_FILES_WRITTEN,PASS,"['cluster_config.example.json', 'nb25b_etl_job.py']"

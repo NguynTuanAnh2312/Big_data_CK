@@ -17,10 +17,12 @@ Tệp này do `build_evidence_index.py` sinh ra từ các thư mục `V2_*` đã
 | 23b_final_system_intervals_cpu | `V2_23B_FINAL_20261112T080352Z` | 35 | 0 | 0 | — | 23.6 | dùng | — |  |
 | 24_aggregation_curve_cpu | `V2_24_AGGCURVE_20261111T211604Z` | 30 | 0 | 0 | — | 5.6 | dùng | — |  |
 | 25_scaling_throughput_cpu | `V2_25_SCALING_20261112T041015Z` | 52 | 0 | 0 | — | 174.2 | dùng | CORRECTION.md |  |
+| 25b_etl_throughput_cpu | `V2_25B_ETL_20261112T082157Z` | 19 | 0 | 0 | — | 256.6 | dùng | — |  |
 | 26_serving_dashboard_cpu | `V2_26_SERVE_20261112T090846Z` | 41 | 0 | 0 | — | 1.8 | thay thế | — | thay bởi run 094224Z: cùng dữ liệu serve, app nhúng trang Cảnh báo đã sửa (bổ sung D17d) |
 | 26_serving_dashboard_cpu | `V2_26_SERVE_20261112T094224Z` | 41 | 0 | 0 | — | 2.0 | dùng | — |  |
+| 27_api_streaming_cpu | `V2_27_APISTREAM_20261112T100026Z` | 16 | 0 | 0 | — | nan | dùng | — |  |
 
-Tổng: 15 run, 491 check PASS, 4 FAIL, 1 SKIP.
+Tổng: 17 run, 526 check PASS, 4 FAIL, 1 SKIP.
 
 ## Input được dùng nhưng không có thư mục run trên máy
 

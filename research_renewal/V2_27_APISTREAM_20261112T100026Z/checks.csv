@@ -1,0 +1,17 @@
+check,status,detail
+STORE26_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/26-serving-dashboard/V2_26_SERVE_20261112T094224Z')]
+SERVE_FILES_INTACT,PASS,"{'files': 21, 'bad': []}"
+STORE26_RUN_ALL_PASS,PASS,{'PASS': 41}
+API_HEALTH,PASS,"{'status': 'ok', 'serve_run_id': 'V2_26_SERVE_20261112T094224Z', 'n_public_series': 100, 'final_system': {'name': 'D18 two-product', 'model': 'FINAL', 'reconciler': 'two_product', 'product_A': {'levels': [0, 1, 2, 3], 'model': 'RB_GBM', 'reconciler': 'MinT-shrink'}, 'product_B': {'levels': [4], 'model': 'RB_SEL', 'reconciler': 'base', 'note': 'per-household NB23 selection; not for summing'}, 'interval_method': 'r28_series (fallback r28_level, static_sel)', 'window_origins': 28, 'min_z': 168, 'replaces': {'model': 'RB_SEL', 'reconciler': 'base', 'rule': 'D14g'}}}"
+API_SERIES_PUBLIC_ONLY,PASS,100
+API_REFUSES_L4_LIST,PASS,403
+API_REFUSES_L4_FORECAST,PASS,404
+API_FORECAST_MATCHES_SERVE,PASS,{'rows': 48}
+API_LATENCY,PASS,"{'requests': 300, 'p50_ms': 29.91838850002182, 'p95_ms': 35.74954059999414, 'max_ms': 47.86582299999509}"
+STREAM_PHASE1_DONE,PASS,"{'files': 4, 'wall_s': 25.87, 'batches': 4}"
+STREAM_PHASE2_DONE,PASS,"{'files': 3, 'wall_s': 7.98, 'batches': 3}"
+STREAM_RESTART_EXACTLY_ONCE,PASS,"{'rows': 700, 'expected': 700, 'duplicates': 0, 'days': 7}"
+STREAM_MATCHES_BATCH_EVAL,PASS,"{'series_days': 700, 'max_rel_sae': 8.411325860081138e-16}"
+STREAM_ALERTS_MATCH,PASS,"{'stream': 3461, 'batch': 3461}"
+STREAM_ROLLING_WRITTEN,PASS,{'batches': 7}
+STREAM_BATCH_LATENCY,PASS,"{'batches': 7, 'p50_ms': 2658.0, 'p95_ms': 8704.799999999996}"

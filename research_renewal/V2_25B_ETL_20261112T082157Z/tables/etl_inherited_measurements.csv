@@ -1,0 +1,9 @@
+source,what,master,seconds,rows,rows_per_s
+NB01 RENEWAL_01_20261104T105259_961086Z,"CSV -> Silver incl. SHA256/CRC of 8.5 GB, diagnostics, CSV exports",local[4],2664.33,167932474,63029.907706627935
+NB18 V2_18_HIERARCHY_20261109T130633Z,J1a L4 grid + fill (= E2),local[4],472.33,127236912,269381.39012978214
+NB18 V2_18_HIERARCHY_20261109T130633Z,J1c rollup + write (= E3),local[4],304.17,130150512,427887.40506953344
+NB06 06_systems_20261104,"Parquet scan + aggregate, 50.3M rows, median of 5",local[1],15.49,50335301,3249535.2485474497
+NB06 06_systems_20261104,"Parquet scan + aggregate, 50.3M rows, median of 5",local[2],10.24,50335301,4915556.73828125
+NB06 06_systems_20261104,"Parquet scan + aggregate, 50.3M rows, median of 5",local[4],7.03,50335301,7160071.266002845
+NB06 06_systems_20261104,"CSV scan + aggregate, 10.1M rows, median of 5",local[4],14.4,10086797,700472.0138888889
+NB06 06_systems_20261104,"Parquet scan + aggregate, 10.1M rows, median of 5",local[4],1.51,10086797,6679998.013245033

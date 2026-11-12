@@ -1,0 +1,95 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "scratch_root": "/tmp",
+  "csv_path": "",
+  "data_root": "",
+  "verify_input_hashes": true,
+  "verify_csv_crc": true,
+  "expected_csv_bytes": 8542818238,
+  "expected_csv_crc32": 2906900970,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_ledger": {
+    "raw_rows": 167932474,
+    "rejected_rows": 5560,
+    "conflict_rows": 0,
+    "collapsed_duplicate_rows": 115453,
+    "silver_rows": 167811461
+  },
+  "cores": [
+    1,
+    2,
+    4
+  ],
+  "reps": 2,
+  "total_budget_h": 9.0,
+  "max_fill_gap": 2,
+  "e1_shuffle_partitions": 96,
+  "silver_files": 96,
+  "e23_shuffle_partitions": 64,
+  "output_files_per_level": 8,
+  "agg_tol": 1e-06,
+  "driver_memory": "10g",
+  "inherited": [
+    {
+      "source": "NB01 RENEWAL_01_20261104T105259_961086Z",
+      "what": "CSV -> Silver incl. SHA256/CRC of 8.5 GB, diagnostics, CSV exports",
+      "master": "local[4]",
+      "seconds": 2664.33,
+      "rows": 167932474
+    },
+    {
+      "source": "NB18 V2_18_HIERARCHY_20261109T130633Z",
+      "what": "J1a L4 grid + fill (= E2)",
+      "master": "local[4]",
+      "seconds": 472.33,
+      "rows": 127236912
+    },
+    {
+      "source": "NB18 V2_18_HIERARCHY_20261109T130633Z",
+      "what": "J1c rollup + write (= E3)",
+      "master": "local[4]",
+      "seconds": 304.17,
+      "rows": 130150512
+    },
+    {
+      "source": "NB06 06_systems_20261104",
+      "what": "Parquet scan + aggregate, 50.3M rows, median of 5",
+      "master": "local[1]",
+      "seconds": 15.49,
+      "rows": 50335301
+    },
+    {
+      "source": "NB06 06_systems_20261104",
+      "what": "Parquet scan + aggregate, 50.3M rows, median of 5",
+      "master": "local[2]",
+      "seconds": 10.24,
+      "rows": 50335301
+    },
+    {
+      "source": "NB06 06_systems_20261104",
+      "what": "Parquet scan + aggregate, 50.3M rows, median of 5",
+      "master": "local[4]",
+      "seconds": 7.03,
+      "rows": 50335301
+    },
+    {
+      "source": "NB06 06_systems_20261104",
+      "what": "CSV scan + aggregate, 10.1M rows, median of 5",
+      "master": "local[4]",
+      "seconds": 14.4,
+      "rows": 10086797
+    },
+    {
+      "source": "NB06 06_systems_20261104",
+      "what": "Parquet scan + aggregate, 10.1M rows, median of 5",
+      "master": "local[4]",
+      "seconds": 1.51,
+      "rows": 10086797
+    }
+  ],
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "7793e041eccacb5e35fb15e809b245fc9e361f79",
+  "protocol_sha256": "f17cf5a1089659f650e699353ba199072bd7cf95db069c089889bb18e26aee16"
+}

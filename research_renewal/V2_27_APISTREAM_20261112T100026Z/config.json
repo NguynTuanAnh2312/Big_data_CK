@@ -1,0 +1,21 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "scratch_root": "/tmp",
+  "data_root": "",
+  "store26_root": "",
+  "verify_input_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "replay_days": 7,
+  "restart_after_days": 4,
+  "latency_requests": 300,
+  "latency_seed": 27,
+  "match_tol": 1e-06,
+  "spark_master": "local[4]",
+  "driver_memory": "6g",
+  "shuffle_partitions": 8,
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "7793e041eccacb5e35fb15e809b245fc9e361f79",
+  "files_sha256": "ab75d798011679612b4f7d200a0cc2b10363f460c3c40fe198b1f2846927fd94"
+}

@@ -1,0 +1,145 @@
+{
+  "run_id": "V2_27_APISTREAM_20261112T100026Z",
+  "notebook": "27_api_streaming_cpu.ipynb",
+  "serve_run_id": "V2_26_SERVE_20261112T094224Z",
+  "checks": [
+    {
+      "check": "STORE26_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/26-serving-dashboard/V2_26_SERVE_20261112T094224Z')]"
+    },
+    {
+      "check": "SERVE_FILES_INTACT",
+      "status": "PASS",
+      "detail": "{'files': 21, 'bad': []}"
+    },
+    {
+      "check": "STORE26_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'PASS': 41}"
+    },
+    {
+      "check": "API_HEALTH",
+      "status": "PASS",
+      "detail": "{'status': 'ok', 'serve_run_id': 'V2_26_SERVE_20261112T094224Z', 'n_public_series': 100, 'final_system': {'name': 'D18 two-product', 'model': 'FINAL', 'reconciler': 'two_product', 'product_A': {'levels': [0, 1, 2, 3], 'model': 'RB_GBM', 'reconciler': 'MinT-shrink'}, 'product_B': {'levels': [4], 'model': 'RB_SEL', 'reconciler': 'base', 'note': 'per-household NB23 selection; not for summing'}, 'interval_method': 'r28_series (fallback r28_level, static_sel)', 'window_origins': 28, 'min_z': 168, 'replaces': {'model': 'RB_SEL', 'reconciler': 'base', 'rule': 'D14g'}}}"
+    },
+    {
+      "check": "API_SERIES_PUBLIC_ONLY",
+      "status": "PASS",
+      "detail": "100"
+    },
+    {
+      "check": "API_REFUSES_L4_LIST",
+      "status": "PASS",
+      "detail": "403"
+    },
+    {
+      "check": "API_REFUSES_L4_FORECAST",
+      "status": "PASS",
+      "detail": "404"
+    },
+    {
+      "check": "API_FORECAST_MATCHES_SERVE",
+      "status": "PASS",
+      "detail": "{'rows': 48}"
+    },
+    {
+      "check": "API_LATENCY",
+      "status": "PASS",
+      "detail": "{'requests': 300, 'p50_ms': 29.91838850002182, 'p95_ms': 35.74954059999414, 'max_ms': 47.86582299999509}"
+    },
+    {
+      "check": "STREAM_PHASE1_DONE",
+      "status": "PASS",
+      "detail": "{'files': 4, 'wall_s': 25.87, 'batches': 4}"
+    },
+    {
+      "check": "STREAM_PHASE2_DONE",
+      "status": "PASS",
+      "detail": "{'files': 3, 'wall_s': 7.98, 'batches': 3}"
+    },
+    {
+      "check": "STREAM_RESTART_EXACTLY_ONCE",
+      "status": "PASS",
+      "detail": "{'rows': 700, 'expected': 700, 'duplicates': 0, 'days': 7}"
+    },
+    {
+      "check": "STREAM_MATCHES_BATCH_EVAL",
+      "status": "PASS",
+      "detail": "{'series_days': 700, 'max_rel_sae': 8.411325860081138e-16}"
+    },
+    {
+      "check": "STREAM_ALERTS_MATCH",
+      "status": "PASS",
+      "detail": "{'stream': 3461, 'batch': 3461}"
+    },
+    {
+      "check": "STREAM_ROLLING_WRITTEN",
+      "status": "PASS",
+      "detail": "{'batches': 7}"
+    },
+    {
+      "check": "STREAM_BATCH_LATENCY",
+      "status": "PASS",
+      "detail": "{'batches': 7, 'p50_ms': 2658.0, 'p95_ms': 8704.799999999996}"
+    }
+  ],
+  "api_latency": {
+    "requests": 300,
+    "p50_ms": 29.91838850002182,
+    "p95_ms": 35.74954059999414,
+    "max_ms": 47.86582299999509
+  },
+  "stream_batches": [
+    {
+      "phase": 1,
+      "batch": 0,
+      "rows": 9600,
+      "trigger_ms": 11025,
+      "add_batch_ms": 10408
+    },
+    {
+      "phase": 1,
+      "batch": 1,
+      "rows": 9600,
+      "trigger_ms": 3291,
+      "add_batch_ms": 3095
+    },
+    {
+      "phase": 1,
+      "batch": 2,
+      "rows": 9600,
+      "trigger_ms": 2721,
+      "add_batch_ms": 2557
+    },
+    {
+      "phase": 1,
+      "batch": 3,
+      "rows": 9600,
+      "trigger_ms": 2622,
+      "add_batch_ms": 2466
+    },
+    {
+      "phase": 2,
+      "batch": 4,
+      "rows": 9600,
+      "trigger_ms": 2658,
+      "add_batch_ms": 2492
+    },
+    {
+      "phase": 2,
+      "batch": 5,
+      "rows": 9600,
+      "trigger_ms": 2546,
+      "add_batch_ms": 2396
+    },
+    {
+      "phase": 2,
+      "batch": 6,
+      "rows": 9600,
+      "trigger_ms": 2549,
+      "add_batch_ms": 2385
+    }
+  ],
+  "files_sha256": "ab75d798011679612b4f7d200a0cc2b10363f460c3c40fe198b1f2846927fd94"
+}
