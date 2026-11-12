@@ -262,3 +262,25 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
      - Các endpoint FastAPI không bao giờ liệt kê hay trả chuỗi L4 (trả 403/404). Độ trễ p50/p95 đo trong tiến trình trên 300 request ngẫu nhiên.
      - Streaming replay 7 ngày EVAL đầu: mỗi ngày một tệp Parquet, `maxFilesPerTrigger` = 1, `availableNow`, `foreachBatch`. Dừng sau 4 ngày rồi chạy tiếp trên cùng checkpoint.
      - Tổng theo ngày của từng chuỗi phải bằng `eval` của NB23, mỗi ngày đúng một lần (không trùng, không sót). Số lần vượt P90 phải bằng số đếm batch.
+18. **D18, hệ thống cuối hai sản phẩm và khoảng dự báo trượt (NB23b)** (chốt trước khi NB23b chạy).
+   - **Công bố:** đề xuất này có sau khi NB23 đã chấm EVAL (`V2_23_SELREC_20261111T195548Z`). Lựa chọn D14g vẫn nằm trong hồ sơ và trong app.
+   - (a) Hệ thống day-ahead cuối gồm **hai sản phẩm**:
+     - **A (chuỗi tổng hợp, L0–L3)** = `RB_GBM`/MinT-shrink, coherent trên L0–L3.
+     - **B (hộ, L4)** = lựa chọn theo từng hộ của NB23 (`RB_SEL`/base ở L4; 97% là `GBM_L4`, mô hình MAE, tức dự báo kiểu trung vị). B không dùng để cộng lại; mọi chuỗi tổng hợp lấy từ A.
+     - **Lý do:** D14g chỉ so các hệ thống trọn gói. `RB_SEL`/base lệch coherent 15,1% vì mô hình MAE cấp hộ dự báo trung vị.
+     - **Bằng chứng chỉ từ SEL đã đủ:** A tốt hơn `RB_SEL`/base ở mọi cấp L0–L3 trên SEL (MASE48 L0 0,647 so với 0,689; L3 0,724 so với 0,730). Trung bình đều L0–L4 trên SEL là 0,6925 so với 0,7126.
+   - (b) **Khoảng dự báo theo quantile thực nghiệm trượt** (online):
+     - Với origin D, chuỗi s, nhóm h b: lấy z = (y − ŷ)/s48 trên các origin D−28..D−1 (mục tiêu của chúng kết thúc trước 00:00 ngày D, lúc phát hành).
+     - Quantile 0,025/0,1/0,9/0,975 (numpy, nội suy tuyến tính); lo/hi = max(0, ŷ + q·s48).
+     - Cần ít nhất 168 giá trị z hữu hạn. Thiếu thì dùng quantile gộp theo (cấp, b) của cùng cửa sổ (R28-level); thiếu nữa thì dùng quantile tĩnh của SEL.
+     - Phương pháp chính là R28-series, chốt từ bây giờ. R28-level và quantile tĩnh (SEL của NB23 cho A; SEL gộp theo cấp × nhóm h cho B) chỉ để so sánh, không chọn giữa chúng.
+   - (c) **Chấm:**
+     - Trên EVAL (119 origin) và SEL-late (các origin SEL có đủ 28 origin trước, 29/09–31/10/2013; ở đây quantile tĩnh là in-sample).
+     - Chỉ số: coverage80/95 theo cấp × tháng; trung bình |coverage80 − 0,80| và |coverage95 − 0,95| trên (cấp, tháng EVAL); Winkler80/s48 và pinball/s48 theo cấp.
+     - Không đặt ngưỡng đạt/không đạt cho độ hiệu chỉnh.
+   - (d) **Kiểm tra:**
+     - dự báo điểm của A và B tái tạo tổng `eval` của NB23 (`RB_GBM`/MinT-shrink L0–L3, `RB_SEL`/base L4), sai lệch tương đối ≤ 1e-6;
+     - A coherent trên L0–L3;
+     - quantile trượt chỉ dùng origin < D (tính lại 50 ô (chuỗi, origin, nhóm h) ngẫu nhiên bằng lọc trực tiếp);
+     - mọi dòng EVAL đều có khoảng.
+   - (e) **Kho:** forecasts của `FINAL` (reconciler `two_product`, `interval_method` theo từng dòng) cho cả 180 origin; eval cho `FINAL` (chính), `FINAL_static` và `FINAL_r28level` (L0–L3). NB26 phục vụ `FINAL` dưới tên `final` và giữ `RB_SEL`/base dưới tên `d14g`; NB27 so streaming với `FINAL`.
