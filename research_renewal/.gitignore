@@ -9,3 +9,7 @@ outputs/
 *.npz
 *.pt
 *.zip
+
+# serve/ extract of NB26 is deployed with the app (Streamlit Community Cloud)
+!v2_app/serve/
+!v2_app/serve/*.parquet
