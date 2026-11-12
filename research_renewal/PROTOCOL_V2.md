@@ -262,6 +262,10 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
      - Các endpoint FastAPI không bao giờ liệt kê hay trả chuỗi L4 (trả 403/404). Độ trễ p50/p95 đo trong tiến trình trên 300 request ngẫu nhiên.
      - Streaming replay 7 ngày EVAL đầu: mỗi ngày một tệp Parquet, `maxFilesPerTrigger` = 1, `availableNow`, `foreachBatch`. Dừng sau 4 ngày rồi chạy tiếp trên cùng checkpoint.
      - Tổng theo ngày của từng chuỗi phải bằng `eval` của NB23, mỗi ngày đúng một lần (không trùng, không sót). Số lần vượt P90 phải bằng số đếm batch.
+   - **Bổ sung ngày 12/11/2026, sau khi đã dựng bản trích thật của NB26 (có EVAL):** quy tắc (d) so P90 đỉnh ngày mai với quantile q của mọi nửa giờ trong 28 ngày trước, và trên EVAL đã cảnh báo 98,3% số feeder-ngày (q = 0,95), tức không mang thông tin.
+     - Quy tắc (d) mới: cảnh báo khi P90 của nửa giờ cao nhất ngày mai (hệ thống cuối) vượt quantile q của 28 **đỉnh ngày** trước đó của feeder (mặc định q = 0,95).
+     - Trên EVAL: 8,2% feeder-ngày bị cảnh báo, tỷ lệ sự kiện thật 10,4%, precision 0,32, recall 0,25. Trang Cảnh báo tự báo các số này theo q đang chọn.
+     - Chỉ đổi app; không đổi dự báo, chỉ số hay kiểm định nào.
 18. **D18, hệ thống cuối hai sản phẩm và khoảng dự báo trượt (NB23b)** (chốt trước khi NB23b chạy).
    - **Công bố:** đề xuất này có sau khi NB23 đã chấm EVAL (`V2_23_SELREC_20261111T195548Z`). Lựa chọn D14g vẫn nằm trong hồ sơ và trong app.
    - (a) Hệ thống day-ahead cuối gồm **hai sản phẩm**:
