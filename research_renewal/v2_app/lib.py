@@ -16,11 +16,11 @@ SERVE = Path(os.environ.get('V2_SERVE_DIR', HERE / 'serve'))
 K_MIN = 5
 REQUIRED = ['dim_public', 'agg_actuals', 'agg_forecasts', 'eval_daily_level', 'eval_daily_series', 'eval_level', 'selection_public',
             'selection_share', 'tests', 'recon_delta', 'curve_groups', 'curve_fit', 'curve_by_N']
-OPTIONAL = ['scaling_summary', 'scaling_strong', 'sizeup', 'scaling_weak', 'partition_sweep', 'runs']
+OPTIONAL = ['scaling_summary', 'scaling_strong', 'sizeup', 'scaling_weak', 'partition_sweep', 'runs', 'interval_calibration']
 SERIES_TABLES = ['agg_actuals', 'agg_forecasts', 'eval_daily_series', 'selection_public']
-COLORS = {'actual': '#1f2328', 'forecast': '#2a78d6', 'sn48': '#d4a017', 'mint': '#2f9e6e', 'bu': '#8a5cd1', 'rbgbm': '#c2408a',
+COLORS = {'actual': '#1f2328', 'forecast': '#2a78d6', 'sn48': '#d4a017', 'd14g': '#2f9e6e', 'bu': '#8a5cd1', 'rbgbm': '#c2408a',
           'alert': '#e0662f', 'muted': '#59636e'}
-VARIANT_COLORS = {'final': COLORS['forecast'], 'mint': COLORS['mint'], 'rbgbm': COLORS['rbgbm'], 'bu': COLORS['bu'], 'sn48': COLORS['sn48']}
+VARIANT_COLORS = {'final': COLORS['forecast'], 'd14g': COLORS['d14g'], 'rbgbm': COLORS['rbgbm'], 'bu': COLORS['bu'], 'sn48': COLORS['sn48']}
 LEVEL_NAMES = {0: 'L0 Tổng', 1: 'L1 Tariff', 2: 'L2 Tariff×ACORN', 3: 'L3 Pseudo-feeder (proxy)', 4: 'L4 Hộ (chỉ thống kê gộp)'}
 
 

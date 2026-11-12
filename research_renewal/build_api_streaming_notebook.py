@@ -38,7 +38,7 @@ Hai thành phần tùy chọn của tầng serving (mục 8 của thiết kế),
 
 1. **FastAPI** (`api/main.py`): `GET /health`, `GET /series?level=` (không bao giờ liệt kê L4), `GET /forecast?series=&origin=` (48 dòng, có khoảng 80/95%). Notebook kiểm các endpoint và quy tắc riêng tư bằng `TestClient`, rồi đo độ trễ p50/p95 trong tiến trình (chưa tính mạng).
 2. **Streaming replay** (`stream/monitor.py`): mỗi "ngày mô phỏng" số thực được ghi thành một tệp Parquet. Spark `readStream` (`maxFilesPerTrigger = 1`) đọc từng tệp, `foreachBatch` chấm với dự báo day-ahead rồi ghi `monitor/`, gồm sai số theo ngày, cảnh báo vượt P90 và nMAE trượt 7 ngày.
-   - **Tiêu chí xong:** kết quả streaming khớp `eval` batch của NB23 trên 7 ngày.
+   - **Tiêu chí xong:** kết quả streaming khớp `eval` batch của hệ thống cuối (NB23b) trên 7 ngày.
    - Có thêm phép thử **khởi động lại**: dừng sau 4 ngày, chạy tiếp với cùng checkpoint, kết quả phải đúng 7 ngày, không trùng, không sót.
 
 ### Chạy trên Kaggle
@@ -207,7 +207,7 @@ check('API_LATENCY', True, api_lat)
 CELLS.append(md(r'''
 ## 2. Streaming replay: khớp eval batch trên 7 ngày, khởi động lại đúng một lần
 
-Ngày mô phỏng là các origin EVAL đầu tiên. Lượt 1 ghi 4 ngày rồi chạy `availableNow` (xử lý hết tệp đang có rồi dừng). Lượt 2 ghi 3 ngày còn lại và chạy lại **với cùng checkpoint**: file source chỉ đọc các tệp mới. Kết quả `monitor/daily_series` được so với `eval_daily_series` (tổng đủ của NB23) cho hệ thống cuối.
+Ngày mô phỏng là các origin EVAL đầu tiên. Lượt 1 ghi 4 ngày rồi chạy `availableNow` (xử lý hết tệp đang có rồi dừng). Lượt 2 ghi 3 ngày còn lại và chạy lại **với cùng checkpoint**: file source chỉ đọc các tệp mới. Kết quả `monitor/daily_series` được so với `eval_daily_series` (tổng đủ của NB23b) cho hệ thống cuối.
 '''))
 
 CELLS.append(code(r'''

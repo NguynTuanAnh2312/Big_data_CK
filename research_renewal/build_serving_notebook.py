@@ -41,18 +41,18 @@ CELLS.append(md(r'''
 
 Tầng T8 của thiết kế. Notebook làm ba việc:
 
-1. **Dựng `serve/`** từ các kho NB18–NB25: chỉ chuỗi **L0–L3 có ≥ 5 hộ**, chỉ hệ thống cuối và vài phương án so sánh (MinT-shrink, BU, bản gốc `RB_GBM`, SN48) trên EVAL, cùng các bảng chỉ số đã gộp, đường cong NB24 (chỉ thống kê sai số) và số đo NB25.
+1. **Dựng `serve/`** từ các kho NB18–NB25: chỉ chuỗi **L0–L3 có ≥ 5 hộ**, chỉ hệ thống cuối D18 (NB23b) và vài phương án so sánh (D14g của NB23, BU, bản gốc `RB_GBM`, SN48) trên EVAL, cùng các bảng chỉ số đã gộp, đường cong NB24 (chỉ thống kê sai số) và số đo NB25.
 2. **Kiểm tra:**
    - quy tắc riêng tư, dùng đúng hàm chặn của app, kể cả phép thử cố tình cài một dòng L4 để chắc rằng hàm chặn bắt được;
    - số dòng;
-   - tính lại sai số từ chính bản trích bằng DuckDB phải khớp `eval` của NB23;
+   - tính lại sai số từ chính bản trích bằng DuckDB phải khớp `eval` của NB23b;
    - kích thước dưới 100 MB.
 3. **Chạy app** (8 trang, `st.navigation`, DuckDB, Plotly) bằng `streamlit.testing` trên chính bản trích: mọi trang phải chạy không lỗi, có đo thời gian tải trang và bộ nhớ.
 
 Đầu ra gồm `<run_id>_APP.zip` (thư mục app có sẵn `serve/`, sẵn sàng đẩy lên GitHub và deploy Streamlit Community Cloud) và gói bằng chứng.
 
 ### Chạy trên Kaggle
-Gắn `v2-hierarchy-data` và output NB19, NB23, NB24, NB25. NB25 có thể thiếu; khi đó trang Throughput báo "chưa có". Chỉ cần CPU.
+Gắn `v2-hierarchy-data` và output NB19, NB23, NB23b, NB24, NB25. NB25 có thể thiếu; khi đó trang Throughput báo "chưa có". Chỉ cần CPU.
 '''))
 
 CELLS.append(code(r'''
@@ -73,16 +73,16 @@ CONFIG = {
     'input_root': '/kaggle/input',
     'output_root': '/kaggle/working',
     'scratch_root': '/tmp',
-    'data_root': '', 'store19_root': '', 'store23_root': '', 'store24_root': '', 'store25_root': '',
+    'data_root': '', 'store19_root': '', 'store23_root': '', 'store23b_root': '', 'store24_root': '', 'store25_root': '',
     'verify_input_hashes': True,
     'expected_data_manifest_sha256': %r,
     'expected_series': 4467,
     'k_min': 5,
     'variants': {'final': None,
-                 'mint': {'model': 'RB_GBM', 'reconciler': 'MinT-shrink', 'label': 'MinT-shrink (RB_GBM, coherent)'},
-                 'rbgbm': {'model': 'RB_GBM', 'reconciler': 'base', 'label': 'GBM gốc (RB_GBM)'},
-                 'bu': {'model': 'RB_GBM', 'reconciler': 'BU', 'label': 'Bottom-up (RB_GBM)'},
-                 'sn48': {'model': 'SN48', 'reconciler': 'base', 'label': 'SN48 (baseline)'}},
+                 'd14g': None,
+                 'rbgbm': {'model': 'RB_GBM', 'reconciler': 'base', 'store': '23', 'label': 'GBM gốc (RB_GBM)'},
+                 'bu': {'model': 'RB_GBM', 'reconciler': 'BU', 'store': '23', 'label': 'Bottom-up (RB_GBM)'},
+                 'sn48': {'model': 'SN48', 'reconciler': 'base', 'store': '19', 'label': 'SN48 (baseline)'}},
     'actuals_lookback_days': 29,
     'max_serve_mb': 100,
     'row_group_rows': 48 * 119,
@@ -234,9 +234,10 @@ else:
     data_root = hits[0]
 store19 = locate('store19_root', 'V2_19_', 'STORE19', 'forecasts')
 store23 = locate('store23_root', 'V2_23_SELREC_', 'STORE23', 'selection.parquet')
+store23b = locate('store23b_root', 'V2_23B_FINAL_', 'STORE23B', 'final_system.json')
 store24 = locate('store24_root', 'V2_24_AGGCURVE_', 'STORE24', 'agg_curve.parquet')
 store25 = locate('store25_root', 'V2_25_SCALING_', 'STORE25', 'runs.parquet', optional=True)
-STORES = {'19': store19, '23': store23, '24': store24, '25': store25}
+STORES = {'19': store19, '23': store23, '23b': store23b, '24': store24, '25': store25}
 for k, v in STORES.items():
     print(f'STORE {k:>3}:', v)
 DATA_MAN = verify(data_root, 'DATA_MANIFEST.json', 'data_files_manifest_sha256', 'DATA', DATA_HASH)
@@ -262,11 +263,14 @@ series = spark.read.parquet(str(data_root / 'series_all_levels'))
 cal = origin_calendar(ORIGINS)
 EVAL_O = cal.loc[cal['window'] == 'EVAL', 'origin']
 E0, E1 = EVAL_O.min(), EVAL_O.max()
-FINAL = MANIFESTS['23']['final_system']
+FINAL = MANIFESTS['23b']['final_system']
+D14G = MANIFESTS['23']['final_system']
 VARIANTS = dict(CONFIG['variants'])
-VARIANTS['final'] = {'model': FINAL['model'], 'reconciler': FINAL['reconciler'],
-                     'label': f"Hệ thống cuối ({FINAL['model']}/{FINAL['reconciler']})"}
-print('Hệ thống cuối (NB23):', FINAL)
+VARIANTS['final'] = {'model': FINAL['model'], 'reconciler': FINAL['reconciler'], 'store': '23b',
+                     'label': 'Hệ thống cuối D18 (MinT-shrink coherent, khoảng trượt 28 ngày)'}
+VARIANTS['d14g'] = {'model': D14G['model'], 'reconciler': D14G['reconciler'], 'store': '23',
+                    'label': f"D14g: {D14G['model']}/{D14G['reconciler']} (NB23, khoảng tĩnh)"}
+print('Hệ thống cuối (NB23b, D18):', FINAL, '| D14g (NB23):', D14G)
 '''))
 
 # ---------------------------------------------------------------- 1. series tables
@@ -301,7 +305,7 @@ act = (series.filter((F.col('ds') > ntz(lo)) & (F.col('ds') <= ntz(E1 + pd.Timed
 n_act = write_sorted(act, 'agg_actuals', ['unique_id', 'ds'], row_group=48 * 150)
 parts = []
 for v, spec in VARIANTS.items():
-    st_ = store19 if spec['model'] == 'SN48' else store23
+    st_ = STORES[spec['store']]
     f = (spark.read.parquet(str(st_ / 'forecasts')).filter((F.col('horizon_type') == 'dayahead') & (F.col('model') == spec['model'])
                                                            & (F.col('reconciler') == spec['reconciler'])
                                                            & (F.col('origin') >= ntz(E0)) & (F.col('origin') <= ntz(E1)))
@@ -332,7 +336,8 @@ CELLS.append(code(r'''
 T2 = time.perf_counter()
 KEYS = ['window', 'horizon_type', 'model', 'reconciler', 'level', 'origin']
 SUMS = ['n', 'sae', 'say', 'sse', 'sy']
-ev23 = spark.read.parquet(str(store23 / 'eval')).filter(F.col('h_bucket') == 'all')
+ev23 = (spark.read.parquet(str(store23 / 'eval')).filter(F.col('h_bucket') == 'all')
+        .unionByName(spark.read.parquet(str(store23b / 'eval')).filter(F.col('h_bucket') == 'all')))
 ev19 = spark.read.parquet(str(store19 / 'eval')).filter((F.col('h_bucket') == 'all') & F.col('model').isin(['SN48', 'Persistence']))
 evs = ev23.select(*KEYS, 'unique_id', *SUMS).unionByName(ev19.select(*KEYS, 'unique_id', *SUMS))
 edl = timed('EVAL_DAILY_LEVEL', lambda: evs.groupBy(*KEYS).agg(*[F.sum(c).alias(c) for c in SUMS]).toPandas())
@@ -347,7 +352,7 @@ require('EVAL_DAILY_SERIES_ROWS', eds.groupby('variant').size().eq(len(dim_publi
         eds.groupby('variant').size().to_dict())
 
 # eval_level, re-pooled per series ignoring run_id (NB23 CORRECTION.md), then the harness level metrics
-es = pd.read_parquet(store23 / 'eval_series.parquet')
+es = pd.concat([pd.read_parquet(store23 / 'eval_series.parquet'), pd.read_parquet(store23b / 'eval_series.parquet')], ignore_index=True)
 rk = ['horizon_type', 'model', 'reconciler', 'window', 'h_bucket', 'level', 'unique_id']
 pooled = es.groupby(rk, as_index=False)[EVAL_SUMS + ['n_origins']].sum(min_count=1)
 pooled = pooled.merge(dims[['unique_id', 'n_households', 's48_mae', 's48_mse', 'mase_eligible', 'energy_28d']], on='unique_id', how='left')
@@ -387,6 +392,8 @@ tests['supported'] = tests['supported'].map(lambda v: None if pd.isna(v) else ('
 tests['note'] = np.where(tests['test'] == 'H1', 'mean_diff = p của đường cong; boot_lo/hi = CI95 của p (NB24)', '')
 pq.write_table(pa.Table.from_pandas(tests, preserve_index=False), serve / 'tests.parquet', compression='zstd', coerce_timestamps='us', allow_truncated_timestamps=True)
 write_sorted(pd.read_csv(T23 / 'reconciliation_delta_mase48_pct.csv'), 'recon_delta', ['window', 'base_model', 'reconciler', 'level'])
+ic = pd.read_csv(store23b.parent / 'tables' / 'coverage_by_level_month.csv')
+write_sorted(ic.astype({'level': int}), 'interval_calibration', ['model', 'level', 'window', 'month'])
 query_seconds['METRIC_TABLES'] = round(time.perf_counter() - T2, 2)
 '''))
 
@@ -429,7 +436,7 @@ lineage = {
     'run_id': run_id, 'build_commit': CONFIG['build_commit'], 'protocol_tag': CONFIG['protocol_tag'], 'protocol_commit': CONFIG['protocol_commit'],
     'app_sha256': CONFIG['app_sha256'], 'runs': RUNS,
     'manifests': {'NB18': DATA_HASH, **{f'NB{k}': MANIFESTS[k]['store_files_manifest_sha256'] for k in MANIFESTS}},
-    'variants': VARIANTS, 'final_system': FINAL, 'n_series_total': int(len(dims)), 'n_series_public': int(len(dim_public)),
+    'variants': VARIANTS, 'final_system': FINAL, 'final_system_d14g': D14G, 'n_series_total': int(len(dims)), 'n_series_public': int(len(dim_public)),
     'eval_start': str(E0.date()), 'eval_end': str(E1.date()), 'k_min': CONFIG['k_min'],
     'curve_primary_model': h1['model'], 'h1': {k: (bool(v) if isinstance(v, (bool, np.bool_)) else v) for k, v in h1.items()},
     'scaling_env': MANIFESTS['25'].get('env', {}) if '25' in MANIFESTS else {},
@@ -451,7 +458,7 @@ CELLS.append(md(r'''
 
 - `PRIVACY_GUARD_PASSES`: hàm `open_db` của app nạp bản trích không lỗi.
 - `PRIVACY_GUARD_TRIPS_*`: trên một bản sao đã cố tình cài (a) một dòng L4 và (b) một nút 3 hộ, hàm chặn phải dừng.
-- `SERVE_EVAL_RECOMPUTE`: DuckDB tính lại tổng |y − ŷ| và số khe của hệ thống cuối từ `agg_forecasts` × `agg_actuals`; kết quả phải khớp `eval` của NB23 cho từng chuỗi công khai.
+- `SERVE_EVAL_RECOMPUTE`: DuckDB tính lại tổng |y − ŷ| và số khe của hệ thống cuối từ `agg_forecasts` × `agg_actuals`; kết quả phải khớp `eval` của NB23b cho từng chuỗi công khai.
 '''))
 
 CELLS.append(code(r'''

@@ -5,8 +5,8 @@ from lib import (default_origin, eval_origins, forecast_figure, has, lineage, or
 
 L = lineage()
 st.title('Tổng quan vận hành')
-st.caption(f"Hệ thống cuối: **{L['variants']['final']['label']}** (chọn trên SEL theo D14g). Mọi số trên trang truy về run "
-           f"`{L['runs'].get('NB23', '?')}`.")
+st.caption(f"Hệ thống cuối: **{L['variants']['final']['label']}** (D18: chuỗi tổng hợp từ MinT-shrink coherent, khoảng dự báo trượt 28 ngày). Mọi số trên trang truy về run "
+           f"`{L['runs'].get('NB23b', L['runs'].get('NB23', '?'))}`.")
 
 origins = eval_origins()
 d0 = default_origin()
