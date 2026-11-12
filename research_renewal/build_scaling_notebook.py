@@ -834,7 +834,7 @@ print('T9:', t9.groupby('source').size().to_dict())
 CELLS.append(md(r'''
 ## 4. Hình
 
-- **G1:** strong scaling của J6 và J2: speedup theo số lõi, cùng speedup tuyến tính, đường Amdahl với f = e(4) của J6, và trần lõi vật lý.
+- **G1:** strong scaling của J6 và J2: speedup theo số lõi, cùng speedup tuyến tính, đường Amdahl tính trên min(k, số lõi vật lý) với f = Karp–Flatt (p vật lý) của J6, và trần lõi vật lý.
 - **G2:** thời gian từng bước của J6 theo số lõi.
 - **G3:** size-up (thời gian theo số hộ, có đường fit) và hiệu suất weak scaling.
 - **G4:** quét partition của J6 trên `local[4]` (điểm rời, không nối, theo quy tắc 12 của Hoefler).
@@ -852,11 +852,15 @@ ax.plot(kk, kk, ls='--', color=INK2, lw=1, label='Tuyến tính')
 if len(strong):
     j6s = strong[strong['job'] == 'J6']
     if len(j6s) and (j6s['k'] == max(K)).any():
-        f = float(j6s.loc[j6s['k'] == max(K), 'karp_flatt_logical'].iloc[0])
+        # Amdahl on the cores that really work in parallel: p_eff = min(k, physical cores), f = Karp-Flatt at p_eff (the logical
+        # e(4) would treat hyper-threads as cores and draw a curve below the measured k = 2 point)
+        col = 'karp_flatt_physical' if PHYS else 'karp_flatt_logical'
+        f = float(j6s.loc[j6s['k'] == max(K), col].iloc[0])
         if np.isfinite(f):
-            kg = np.linspace(1, max(K), 50)
-            ax.plot(kg, 1 / (np.clip(f, 0, 1) + (1 - np.clip(f, 0, 1)) / kg), ls=':', color=PALETTE[6], lw=1.4,
-                    label=f'Amdahl, f = e({max(K)}) của J6 = {f:.2f}')
+            kg = np.linspace(1, max(K), 61)
+            pe = np.minimum(kg, PHYS) if PHYS else kg
+            ax.plot(kg, 1 / (np.clip(f, 0, 1) + (1 - np.clip(f, 0, 1)) / pe), ls=':', color=PALETTE[6], lw=1.4,
+                    label=f'Amdahl trên min(k, {PHYS or "k"}) lõi, f(J6) = {f:.2f}')
     for job, g in strong.groupby('job'):
         ax.plot(g['k'], g['speedup'], '-o', color=JOB_COL.get(job, INK), lw=1.6, ms=5, label=f'{job} (đo)')
 if PHYS:
@@ -867,7 +871,7 @@ ax.legend(frameon=False, fontsize=8, loc='upper left')
 fig.tight_layout(); fig.savefig(out / 'figures' / 'G1_strong_scaling.png', dpi=150, bbox_inches='tight'); plt.show(); plt.close(fig)
 
 j6 = summ[(summ['job'] == 'J6') & (summ['partitions'] == P8)].sort_values('k')
-stage_cols = [c for c in j6.columns if c.startswith('median_S')]
+stage_cols = [c for c in j6.columns if c.startswith('median_S') and j6[c].notna().any()]
 if len(j6) and stage_cols:
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
     left = np.zeros(len(j6))
