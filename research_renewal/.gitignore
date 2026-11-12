@@ -13,3 +13,6 @@ outputs/
 # serve/ extract of NB26 is deployed with the app (Streamlit Community Cloud)
 !v2_app/serve/
 !v2_app/serve/*.parquet
+
+# NB28 output (copies of committed evidence; regenerate with 28_report_pack.ipynb)
+report_pack/
