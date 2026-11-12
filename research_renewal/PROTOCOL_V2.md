@@ -284,3 +284,17 @@ s48 và q48 được tính trên `ts_end` ∈ (01/03/2013, 01/09/2013], nằm tr
      - quantile trượt chỉ dùng origin < D (tính lại 50 ô (chuỗi, origin, nhóm h) ngẫu nhiên bằng lọc trực tiếp);
      - mọi dòng EVAL đều có khoảng.
    - (e) **Kho:** forecasts của `FINAL` (reconciler `two_product`, `interval_method` theo từng dòng) cho cả 180 origin; eval cho `FINAL` (chính), `FINAL_static` và `FINAL_r28level` (L0–L3). NB26 phục vụ `FINAL` dưới tên `final` và giữ `RB_SEL`/base dưới tên `d14g`; NB27 so streaming với `FINAL`.
+19. **D19, thông lượng ETL đầu-cuối (NB25b)** (chốt trước khi NB25b đo).
+   - (a) **Các bước**, mỗi bước được đo giờ và ghi ra đĩa:
+     - **E1** = logic Silver của NB01, bỏ phần chẩn đoán: phân loại dòng, khóa chuẩn ghi ra scratch, khóa hợp lệ → Silver phân vùng `year_month` × `meter_bucket` (96 tệp), cùng dòng bị loại và khóa xung đột.
+     - **E2** = NB18 J1a: lưới khe × hộ panel, left join Silver, điền tối đa 2 khe, áp mặt nạ.
+     - **E3** = NB18 J1c: `ROLLUP` lên L0–L3, union với L4, `partitionBy(level)`, zstd.
+     - Đầu vào: CSV chính thức (8.542.818.238 byte, CRC32 2906900970) và DATA của NB18 (hộ, khe bị che, khoảng lịch sử).
+   - (b) **Cấu hình:** `local[1]`, `local[2]`, `local[4]`, mỗi cấu hình 2 lần theo thứ tự 4, 2, 1, 1, 2, 4. Mỗi lần chạy là một tiến trình và một SparkSession riêng; driver 10g; shuffle partitions 96 ở E1 (như NB01) và 64 ở E2–E3 (như NB18) với mọi k; bật ANSI và AQE.
+   - (c) **Đối chiếu ở mọi lần chạy**, ngoài phần đo giờ:
+     - sổ dòng phải bằng NB01: thô 167.932.474; loại 5.560; dòng xung đột 0; dòng trùng gộp 115.453; Silver 167.811.461;
+     - L4 có đúng dấu vân tay của DATA NB18 (số dòng và tổng decimal của `xxhash64` trên `unique_id, ds, y, n_meters, is_masked, is_complete`);
+     - L0–L3 join với DATA NB18: max |Δy| ≤ 1e-6 và các cột số nguyên bằng nhau.
+   - (d) **Báo cáo** theo bước và tổng: median, min, max qua các lần lặp (n = 2 nên không có CI); dòng/giây và MB CSV/giây; speedup và Karp–Flatt với p logic và p vật lý. Các số đo đơn lẻ trước đó (NB01 2.664 giây gồm chẩn đoán; NB18 J1a/J1c; scaling quét của NB06) được liệt kê riêng kèm phạm vi, không bao giờ cộng với NB25b.
+   - (e) **Ngân sách** tổng 9 giờ; cấu hình nào bắt đầu sau mốc đó bị bỏ (SKIP).
+   - (f) **Tệp job tự chứa**, để chạy nguyên trên cụm (master yarn, số executor là cấu hình); kết quả cụm, nếu có, là một bảng riêng.
