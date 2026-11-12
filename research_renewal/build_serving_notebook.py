@@ -427,7 +427,8 @@ if T25 is not None and (T25 / 'runs_all_T9.csv').is_file():
     runs = pd.read_csv(T25 / 'runs_all_T9.csv')
 else:
     runs = pd.concat([pd.read_parquet(p).assign(source=lbl) for lbl, p in runs_src], ignore_index=True)
-runs = runs.drop(columns=[c for c in ('env_json',) if c in runs]).astype({c: 'string' for c in runs.columns if runs[c].dtype == object})
+runs = runs.drop(columns=[c for c in ('env_json',) if c in runs])           # drop first, then cast what is left
+runs = runs.astype({c: 'string' for c in runs.columns if runs[c].dtype == object})
 pq.write_table(pa.Table.from_pandas(runs, preserve_index=False), serve / 'runs.parquet', compression='zstd', coerce_timestamps='us', allow_truncated_timestamps=True)
 
 tables = [{'table': p.stem, 'rows': pq.ParquetFile(p).metadata.num_rows, 'bytes': p.stat().st_size} for p in sorted(serve.glob('*.parquet'))]
