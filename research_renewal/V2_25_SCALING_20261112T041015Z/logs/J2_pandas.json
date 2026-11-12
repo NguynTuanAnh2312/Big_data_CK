@@ -1,0 +1,71 @@
+{
+ "config": {
+  "name": "J2_pandas",
+  "job": "J2_pandas",
+  "k": 0,
+  "master": "pandas",
+  "partitions": 0,
+  "n": null,
+  "priority": 2,
+  "min_reps": 3,
+  "max_reps": 3,
+  "budget_s": 1800,
+  "work": "/tmp/V2_25_SCALING_20261112T041015Z_scratch/work/J2_pandas",
+  "local_dir": "/tmp/V2_25_SCALING_20261112T041015Z_scratch/work/J2_pandas/tmp",
+  "eventlog_uri": "file:///kaggle/working/V2_25_SCALING_20261112T041015Z/eventlog/J2_pandas",
+  "result": "/kaggle/working/V2_25_SCALING_20261112T041015Z/logs/J2_pandas.json"
+ },
+ "reps": [
+  {
+   "rep": 1,
+   "wall_s": 238.31981753200034,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 237.8951208389999
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 2,
+   "wall_s": 238.82146419200035,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 238.38350732099934
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 3,
+   "wall_s": 238.91293672099982,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 238.51328894799917
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  }
+ ],
+ "warmup": {
+  "rep": 0,
+  "wall_s": 241.4060410510001,
+  "cold": true,
+  "stages": {
+   "S_local_fit": 240.48889536299976
+  },
+  "info": {
+   "n_series": 100,
+   "n_forecasts": 4800
+  }
+ },
+ "error": null,
+ "stop": "max_reps",
+ "total_s": 957.4607939110001
+}

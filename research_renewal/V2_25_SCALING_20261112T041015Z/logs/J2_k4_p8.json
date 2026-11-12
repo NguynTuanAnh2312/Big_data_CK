@@ -1,0 +1,133 @@
+{
+ "config": {
+  "name": "J2_k4_p8",
+  "job": "J2",
+  "k": 4,
+  "master": "local[4]",
+  "partitions": 8,
+  "n": null,
+  "priority": 2,
+  "min_reps": 5,
+  "max_reps": 10,
+  "budget_s": 1800,
+  "work": "/tmp/V2_25_SCALING_20261112T041015Z_scratch/work/J2_k4_p8",
+  "local_dir": "/tmp/V2_25_SCALING_20261112T041015Z_scratch/work/J2_k4_p8/tmp",
+  "eventlog_uri": "file:///kaggle/working/V2_25_SCALING_20261112T041015Z/eventlog/J2_k4_p8",
+  "result": "/kaggle/working/V2_25_SCALING_20261112T041015Z/logs/J2_k4_p8.json"
+ },
+ "reps": [
+  {
+   "rep": 1,
+   "wall_s": 132.93257635400005,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 131.6185632480001
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 2,
+   "wall_s": 132.11467924999988,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 130.93609851200017
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 3,
+   "wall_s": 130.98891650799987,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 130.047560686
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 4,
+   "wall_s": 132.43768080500013,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 131.53624067300007
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 5,
+   "wall_s": 132.22630432799997,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 131.24980350400028
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 6,
+   "wall_s": 131.08730849599988,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 130.26073093000014
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 7,
+   "wall_s": 138.10730039500004,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 137.12526963499977
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 8,
+   "wall_s": 131.990493495,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 131.22553565099997
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  }
+ ],
+ "warmup": {
+  "rep": 0,
+  "wall_s": 147.415634512,
+  "cold": true,
+  "stages": {
+   "S_local_fit": 142.49681664400032
+  },
+  "info": {
+   "n_series": 100,
+   "n_forecasts": 4800
+  }
+ },
+ "error": null,
+ "boot_s": 7.685660783000003,
+ "model_load_s": 3.27199995808769e-06,
+ "stop": "ci_within_5pct",
+ "total_s": 1217.884412453
+}

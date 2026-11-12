@@ -1,0 +1,37 @@
+{
+  "run_id": "V2_25_SCALING_20261112T041015Z",
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "0ecabf2f8be7e891350a5e2cf73d16f200b54bf6",
+  "protocol_sha256": "b7547c5db2c6af658dccf9b48e202b146a8aa867c72c75d57154fea56da23654",
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725",
+  "input_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "input_store19_manifest_sha256": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b",
+  "input_store21_manifest_sha256": "d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9",
+  "input_store21b_manifest_sha256": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee",
+  "input_store23_manifest_sha256": "f93be9700a333ac3bc33e294b377ab641df8c6917e5661fc01233a8d8aa00dea",
+  "env": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "cores_logical": 4,
+    "cores_physical": 2,
+    "pyspark": "4.0.4",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "xgboost": "3.4.1",
+    "statsforecast": "2.1.1",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "ram_kb": 32869296,
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  },
+  "files": [
+    {
+      "path": "runs.parquet",
+      "bytes": 21576,
+      "sha256": "d7dd14fdeef6b05cdf4b12f7d90ef906d88faab540ab0addd8614a4b52ec6ea8"
+    }
+  ],
+  "store_files_manifest_sha256": "856d7549708feaee9093225a570980807f75d950df3f22def80b5945c2da8319"
+}

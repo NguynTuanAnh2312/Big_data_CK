@@ -1,0 +1,121 @@
+{
+ "config": {
+  "name": "J2_k1_p8",
+  "job": "J2",
+  "k": 1,
+  "master": "local[1]",
+  "partitions": 8,
+  "n": null,
+  "priority": 2,
+  "min_reps": 5,
+  "max_reps": 10,
+  "budget_s": 1800,
+  "work": "/tmp/V2_25_SCALING_20261112T041015Z_scratch/work/J2_k1_p8",
+  "local_dir": "/tmp/V2_25_SCALING_20261112T041015Z_scratch/work/J2_k1_p8/tmp",
+  "eventlog_uri": "file:///kaggle/working/V2_25_SCALING_20261112T041015Z/eventlog/J2_k1_p8",
+  "result": "/kaggle/working/V2_25_SCALING_20261112T041015Z/logs/J2_k1_p8.json"
+ },
+ "reps": [
+  {
+   "rep": 1,
+   "wall_s": 247.13801602500007,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 245.72004897599982
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 2,
+   "wall_s": 245.3168165039997,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 244.00136655799997
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 3,
+   "wall_s": 246.70525309799996,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 245.38792432900027
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 4,
+   "wall_s": 245.0037398580007,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 243.7693169309996
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 5,
+   "wall_s": 245.1344428450002,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 244.01661245500054
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 6,
+   "wall_s": 245.98227857300026,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 244.84774380399995
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  },
+  {
+   "rep": 7,
+   "wall_s": 244.69494893299998,
+   "cold": false,
+   "stages": {
+    "S_local_fit": 243.449982223
+   },
+   "info": {
+    "n_series": 100,
+    "n_forecasts": 4800
+   }
+  }
+ ],
+ "warmup": {
+  "rep": 0,
+  "wall_s": 257.76023341699965,
+  "cold": true,
+  "stages": {
+   "S_local_fit": 252.6470503620003
+  },
+  "info": {
+   "n_series": 100,
+   "n_forecasts": 4800
+  }
+ },
+ "error": null,
+ "boot_s": 7.579921352000383,
+ "model_load_s": 2.4840001060510986e-06,
+ "stop": "budget",
+ "total_s": 1986.7320689920007
+}

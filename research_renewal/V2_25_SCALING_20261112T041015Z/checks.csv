@@ -1,0 +1,53 @@
+check,status,detail
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+STORE19_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE']
+STORE21_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/STORE']
+STORE21B_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE']
+STORE23_FOUND,PASS,"['/kaggle/input/datasets/nguyentuananh2312/23-select-reconcile-stats/V2_23_SELREC_20261111T195548Z_EVIDENCE/V2_23_SELREC_20261111T195548Z/STORE', '/kaggle/input/datasets/nguyentuananh2312/23-select-reconcile-stats/V2_23_SELREC_20261111T195548Z/STORE']"
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+DATA_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 26}, 'blocking': []}"
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 19}, 'blocking': []}"
+STORE21_MANIFEST_HASH,PASS,d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9
+STORE21_FILES_INTACT,PASS,"39 tệp, lệch: []"
+STORE21_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 37}, 'blocking': []}"
+STORE21B_MANIFEST_HASH,PASS,cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee
+STORE21B_FILES_INTACT,PASS,"34 tệp, lệch: []"
+STORE21B_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 41}, 'blocking': []}"
+STORE23_MANIFEST_HASH,PASS,f93be9700a333ac3bc33e294b377ab641df8c6917e5661fc01233a8d8aa00dea
+STORE23_FILES_INTACT,PASS,"25 tệp, lệch: []"
+STORE23_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 49}, 'blocking': []}"
+MODELS_FOUND,PASS,"{'GBM_L4': ('/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/models/GBM_L4_eval', True), 'GBM_agg': ('/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/models/GBM_agg_eval', True), 'GBM_L4_kwh': ('/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/models/GBM_L4_kwh_eval', True)}"
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+ORIGIN_IS_EVAL,PASS,2014-02-27
+SELECTION_COMPLETE,PASS,"{'GBM_L4': 4243, 'GBM_L4_kwh_BU': 81, 'GBM_L4_kwh': 55, 'SWA7': 41, 'GBM_agg': 19, 'SN48': 18, 'SN336': 10}"
+SUBSET_SIZES_FIT_POOL,PASS,"{'sizes': [500, 1000, 1092, 2184, 2500, 4367], 'pool': 4367}"
+CORES_DETECTED,PASS,"{'logical': 4, 'physical': 2}"
+J6_CANDIDATES_MATCH_STORED,PASS,"{'rows': 1072080, 'only_one_side': 0, 'max_rel_err': {'GBM_L4': 0.0, 'GBM_L4_kwh': 0.0, 'GBM_L4_kwh_BU': 0.0, 'GBM_agg': 0.0, 'SN336': 0.0, 'SN48': 0.0, 'SWA7': 0.0}}"
+J6_FINAL_COMPLETE,PASS,"{'rows': 214416, 'series': 4467}"
+J6_FINAL_MATCHES_NB23,PASS,"{'rows': 4800, 'only_one_side': 0, 'max_rel_err': {'all': 0.0}}"
+J6_MINT_SHRINK_MATCHES_NB23,PASS,"{'rows': 4800, 'only_one_side': 0, 'max_rel_err': {'all': 5.799375534871581e-08}}"
+J6_RECONCILE_USED_RESIDUALS,PASS,"{'status': 'ok', 'resid_rows': 1344, 'lambda': 0.46674315095528374}"
+J2_OUTPUT_OK,PASS,"{'rows': 4800, 'status': {'imputed_inputs': 4800}}"
+CONFIG_J6_k4_p8,PASS,"{'reps': 10, 'median_s': 56.07, 'stop': 'max_reps', 'wall_total_s': 670.8, 'error': ''}"
+CONFIG_J6_k2_p8,PASS,"{'reps': 8, 'median_s': 56.19, 'stop': 'ci_within_5pct', 'wall_total_s': 547.5, 'error': ''}"
+CONFIG_J6_k1_p8,PASS,"{'reps': 10, 'median_s': 82.55, 'stop': 'max_reps', 'wall_total_s': 956.9, 'error': ''}"
+CONFIG_J2_k4_p8,PASS,"{'reps': 8, 'median_s': 132.17, 'stop': 'ci_within_5pct', 'wall_total_s': 1219.1, 'error': ''}"
+CONFIG_J2_k2_p8,PASS,"{'reps': 8, 'median_s': 131.56, 'stop': 'ci_within_5pct', 'wall_total_s': 1207.5, 'error': ''}"
+CONFIG_J2_k1_p8,PASS,"{'reps': 7, 'median_s': 245.32, 'stop': 'budget', 'wall_total_s': 1988.1, 'error': ''}"
+CONFIG_J2_pandas,PASS,"{'reps': 3, 'median_s': 238.82, 'stop': 'max_reps', 'wall_total_s': 959.1, 'error': ''}"
+CONFIG_J6L4_k4_n4367,PASS,"{'reps': 10, 'median_s': 16.17, 'stop': 'max_reps', 'wall_total_s': 222.4, 'error': ''}"
+CONFIG_J6L4_k4_n2500,PASS,"{'reps': 10, 'median_s': 13.94, 'stop': 'max_reps', 'wall_total_s': 192.2, 'error': ''}"
+CONFIG_J6L4_k4_n1000,PASS,"{'reps': 10, 'median_s': 12.43, 'stop': 'max_reps', 'wall_total_s': 173.9, 'error': ''}"
+CONFIG_J6L4_k4_n500,PASS,"{'reps': 10, 'median_s': 11.72, 'stop': 'max_reps', 'wall_total_s': 160.9, 'error': ''}"
+CONFIG_J6L4_k1_n1092,PASS,"{'reps': 10, 'median_s': 17.71, 'stop': 'max_reps', 'wall_total_s': 228.0, 'error': ''}"
+CONFIG_J6L4_k2_n2184,PASS,"{'reps': 10, 'median_s': 13.07, 'stop': 'max_reps', 'wall_total_s': 182.3, 'error': ''}"
+CONFIG_J6_k4_p4,PASS,"{'reps': 10, 'median_s': 55.05, 'stop': 'max_reps', 'wall_total_s': 653.2, 'error': ''}"
+CONFIG_J6_k4_p16,PASS,"{'reps': 8, 'median_s': 56.54, 'stop': 'ci_within_5pct', 'wall_total_s': 545.8, 'error': ''}"
+CONFIG_J6_k4_p32,PASS,"{'reps': 10, 'median_s': 60.16, 'stop': 'max_reps', 'wall_total_s': 720.5, 'error': ''}"
+J2_SPARK_OVERHEAD_VS_PANDAS,PASS,"{'pandas_1core_s': 238.82146419200035, 'spark_local1_s': 245.3168165039997, 'overhead_pct': 2.719752319572666}"
+DESIGN_TARGET_J6_UNDER_60_MIN,PASS,"{'median_min': 0.93, 'target_min': 60}"
+MEASUREMENT_POINTS_WITH_CI,PASS,"{'with_ci_5pct': 4, 'points': 16}"
