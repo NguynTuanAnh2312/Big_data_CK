@@ -1,0 +1,41 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "scratch_root": "/tmp",
+  "data_root": "",
+  "store19_root": "",
+  "store21_root": "",
+  "store21b_root": "",
+  "store23_root": "",
+  "verify_input_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_series": 4467,
+  "expected_households": 4367,
+  "window_origins": 28,
+  "min_z": 168,
+  "quantiles": [
+    0.025,
+    0.1,
+    0.9,
+    0.975
+  ],
+  "sel_late_start": "2013-09-29",
+  "match_tol": 1e-06,
+  "coherence_tol": 1e-05,
+  "lookahead_cells": 50,
+  "lookahead_seed": 18,
+  "spark_master": "local[4]",
+  "driver_memory": "10g",
+  "shuffle_partitions": 64,
+  "forecast_write_partitions": 16,
+  "eval_write_partitions": 8,
+  "windows": [
+    "SEL",
+    "EVAL"
+  ],
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "b2ce95ee05563e622249b5e9900fcacc53f34fe2",
+  "protocol_sha256": "f5fbdcd1294502998f5e34198ac8a221a90c70b047c0dea9be81f1c97ae1dc27",
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725"
+}

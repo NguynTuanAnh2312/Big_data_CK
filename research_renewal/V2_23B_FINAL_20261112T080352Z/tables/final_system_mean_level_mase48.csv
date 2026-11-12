@@ -1,0 +1,4 @@
+system,EVAL,SEL
+D14g RB_SEL/base,0.82189,0.71257
+D18 two-product (A + B),0.80335,0.69248
+RB_GBM/MinT-shrink (L0-L4),0.81883,0.71263

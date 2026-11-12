@@ -1,0 +1,31 @@
+{
+  "name": "D18 two-product",
+  "model": "FINAL",
+  "reconciler": "two_product",
+  "product_A": {
+    "levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "model": "RB_GBM",
+    "reconciler": "MinT-shrink"
+  },
+  "product_B": {
+    "levels": [
+      4
+    ],
+    "model": "RB_SEL",
+    "reconciler": "base",
+    "note": "per-household NB23 selection; not for summing"
+  },
+  "interval_method": "r28_series (fallback r28_level, static_sel)",
+  "window_origins": 28,
+  "min_z": 168,
+  "replaces": {
+    "model": "RB_SEL",
+    "reconciler": "base",
+    "rule": "D14g"
+  }
+}

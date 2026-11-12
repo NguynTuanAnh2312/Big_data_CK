@@ -1,0 +1,8 @@
+window,aggregate,interval_method,rows
+SEL,True,r28_series,225600
+SEL,False,r28_series,9851952
+EVAL,True,r28_series,571200
+EVAL,False,r28_series,24944304
+SEL,True,static_sel,6384
+SEL,False,static_sel,2934624
+SEL,True,r28_level,60816

@@ -1,0 +1,297 @@
+{
+  "run_id": "V2_23B_FINAL_20261112T080352Z",
+  "notebook": "23b_final_system_intervals_cpu.ipynb",
+  "checks": [
+    {
+      "check": "DATA_FOUND",
+      "status": "PASS",
+      "detail": "[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]"
+    },
+    {
+      "check": "STORE19_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE']"
+    },
+    {
+      "check": "STORE21_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/STORE']"
+    },
+    {
+      "check": "STORE21B_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE']"
+    },
+    {
+      "check": "STORE23_FOUND",
+      "status": "PASS",
+      "detail": "['/kaggle/input/datasets/nguyentuananh2312/23-select-reconcile-stats/V2_23_SELREC_20261111T195548Z/STORE']"
+    },
+    {
+      "check": "DATA_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5"
+    },
+    {
+      "check": "DATA_FILES_INTACT",
+      "status": "PASS",
+      "detail": "32 tệp, lệch: []"
+    },
+    {
+      "check": "DATA_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 26}, 'blocking': []}"
+    },
+    {
+      "check": "STORE19_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b"
+    },
+    {
+      "check": "STORE19_FILES_INTACT",
+      "status": "PASS",
+      "detail": "28 tệp, lệch: []"
+    },
+    {
+      "check": "STORE19_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 19}, 'blocking': []}"
+    },
+    {
+      "check": "STORE21_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9"
+    },
+    {
+      "check": "STORE21_FILES_INTACT",
+      "status": "PASS",
+      "detail": "39 tệp, lệch: []"
+    },
+    {
+      "check": "STORE21_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 37}, 'blocking': []}"
+    },
+    {
+      "check": "STORE21B_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee"
+    },
+    {
+      "check": "STORE21B_FILES_INTACT",
+      "status": "PASS",
+      "detail": "34 tệp, lệch: []"
+    },
+    {
+      "check": "STORE21B_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 41}, 'blocking': []}"
+    },
+    {
+      "check": "STORE23_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "f93be9700a333ac3bc33e294b377ab641df8c6917e5661fc01233a8d8aa00dea"
+    },
+    {
+      "check": "STORE23_FILES_INTACT",
+      "status": "PASS",
+      "detail": "25 tệp, lệch: []"
+    },
+    {
+      "check": "STORE23_RUN_ALL_PASS",
+      "status": "PASS",
+      "detail": "{'counts': {'PASS': 49}, 'blocking': []}"
+    },
+    {
+      "check": "SERIES_IN_DIMS",
+      "status": "PASS",
+      "detail": "{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+    },
+    {
+      "check": "TEST_LOCK",
+      "status": "PASS",
+      "detail": "v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622"
+    },
+    {
+      "check": "ORIGINS_CONTIGUOUS",
+      "status": "PASS",
+      "detail": "{'n': 180, 'first': '2013-09-01'}"
+    },
+    {
+      "check": "SELECTION_L4_COMPLETE",
+      "status": "PASS",
+      "detail": "{'GBM_L4': 4243, 'GBM_L4_kwh': 55, 'SWA7': 41, 'SN48': 18, 'SN336': 10}"
+    },
+    {
+      "check": "L4_MODELS_AVAILABLE",
+      "status": "PASS",
+      "detail": "['GBM_L4', 'GBM_L4_kwh', 'SN336', 'SN48', 'SWA7']"
+    },
+    {
+      "check": "POINT_ROWS",
+      "status": "PASS",
+      "detail": "[{'agg': False, 'rows': 37730880, 'series': 4367}, {'agg': True, 'rows': 864000, 'series': 100}]"
+    },
+    {
+      "check": "POINT_KEY_UNIQUE",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "POINTS_MATCH_NB23_EVAL",
+      "status": "PASS",
+      "detail": "{'rows': 8934, 'only_one_side': 0, 'max_rel_err': 1.6428218723605252e-15, 'n_mismatch': 0}"
+    },
+    {
+      "check": "PRODUCT_A_COHERENT",
+      "status": "PASS",
+      "detail": "{'max_rel': 9.51934631029661e-08, 'n': 95040}"
+    },
+    {
+      "check": "STATIC_L4_QUANTILES",
+      "status": "PASS",
+      "detail": "[{'h_bucket': '37-48', 'n_sel': 3195180, 'q025': -1.623, 'q10': -0.853, 'q90': 1.639, 'q975': 4.306, 'level': 4}, {'h_bucket': '01-12', 'n_sel': 3195180, 'q025': -0.771, 'q10': -0.395, 'q90': 0.535, 'q975': 1.658, 'level': 4}, {'h_bucket': '13-24', 'n_sel': 3195180, 'q025': -1.282, 'q10': -0.756, 'q90': 1.77, 'q975': 4.74, 'level': 4}, {'h_bucket': '25-36', 'n_sel': 3195180, 'q025': -1.429, 'q10': -0.828, 'q90': 2.039, 'q975': 5.365, 'level': 4}]"
+    },
+    {
+      "check": "ROLLING_USES_PAST_ONLY",
+      "status": "PASS",
+      "detail": "{'cells': 50, 'max_abs_diff': 0.0}"
+    },
+    {
+      "check": "EVAL_INTERVALS_COMPLETE",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "SERIES_ROWS_UNIQUE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "FINAL_EVAL_EQUALS_POINTS",
+      "status": "PASS",
+      "detail": "8934"
+    },
+    {
+      "check": "INTERVAL_TABLES",
+      "status": "PASS",
+      "detail": "{'models': ['FINAL', 'FINAL_r28level', 'FINAL_static']}"
+    }
+  ],
+  "query_seconds": {
+    "POINTS_WRITE": 75.46,
+    "ERR_WRITE": 154.34,
+    "ROLL_SERIES": 222.29,
+    "ROLL_LEVEL": 3.64,
+    "STORE_FORECASTS": 140.07,
+    "STORE_EVAL": 539.77,
+    "SERIES_METRICS": 52.48
+  },
+  "final_system": {
+    "name": "D18 two-product",
+    "model": "FINAL",
+    "reconciler": "two_product",
+    "product_A": {
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "model": "RB_GBM",
+      "reconciler": "MinT-shrink"
+    },
+    "product_B": {
+      "levels": [
+        4
+      ],
+      "model": "RB_SEL",
+      "reconciler": "base",
+      "note": "per-household NB23 selection; not for summing"
+    },
+    "interval_method": "r28_series (fallback r28_level, static_sel)",
+    "window_origins": 28,
+    "min_z": 168,
+    "replaces": {
+      "model": "RB_SEL",
+      "reconciler": "base",
+      "rule": "D14g"
+    }
+  },
+  "system_mean": [
+    {
+      "system": "D14g RB_SEL/base",
+      "EVAL": 0.82189,
+      "SEL": 0.71257
+    },
+    {
+      "system": "D18 two-product (A + B)",
+      "EVAL": 0.80335,
+      "SEL": 0.69248
+    },
+    {
+      "system": "RB_GBM/MinT-shrink (L0-L4)",
+      "EVAL": 0.81883,
+      "SEL": 0.71263
+    }
+  ],
+  "calibration": [
+    {
+      "model": "FINAL",
+      "err80": 0.016838336378885037,
+      "err95": 0.012757497638979282,
+      "levels": "L0-L4"
+    },
+    {
+      "model": "FINAL_r28level",
+      "err80": 0.014681877967281064,
+      "err95": 0.010196730243669412,
+      "levels": "L0-L4"
+    },
+    {
+      "model": "FINAL_static",
+      "err80": 0.07804907256871622,
+      "err95": 0.053593971276763616,
+      "levels": "L0-L4"
+    },
+    {
+      "model": "FINAL",
+      "err80": 0.017919574692980132,
+      "err95": 0.012852916968708425,
+      "levels": "L0-L3"
+    },
+    {
+      "model": "FINAL_r28level",
+      "err80": 0.014681877967281064,
+      "err95": 0.010196730243669412,
+      "levels": "L0-L3"
+    },
+    {
+      "model": "FINAL_static",
+      "err80": 0.08506015115304462,
+      "err95": 0.06026383753479069,
+      "levels": "L0-L3"
+    }
+  ],
+  "median_vs_mean": [
+    {
+      "window": "SEL",
+      "sum_B": 2033465.5335940528,
+      "A_L0": 2392692.6708374023,
+      "y_L0": 2419915.3269149014,
+      "slots": 2928,
+      "bias_sum_B_vs_actual_pct": -15.969558480937652,
+      "bias_A_L0_vs_actual_pct": -1.1249425041744976
+    },
+    {
+      "window": "EVAL",
+      "sum_B": 4947964.004431652,
+      "A_L0": 5846617.200286865,
+      "y_L0": 5846026.108936603,
+      "slots": 5664,
+      "bias_sum_B_vs_actual_pct": -15.361924284465944,
+      "bias_A_L0_vs_actual_pct": 0.010110994019663089
+    }
+  ],
+  "store_files_manifest_sha256": "7547d5c4d6032d3e6c9d120b0f4a16d74601d1ea373862555ca51cf373a9ab63"
+}

@@ -1,0 +1,36 @@
+check,status,detail
+DATA_FOUND,PASS,[PosixPath('/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA')]
+STORE19_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/19-backtest-harness/V2_19_BACKTEST_20261110T154501Z/STORE']
+STORE21_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/STORE']
+STORE21B_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE']
+STORE23_FOUND,PASS,['/kaggle/input/datasets/nguyentuananh2312/23-select-reconcile-stats/V2_23_SELREC_20261111T195548Z/STORE']
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+DATA_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 26}, 'blocking': []}"
+STORE19_MANIFEST_HASH,PASS,63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b
+STORE19_FILES_INTACT,PASS,"28 tệp, lệch: []"
+STORE19_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 19}, 'blocking': []}"
+STORE21_MANIFEST_HASH,PASS,d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9
+STORE21_FILES_INTACT,PASS,"39 tệp, lệch: []"
+STORE21_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 37}, 'blocking': []}"
+STORE21B_MANIFEST_HASH,PASS,cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee
+STORE21B_FILES_INTACT,PASS,"34 tệp, lệch: []"
+STORE21B_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 41}, 'blocking': []}"
+STORE23_MANIFEST_HASH,PASS,f93be9700a333ac3bc33e294b377ab641df8c6917e5661fc01233a8d8aa00dea
+STORE23_FILES_INTACT,PASS,"25 tệp, lệch: []"
+STORE23_RUN_ALL_PASS,PASS,"{'counts': {'PASS': 49}, 'blocking': []}"
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+ORIGINS_CONTIGUOUS,PASS,"{'n': 180, 'first': '2013-09-01'}"
+SELECTION_L4_COMPLETE,PASS,"{'GBM_L4': 4243, 'GBM_L4_kwh': 55, 'SWA7': 41, 'SN48': 18, 'SN336': 10}"
+L4_MODELS_AVAILABLE,PASS,"['GBM_L4', 'GBM_L4_kwh', 'SN336', 'SN48', 'SWA7']"
+POINT_ROWS,PASS,"[{'agg': False, 'rows': 37730880, 'series': 4367}, {'agg': True, 'rows': 864000, 'series': 100}]"
+POINT_KEY_UNIQUE,PASS,0
+POINTS_MATCH_NB23_EVAL,PASS,"{'rows': 8934, 'only_one_side': 0, 'max_rel_err': 1.6428218723605252e-15, 'n_mismatch': 0}"
+PRODUCT_A_COHERENT,PASS,"{'max_rel': 9.51934631029661e-08, 'n': 95040}"
+STATIC_L4_QUANTILES,PASS,"[{'h_bucket': '37-48', 'n_sel': 3195180, 'q025': -1.623, 'q10': -0.853, 'q90': 1.639, 'q975': 4.306, 'level': 4}, {'h_bucket': '01-12', 'n_sel': 3195180, 'q025': -0.771, 'q10': -0.395, 'q90': 0.535, 'q975': 1.658, 'level': 4}, {'h_bucket': '13-24', 'n_sel': 3195180, 'q025': -1.282, 'q10': -0.756, 'q90': 1.77, 'q975': 4.74, 'level': 4}, {'h_bucket': '25-36', 'n_sel': 3195180, 'q025': -1.429, 'q10': -0.828, 'q90': 2.039, 'q975': 5.365, 'level': 4}]"
+ROLLING_USES_PAST_ONLY,PASS,"{'cells': 50, 'max_abs_diff': 0.0}"
+EVAL_INTERVALS_COMPLETE,PASS,0
+SERIES_ROWS_UNIQUE,PASS,
+FINAL_EVAL_EQUALS_POINTS,PASS,8934
+INTERVAL_TABLES,PASS,"{'models': ['FINAL', 'FINAL_r28level', 'FINAL_static']}"

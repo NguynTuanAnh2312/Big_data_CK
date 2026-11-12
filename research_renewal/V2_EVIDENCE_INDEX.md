@@ -14,11 +14,12 @@ Tệp này do `build_evidence_index.py` sinh ra từ các thư mục `V2_*` đã
 | 21b_gbm_intraday_kwh_cpu | `V2_21B_GBMID_20261111T133333Z` | 41 | 0 | 0 | — | 247.9 | dùng | — |  |
 | 22_v1_intraday_component_cpu | `V2_22_V1ID_20261111T185419Z` | 45 | 0 | 1 | GBM_ID_H1_IN_STORE21B | 7.4 | dùng | CORRECTION.md | SKIP: store NB21b được build trước khi lưu GBM_ID h=1 cấp hộ, nên phép so cặp h=1 với GBM_ID bị bỏ |
 | 23_select_reconcile_stats_cpu | `V2_23_SELREC_20261111T195548Z` | 49 | 0 | 0 | — | 46.8 | dùng | CORRECTION.md |  |
+| 23b_final_system_intervals_cpu | `V2_23B_FINAL_20261112T080352Z` | 35 | 0 | 0 | — | 23.6 | dùng | — |  |
 | 24_aggregation_curve_cpu | `V2_24_AGGCURVE_20261111T211604Z` | 30 | 0 | 0 | — | 5.6 | dùng | — |  |
 | 25_scaling_throughput_cpu | `V2_25_SCALING_20261112T041015Z` | 52 | 0 | 0 | — | 174.2 | dùng | CORRECTION.md |  |
 | 26_serving_dashboard_cpu | `V2_26_SERVE_20261112T090846Z` | 41 | 0 | 0 | — | 1.8 | dùng | — |  |
 
-Tổng: 13 run, 415 check PASS, 4 FAIL, 1 SKIP.
+Tổng: 14 run, 450 check PASS, 4 FAIL, 1 SKIP.
 
 ## Input được dùng nhưng không có thư mục run trên máy
 
@@ -28,7 +29,6 @@ Các hash dưới đây được một run kiểm khi đọc input, nhưng thư 
 |---|---|
 | data | `196a0b014bbb` |
 | store19 | `63a0487bb787` |
-| store23b | `7547d5c4d603` |
 
 ## Các tệp hiệu chỉnh
 
