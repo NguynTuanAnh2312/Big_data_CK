@@ -45,10 +45,10 @@ def load_booster(path):
         b = xgb.Booster()
         b.load_model(str(p / 'booster.ubj'))
         return b
-    # xgboost.spark writes the booster as one JSON text line (saveAsTextFile) under model/; reading it directly needs no
-    # SparkContext and gives the same booster SparkXGBRegressorModel.load() would build.
+    # xgboost.spark saves the booster JSON cut into 4 MiB chunks, one chunk per text line (saveAsTextFile), and its loader
+    # joins the lines with ''. Doing the same here needs no SparkContext and rebuilds the identical booster.
     parts = sorted((p / 'model').glob('part-*'))
-    text = ''.join(x.read_text(encoding='utf-8') for x in parts).strip()
+    text = ''.join(line for x in parts for line in x.read_text(encoding='utf-8').splitlines())
     if not text:
         raise FileNotFoundError(f'no booster under {p}')
     b = xgb.Booster()
