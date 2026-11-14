@@ -1,0 +1,46 @@
+{
+  "data": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA",
+    "manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+    "hash_ok": true,
+    "files": 32,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "store21b": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE",
+    "run_id": "V2_21B_GBMID_20261111T133333Z",
+    "manifest_sha256": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee",
+    "hash_ok": true,
+    "files": 34,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "store24": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/24-aggregation-curve/V2_24_AGGCURVE_20261111T211604Z/STORE",
+    "run_id": "V2_24_AGGCURVE_20261111T211604Z",
+    "manifest_sha256": "d18224891ced6c014d2030ea3103b66ae93ae7d5c9d8a1d8fa2e5e10514b20ff",
+    "hash_ok": true,
+    "files": 4,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "protocol": {
+    "protocol_tag": "v2-ext-protocol",
+    "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+    "tag_time_utc": "2026-11-13T18:03:06Z",
+    "protocol_files_sha256": {
+      "00_README_QUY_UOC_CHUNG.md": "4057006275f87eccb788b5675be0c15964783b84f6afe11ada074bd38164b8db",
+      "AMENDMENTS.md": "0efc4b061e46713b39cb96a21d27dec377ec420a0146ce73ab23dccba4901177",
+      "P4_NB32_CACH_HIEU.md": "5324c21fbe60b2f11ff535c16668a3030299ee379306a02a352e74c0b334d1d7",
+      "P4_NB32_h1_bootstrap_phu_thuoc.md": "1b5c040caf79c2f850140206819b2df456d2efdb21b6ecc8b6415451f2424054"
+    },
+    "attached_tag_time_files": []
+  },
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725",
+  "common_sha256": "0a3fb6e70260c806a463a4c89248fd3b22cb22f8506141d5b65febac89c65460",
+  "fixture": false
+}

@@ -1,0 +1,61 @@
+{
+  "DATA": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA",
+    "run_id": "V2_18_HIERARCHY_20261109T141121Z",
+    "manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+    "hash_ok": true,
+    "files": 32,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "STORE21": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/STORE",
+    "run_id": "V2_21_GBM_20261111T075233Z",
+    "manifest_sha256": "d51c309df8bb127563fbaa132aecaef7312245fa6c9f98ddc8f04b42791ea2a9",
+    "hash_ok": true,
+    "files": 39,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "STORE21B": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE",
+    "run_id": "V2_21B_GBMID_20261111T133333Z",
+    "manifest_sha256": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee",
+    "hash_ok": true,
+    "files": 34,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "STORE23": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/23-select-reconcile-stats/V2_23_SELREC_20261111T195548Z/STORE",
+    "run_id": "V2_23_SELREC_20261111T195548Z",
+    "manifest_sha256": "f93be9700a333ac3bc33e294b377ab641df8c6917e5661fc01233a8d8aa00dea",
+    "hash_ok": true,
+    "files": 25,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "booster_dir": "/kaggle/input/datasets/nguyentuananh2312/21-global-gbm-spark/V2_21_GBM_20261111T075233Z/models/GBM_agg_eval",
+  "booster_sha256": "615469f09ecf76589d67821bd10b38ec51fad230dbfb06c2eeecf444a3a0d05c",
+  "base_path": "eval_only",
+  "protocol": {
+    "protocol_tag": "v2-ext-protocol",
+    "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+    "tag_time_utc": "2026-11-13T18:03:06Z",
+    "protocol_files_sha256": {
+      "00_README_QUY_UOC_CHUNG.md": "4057006275f87eccb788b5675be0c15964783b84f6afe11ada074bd38164b8db",
+      "AMENDMENTS.md": "0efc4b061e46713b39cb96a21d27dec377ec420a0146ce73ab23dccba4901177",
+      "P6_NB34_CACH_HIEU.md": "3eccdb5984bc5a634cc2a9497740e3ac3e5f04abf3ec073ee83b4ce6dd8f33b0",
+      "P6_NB34_co_lo_gia_lap.md": "daa257a95a9ea31774634764a0792b3484243cbcdc3757c9e1ee770cc4b48c0c"
+    },
+    "attached_tag_time_files": []
+  },
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725",
+  "common_sha256": "0a3fb6e70260c806a463a4c89248fd3b22cb22f8506141d5b65febac89c65460",
+  "nb25_job_sha256": "0508cee72f10be3ab6815fd66bcf1647f0666c9a4c42b5466ce9c63454a08ee6",
+  "fixture": false
+}

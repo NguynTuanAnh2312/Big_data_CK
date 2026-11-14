@@ -1,0 +1,374 @@
+[
+  {
+    "name": "PROTOCOL_TAG",
+    "status": "PASS",
+    "value": {
+      "protocol_tag": "v2-ext-protocol",
+      "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+      "tag_time_utc": "2026-11-13T18:03:06Z",
+      "protocol_files_sha256": {
+        "00_README_QUY_UOC_CHUNG.md": "4057006275f87eccb788b5675be0c15964783b84f6afe11ada074bd38164b8db",
+        "AMENDMENTS.md": "0efc4b061e46713b39cb96a21d27dec377ec420a0146ce73ab23dccba4901177",
+        "P4_NB32_CACH_HIEU.md": "5324c21fbe60b2f11ff535c16668a3030299ee379306a02a352e74c0b334d1d7",
+        "P4_NB32_h1_bootstrap_phu_thuoc.md": "1b5c040caf79c2f850140206819b2df456d2efdb21b6ecc8b6415451f2424054"
+      },
+      "attached_tag_time_files": []
+    },
+    "rule": "Tag v2-ext-protocol phải tồn tại (commit nhúng lúc dựng); TAG_TIME.txt đính kèm phải trùng commit",
+    "blocking": true
+  },
+  {
+    "name": "CONFIG_MATCHES_PROTOCOL",
+    "status": "PASS",
+    "value": "trùng mọi khóa",
+    "rule": "Không đổi tham số, ngưỡng, seed, cửa sổ đã ghi trong P4",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_DATA_FOUND",
+    "status": "PASS",
+    "value": {
+      "chosen": "/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA",
+      "duplicates_same_hash": []
+    },
+    "rule": "Ít nhất một INPUT_DATA có hash manifest đã chốt; nhiều bản cùng hash (vd. thư mục gốc + bản giải nén ZIP) thì lấy đường dẫn ngắn nhất, rồi kiểm sha256 từng tệp của bản đó",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_STORE21B_FOUND",
+    "status": "PASS",
+    "value": {
+      "chosen": "/kaggle/input/datasets/nguyentuananh2312/21b-gbm-intraday-kwh/V2_21B_GBMID_20261111T133333Z/STORE",
+      "duplicates_same_hash": []
+    },
+    "rule": "Ít nhất một INPUT_STORE21B có hash manifest đã chốt; nhiều bản cùng hash (vd. thư mục gốc + bản giải nén ZIP) thì lấy đường dẫn ngắn nhất, rồi kiểm sha256 từng tệp của bản đó",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_STORE24_FOUND",
+    "status": "PASS",
+    "value": {
+      "chosen": "/kaggle/input/datasets/nguyentuananh2312/24-aggregation-curve/V2_24_AGGCURVE_20261111T211604Z/STORE",
+      "duplicates_same_hash": [
+        "/kaggle/input/datasets/nguyentuananh2312/24-aggregation-curve/V2_24_AGGCURVE_20261111T211604Z_EVIDENCE/V2_24_AGGCURVE_20261111T211604Z/STORE"
+      ]
+    },
+    "rule": "Ít nhất một INPUT_STORE24 có hash manifest đã chốt; nhiều bản cùng hash (vd. thư mục gốc + bản giải nén ZIP) thì lấy đường dẫn ngắn nhất, rồi kiểm sha256 từng tệp của bản đó",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_DATA_INTACT",
+    "status": "PASS",
+    "value": {
+      "manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+      "hash_ok": true,
+      "files": 32,
+      "files_bad": [],
+      "files_ok": true,
+      "deep": true
+    },
+    "rule": "Hash manifest và sha256 từng tệp",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_STORE21B_INTACT",
+    "status": "PASS",
+    "value": {
+      "manifest_sha256": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee",
+      "hash_ok": true,
+      "files": 34,
+      "files_bad": [],
+      "files_ok": true,
+      "deep": true
+    },
+    "rule": "Hash manifest và sha256 từng tệp",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_STORE24_INTACT",
+    "status": "PASS",
+    "value": {
+      "manifest_sha256": "d18224891ced6c014d2030ea3103b66ae93ae7d5c9d8a1d8fa2e5e10514b20ff",
+      "hash_ok": true,
+      "files": 4,
+      "files_bad": [],
+      "files_ok": true,
+      "deep": true
+    },
+    "rule": "Hash manifest và sha256 từng tệp",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_LINEAGE",
+    "status": "PASS",
+    "value": {
+      "nb24_run": "V2_24_AGGCURVE_20261111T211604Z",
+      "nb24_data": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+      "nb24_store21b": "cbfd20268af919b173520fa556b88e4b85bdbf8e1740a367ea9db4de8141f4ee",
+      "nb21b_data": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5"
+    },
+    "rule": "STORE24 được dựng từ đúng DATA và STORE21B này",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_FIXTURE_MATCH",
+    "status": "PASS",
+    "value": {
+      "data_fixture": null,
+      "notebook_fixture": false
+    },
+    "rule": "Lượt thật không được dùng DATA FIXTURE",
+    "blocking": true
+  },
+  {
+    "name": "SERIES_IN_DIMS",
+    "status": "PASS",
+    "value": {
+      "0": 1,
+      "1": 2,
+      "2": 8,
+      "3": 89,
+      "4": 4367
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "NB24_GROUPS_REPRODUCED",
+    "status": "PASS",
+    "value": {
+      "groups": 950,
+      "mismatch": []
+    },
+    "rule": "default_rng(2024) theo thủ tục NB24 sinh lại đúng agg_groups.parquet",
+    "blocking": true
+  },
+  {
+    "name": "B2_DISJOINT",
+    "status": "PASS",
+    "value": {
+      "bad_N": [],
+      "R_N": {
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "5": 50,
+        "7": 50,
+        "10": 50,
+        "20": 50,
+        "30": 50,
+        "50": 50,
+        "70": 50,
+        "100": 43,
+        "200": 21,
+        "300": 14,
+        "500": 8,
+        "700": 6,
+        "1000": 4,
+        "2000": 2,
+        "3000": 1,
+        "4000": 1
+      }
+    },
+    "rule": "Trong mỗi N, giao của hai nhóm B2 bất kỳ là rỗng",
+    "blocking": true
+  },
+  {
+    "name": "AGG_ROWS",
+    "status": "PASS",
+    "value": {
+      "household_rows": 24944304,
+      "group_rows": 8853600,
+      "G": 1550,
+      "origins": 119
+    },
+    "rule": "Lưới hộ đủ 48 khe × mọi origin EVAL",
+    "blocking": true
+  },
+  {
+    "name": "BU_FORECASTS_COMPLETE",
+    "status": "PASS",
+    "value": {
+      "rows": 8853600,
+      "origins": 119,
+      "incomplete": 0
+    },
+    "rule": "Mọi nhóm có dự báo đủ 48 khe ở mọi origin EVAL",
+    "blocking": true
+  },
+  {
+    "name": "DAILY_ROWS",
+    "status": "PASS",
+    "value": {
+      "rows": 184450,
+      "expected": 184450
+    },
+    "rule": "Một dòng cho mỗi (nhóm, origin EVAL)",
+    "blocking": true
+  },
+  {
+    "name": "WEEK_BLOCKS",
+    "status": "PASS",
+    "value": {
+      "blocks": 17,
+      "days_per_block": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "rule": "EVAL = 17 khối 7 ngày liên tiếp",
+    "blocking": true
+  },
+  {
+    "name": "DAILY_SUMS_ADD_UP",
+    "status": "PASS",
+    "value": {
+      "groups": 950,
+      "missing_in_nb24": 0,
+      "n_equal": true,
+      "max_rel_sse": 7.761463454350352e-16,
+      "max_rel_sy": 6.908122212103658e-16
+    },
+    "rule": "Σ_d n = n NB24; Σ_d sse và Σ_d sy lệch tương đối ≤ 1e-9 so với agg_curve.parquet",
+    "blocking": true
+  },
+  {
+    "name": "GROUPS_POSITIVE_LOAD",
+    "status": "PASS",
+    "value": {
+      "invalid": [],
+      "of": 1550
+    },
+    "rule": "Như NB24: nhóm có W ≤ 0 hoặc CV không hữu hạn bị loại (≤ 1%)",
+    "blocking": false
+  },
+  {
+    "name": "REPRO_NB24_POINT",
+    "status": "PASS",
+    "value": {
+      "p": {
+        "got": 0.8841820279262547,
+        "expected": 0.884182027763917,
+        "abs_diff": 1.623376988391101e-10
+      },
+      "sqrt_a1": {
+        "got": 0.04143156667520431,
+        "expected": 0.04143156666783678,
+        "abs_diff": 7.36753019703329e-12
+      },
+      "groups": 950
+    },
+    "rule": "Fit trên tổng toàn kỳ của 950 nhóm tái lập p và √α₁ của NB24 trong 1e-3",
+    "blocking": true
+  },
+  {
+    "name": "NB24_BOOTSTRAP_MATCHES_H1",
+    "status": "PASS",
+    "value": {
+      "p_lo": [
+        0.858794984116801,
+        0.858794984116801
+      ],
+      "p_hi": [
+        0.909025464263842,
+        0.909025464263842
+      ],
+      "sqrt_a1_lo": [
+        0.04041171628418964,
+        0.04041171628418964
+      ],
+      "sqrt_a1_hi": [
+        0.04238970625334927,
+        0.04238970625334927
+      ]
+    },
+    "rule": "Phân vị inverted_cdf của curve_bootstrap.parquet = H1 trong manifest NB24",
+    "blocking": true
+  },
+  {
+    "name": "BOOTSTRAP_FITS_OK",
+    "status": "PASS",
+    "value": {
+      "B1": [
+        1000,
+        1000
+      ],
+      "B2": [
+        1000,
+        1000
+      ],
+      "B2_N≤500": [
+        1000,
+        1000
+      ]
+    },
+    "rule": "≥ 99% lần fit lại thành công ở mỗi thiết kế",
+    "blocking": false
+  },
+  {
+    "name": "FIT_CONVERGED",
+    "status": "PASS",
+    "value": {
+      "B1": true,
+      "B2": true,
+      "B2_N≤500": true
+    },
+    "rule": "Mọi điểm ước lượng hội tụ",
+    "blocking": true
+  },
+  {
+    "name": "NO_SEL_USED",
+    "status": "PASS",
+    "value": {
+      "eval_label_range": [
+        "2013-11-01 00:00:00",
+        "2014-02-28 00:00:00"
+      ],
+      "ds_read": [
+        "2013-11-01 00:30:00",
+        "2014-02-28 00:00:00"
+      ],
+      "forecast_origins": [
+        "2013-11-01 00:00:00",
+        "2014-02-27 00:00:00"
+      ],
+      "calendar_windows": [
+        "EVAL"
+      ],
+      "score_calls": [
+        {
+          "utc": "2026-11-14T13:42:53.520461+00:00",
+          "call": "daily_sums",
+          "windows": "EVAL"
+        }
+      ]
+    },
+    "rule": "Chỉ đọc khe của 119 origin EVAL; không dùng SEL",
+    "blocking": true
+  },
+  {
+    "name": "PRIVACY_NO_GROUP_SERIES",
+    "status": "PASS",
+    "value": {
+      "leaks": [],
+      "scratch_removed": true
+    },
+    "rule": "Không ghi chuỗi tải của nhóm ra đĩa: không parquet nào có ds / y / h; thư mục tạm đã xóa",
+    "blocking": true
+  }
+]

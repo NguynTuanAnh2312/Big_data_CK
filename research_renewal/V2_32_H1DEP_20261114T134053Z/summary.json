@@ -1,0 +1,329 @@
+{
+  "run_id": "V2_32_H1DEP_20261114T134053Z",
+  "notebook": "32_h1_dependence_bootstrap_cpu.ipynb",
+  "fixture": false,
+  "protocol_tag": "v2-ext-protocol",
+  "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+  "build_commit": "bc936ab478a7cf6db87406a65225944bfe7e7fac",
+  "start_utc": "2026-11-14T13:40:53.756221+00:00",
+  "end_utc": "2026-11-14T13:43:48.817529+00:00",
+  "wall_s": 175.1,
+  "h1_status": "robust",
+  "h1_robust": true,
+  "fits": [
+    {
+      "design": "NB24",
+      "groups": 950,
+      "p": 0.884182027763917,
+      "p_lo": 0.858794984116801,
+      "p_hi": 0.909025464263842,
+      "sqrt_alpha1": 0.04143156666783678,
+      "sqrt_alpha1_lo": 0.04041171628418964,
+      "sqrt_alpha1_hi": 0.04238970625334927,
+      "W_star": 154.8143889302135,
+      "W_star_lo": 135.23582321034604,
+      "W_star_hi": 179.6883572888141,
+      "boot_ok": 1000,
+      "B": 1000,
+      "block_bootstrap": false,
+      "overlapping_groups": true,
+      "W_star_kwh_per_h": 309.628777860427,
+      "p_below_1": true,
+      "floor_positive": true,
+      "h1_supported": true,
+      "in_criterion": false
+    },
+    {
+      "design": "B1",
+      "groups": 950,
+      "p": 0.8841820279262547,
+      "p_lo": 0.8566294874454798,
+      "p_hi": 0.9088267038531637,
+      "sqrt_alpha1": 0.04143156667520431,
+      "sqrt_alpha1_lo": 0.03511906172535751,
+      "sqrt_alpha1_hi": 0.048562231335211564,
+      "W_star": 154.8143887706926,
+      "W_star_lo": 113.47644611004907,
+      "W_star_hi": 217.83347058582862,
+      "boot_ok": 1000,
+      "B": 1000,
+      "block_bootstrap": true,
+      "overlapping_groups": true,
+      "W_star_kwh_per_h": 309.6287775413852,
+      "p_below_1": true,
+      "floor_positive": true,
+      "h1_supported": true,
+      "in_criterion": true
+    },
+    {
+      "design": "B2",
+      "groups": 600,
+      "p": 0.8766765610342011,
+      "p_lo": 0.8473925798737503,
+      "p_hi": 0.9068241547649393,
+      "sqrt_alpha1": 0.03467400919800828,
+      "sqrt_alpha1_lo": 0.031182991126314095,
+      "sqrt_alpha1_hi": 0.03786705375562343,
+      "W_star": 253.6189760957833,
+      "W_star_lo": 180.45081057755422,
+      "W_star_hi": 375.7337650726055,
+      "boot_ok": 1000,
+      "B": 1000,
+      "block_bootstrap": false,
+      "overlapping_groups": false,
+      "W_star_kwh_per_h": 507.2379521915666,
+      "p_below_1": true,
+      "floor_positive": true,
+      "h1_supported": true,
+      "in_criterion": true
+    },
+    {
+      "design": "B2_N≤500",
+      "groups": 586,
+      "p": 0.8545682100008807,
+      "p_lo": 0.8246083350179135,
+      "p_hi": 0.8943779874076845,
+      "sqrt_alpha1": 0.01630807682401847,
+      "sqrt_alpha1_lo": 0.0,
+      "sqrt_alpha1_hi": 0.029530304166615076,
+      "W_star": 1733.31509686225,
+      "W_star_lo": 343.93910284374255,
+      "W_star_hi": Infinity,
+      "boot_ok": 1000,
+      "B": 1000,
+      "block_bootstrap": false,
+      "overlapping_groups": false,
+      "W_star_kwh_per_h": 3466.6301937245,
+      "p_below_1": true,
+      "floor_positive": false,
+      "h1_supported": false,
+      "in_criterion": false
+    }
+  ],
+  "repro_nb24_point": {
+    "p": {
+      "got": 0.8841820279262547,
+      "expected": 0.884182027763917,
+      "abs_diff": 1.623376988391101e-10
+    },
+    "sqrt_a1": {
+      "got": 0.04143156667520431,
+      "expected": 0.04143156666783678,
+      "abs_diff": 7.36753019703329e-12
+    }
+  },
+  "daily_sums_add_up": {
+    "groups": 950,
+    "missing_in_nb24": 0,
+    "n_equal": true,
+    "max_rel_sse": 7.761463454350352e-16,
+    "max_rel_sy": 6.908122212103658e-16
+  },
+  "b2_groups_per_N": [
+    {
+      "N": 1,
+      "R_N": 50,
+      "households_used": 50,
+      "households_unused": 4317
+    },
+    {
+      "N": 2,
+      "R_N": 50,
+      "households_used": 100,
+      "households_unused": 4267
+    },
+    {
+      "N": 3,
+      "R_N": 50,
+      "households_used": 150,
+      "households_unused": 4217
+    },
+    {
+      "N": 5,
+      "R_N": 50,
+      "households_used": 250,
+      "households_unused": 4117
+    },
+    {
+      "N": 7,
+      "R_N": 50,
+      "households_used": 350,
+      "households_unused": 4017
+    },
+    {
+      "N": 10,
+      "R_N": 50,
+      "households_used": 500,
+      "households_unused": 3867
+    },
+    {
+      "N": 20,
+      "R_N": 50,
+      "households_used": 1000,
+      "households_unused": 3367
+    },
+    {
+      "N": 30,
+      "R_N": 50,
+      "households_used": 1500,
+      "households_unused": 2867
+    },
+    {
+      "N": 50,
+      "R_N": 50,
+      "households_used": 2500,
+      "households_unused": 1867
+    },
+    {
+      "N": 70,
+      "R_N": 50,
+      "households_used": 3500,
+      "households_unused": 867
+    },
+    {
+      "N": 100,
+      "R_N": 43,
+      "households_used": 4300,
+      "households_unused": 67
+    },
+    {
+      "N": 200,
+      "R_N": 21,
+      "households_used": 4200,
+      "households_unused": 167
+    },
+    {
+      "N": 300,
+      "R_N": 14,
+      "households_used": 4200,
+      "households_unused": 167
+    },
+    {
+      "N": 500,
+      "R_N": 8,
+      "households_used": 4000,
+      "households_unused": 367
+    },
+    {
+      "N": 700,
+      "R_N": 6,
+      "households_used": 4200,
+      "households_unused": 167
+    },
+    {
+      "N": 1000,
+      "R_N": 4,
+      "households_used": 4000,
+      "households_unused": 367
+    },
+    {
+      "N": 2000,
+      "R_N": 2,
+      "households_used": 4000,
+      "households_unused": 367
+    },
+    {
+      "N": 3000,
+      "R_N": 1,
+      "households_used": 3000,
+      "households_unused": 1367
+    },
+    {
+      "N": 4000,
+      "R_N": 1,
+      "households_used": 4000,
+      "households_unused": 367
+    }
+  ],
+  "bootstrap_ok": {
+    "B1": [
+      1000,
+      1000
+    ],
+    "B2": [
+      1000,
+      1000
+    ],
+    "B2_N≤500": [
+      1000,
+      1000
+    ]
+  },
+  "groups": {
+    "NB24": 950,
+    "B1": 950,
+    "B2": 600,
+    "B2_N≤500": 586
+  },
+  "n_blocks": 17,
+  "origins": 119,
+  "conclusion": "Khi tính phụ thuộc theo thời gian (bootstrap khối tuần) và loại bỏ chồng lấn giữa các nhóm, khoảng tin cậy của p là [0,857; 0,909] và [0,847; 0,907], đều dưới 1; sàn √α₁ là [3,51; 4,86]% và [3,12; 3,79]%, đều lớn hơn 0. Kết luận H1 vững với các nguồn phụ thuộc này.",
+  "sensitivity": "Phân tích độ nhạy B2 chỉ với N ≤ 500 (586 nhóm): p = 0,855 [0,825; 0,894], sàn √α₁ = 1,63% [0,00; 2,95]%; không thỏa tiêu chí H1 (không vào tiêu chí độ vững).",
+  "checks": {
+    "PASS": 25
+  },
+  "blocking_failures": [],
+  "nonblocking_failures": [],
+  "stages": [
+    {
+      "job": "rows_in",
+      "start_utc": "2026-11-14T13:41:36.685667+00:00",
+      "end_utc": "2026-11-14T13:41:46.364001+00:00",
+      "wall_s": 9.68
+    },
+    {
+      "job": "aggregate_groups",
+      "start_utc": "2026-11-14T13:41:46.364528+00:00",
+      "end_utc": "2026-11-14T13:42:25.231071+00:00",
+      "wall_s": 38.87
+    },
+    {
+      "job": "bu_groups",
+      "start_utc": "2026-11-14T13:42:26.307481+00:00",
+      "end_utc": "2026-11-14T13:42:51.703072+00:00",
+      "wall_s": 25.4
+    },
+    {
+      "job": "score_daily",
+      "start_utc": "2026-11-14T13:42:54.372593+00:00",
+      "end_utc": "2026-11-14T13:43:13.900450+00:00",
+      "wall_s": 19.53
+    },
+    {
+      "job": "fit_point_nb24_groups",
+      "start_utc": "2026-11-14T13:43:14.432744+00:00",
+      "end_utc": "2026-11-14T13:43:14.532413+00:00",
+      "wall_s": 0.1
+    },
+    {
+      "job": "bootstrap_B1",
+      "start_utc": "2026-11-14T13:43:14.606001+00:00",
+      "end_utc": "2026-11-14T13:43:23.696036+00:00",
+      "wall_s": 9.09
+    },
+    {
+      "job": "fit_point_B2",
+      "start_utc": "2026-11-14T13:43:23.696412+00:00",
+      "end_utc": "2026-11-14T13:43:23.742439+00:00",
+      "wall_s": 0.05
+    },
+    {
+      "job": "bootstrap_B2",
+      "start_utc": "2026-11-14T13:43:23.742714+00:00",
+      "end_utc": "2026-11-14T13:43:32.486056+00:00",
+      "wall_s": 8.74
+    },
+    {
+      "job": "fit_point_B2_small",
+      "start_utc": "2026-11-14T13:43:32.487849+00:00",
+      "end_utc": "2026-11-14T13:43:32.542865+00:00",
+      "wall_s": 0.06
+    },
+    {
+      "job": "bootstrap_B2_small",
+      "start_utc": "2026-11-14T13:43:32.543135+00:00",
+      "end_utc": "2026-11-14T13:43:41.525484+00:00",
+      "wall_s": 8.98
+    }
+  ]
+}
