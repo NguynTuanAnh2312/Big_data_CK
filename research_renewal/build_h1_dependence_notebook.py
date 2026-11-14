@@ -439,7 +439,9 @@ def locate(key, name, accept, must_have, label):
     if CONFIG[key]:
         return Path(CONFIG[key])
     hits = find_manifests(IR, name, accept, must_have)
-    checks.require(label + '_FOUND', len(hits) == 1, [str(h) for h in hits], rule=f'Đúng một {label} có hash manifest đã chốt')
+    hits = sorted(hits, key=lambda h: (len(str(h)), str(h)))
+    checks.require(label + '_FOUND', len(hits) >= 1, {'chosen': str(hits[0]) if hits else None, 'duplicates_same_hash': [str(h) for h in hits[1:]]},
+                   rule=f'Ít nhất một {label} có hash manifest đã chốt; nhiều bản cùng hash (vd. thư mục gốc + bản giải nén ZIP) thì lấy đường dẫn ngắn nhất, rồi kiểm sha256 từng tệp của bản đó')
     return hits[0]
 
 

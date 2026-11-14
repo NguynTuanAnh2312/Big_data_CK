@@ -392,14 +392,18 @@ if CONFIG['silver_root']:
     silver_path = Path(CONFIG['silver_root'])
 else:
     hits = find_manifests(IR, 'DATA_MANIFEST.json', lambda v: v.get('data_files_manifest_sha256') == CONFIG['silver_manifest_sha256'], 'silver')
-    checks.require('INPUT_SILVER_FOUND', len(hits) == 1, [str(h) for h in hits], rule='Đúng một DATA NB01 có hash manifest đã chốt')
+    hits = sorted(hits, key=lambda h: (len(str(h)), str(h)))
+    checks.require('INPUT_SILVER_FOUND', len(hits) >= 1, {'chosen': str(hits[0]) if hits else None, 'duplicates_same_hash': [str(h) for h in hits[1:]]},
+                   rule='Ít nhất một DATA NB01 có hash manifest đã chốt; nhiều bản cùng hash thì lấy đường dẫn ngắn nhất')
     silver_path = hits[0] / 'silver'
 DATA_HASH = CONFIG['expected_data_manifest_sha256']
 if CONFIG['data_root']:
     data_root = Path(CONFIG['data_root'])
 else:
     hits = find_manifests(IR, 'DATA_MANIFEST.json', lambda v: v.get('data_files_manifest_sha256') == DATA_HASH, 'series_all_levels')
-    checks.require('INPUT_DATA_FOUND', len(hits) == 1, [str(h) for h in hits], rule='Đúng một DATA NB18 có hash manifest đã chốt')
+    hits = sorted(hits, key=lambda h: (len(str(h)), str(h)))
+    checks.require('INPUT_DATA_FOUND', len(hits) >= 1, {'chosen': str(hits[0]) if hits else None, 'duplicates_same_hash': [str(h) for h in hits[1:]]},
+                   rule='Ít nhất một DATA NB18 có hash manifest đã chốt; nhiều bản cùng hash thì lấy đường dẫn ngắn nhất')
     data_root = hits[0]
 dman, d_fp = verify_manifest(data_root, 'DATA_MANIFEST.json', 'data_files_manifest_sha256', DATA_HASH, deep=CONFIG['verify_input_hashes'])
 checks.require('INPUT_DATA_INTACT', d_fp['hash_ok'] and (d_fp['files_ok'] or not CONFIG['verify_input_hashes']), d_fp,
