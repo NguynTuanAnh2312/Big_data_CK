@@ -17,3 +17,4 @@
   - Ý của giao thức vẫn giữ nguyên: lấy mẫu dòng ngẫu nhiên đơn giản theo seed s, cùng s cho lấy mẫu và `random_state`.
 - **Kiểm tra.** `TRAIN_ROWS_MATCH_FRACTION` vẫn áp dụng. Với s = 20131101, số dòng phải bằng đúng số dòng của NB21 (8.612.837 ở 10%; 25.829.115 ở 30%).
 - **Đã thấy kết quả của NB31 chưa:** chưa (NB31 chưa chạy lần nào).
+- **Chấp thuận.** Chủ dự án chấp thuận A2 ngày 14/11/2026, trước mọi lượt chạy NB31. Đã kiểm `random_state` của NB21: là 20131101 (`config.json` và `STORE_MANIFEST.json` của V2_21_GBM_20261111T075233Z), trùng với s = 20131101, nên không cần sửa đổi riêng cho `random_state`.
