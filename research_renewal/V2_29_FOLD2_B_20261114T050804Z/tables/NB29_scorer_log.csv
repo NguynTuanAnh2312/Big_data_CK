@@ -1,0 +1,6 @@
+utc,call,windows,touches_eval2,frozen_exists,allowed
+2026-11-14T05:08:50.381389+00:00,cand_sel,SEL,False,False,True
+2026-11-14T05:12:32.764331+00:00,reconcile_sel2,SEL,False,False,True
+2026-11-14T05:12:32.765996+00:00,sel2,SEL,False,False,True
+2026-11-14T05:18:29.144954+00:00,cand_eval2,EVAL,True,True,True
+2026-11-14T05:24:45.071692+00:00,all,SEL+EVAL,True,True,True

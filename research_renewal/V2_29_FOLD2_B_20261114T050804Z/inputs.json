@@ -1,0 +1,58 @@
+{
+  "nb29a": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/29a-fold2-build/V2_29_FOLD2_A_20261113T191133Z",
+    "run_id": "V2_29_FOLD2_A_20261113T191133Z",
+    "manifest_sha256": "0e54df6b74e0aa8ebc32cce7a3ade3f95bfbbd157bfc8c483e64d34281f1891c",
+    "hash_ok": true,
+    "files": 55,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "data2": {
+    "path": "/kaggle/input/datasets/nguyentuananh2312/29a-fold2-build/V2_29_FOLD2_A_20261113T191133Z/DATA2",
+    "manifest_sha256": "9619b22c0ba256349703b0efb65cc7bafbafd17758be71cb2f035f6609fd9491",
+    "hash_ok": true,
+    "files": 29,
+    "files_bad": [],
+    "files_ok": true,
+    "deep": true
+  },
+  "fold1_tables": {
+    "dayahead_mase48_eval.csv": {
+      "source": "embedded copy of committed evidence",
+      "run": "V2_23_SELREC_20261111T195548Z",
+      "sha256": "0d15c0182afffdb30a048fbd5ff14a8d7b32dd19a0177f77c91d098b73920bad"
+    },
+    "final_system_by_level.csv": {
+      "source": "embedded copy of committed evidence",
+      "run": "V2_23B_FINAL_20261112T080352Z",
+      "sha256": "afc62fe22bdcad9e5a6eff67f9b8f8f2f81acaafb16f7c3346dd1ccb5df16ea6"
+    },
+    "reconciliation_delta_mase48_pct.csv": {
+      "source": "embedded copy of committed evidence",
+      "run": "V2_23_SELREC_20261111T195548Z",
+      "sha256": "eeae99ce1406f6b5f86246c7203af2a892f510149fa4f5de964489611812c90a"
+    },
+    "tests_h2_h3_f1.csv": {
+      "source": "embedded copy of committed evidence",
+      "run": "V2_23_SELREC_20261111T195548Z",
+      "sha256": "09bb55872b30f6c3ca1b0290e1d673f37a75bab97bd6f28e8f31baf544590975"
+    }
+  },
+  "protocol": {
+    "protocol_tag": "v2-ext-protocol",
+    "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+    "tag_time_utc": "2026-11-13T18:03:06Z",
+    "protocol_files_sha256": {
+      "00_README_QUY_UOC_CHUNG.md": "4057006275f87eccb788b5675be0c15964783b84f6afe11ada074bd38164b8db",
+      "AMENDMENTS.md": "d48f637e332e0eb6e0517c2ae69bcd125a16c5454c0322c6e0ba3edeb6888d6b",
+      "P1_NB29_CACH_HIEU.md": "baf70b95908210ecc528d6a769ed47f71359e06120c1c817a206f9a29f76f017",
+      "P1_NB29_fold2_mua_dong_2012.md": "93d40a45daf8e52da9d00f111d62b178487f55063ec7293b7af73dddf1717add"
+    },
+    "attached_tag_time_files": []
+  },
+  "harness_sha256": "20d142ccb15f8dbebfef4ac888a64f7e353a0182a716fbd3a22abc991c4ed725",
+  "common_sha256": "0a3fb6e70260c806a463a4c89248fd3b22cb22f8506141d5b65febac89c65460",
+  "fixture": false
+}

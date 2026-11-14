@@ -1,0 +1,60 @@
+{
+  "run_id": "V2_29_FOLD2_B_20261114T050804Z",
+  "written_utc": "2026-11-14T05:18:29.038139+00:00",
+  "protocol_tag": "v2-ext-protocol",
+  "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+  "selection_sel2_sha256": "862b5dc6be5eac04556db53595a0f9c7a126a0321f41c02e593979e894535f0f",
+  "d14g2_choice_sha256": "4d643aad1647e3e6d92c287f8fba1c49460860e4e05b9ee45d2b51800414678e",
+  "d14g2": {
+    "model": "RB_SEL",
+    "reconciler": "MinT-shrink",
+    "mean_level_MASE48_SEL2": 0.946867437617237
+  },
+  "d18": {
+    "A": {
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "model": "RB_GBM",
+      "reconciler": "MinT-shrink"
+    },
+    "B": {
+      "levels": [
+        4
+      ],
+      "model": "RB_SEL",
+      "reconciler": "base"
+    },
+    "mean_level_MASE48_SEL2": 0.9432528366677946
+  },
+  "special_case_d14g2_equals_A": false,
+  "scorer_calls_before_freeze": [
+    {
+      "utc": "2026-11-14T05:08:50.381389+00:00",
+      "call": "cand_sel",
+      "windows": "SEL",
+      "touches_eval2": false,
+      "frozen_exists": false,
+      "allowed": true
+    },
+    {
+      "utc": "2026-11-14T05:12:32.764331+00:00",
+      "call": "reconcile_sel2",
+      "windows": "SEL",
+      "touches_eval2": false,
+      "frozen_exists": false,
+      "allowed": true
+    },
+    {
+      "utc": "2026-11-14T05:12:32.765996+00:00",
+      "call": "sel2",
+      "windows": "SEL",
+      "touches_eval2": false,
+      "frozen_exists": false,
+      "allowed": true
+    }
+  ]
+}

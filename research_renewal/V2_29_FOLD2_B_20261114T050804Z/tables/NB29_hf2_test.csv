@@ -1,0 +1,2 @@
+hypothesis,comparison,special_case_d14g2_equals_A,statistic,d14g2_pair,D18,D14g2,diff,ci95_lo,ci95_hi,B,seed,blocks,block_days,eval2_origins,eval2_origins_scored,supported
+H-F2,D18 - D14g2,False,mean over L0-L4 of level-mean MASE48,RB_SEL/MinT-shrink,1.3728461849627935,1.339342921487844,0.033503263474949474,-0.0227758516682,0.09103720017543662,2000,20121101,17,7,119,119,False

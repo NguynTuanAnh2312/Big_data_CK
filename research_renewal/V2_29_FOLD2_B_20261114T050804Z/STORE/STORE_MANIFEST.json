@@ -1,0 +1,97 @@
+{
+  "run_id": "V2_29_FOLD2_B_20261114T050804Z",
+  "notebook": "29b_fold2_select_eval_cpu.ipynb",
+  "fold": 2,
+  "input_store_run_id": "V2_29_FOLD2_A_20261113T191133Z",
+  "input_data_manifest_sha256": "9619b22c0ba256349703b0efb65cc7bafbafd17758be71cb2f035f6609fd9491",
+  "d14g2": "RB_SEL/MinT-shrink",
+  "fixture": false,
+  "files": [
+    {
+      "path": "eval/model=AutoETS_ZZA/part-00008-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 867588,
+      "sha256": "107654477dd74e04167df69e4a34fe7d560fe2d2573782954008425f75b5f655"
+    },
+    {
+      "path": "eval/model=AutoTheta/part-00005-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 857789,
+      "sha256": "e82a02f193fad6c24eeb430451d8d8f7be309c5b7f0935170fbf0af1cdfcc1b9"
+    },
+    {
+      "path": "eval/model=D14g2/part-00015-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 21818536,
+      "sha256": "0e6d704aae6406475c6c95bf0dd0f94b5e4f2b61dedf3f0aa7c12b313f09166e"
+    },
+    {
+      "path": "eval/model=D18/part-00012-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 21745596,
+      "sha256": "b01bce61895a3f5cc6db054d5e9bfb8f0a2ba7a53d25721f33a093cdc138f01a"
+    },
+    {
+      "path": "eval/model=GBM_L4/part-00002-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 23803106,
+      "sha256": "8f8d539c95cbe102523f6f590837383771fac3c9b3e66b92f526014cdda4b4d6"
+    },
+    {
+      "path": "eval/model=GBM_L4_kwh/part-00011-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 23792102,
+      "sha256": "fc6cc9358ab30d7fbc63bfd8604b0e2fae944e8b3c2d727aa271091dde4c2eb1"
+    },
+    {
+      "path": "eval/model=GBM_L4_kwh_BU/part-00007-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 607851,
+      "sha256": "c5a4152ba70e5b78fcdebeb400a77965fd353ccd47696ba00d4cbae2ead56bbf"
+    },
+    {
+      "path": "eval/model=GBM_agg/part-00015-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 607068,
+      "sha256": "1a3441bb66ba63a25d4dbc31cedd83c4fa2da89946e03261d7cad5239fa38e16"
+    },
+    {
+      "path": "eval/model=GBM_agg%2FGBM_L4/part-00009-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 24508894,
+      "sha256": "f077f437be324adf5fd062f22dbb1babf81670945d8b7c0dd5a16e67d90987a1"
+    },
+    {
+      "path": "eval/model=RB_GBM/part-00010-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 128460099,
+      "sha256": "bcc6703fa8549b4114dcd16fb863cac3117846818bcabc4517a6da2dba1f5e04"
+    },
+    {
+      "path": "eval/model=RB_SEL/part-00000-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 127757001,
+      "sha256": "31cc40450ab2efabe0bc4e2671a283d8e960ce2dea17183f888ab099f867fe1c"
+    },
+    {
+      "path": "eval/model=SEL_DA/part-00010-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 24507160,
+      "sha256": "04854c5217a1132af7e0081bdc1825303fd03bdff8015612c6904448d62aeae4"
+    },
+    {
+      "path": "eval/model=SN336/part-00014-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 24432461,
+      "sha256": "425206e01cf70f90c10968b00157d0134bd625de1ef699753088718c232cd561"
+    },
+    {
+      "path": "eval/model=SN48/part-00010-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 24436096,
+      "sha256": "faf57d3147dc7231343581e33753f23061754906882e7d413f9694ec8d10861c"
+    },
+    {
+      "path": "eval/model=SWA7/part-00002-f890f964-3424-4cfd-acd5-74eea3735b52.c000.zstd.parquet",
+      "bytes": 24496766,
+      "sha256": "b9e87fc128c0bdabd2f82675312137acecb5a029ee21363066f1722869c8fc73"
+    },
+    {
+      "path": "eval_series.parquet",
+      "bytes": 15075179,
+      "sha256": "586ab8fd93674b05813dae3c7b8a6c2a35ea97481f8f69ad8667ad08ede11b2d"
+    },
+    {
+      "path": "reconcile_diag.parquet",
+      "bytes": 67043,
+      "sha256": "7b7931fd0575bc8b3d6613500d976370270f2a53b66675e2b96d045e4842a97b"
+    }
+  ],
+  "store_files_manifest_sha256": "6044641eca0b388b3f5adb6c994ce85a57d3195314a63f255e2c89548b91e6fd"
+}

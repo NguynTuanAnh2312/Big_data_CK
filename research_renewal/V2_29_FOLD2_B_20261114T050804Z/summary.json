@@ -1,0 +1,211 @@
+{
+  "run_id": "V2_29_FOLD2_B_20261114T050804Z",
+  "notebook": "29b_fold2_select_eval_cpu.ipynb",
+  "fixture": false,
+  "protocol_tag": "v2-ext-protocol",
+  "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+  "build_commit": "84199c02fa6efd6cb9994307c64fb9e9b033b9d1",
+  "input_nb29a_run_id": "V2_29_FOLD2_A_20261113T191133Z",
+  "start_utc": "2026-11-14T05:08:04.514347+00:00",
+  "end_utc": "2026-11-14T05:38:23.149927+00:00",
+  "wall_s": 1818.6,
+  "panel_households": 3921,
+  "panel_step": "F2",
+  "d14g2": {
+    "model": "RB_SEL",
+    "reconciler": "MinT-shrink",
+    "mean_level_MASE48_SEL2": 0.946867437617237
+  },
+  "d18_mean_level_MASE48_SEL2": 0.9432528366677946,
+  "special_case_d14g2_equals_A": false,
+  "sel2_frozen_utc": "2026-11-14T05:18:29.038139+00:00",
+  "hf2": {
+    "hypothesis": "H-F2",
+    "comparison": "D18 - D14g2",
+    "special_case_d14g2_equals_A": false,
+    "statistic": "mean over L0-L4 of level-mean MASE48",
+    "d14g2_pair": "RB_SEL/MinT-shrink",
+    "D18": 1.3728461849627935,
+    "D14g2": 1.339342921487844,
+    "diff": 0.033503263474949474,
+    "ci95_lo": -0.0227758516682,
+    "ci95_hi": 0.09103720017543662,
+    "B": 2000,
+    "seed": 20121101,
+    "blocks": 17,
+    "block_days": 7,
+    "eval2_origins": 119,
+    "eval2_origins_scored": 119,
+    "supported": false
+  },
+  "hf2_supported": false,
+  "conclusion": "Trên fold mùa đông 2012–2013, lợi thế của hệ thống hai sản phẩm không được xác nhận (chênh lệch 0,0335, khoảng tin cậy 95% [-0,0228; 0,0910] chứa 0). D18 giữ vai trò kết quả khám phá; kết luận chính của đồ án dựa trên D14g.",
+  "eval2_mean_level_MASE48": {
+    "SN48": 1.635162237343555,
+    "GBM_agg/GBM_L4": 1.5885342500316315,
+    "RB_GBM/base": 1.601574574902091,
+    "RB_GBM/MinT-shrink": 1.389606137545678,
+    "D14g2": 1.339342921487844,
+    "D18": 1.3728461849627933
+  },
+  "secondary": [
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total",
+      "level": 0,
+      "mean_diff": 3.26940512061395,
+      "p": 0.031420037600380875,
+      "p_holm": 0.28278033840342787
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/Std",
+      "level": 1,
+      "mean_diff": 2.839296184701742,
+      "p": 0.019094912659445115,
+      "p_holm": 0.19094912659445115
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/Std/Adversity",
+      "level": 2,
+      "mean_diff": 0.36743936205747263,
+      "p": 0.050013096776995496,
+      "p_holm": 0.35009167743896846
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/Std/Affluent",
+      "level": 2,
+      "mean_diff": 1.680323552451703,
+      "p": 0.012112437944032835,
+      "p_holm": 0.1332368173843612
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/Std/Comfortable",
+      "level": 2,
+      "mean_diff": 0.5585006625510255,
+      "p": 0.03707901147659233,
+      "p_holm": 0.29663209181273864
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/Std/Other-U",
+      "level": 2,
+      "mean_diff": 0.018120497118811908,
+      "p": 0.13807386750295414,
+      "p_holm": 0.6903693375147707
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/ToU",
+      "level": 1,
+      "mean_diff": 0.3760192386574241,
+      "p": 0.1632275243169251,
+      "p_holm": 0.6903693375147707
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/ToU/Adversity",
+      "level": 2,
+      "mean_diff": 0.04690883557263588,
+      "p": 0.2804899933121315,
+      "p_holm": 0.6903693375147707
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/ToU/Affluent",
+      "level": 2,
+      "mean_diff": 0.20351191918484787,
+      "p": 0.16421316806298397,
+      "p_holm": 0.6903693375147707
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/ToU/Comfortable",
+      "level": 2,
+      "mean_diff": 0.08047044157119979,
+      "p": 0.06548772451052906,
+      "p_holm": 0.39292634706317436
+    },
+    {
+      "test": "(a) A vs D14g2, DM-HLN",
+      "unique_id": "Total/ToU/Other-U",
+      "level": 2,
+      "mean_diff": -0.0019563133292176847,
+      "p": 0.5366689166188217,
+      "p_holm": 0.6903693375147707
+    },
+    {
+      "test": "(b) A vs D14g2 at L3, sign + paired bootstrap",
+      "unique_id": NaN,
+      "level": 3,
+      "mean_diff": 0.011099235928567508,
+      "p": 3.5883588815862885e-07,
+      "p_holm": 4.306030657903546e-06
+    },
+    {
+      "test": "(c) H2: GBM_L4 vs SN48 at L4",
+      "unique_id": NaN,
+      "level": 4,
+      "mean_diff": -0.3146337565239938,
+      "p": 0.0,
+      "p_holm": 0.0
+    },
+    {
+      "test": "(d) H3: RB_GBM/MinT-wls vs RB_GBM/base at L3",
+      "unique_id": NaN,
+      "level": 3,
+      "mean_diff": -0.03465361799929275,
+      "p": 7.981384997696379e-17,
+      "p_holm": 1.0375800497005293e-15
+    }
+  ],
+  "h2_fold2_supported": true,
+  "h3_fold2_supported": true,
+  "eval2_origins_scored": 119,
+  "checks": {
+    "PASS": 39
+  },
+  "blocking_failures": [],
+  "nonblocking_failures": [],
+  "stages": [
+    {
+      "job": "select_sel2",
+      "start_utc": "2026-11-14T05:08:50.340702+00:00",
+      "end_utc": "2026-11-14T05:12:32.454642+00:00",
+      "wall_s": 222.11
+    },
+    {
+      "job": "reconcile_sel2",
+      "start_utc": "2026-11-14T05:12:32.542527+00:00",
+      "end_utc": "2026-11-14T05:18:11.032288+00:00",
+      "wall_s": 338.49
+    },
+    {
+      "job": "choose_freeze",
+      "start_utc": "2026-11-14T05:18:11.124419+00:00",
+      "end_utc": "2026-11-14T05:18:29.042108+00:00",
+      "wall_s": 17.92
+    },
+    {
+      "job": "unlock_score",
+      "start_utc": "2026-11-14T05:18:29.118363+00:00",
+      "end_utc": "2026-11-14T05:38:09.083995+00:00",
+      "wall_s": 1179.97
+    },
+    {
+      "job": "tests",
+      "start_utc": "2026-11-14T05:38:09.228299+00:00",
+      "end_utc": "2026-11-14T05:38:18.606824+00:00",
+      "wall_s": 9.38
+    },
+    {
+      "job": "fold_comparison",
+      "start_utc": "2026-11-14T05:38:18.739327+00:00",
+      "end_utc": "2026-11-14T05:38:20.735276+00:00",
+      "wall_s": 2.0
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+[
+  {
+    "name": "PROTOCOL_TAG",
+    "status": "PASS",
+    "value": {
+      "protocol_tag": "v2-ext-protocol",
+      "protocol_commit": "f99663de2b2ca5f741e160486f7bfd7084e35ed4",
+      "tag_time_utc": "2026-11-13T18:03:06Z",
+      "protocol_files_sha256": {
+        "00_README_QUY_UOC_CHUNG.md": "4057006275f87eccb788b5675be0c15964783b84f6afe11ada074bd38164b8db",
+        "AMENDMENTS.md": "d48f637e332e0eb6e0517c2ae69bcd125a16c5454c0322c6e0ba3edeb6888d6b",
+        "P1_NB29_CACH_HIEU.md": "baf70b95908210ecc528d6a769ed47f71359e06120c1c817a206f9a29f76f017",
+        "P1_NB29_fold2_mua_dong_2012.md": "93d40a45daf8e52da9d00f111d62b178487f55063ec7293b7af73dddf1717add"
+      },
+      "attached_tag_time_files": []
+    },
+    "rule": "Tag v2-ext-protocol phải tồn tại (commit nhúng lúc dựng); TAG_TIME.txt đính kèm phải trùng commit",
+    "blocking": true
+  },
+  {
+    "name": "CONFIG_MATCHES_PROTOCOL",
+    "status": "PASS",
+    "value": "trùng mọi khóa",
+    "rule": "Không đổi tham số, ngưỡng, seed, cửa sổ đã ghi trong P1",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_NB29A_FOUND",
+    "status": "PASS",
+    "value": [
+      "/kaggle/input/datasets/nguyentuananh2312/29a-fold2-build/V2_29_FOLD2_A_20261113T191133Z/STORE2"
+    ],
+    "rule": "Output NB29a có STORE2/STORE_MANIFEST.json",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_STORE2_INTACT",
+    "status": "PASS",
+    "value": {
+      "manifest_sha256": "0e54df6b74e0aa8ebc32cce7a3ade3f95bfbbd157bfc8c483e64d34281f1891c",
+      "hash_ok": true,
+      "files": 55,
+      "files_bad": [],
+      "files_ok": true,
+      "deep": true
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_DATA2_INTACT",
+    "status": "PASS",
+    "value": {
+      "manifest_sha256": "9619b22c0ba256349703b0efb65cc7bafbafd17758be71cb2f035f6609fd9491",
+      "hash_ok": true,
+      "files": 29,
+      "files_bad": [],
+      "files_ok": true,
+      "deep": true
+    },
+    "rule": "DATA2 có đúng hash mà STORE2 ghi (input_data_manifest_sha256)",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_NOT_SCORED_BEFORE",
+    "status": "PASS",
+    "value": false,
+    "rule": "NB29a không chấm origin nào của fold 2",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_FIXTURE_MATCH",
+    "status": "PASS",
+    "value": {
+      "store_fixture": false,
+      "notebook_fixture": false
+    },
+    "rule": "Lượt thật không được dùng kho FIXTURE",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_NB29A_CHECKS",
+    "status": "PASS",
+    "value": {
+      "checks": 51,
+      "blocking_fail": [],
+      "nonblocking_fail": [
+        "SCALE_PAIRS_AGGREGATES"
+      ]
+    },
+    "rule": "Mọi check chặn của NB29a PASS",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_SAME_ORIGINS",
+    "status": "PASS",
+    "value": {
+      "EVAL": [
+        "2012-11-01",
+        "2013-02-27",
+        119
+      ],
+      "SEL": [
+        "2012-09-01",
+        "2012-10-31",
+        61
+      ]
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "INPUT_FOLD1_TABLES",
+    "status": "PASS",
+    "value": {
+      "dayahead_mase48_eval.csv": {
+        "source": "embedded copy of committed evidence",
+        "run": "V2_23_SELREC_20261111T195548Z",
+        "sha256": "0d15c0182afffdb30a048fbd5ff14a8d7b32dd19a0177f77c91d098b73920bad"
+      },
+      "final_system_by_level.csv": {
+        "source": "embedded copy of committed evidence",
+        "run": "V2_23B_FINAL_20261112T080352Z",
+        "sha256": "afc62fe22bdcad9e5a6eff67f9b8f8f2f81acaafb16f7c3346dd1ccb5df16ea6"
+      },
+      "reconciliation_delta_mase48_pct.csv": {
+        "source": "embedded copy of committed evidence",
+        "run": "V2_23_SELREC_20261111T195548Z",
+        "sha256": "eeae99ce1406f6b5f86246c7203af2a892f510149fa4f5de964489611812c90a"
+      },
+      "tests_h2_h3_f1.csv": {
+        "source": "embedded copy of committed evidence",
+        "run": "V2_23_SELREC_20261111T195548Z",
+        "sha256": "09bb55872b30f6c3ca1b0290e1d673f37a75bab97bd6f28e8f31baf544590975"
+      }
+    },
+    "rule": "4 bảng fold 1 (NB23, NB23b) có sha256 trùng bằng chứng đã commit",
+    "blocking": true
+  },
+  {
+    "name": "CALENDAR_CONTIGUOUS",
+    "status": "PASS",
+    "value": {
+      "origins": 180,
+      "eval_first_index": 61
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "CANDIDATES_IN_STORE",
+    "status": "PASS",
+    "value": {
+      "need": [
+        "AutoETS_ZZA",
+        "AutoTheta",
+        "GBM_L4",
+        "GBM_L4_kwh",
+        "GBM_L4_kwh_BU",
+        "GBM_agg",
+        "SN336",
+        "SN48",
+        "SWA7"
+      ],
+      "store": [
+        "AutoETS_ZZA",
+        "AutoTheta",
+        "GBM_L4",
+        "GBM_L4_kwh",
+        "GBM_L4_kwh_BU",
+        "GBM_agg",
+        "SN336",
+        "SN48",
+        "SWA7"
+      ]
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "SELECTION_COMPLETE",
+    "status": "PASS",
+    "value": 4011,
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "V1_EXCLUDED",
+    "status": "PASS",
+    "value": {
+      "candidates": [
+        "AutoETS_ZZA",
+        "AutoTheta",
+        "GBM_L4",
+        "GBM_L4_kwh",
+        "GBM_L4_kwh_BU",
+        "GBM_agg",
+        "SN336",
+        "SN48",
+        "SWA7"
+      ],
+      "chosen": [
+        "GBM_L4",
+        "GBM_L4_kwh",
+        "GBM_L4_kwh_BU",
+        "SN336",
+        "SN48",
+        "SWA7"
+      ]
+    },
+    "rule": "Ứng viên như NB23(b) trừ V1 và intraday",
+    "blocking": true
+  },
+  {
+    "name": "HIERARCHY_MATRIX",
+    "status": "PASS",
+    "value": {
+      "n_agg": 90,
+      "n_bottom": 3921
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "BASE_GRID_COMPLETE_SEL2",
+    "status": "PASS",
+    "value": [
+      {
+        "base": 0,
+        "rows": 11744208,
+        "filled": 0,
+        "null_after_fill": 0,
+        "max_oi": 60
+      },
+      {
+        "base": 1,
+        "rows": 11744208,
+        "filled": 0,
+        "null_after_fill": 0,
+        "max_oi": 60
+      }
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "SEL2_BASE_HAS_ONLY_SEL2",
+    "status": "PASS",
+    "value": [
+      {
+        "base": 0,
+        "rows": 11744208,
+        "filled": 0,
+        "null_after_fill": 0,
+        "max_oi": 60
+      },
+      {
+        "base": 1,
+        "rows": 11744208,
+        "filled": 0,
+        "null_after_fill": 0,
+        "max_oi": 60
+      }
+    ],
+    "rule": "Bảng nền của lượt 1 chỉ có origin SEL2 (khóa theo cấu trúc)",
+    "blocking": true
+  },
+  {
+    "name": "RB_GBM_BASE_MATCHES_SOURCE_SEL2",
+    "status": "PASS",
+    "value": [
+      2.9183801220701515e-15,
+      true,
+      5
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RB_GBM_BU_MATCHES_STORED_BU_SEL2",
+    "status": "PASS",
+    "value": [
+      1.1932404694544202e-08,
+      true,
+      4
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RB_SEL_BASE_MATCHES_SELECTION_SEL2",
+    "status": "PASS",
+    "value": [
+      1.1998836244859116e-14,
+      true,
+      5
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RECONCILED_EVERY_ORIGIN_SEL2",
+    "status": "PASS",
+    "value": {
+      "RB_GBM/BU": 61,
+      "RB_GBM/MinT-ols": 61,
+      "RB_GBM/MinT-shrink": 61,
+      "RB_GBM/MinT-wls": 61,
+      "RB_GBM/MinT-wlsvar": 61,
+      "RB_GBM/TD": 61,
+      "RB_GBM/base": 61,
+      "RB_SEL/BU": 61,
+      "RB_SEL/MinT-ols": 61,
+      "RB_SEL/MinT-shrink": 61,
+      "RB_SEL/MinT-wls": 61,
+      "RB_SEL/MinT-wlsvar": 61,
+      "RB_SEL/TD": 61,
+      "RB_SEL/base": 61
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RECON_COHERENT_SEL2",
+    "status": "PASS",
+    "value": {
+      "max_abs_coherence_error": 0.0
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "D14G2_CANDIDATE_PAIRS",
+    "status": "PASS",
+    "value": [
+      {
+        "model": "RB_SEL",
+        "reconciler": "MinT-shrink",
+        "levels": 5
+      },
+      {
+        "model": "RB_GBM",
+        "reconciler": "MinT-shrink",
+        "levels": 5
+      },
+      {
+        "model": "RB_SEL",
+        "reconciler": "base",
+        "levels": 5
+      },
+      {
+        "model": "RB_GBM",
+        "reconciler": "BU",
+        "levels": 5
+      },
+      {
+        "model": "RB_SEL",
+        "reconciler": "TD",
+        "levels": 5
+      },
+      {
+        "model": "RB_SEL",
+        "reconciler": "MinT-ols",
+        "levels": 5
+      },
+      {
+        "model": "RB_GBM",
+        "reconciler": "MinT-wlsvar",
+        "levels": 5
+      },
+      {
+        "model": "RB_SEL",
+        "reconciler": "MinT-wls",
+        "levels": 5
+      },
+      {
+        "model": "RB_GBM",
+        "reconciler": "MinT-wls",
+        "levels": 5
+      },
+      {
+        "model": "RB_GBM",
+        "reconciler": "base",
+        "levels": 5
+      },
+      {
+        "model": "RB_GBM",
+        "reconciler": "TD",
+        "levels": 5
+      },
+      {
+        "model": "RB_GBM",
+        "reconciler": "MinT-ols",
+        "levels": 5
+      },
+      {
+        "model": "RB_SEL",
+        "reconciler": "MinT-wlsvar",
+        "levels": 5
+      },
+      {
+        "model": "RB_SEL",
+        "reconciler": "BU",
+        "levels": 5
+      }
+    ],
+    "rule": "14 cặp, mỗi cặp đủ 5 cấp",
+    "blocking": true
+  },
+  {
+    "name": "D14G2_CHOSEN_ON_SEL2_ONLY",
+    "status": "PASS",
+    "value": {
+      "windows_in_choice_data": [
+        "SEL"
+      ],
+      "max_origin": "2012-10-31 00:00:00",
+      "eval2_calls_before_choice": 0,
+      "d14g2": "RB_SEL/MinT-shrink",
+      "mean_level_MASE48_SEL2": 0.946867437617237
+    },
+    "rule": "D14g2 chọn chỉ trên eval SEL2; chưa lượt chấm nào chạm EVAL2",
+    "blocking": true
+  },
+  {
+    "name": "BASE_GRID_COMPLETE_ALL",
+    "status": "PASS",
+    "value": [
+      {
+        "base": 0,
+        "rows": 34655040,
+        "filled": 0,
+        "null_after_fill": 0,
+        "max_oi": 179
+      },
+      {
+        "base": 1,
+        "rows": 34655040,
+        "filled": 0,
+        "null_after_fill": 0,
+        "max_oi": 179
+      }
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RB_GBM_BASE_MATCHES_SOURCE_EVAL2",
+    "status": "PASS",
+    "value": [
+      1.099713905224431e-15,
+      true,
+      5
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RB_GBM_BU_MATCHES_STORED_BU_EVAL2",
+    "status": "PASS",
+    "value": [
+      7.911422587103271e-09,
+      true,
+      4
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RB_SEL_BASE_MATCHES_SELECTION_EVAL2",
+    "status": "PASS",
+    "value": [
+      1.1084803739402714e-14,
+      true,
+      5
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RECONCILED_EVERY_ORIGIN_EVAL2",
+    "status": "PASS",
+    "value": {
+      "RB_GBM/BU": 119,
+      "RB_GBM/MinT-ols": 119,
+      "RB_GBM/MinT-shrink": 119,
+      "RB_GBM/MinT-wls": 119,
+      "RB_GBM/MinT-wlsvar": 119,
+      "RB_GBM/TD": 119,
+      "RB_GBM/base": 119,
+      "RB_SEL/BU": 119,
+      "RB_SEL/MinT-ols": 119,
+      "RB_SEL/MinT-shrink": 119,
+      "RB_SEL/MinT-wls": 119,
+      "RB_SEL/MinT-wlsvar": 119,
+      "RB_SEL/TD": 119,
+      "RB_SEL/base": 119
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "RECON_COHERENT_EVAL2",
+    "status": "PASS",
+    "value": {
+      "max_abs_coherence_error": 0.0
+    },
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "VAR_METHODS_FALLBACK_ONLY_EARLY_SEL2",
+    "status": "PASS",
+    "value": [
+      {
+        "model": "RB_GBM",
+        "variant": "MinT-shrink",
+        "origins": "7",
+        "last": "2012-09-07"
+      },
+      {
+        "model": "RB_GBM",
+        "variant": "MinT-wlsvar",
+        "origins": "7",
+        "last": "2012-09-07"
+      },
+      {
+        "model": "RB_SEL",
+        "variant": "MinT-shrink",
+        "origins": "7",
+        "last": "2012-09-07"
+      },
+      {
+        "model": "RB_SEL",
+        "variant": "MinT-wlsvar",
+        "origins": "7",
+        "last": "2012-09-07"
+      }
+    ],
+    "rule": "MinT-wls cấu trúc chỉ ở các origin SEL2 đầu (< 7 origin trước)",
+    "blocking": false
+  },
+  {
+    "name": "A_COHERENT_L0_L3",
+    "status": "PASS",
+    "value": {
+      "max_parent_child_error_L0_L3": 2.7284841053187847e-11,
+      "origins": 180
+    },
+    "rule": "Sản phẩm A (RB_GBM/MinT-shrink) nhất quán cha–con ở L0–L3, sai lệch < 1e-6 ở mọi origin",
+    "blocking": true
+  },
+  {
+    "name": "SERIES_ROWS_UNIQUE",
+    "status": "PASS",
+    "value": 1,
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "EVAL2_ORIGINS_SCORED",
+    "status": "PASS",
+    "value": {
+      "eval2_origins": 119,
+      "scored": 119,
+      "not_scored": []
+    },
+    "rule": "Cách hiểu 17: báo số origin EVAL2 thực được chấm (mặt nạ F1 có thể bỏ cả ngày)",
+    "blocking": false
+  },
+  {
+    "name": "HF2_POINT_MATCHES_TABLE",
+    "status": "PASS",
+    "value": {
+      "D18": [
+        1.3728461849627935,
+        1.3728461849627933
+      ],
+      "D14g2": [
+        1.339342921487844,
+        1.339342921487844
+      ]
+    },
+    "rule": "Ước lượng điểm của bootstrap = số trong NB29_mase48_by_level.csv",
+    "blocking": true
+  },
+  {
+    "name": "SECONDARY_TESTS_RUN",
+    "status": "PASS",
+    "value": {
+      "rows": 14,
+      "expected": 14,
+      "finite_p_share": 1.0
+    },
+    "rule": "DM-HLN (a) cho mọi chuỗi L0–L2 (11 ở lượt thật) + (b) + (c) + (d), Holm trong họ",
+    "blocking": true
+  },
+  {
+    "name": "FOLD1_FINAL_TABLE_FORMAT",
+    "status": "PASS",
+    "value": [
+      ",,MASE48,MASE48,nMAE,nMAE",
+      "window,,EVAL,SEL,EVAL,SEL",
+      "system,level,,,,"
+    ],
+    "rule": "",
+    "blocking": true
+  },
+  {
+    "name": "SEL2_FROZEN_BEFORE_EVAL2",
+    "status": "PASS",
+    "value": {
+      "sel2_frozen_utc": "2026-11-14T05:18:29.038139+00:00",
+      "first_eval2_call_utc": "2026-11-14T05:18:29.144954+00:00",
+      "first_eval2_call": "cand_eval2",
+      "calls_before_freeze": [
+        "cand_sel",
+        "reconcile_sel2",
+        "sel2"
+      ]
+    },
+    "rule": "sel2_frozen.json ghi trước lần đọc đầu tiên một origin EVAL2",
+    "blocking": true
+  },
+  {
+    "name": "SEL2_FROZEN_FILES_UNCHANGED",
+    "status": "PASS",
+    "value": {
+      "selection_sel2_sha256": "862b5dc6be5eac04556db53595a0f9c7a126a0321f41c02e593979e894535f0f",
+      "d14g2_choice_sha256": "4d643aad1647e3e6d92c287f8fba1c49460860e4e05b9ee45d2b51800414678e"
+    },
+    "rule": "",
+    "blocking": true
+  }
+]
