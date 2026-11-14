@@ -1249,7 +1249,7 @@ def run_config(J, C):
 # =============================================================================== NB30 wrapper (protocol P2, D21)
 import argparse, hashlib, platform, shutil, subprocess, tempfile
 
-NB30_META = {'build_commit': 'b59bfee796159fc524b3c555e64e0f3d8b2870ac',
+NB30_META = {'build_commit': 'fc1cd41140af9eb29925bcd3fa40fd01f9d12e0e',
  'nb25_job_sha256': '0508cee72f10be3ab6815fd66bcf1647f0666c9a4c42b5466ce9c63454a08ee6',
  'nb25b_job_sha256': '99aaa08e72ecfd43b1f64c1d92dae6e0910794b9cd04142afce30acafe088f12',
  'nb25b_run': 'V2_25B_ETL_20261112T082157Z',
