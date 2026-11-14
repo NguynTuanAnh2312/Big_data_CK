@@ -1,0 +1,2 @@
+train_path,n_points,n_distinct_rows,a_seconds,b_seconds_per_million_rows,a_ci95_lo,a_ci95_hi,b_ci95_lo_per_million,b_ci95_hi_per_million,bootstrap_B,bootstrap_valid,seed,r2
+spark_xgb_nw4,9,7,27.78369838616349,41.34016992868003,13.678233322646358,41.642207338677636,40.8688175479719,42.04798505179612,1000,1000,20131101,0.9997582418839324

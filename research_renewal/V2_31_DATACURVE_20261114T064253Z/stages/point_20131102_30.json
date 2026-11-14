@@ -1,0 +1,31 @@
+{
+ "run_id": "V2_31_DATACURVE_20261114T064253Z",
+ "point": {
+  "seed": 20131102,
+  "fraction": 0.3,
+  "status": "ok",
+  "n_rows": 25822497,
+  "train_seconds": 1089.78,
+  "train_path": "spark_xgb_nw4",
+  "errors": [],
+  "train_min_ds": "2012-07-01 00:30:00",
+  "train_max_ds": "2013-09-01 00:00:00",
+  "predict_seconds": 159.68,
+  "fc_origin_min": "2013-09-01 00:00:00",
+  "fc_origin_max": "2013-10-31 00:00:00",
+  "fc_origins": 61,
+  "fc_rows": 12786576,
+  "mase48_L4_sel": 0.7569602911502016,
+  "nmae_L4_sel": 0.4334385598343509,
+  "households_scored": 4367,
+  "origins_scored": 61,
+  "score_seconds": 48.16,
+  "point_seconds": 1298.84
+ },
+ "timing": {
+  "job": "point_20131102_30",
+  "start_utc": "2026-11-14T07:04:46.554506+00:00",
+  "end_utc": "2026-11-14T07:26:31.045400+00:00",
+  "wall_s": 1304.49
+ }
+}
