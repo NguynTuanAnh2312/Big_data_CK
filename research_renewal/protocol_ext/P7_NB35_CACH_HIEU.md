@@ -60,7 +60,7 @@ Các điểm dưới đây được nêu khi đọc `P7_NB35_thoi_tiet.md` và �
     - **`WEATHER_UTC_ASOF`:** chọn 100 cặp (khe nửa giờ trong [01/07/2012, 28/02/2014], biến) bằng `default_rng(20131101)`. Dựng lại từ tệp gốc: thời điểm quan trắc được dùng phải ≤ thời điểm yêu cầu và cách không quá 3 giờ; giá trị phải là NaN khi và chỉ khi không có quan trắc nào trong 3 giờ đó.
     - **`A1_NO_FUTURE`:** chọn 50 bộ (chuỗi, origin) từ bảng đặc trưng, seed 20131101. Giá trị A1 trên các dòng đó phải trùng bảng thời tiết theo `ds`, và thời điểm quan trắc muộn nhất mà mọi cột A1 dùng phải ≤ origin.
     - **`A2_LABELLED_ORACLE`:** mọi dòng có A2 trong mọi bảng đều có cột `oracle_note` khác rỗng. Mọi nhãn A2 trong hình đều chứa chữ "oracle", và mỗi hình có A2 ghi câu nhãn của P7.
-    - **`BASE_REPRO`:** |MASE48 L0 SEL của `GBM_agg` chạy lại − 0,6892289| ≤ 1e-3. Số mốc là MASE48 L0 SEL của `GBM_agg` trong `eval_series` của NB21. Check này không chặn: FAIL thì vẫn so với bản chạy lại, như điểm 8.
+    - **`BASE_REPRO`:** |MASE48 L0 SEL của `GBM_agg` chạy lại − 0,6892287| ≤ 1e-3. Số mốc là MASE48 L0 SEL của `GBM_agg` trong `eval_series` của NB21. Check này không chặn: FAIL thì vẫn so với bản chạy lại, như điểm 8.
 15. **Chạy tiếp.** Mỗi lần fit xong ghi `stages/<họ>_<biến thể>_<lượt>.json` cùng các tổng đủ nhỏ:
     - (chuỗi × origin) ở L0–L3;
     - (chuỗi × tầng) ở L4;
