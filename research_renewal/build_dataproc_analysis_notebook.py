@@ -579,17 +579,11 @@ vs = pd.concat([pd.DataFrame([{'where': 'Kaggle (NB25/NB25b)', **CONFIG['kaggle_
 vs['image_used'] = META.get('image_used')
 vs['image_full'] = ', '.join(IMAGE_FULL) or None
 with open(out / 'dataproc' / 'VERSION_DIFF.md', 'a', encoding='utf-8') as fh:
-    fh.write(f"
-## Môi trường thực tế của lượt `{META.get('run_id')}`
-
-Image: `{META.get('image_used')}`, bản đầy đủ `{', '.join(IMAGE_FULL) or 'không rõ'}`.
-
-"
-             + '| ' + ' | '.join(vs.columns) + ' |
-|' + '---|' * len(vs.columns) + '
-'
-             + ''.join('| ' + ' | '.join(str(v) for v in row) + ' |
-' for row in vs.fillna('').itertuples(index=False)))
+    NL = chr(10)
+    fh.write(NL + f"## Môi trường thực tế của lượt `{META.get('run_id')}`" + NL + NL
+             + f"Image: `{META.get('image_used')}`, bản đầy đủ `{', '.join(IMAGE_FULL) or 'không rõ'}`." + NL + NL
+             + '| ' + ' | '.join(vs.columns) + ' |' + NL + '|' + '---|' * len(vs.columns) + NL
+             + ''.join('| ' + ' | '.join(str(v) for v in row) + ' |' + NL for row in vs.fillna('').itertuples(index=False)))
 vs.to_csv(out / 'tables' / 'NB30_versions.csv', index=False)
 display(vs)
 '''))
