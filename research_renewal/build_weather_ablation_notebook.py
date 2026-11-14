@@ -1301,7 +1301,7 @@ ax.set_xscale('log'); ax.set_yscale('log')
 ax.set_xlabel('Tải trung bình của nhóm W (kWh/h)')
 ax.set_ylabel('CV(RMSE) của BU trên EVAL')
 fmt = matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:g}'.replace('.', ','))
-ax.xaxis.set_major_formatter(fmt); ax.yaxis.set_major_formatter(fmt)
+ax.xaxis.set_major_formatter(fmt); ax.yaxis.set_major_formatter(fmt); ax.yaxis.set_minor_formatter(fmt)
 ax.legend(loc='upper right', fontsize=8.5)
 fig.text(0.01, -0.02, 'A2: ' + ORACLE_NOTE + '.', fontsize=7.5, ha='left', va='top')
 fig.tight_layout()
@@ -1365,16 +1365,17 @@ for ax, w in zip(axes, ('SEL', 'EVAL')):
         ax.bar(x, vals, width=0.34, color=VCOL[v], label=VLABEL[v] if w == 'SEL' else None, edgecolor='white', linewidth=1)
         for xi, yv in zip(x, vals):
             if np.isfinite(yv):
-                ax.annotate(f'{yv:.1f}'.replace('.', ','), (xi, yv), xytext=(0, 3 if yv >= 0 else -10), textcoords='offset points', ha='center', fontsize=7.5)
+                ax.annotate(f'{yv:.1f}'.replace('.', ',').replace('-', '−'), (xi, yv), xytext=(0, 3 if yv >= 0 else -10), textcoords='offset points', ha='center', fontsize=7.5)
         if w == 'SEL':
             labels_.append(VLABEL[v])
+    ax.margins(y=0.15)
     ax.axhline(0, color='black', lw=0.8)
     ax.axhline(CONFIG['a1_helps_delta_pct'], color='#6e7781', lw=1, ls='--')
     ax.set_xticks(range(5), [f'L{l}' for l in range(5)])
     ax.set_xlabel(f'Cấp ({w})')
     ax.grid(axis='x', visible=False)
 axes[0].set_ylabel('ΔMASE48 so với gốc (%)')
-axes[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:g}'.replace('.', ',')))
+axes[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:g}'.replace('.', ',').replace('-', '−')))
 fig.legend(loc='lower center', bbox_to_anchor=(0.5, -0.06), ncol=2, fontsize=8.5)
 fig.text(0.01, -0.1, 'A2: ' + ORACLE_NOTE + '. L0–L3: GBM_agg; L4: GBM_L4_kwh. Đường nét đứt: ngưỡng −2% của tiêu chí "A1 giúp".', fontsize=7.5, ha='left')
 fig.tight_layout()
@@ -1409,7 +1410,7 @@ checks.add('NO_TUNING', CONFIG['xgb_params']['n_estimators'] in (300, 30) and ok
            rule='Siêu tham số D11b không đổi; chỉ thêm cột thời tiết vào danh sách đặc trưng')
 END_UTC, WALL = utc_now(), time.perf_counter() - T0
 dec = lambda v, k=2: f'{v:.{k}f}'.replace('.', ',')
-sgn = lambda v: ('+' if v > 0 else '') + dec(v, 1)
+sgn = lambda v: ('+' if v > 0 else '') + dec(v, 1).replace('-', '−')
 c1 = (f"Thêm thời tiết đã biết tại thời điểm phát hành (A1) thay đổi MASE48 ở cấp tổng {sgn(D_A1)}%; với thời tiết quan trắc làm cận trên (A2), "
       f"mức thay đổi là {sgn(D_A2)}%.")
 c1b = (f'Tiêu chí "A1 giúp" (ΔMASE48 L0 EVAL ≤ −2% và DM-HLN có ý nghĩa sau Holm): {"đạt" if A1_HELPS else "không đạt"}'
