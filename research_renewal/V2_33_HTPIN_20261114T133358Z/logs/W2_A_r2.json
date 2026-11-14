@@ -1,0 +1,37 @@
+{
+ "config": {
+  "name": "W2_A_r2",
+  "config": "A",
+  "workload": "W2",
+  "rep": 2,
+  "round": 2,
+  "master": "local[1]",
+  "cpus": [
+   0
+  ],
+  "work": "/tmp/V2_33_HTPIN_20261114T133358Z_scratch/work/W2_A_r2/data",
+  "local_dir": "/tmp/V2_33_HTPIN_20261114T133358Z_scratch/work/W2_A_r2/tmp",
+  "eventlog_uri": "file:///kaggle/working/V2_33_HTPIN_20261114T133358Z/eventlog/W2_A_r2",
+  "result": "/kaggle/working/V2_33_HTPIN_20261114T133358Z/logs/W2_A_r2.json"
+ },
+ "error": null,
+ "pid": 19008,
+ "affinity_self": [
+  0
+ ],
+ "boot_s": 13.1878690070007,
+ "default_parallelism": 1,
+ "stages": {
+  "S_local_fit": 260.5469766320002
+ },
+ "info": {
+  "n_series": 100,
+  "n_forecasts": 4800
+ },
+ "window": [
+  1794671863.5180762,
+  1794672132.8472767
+ ],
+ "wall_s": 260.5469766320002,
+ "total_s": 283.22547910700087
+}

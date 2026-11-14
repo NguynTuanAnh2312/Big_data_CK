@@ -1,0 +1,41 @@
+{
+ "config": {
+  "name": "W1_B_r0",
+  "config": "B",
+  "workload": "W1",
+  "rep": 0,
+  "round": 0,
+  "master": "local[2]",
+  "cpus": [
+   0,
+   1
+  ],
+  "work": "/tmp/V2_33_HTPIN_20261114T133358Z_scratch/w1",
+  "local_dir": "/tmp/V2_33_HTPIN_20261114T133358Z_scratch/work/W1_B_r0/tmp",
+  "eventlog_uri": "file:///kaggle/working/V2_33_HTPIN_20261114T133358Z/eventlog/W1_B_r0",
+  "result": "/kaggle/working/V2_33_HTPIN_20261114T133358Z/logs/W1_B_r0.json"
+ },
+ "error": null,
+ "pid": 929,
+ "affinity_self": [
+  0,
+  1
+ ],
+ "boot_s": 8.15308370799994,
+ "default_parallelism": 2,
+ "n_slots": 29136,
+ "stages": {
+  "E2_l4_grid_fill": 168.99896088799994
+ },
+ "wall_s": 168.99896088799994,
+ "window": [
+  1794663743.3669205,
+  1794663920.9114127
+ ],
+ "fingerprint": {
+  "rows": 32049600,
+  "hash": "-7206068135297995051395",
+  "n_y": 31116066
+ },
+ "total_s": 200.959192551
+}
