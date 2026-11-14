@@ -452,6 +452,8 @@ MAXK=0; for k in $ORDER; do [ "$k" -gt "$MAXK" ] && MAXK=$k; done
 NEED_CPU=$(( (MAXK + 1) * 4 ))
 if [ "$DRY_RUN" != "1" ]; then
   gsutil -q stat "$INPUTS/inputs_manifest.json" || { echo "Thiếu $INPUTS/inputs_manifest.json: chạy 30a trước." >&2; exit 2; }
+  BLOC="$(gcloud storage buckets describe "gs://$BUCKET" --project "$PROJECT" --format='value(location)' | tr 'A-Z' 'a-z')"
+  if [ "$BLOC" != "$REGION" ]; then echo "Bucket gs://$BUCKET ở '$BLOC', khác region cụm '$REGION': đọc dữ liệu qua mạng làm sai số đo. Dùng bucket cùng region." >&2; exit 5; fi
   QUOTA="$(gcloud compute regions describe "$REGION" --project "$PROJECT" --format=json | python3 -c 'import json,sys; q=[x for x in json.load(sys.stdin)["quotas"] if x["metric"]=="N2_CPUS"]; print(int(q[0]["limit"]) if q else 0)')"
   if [ "$QUOTA" -lt "$NEED_CPU" ]; then echo "Quota N2_CPUS ở $REGION = $QUOTA < $NEED_CPU cần cho $MAXK worker. Xin tăng quota hoặc bỏ $MAXK khỏi ORDER." >&2; exit 3; fi
 fi
@@ -1041,7 +1043,8 @@ for name, buckets in CONFIG['weak_buckets'].items():
     WEAK_N[name] = int(len(ids))
 share = {k: v / len(hh) for k, v in WEAK_N.items()}
 checks.add('WEAK_SUBSET_SIZES', all(abs(share[k] - 0.25 * len(b)) <= 0.05 for k, b in CONFIG['weak_buckets'].items()),
-           {'households': WEAK_N, 'share': share}, rule='Thông tin: tập con xấp xỉ 25% / 50% số hộ', blocking=False)
+           {'households': WEAK_N, 'share': share}, rule='Tập con xấp xỉ 25% / 50% số hộ (±5 điểm %); chặn ở lượt thật, chỉ thông tin ở FIXTURE',
+           blocking=not FIXTURE)
 pd.DataFrame([{'level': k, **v} for k, v in sorted(FP_REF.items())] + [{'level': f'4_{k}', **v} for k, v in WEAK_FP.items()]).to_csv(
     out / 'tables' / 'NB30a_reference_fingerprints.csv', index=False)
 stage_done('reference_values', t0, s0)

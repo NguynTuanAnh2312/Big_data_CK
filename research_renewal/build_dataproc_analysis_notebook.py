@@ -315,6 +315,8 @@ for p in sorted((RR / 'meta').rglob('*')):
     if p.is_file():
         (out / 'dataproc' / 'run_meta' / p.relative_to(RR / 'meta')).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, out / 'dataproc' / 'run_meta' / p.relative_to(RR / 'meta'))
+IMAGE_FULL = sorted({((d or {}).get('config', {}).get('softwareConfig', {}) or {}).get('imageVersion') for d in DESCRIBE.values()} - {None})
+print('Image đầy đủ (clusters describe):', IMAGE_FULL)
 figure_style(plt)
 '''))
 
@@ -575,6 +577,19 @@ vs = versions.drop(columns='run').drop_duplicates()
 vs.insert(0, 'where', 'Dataproc')
 vs = pd.concat([pd.DataFrame([{'where': 'Kaggle (NB25/NB25b)', **CONFIG['kaggle_env']}]), vs], ignore_index=True)
 vs['image_used'] = META.get('image_used')
+vs['image_full'] = ', '.join(IMAGE_FULL) or None
+with open(out / 'dataproc' / 'VERSION_DIFF.md', 'a', encoding='utf-8') as fh:
+    fh.write(f"
+## Môi trường thực tế của lượt `{META.get('run_id')}`
+
+Image: `{META.get('image_used')}`, bản đầy đủ `{', '.join(IMAGE_FULL) or 'không rõ'}`.
+
+"
+             + '| ' + ' | '.join(vs.columns) + ' |
+|' + '---|' * len(vs.columns) + '
+'
+             + ''.join('| ' + ' | '.join(str(v) for v in row) + ' |
+' for row in vs.fillna('').itertuples(index=False)))
 vs.to_csv(out / 'tables' / 'NB30_versions.csv', index=False)
 display(vs)
 '''))
@@ -693,12 +708,12 @@ runs = pd.DataFrame([run_row(run_id, NOTEBOOK, 'analysis', CONFIG, ENV, T0_UTC, 
                     + [run_row(META.get('run_id'), 'dataproc/' + ('nb30_etl_job.py' if r['job'] == 'ETL' else 'nb30_j6_job.py'), r['name'], CONFIG,
                                {**(r.get('env') or {}), 'cores_logical': 4 * wk(r), 'cores_physical': 2 * wk(r), 'cpu_model': CONFIG['machine_type']},
                                None, None, r.get('etl_s') or (r.get('total_s') or 0),
-                               {'workers': wk(r), 'image_used': META.get('image_used'), 'dataproc_run_id': META.get('run_id')}) for r in RESULTS.values()])
+                               {'workers': wk(r), 'image_used': META.get('image_used'), 'image_full': IMAGE_FULL, 'dataproc_run_id': META.get('run_id')}) for r in RESULTS.values()])
 runs.to_parquet(out / 'runs.parquet', index=False)
 ct = checks.table()
 counts = ct['status'].value_counts().to_dict()
 summary = {'run_id': run_id, 'notebook': NOTEBOOK, 'fixture': FIXTURE, 'dataproc_run_id': META.get('run_id'), 'image_used': META.get('image_used'),
-           'order': ORDER, 'protocol_tag': CONFIG['protocol_tag'], 'protocol_commit': CONFIG['protocol_commit'], 'build_commit': CONFIG['build_commit'],
+           'image_full': IMAGE_FULL, 'order': ORDER, 'protocol_tag': CONFIG['protocol_tag'], 'protocol_commit': CONFIG['protocol_commit'], 'build_commit': CONFIG['build_commit'],
            'etl_strong': jsonable(etl_strong.to_dict('records')), 'etl_weak': jsonable(etl_weak.to_dict('records')),
            'j6_strong': jsonable(j6_strong.to_dict('records')), 'j6_s5_share_at_max_workers': S5_SHARE, 'j6_max_speedup': S_MAX,
            'j6_as_predicted': J6_AS_PREDICTED, 'qc1_speedup_8': QC1, 'qc3_weak_efficiency': QC3, 'karp_flatt_used_in_figure': E_USED,
