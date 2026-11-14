@@ -496,14 +496,20 @@ store23 = locate('store23_root', 'STORE_MANIFEST.json', CONFIG['expected_store23
                  'store_files_manifest_sha256')
 deep = CONFIG['verify_input_hashes']
 FP = {}
-for label, root, mname, key, exp, dp in (('SILVER', silver_root, 'DATA_MANIFEST.json', 'data_files_manifest_sha256', CONFIG['silver_manifest_sha256'], False),
-                                         ('DATA', data_root, 'DATA_MANIFEST.json', 'data_files_manifest_sha256', DATA_HASH, deep),
+# NB01 Silver: its DATA_MANIFEST.json is a marker (no file list; data_files_manifest_sha256 = sha256 of data_files.json kept in the
+# NB01 evidence folder), so only that field is compared, as NB33 did.
+sman = json.loads((silver_root / 'DATA_MANIFEST.json').read_text(encoding='utf-8'))
+sfp = {'data_files_manifest_sha256': sman.get('data_files_manifest_sha256'), 'hash_ok': sman.get('data_files_manifest_sha256') == CONFIG['silver_manifest_sha256'],
+       'rows': sman.get('rows'), 'meters': sman.get('meters'), 'silver_dir': (silver_root / 'silver').is_dir(), 'deep': False}
+FP['SILVER'] = {'path': str(silver_root), 'run_id': sman.get('run_id'), 'manifest': sman, **sfp}
+checks.require('INPUT_SILVER_INTACT', sfp['hash_ok'] and sfp['silver_dir'], sfp,
+               rule='DATA NB01: trường data_files_manifest_sha256 của DATA_MANIFEST.json = 25bf7c8d… và có thư mục silver (như NB33)')
+for label, root, mname, key, exp, dp in (('DATA', data_root, 'DATA_MANIFEST.json', 'data_files_manifest_sha256', DATA_HASH, deep),
                                          ('STORE21', store21, 'STORE_MANIFEST.json', 'store_files_manifest_sha256', CONFIG['expected_store21_manifest_sha256'], deep),
                                          ('STORE23', store23, 'STORE_MANIFEST.json', 'store_files_manifest_sha256', CONFIG['expected_store23_manifest_sha256'], deep)):
     man, fp = verify_manifest(root, mname, key, exp, deep=dp)
     FP[label] = {'path': str(root), 'run_id': man.get('run_id'), 'manifest': man, **fp}
-    checks.require(f'INPUT_{label}_INTACT', fp['hash_ok'] and (fp['files_ok'] or not dp), fp,
-                   rule='Hash manifest' + (' và sha256 từng tệp' if dp else ' (Silver: chỉ hash manifest, như NB33)'))
+    checks.require(f'INPUT_{label}_INTACT', fp['hash_ok'] and (fp['files_ok'] or not dp), fp, rule='Hash manifest và sha256 từng tệp')
 dman = FP['DATA']['manifest']
 checks.require('INPUT_LINEAGE', all(FP[k]['manifest'].get('input_data_manifest_sha256') == DATA_HASH for k in ('STORE21', 'STORE23')),
                {k: FP[k]['manifest'].get('input_data_manifest_sha256') for k in ('STORE21', 'STORE23')}, rule='STORE21, STORE23 dựng từ đúng DATA này')
