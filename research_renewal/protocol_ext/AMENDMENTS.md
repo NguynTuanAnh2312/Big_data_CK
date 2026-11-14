@@ -7,3 +7,13 @@
 - **Lý do.** Tệp `calendar_holidays.csv` trong run NB17 `V2_17_AUDIT_PANEL_20261109T103746Z` là bản đọc từ tệp nguồn với ngày bị lệch (ví dụ 2012-06-04 ghi "Good Friday"); nhánh dùng gói holidays không chạy ở run đó. D4 của V2 đã chốt gói holidays là nguồn lịch, nên sửa đổi này giữ đúng D4.
 - **Kiểm tra.** NB29 kiểm danh sách trên trùng `ENGLAND_BANK_HOLIDAYS` của `v2_harness.py` ở mọi ngày từ 27/08/2012 (đoạn hai nguồn cùng phủ).
 - **Đã thấy kết quả của NB29 chưa:** chưa (NB29 chưa chạy lần nào).
+
+## A2 — NB31: hàm lấy mẫu theo dòng (14/11/2026, trước mọi lượt chạy NB31; chưa thấy kết quả nào)
+
+- **Nội dung.** P3 mục 3 ghi "lấy mẫu theo dòng bằng `sample(fraction, seed=s)`". Được thay bằng hàm lấy mẫu mà NB21 thực sự dùng, với cùng seed s: giữ dòng khi `abs(xxhash64(unique_id, ds, s)) mod 100000 < fraction · 100000`. Với 100% thì không lấy mẫu (không đổi).
+- **Lý do.**
+  - Check `REPRO_NB21_SEED` (P3 mục 4) đòi tái lập số của NB21 trong sai số 1e-4 khi s = 20131101. NB21 không gọi `sample()` mà dùng hàm băm trên. Nếu dùng `sample()`, tập dòng khác hẳn và check này mất nghĩa.
+  - `DataFrame.sample` của Spark còn phụ thuộc cách chia phân vùng. Hàm băm thì tất định theo (unique_id, ds, s).
+  - Ý của giao thức vẫn giữ nguyên: lấy mẫu dòng ngẫu nhiên đơn giản theo seed s, cùng s cho lấy mẫu và `random_state`.
+- **Kiểm tra.** `TRAIN_ROWS_MATCH_FRACTION` vẫn áp dụng. Với s = 20131101, số dòng phải bằng đúng số dòng của NB21 (8.612.837 ở 10%; 25.829.115 ở 30%).
+- **Đã thấy kết quả của NB31 chưa:** chưa (NB31 chưa chạy lần nào).
