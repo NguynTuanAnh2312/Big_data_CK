@@ -18,3 +18,11 @@
 - **Kiểm tra.** `TRAIN_ROWS_MATCH_FRACTION` vẫn áp dụng. Với s = 20131101, số dòng phải bằng đúng số dòng của NB21 (8.612.837 ở 10%; 25.829.115 ở 30%).
 - **Đã thấy kết quả của NB31 chưa:** chưa (NB31 chưa chạy lần nào).
 - **Chấp thuận.** Chủ dự án chấp thuận A2 ngày 14/11/2026, trước mọi lượt chạy NB31. Đã kiểm `random_state` của NB21: là 20131101 (`config.json` và `STORE_MANIFEST.json` của V2_21_GBM_20261111T075233Z), trùng với s = 20131101, nên không cần sửa đổi riêng cho `random_state`.
+
+## A3 — NB30 (P2, D21): không chạy (14/11/2026, trước mọi lượt chạy NB30; chưa thấy kết quả nào)
+
+- **Nội dung.** NB30 (đo khả năng mở rộng trên cụm Dataproc 2/4/8 worker) không được chạy. Quyết định D21 để mở. Mọi cấu hình NB30, kể cả 2 và 4 worker, được báo là SKIP do ngân sách.
+- **Lý do.** Chi phí Google Cloud (ước tính khoảng 7–10 USD, kèm rủi ro phát sinh nếu cụm không được xóa) nằm ngoài ngân sách của đồ án. P2 mục 9 chỉ dự liệu trường hợp bỏ cấu hình 8 worker; sửa đổi này mở rộng thành bỏ toàn bộ.
+- **Hệ quả cho báo cáo.** Bằng chứng về khả năng mở rộng vẫn chỉ là Spark local trên một máy (NB25, NB25b: 4 lõi logic / 2 lõi vật lý). Câu hỏi Q-C1–Q-C3 không được trả lời. Báo cáo ghi rõ đây là một hạn chế và không suy ra hành vi trên cụm nhiều nút từ số đo local.
+- **Mã.** Thư mục `dataproc/`, 30a và 30b đã dựng và kiểm bằng FIXTURE (commit 151ef3f). Chúng được giữ trong repo để có thể chạy sau mà không phải viết lại.
+- **Đã thấy kết quả của NB30 chưa:** chưa (NB30 chưa chạy lần nào).
