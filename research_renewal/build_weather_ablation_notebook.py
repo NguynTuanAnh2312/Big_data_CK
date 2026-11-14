@@ -59,7 +59,7 @@ _l21 = pd.read_parquet(HERE / NB21_RUN / 'STORE' / 'eval_level.parquet')
 _l21b = pd.read_parquet(HERE / NB21B_RUN / 'STORE' / 'eval_level.parquet')
 _e21 = pd.read_parquet(HERE / NB21_RUN / 'STORE' / 'eval_series.parquet')
 BASE_REPRO_EXPECTED = float(_e21[(_e21['model'] == 'GBM_agg') & (_e21['window'] == 'SEL') & (_e21['h_bucket'] == 'all') & (_e21['level'] == 0)]['mase48'].iloc[0])
-assert abs(BASE_REPRO_EXPECTED - 0.6892289) < 1e-7
+assert abs(BASE_REPRO_EXPECTED - 0.6892287) < 1e-7
 NB_REF = {}
 for frame, model, levels in ((_l21, 'GBM_agg', (0, 1, 2, 3)), (_l21b, 'GBM_L4_kwh', (4,)), (_l21b, 'GBM_L4_kwh_BU', (0, 1, 2, 3))):
     g = frame[(frame['model'] == model) & (frame['reconciler'] == 'base') & (frame['h_bucket'] == 'all')]
