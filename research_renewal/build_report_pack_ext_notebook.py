@@ -260,7 +260,7 @@ COPIED, EXTRA_TABLES = {}, {
     'NB29': ['NB29_eval_level_wide.csv', 'NB29_all_pairs_by_level.csv', 'NB29_rmsse48_by_level.csv', 'NB29_selection_share_by_level.csv'],
     'NB31': ['NB31_hdc_test.csv', 'NB31_train_time_fit.csv', 'NB31_data_curve_runs_detail.csv'],
     'NB32': ['NB32_bootstrap_B1.csv', 'NB32_bootstrap_B2.csv', 'NB32_bootstrap_B2_Nle500.csv'],
-    'NB33': ['NB33_lscpu.txt'],
+    'NB33': ['NB33_lscpu.txt', 'NB33_hht_conditions.csv'],
     'NB34': ['NB34_s50_vs_nb23.csv', 'NB34_reconcile_diag.csv', 'NB34_series_sums_L0_L3.csv'],
     'NB35': [], 'NB36': []}
 for nb, sessions in NB_SESSIONS.items():
@@ -913,9 +913,7 @@ for s in PREFIX:
         ISSUES.append(('DEVIATION', s, 'Phiên bắt đầu trước giờ tag v2-ext-protocol'))
 P += ['', '## Các sửa đổi (bảng)', '', '| Mã | Ngày trong tiêu đề | Commit (giờ commit) | Notebook | Đã thấy kết quả của notebook đó chưa |', '|---|---|---|---|---|']
 AM = []
-for m in re.finditer(r'^## (A\d+) — (NB\d\d)[^
-]*?\((\d\d/\d\d/\d{4})[^
-]*$', EMBED['amendments_md'], flags=re.M):
+for m in re.finditer(r'^## (A\d+) — (NB\d\d)[^\n]*?\((\d\d/\d\d/\d{4})[^\n]*$', EMBED['amendments_md'], flags=re.M):
     code_, nbx, paren = m.group(1), m.group(2), m.group(3)
     block = EMBED['amendments_md'][m.end():].split('\n## ')[0]
     seen = re.search(r'Đã thấy kết quả[^:]*:\*\*\s*([^\n]+)', block)
