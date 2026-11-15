@@ -766,7 +766,20 @@ import matplotlib.pyplot as plt
 GOODBAD = None
 store_b = Path(SOURCES['NB23b_STORE']) if SOURCES['NB23b_STORE'] else next((d / 'STORE' for d in ALL_DIRS if d.name.startswith('V2_23B_FINAL_')
                                                                          and (d / 'STORE' / 'forecasts').is_dir()), None)
-data_d = Path(SOURCES['DATA']) if SOURCES['DATA'] else next((d for d in ALL_DIRS if (d / 'series_all_levels').is_dir() and (d / 'dim_series.parquet').is_file()), None)
+def _data_hash(d):
+    try:
+        return json.loads((d / 'DATA_MANIFEST.json').read_text(encoding='utf-8')).get('data_files_manifest_sha256')
+    except (OSError, ValueError):
+        return None
+
+
+want_data = None
+if store_b is not None and (store_b / 'STORE_MANIFEST.json').is_file():
+    want_data = json.loads((store_b / 'STORE_MANIFEST.json').read_text(encoding='utf-8')).get('input_data_manifest_sha256')
+# DATA NB18 is chosen by the hash the NB23b store was built from (NB29a's fold-2 DATA has the same layout but other dates)
+data_d = Path(SOURCES['DATA']) if SOURCES['DATA'] else next((d for d in ALL_DIRS if (d / 'series_all_levels').is_dir() and want_data
+                                                            and _data_hash(d) == want_data), None)
+print('mục 6: STORE NB23b =', store_b, '| DATA =', data_d, '| hash DATA cần =', want_data)
 if store_b is None or data_d is None:
     ISSUES.append(('SKIP', 'NB28b', f"Mục 6 (ngày tốt/kém) SKIP: kho dự báo NB23b {'không có' if store_b is None else 'có'}; DATA NB18 "
                                     f"{'không có' if data_d is None else 'có'} trong các input"))
@@ -796,8 +809,9 @@ else:
       j['ae'], j['ay'] = (j['y'] - j['yhat']).abs(), j['y'].abs()
       day = j.dropna(subset=['y', 'yhat']).groupby(['unique_id', 'origin']).agg(sae=('ae', 'sum'), say=('ay', 'sum')).reset_index()
       day['nmae_day'] = day['sae'] / day['say']
-      DIAG6 = {u: {'forecast_rows': int((fc['unique_id'] == u).sum()), 'actual_rows': int((act['unique_id'] == u).sum()),
-                   'joined_with_y': int(((j['unique_id'] == u) & j['y'].notna()).sum()), 'days': int((day['unique_id'] == u).sum())} for u in ids}
+      DIAG6 = {'data_dir': str(data_d), 'forecast_ds_range': [str(fc['ds'].min()), str(fc['ds'].max())], 'actual_ds_range': [str(act['ds'].min()), str(act['ds'].max())]}
+      DIAG6.update({u: {'forecast_rows': int((fc['unique_id'] == u).sum()), 'actual_rows': int((act['unique_id'] == u).sum()),
+                   'joined_with_y': int(((j['unique_id'] == u) & j['y'].notna()).sum()), 'days': int((day['unique_id'] == u).sum())} for u in ids})
       DIAG6['forecast_models_seen'] = sorted(pads.dataset(str(store_b / 'forecasts'), format='parquet', partitioning='hive').to_table(columns=['model'])
                                              .column('model').unique().to_pylist()) if fc.empty else 'FINAL'
       print('Chẩn đoán mục 6:', DIAG6)
