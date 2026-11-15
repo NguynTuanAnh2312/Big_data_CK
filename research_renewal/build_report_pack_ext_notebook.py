@@ -771,51 +771,69 @@ if store_b is None or data_d is None:
     ISSUES.append(('SKIP', 'NB28b', f"Mục 6 (ngày tốt/kém) SKIP: kho dự báo NB23b {'không có' if store_b is None else 'có'}; DATA NB18 "
                                     f"{'không có' if data_d is None else 'có'} trong các input"))
 else:
-    import pyarrow.dataset as pads
-    E0, E1, MASK = pd.Timestamp('2013-11-01'), pd.Timestamp('2014-02-27'), pd.Timestamp('2014-01-19')
-    es = pd.read_parquet(store_b / 'eval_series.parquet')
-    es3 = es[(es['model'] == 'FINAL') & (es['window'] == 'EVAL') & (es['h_bucket'] == 'all') & (es['level'] == 3)].sort_values(['mase48', 'unique_id'])
-    k = (len(es3) - 1) // 2
-    feeder, feeder_mase = es3['unique_id'].iloc[k], es3['mase48'].iloc[k]
-    ids = ['Total', feeder]
-    fc = pads.dataset(str(store_b / 'forecasts'), format='parquet', partitioning='hive').to_table(
-        filter=(pads.field('model') == 'FINAL') & pads.field('unique_id').isin(ids), columns=['unique_id', 'origin', 'ds', 'h', 'yhat', 'lo80', 'hi80']).to_pandas()
-    fc['origin'] = pd.to_datetime(fc['origin'])
-    fc = fc[(fc['origin'] >= E0) & (fc['origin'] <= E1) & (fc['origin'] != MASK)]
-    act = pads.dataset(str(data_d / 'series_all_levels'), format='parquet', partitioning='hive').to_table(
-        filter=pads.field('unique_id').isin(ids), columns=['unique_id', 'ds', 'y']).to_pandas()
-    j = fc.merge(act, on=['unique_id', 'ds'], how='left')
-    j['ae'], j['ay'] = (j['y'] - j['yhat']).abs(), j['y'].abs()
-    day = j.dropna(subset=['y']).groupby(['unique_id', 'origin']).agg(sae=('ae', 'sum'), say=('ay', 'sum')).reset_index()
-    day['nmae_day'] = day['sae'] / day['say']
-    sel, rows_ = {}, []
-    for u, lab in (('Total', 'L0'), (feeder, 'L3')):
-        d = day[day['unique_id'] == u].sort_values(['nmae_day', 'origin'])
-        good = d.iloc[0]
-        bad = d.sort_values(['nmae_day', 'origin'], ascending=[False, True]).iloc[0]
-        sel[lab] = {'unique_id': u, 'good_day': str(good['origin'].date()), 'good_nmae': float(good['nmae_day']), 'bad_day': str(bad['origin'].date()),
-                    'bad_nmae': float(bad['nmae_day']), 'median_daily_nmae': float(d['nmae_day'].median())}
-        for kind, r in (('tốt', good), ('kém', bad)):
-            g = j[(j['unique_id'] == u) & (j['origin'] == r['origin'])].sort_values('h')
-            rows_.append(g.assign(level=lab, kind=kind, nmae_day=r['nmae_day'])[['level', 'kind', 'unique_id', 'origin', 'ds', 'h', 'y', 'yhat', 'lo80', 'hi80', 'nmae_day']])
-    pdd = pd.concat(rows_, ignore_index=True)
-    fig, axes = plt.subplots(2, 2, figsize=(10, 6))
-    for ax, ((lab, kind), g) in zip(axes.ravel(), pdd.groupby(['level', 'kind'], sort=False)):
-        ax.fill_between(g['h'], g['lo80'], g['hi80'], color='#2a78d6', alpha=0.2, lw=0, label='khoảng 80% (R28)')
-        ax.plot(g['h'], g['y'], color='black', lw=1.6, label='tải thực')
-        ax.plot(g['h'], g['yhat'], color='#2a78d6', lw=1.6, label='dự báo A')
-        o = pd.Timestamp(g['origin'].iloc[0])
-        ax.set_title(f"{lab} — ngày {kind}: {o.date()} ({['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][o.dayofweek]}), nMAE = {g['nmae_day'].iloc[0]}", fontsize=8.5)
-        ax.set_xlabel('bước h (nửa giờ)'); ax.set_ylabel('kWh / nửa giờ')
-    axes[0, 0].legend(fontsize=7.5)
-    fig.tight_layout()
-    fig.savefig(PACK / 'figures' / 'NB28b_good_bad_days.png', dpi=200, bbox_inches='tight', facecolor='white'); plt.close(fig)
-    register('figures/NB28b_good_bad_days.png', 'NB28b', 'V2_23B (kho dự báo)')
-    pdd.to_csv(PACK / 'plotdata' / 'NB28b_good_bad_days.csv', index=False)
-    register('plotdata/NB28b_good_bad_days.csv', 'NB28b', 'V2_23B (kho dự báo)')
-    PLOT['NB28b_good_bad_days'] = 'Ngày "kém" là ngày có sai số lớn nhất trong EVAL, không phải ngày điển hình.'
-    GOODBAD = {'L3_feeder': feeder, 'L3_feeder_mase48_EVAL': float(feeder_mase), **{f'{k}.{kk}': vv for k, v in sel.items() for kk, vv in v.items()}}
-    put('NB28b', 'good_bad_days', GOODBAD, 'plotdata/NB28b_good_bad_days.csv; eval_series.parquet của NB23b (FINAL, EVAL, L3)')
+  try:
+      import pyarrow.dataset as pads
+      E0, E1, MASK = pd.Timestamp('2013-11-01'), pd.Timestamp('2014-02-27'), pd.Timestamp('2014-01-19')
+      es = pd.read_parquet(store_b / 'eval_series.parquet')
+      es3 = es[(es['model'] == 'FINAL') & (es['window'] == 'EVAL') & (es['h_bucket'] == 'all') & (es['level'] == 3)].sort_values(['mase48', 'unique_id'])
+      k = (len(es3) - 1) // 2
+      feeder, feeder_mase = es3['unique_id'].iloc[k], es3['mase48'].iloc[k]
+      ids = ['Total', feeder]
+      fc = pads.dataset(str(store_b / 'forecasts'), format='parquet', partitioning='hive').to_table(
+          filter=(pads.field('model') == 'FINAL') & pads.field('unique_id').isin(ids), columns=['unique_id', 'origin', 'ds', 'h', 'yhat', 'lo80', 'hi80']).to_pandas()
+      fc['origin'] = pd.to_datetime(fc['origin'])
+      fc = fc[(fc['origin'] >= E0) & (fc['origin'] <= E1) & (fc['origin'] != MASK)]
+      act = pads.dataset(str(data_d / 'series_all_levels'), format='parquet', partitioning='hive').to_table(
+          filter=pads.field('unique_id').isin(ids), columns=['unique_id', 'ds', 'y']).to_pandas()
+      def naive(x):
+          x = pd.to_datetime(x)
+          return x.dt.tz_convert('UTC').dt.tz_localize(None) if getattr(x.dt, 'tz', None) is not None else x
+      for df_ in (fc, act):
+          df_['ds'] = naive(df_['ds']).astype('datetime64[us]')
+          df_['unique_id'] = df_['unique_id'].astype(str)
+      fc['origin'] = naive(fc['origin'])
+      j = fc.merge(act, on=['unique_id', 'ds'], how='left')
+      j['ae'], j['ay'] = (j['y'] - j['yhat']).abs(), j['y'].abs()
+      day = j.dropna(subset=['y', 'yhat']).groupby(['unique_id', 'origin']).agg(sae=('ae', 'sum'), say=('ay', 'sum')).reset_index()
+      day['nmae_day'] = day['sae'] / day['say']
+      DIAG6 = {u: {'forecast_rows': int((fc['unique_id'] == u).sum()), 'actual_rows': int((act['unique_id'] == u).sum()),
+                   'joined_with_y': int(((j['unique_id'] == u) & j['y'].notna()).sum()), 'days': int((day['unique_id'] == u).sum())} for u in ids}
+      DIAG6['forecast_models_seen'] = sorted(pads.dataset(str(store_b / 'forecasts'), format='parquet', partitioning='hive').to_table(columns=['model'])
+                                             .column('model').unique().to_pylist()) if fc.empty else 'FINAL'
+      print('Chẩn đoán mục 6:', DIAG6)
+      if any(DIAG6[u]['days'] == 0 for u in ids):
+          raise LookupError(f'không có ngày nào ghép được dự báo với giá trị thực: {DIAG6}')
+      sel, rows_ = {}, []
+      for u, lab in (('Total', 'L0'), (feeder, 'L3')):
+          d = day[day['unique_id'] == u].sort_values(['nmae_day', 'origin'])
+          good = d.iloc[0]
+          bad = d.sort_values(['nmae_day', 'origin'], ascending=[False, True]).iloc[0]
+          sel[lab] = {'unique_id': u, 'good_day': str(good['origin'].date()), 'good_nmae': float(good['nmae_day']), 'bad_day': str(bad['origin'].date()),
+                      'bad_nmae': float(bad['nmae_day']), 'median_daily_nmae': float(d['nmae_day'].median())}
+          for kind, r in (('tốt', good), ('kém', bad)):
+              g = j[(j['unique_id'] == u) & (j['origin'] == r['origin'])].sort_values('h')
+              rows_.append(g.assign(level=lab, kind=kind, nmae_day=r['nmae_day'])[['level', 'kind', 'unique_id', 'origin', 'ds', 'h', 'y', 'yhat', 'lo80', 'hi80', 'nmae_day']])
+      pdd = pd.concat(rows_, ignore_index=True)
+      fig, axes = plt.subplots(2, 2, figsize=(10, 6))
+      for ax, ((lab, kind), g) in zip(axes.ravel(), pdd.groupby(['level', 'kind'], sort=False)):
+          ax.fill_between(g['h'], g['lo80'], g['hi80'], color='#2a78d6', alpha=0.2, lw=0, label='khoảng 80% (R28)')
+          ax.plot(g['h'], g['y'], color='black', lw=1.6, label='tải thực')
+          ax.plot(g['h'], g['yhat'], color='#2a78d6', lw=1.6, label='dự báo A')
+          o = pd.Timestamp(g['origin'].iloc[0])
+          ax.set_title(f"{lab} — ngày {kind}: {o.date()} ({['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][o.dayofweek]}), nMAE = {g['nmae_day'].iloc[0]}", fontsize=8.5)
+          ax.set_xlabel('bước h (nửa giờ)'); ax.set_ylabel('kWh / nửa giờ')
+      axes[0, 0].legend(fontsize=7.5)
+      fig.tight_layout()
+      fig.savefig(PACK / 'figures' / 'NB28b_good_bad_days.png', dpi=200, bbox_inches='tight', facecolor='white'); plt.close(fig)
+      register('figures/NB28b_good_bad_days.png', 'NB28b', 'V2_23B (kho dự báo)')
+      pdd.to_csv(PACK / 'plotdata' / 'NB28b_good_bad_days.csv', index=False)
+      register('plotdata/NB28b_good_bad_days.csv', 'NB28b', 'V2_23B (kho dự báo)')
+      PLOT['NB28b_good_bad_days'] = 'Ngày "kém" là ngày có sai số lớn nhất trong EVAL, không phải ngày điển hình.'
+      GOODBAD = {'L3_feeder': feeder, 'L3_feeder_mase48_EVAL': float(feeder_mase), **{f'{k}.{kk}': vv for k, v in sel.items() for kk, vv in v.items()}}
+      put('NB28b', 'good_bad_days', GOODBAD, 'plotdata/NB28b_good_bad_days.csv; eval_series.parquet của NB23b (FINAL, EVAL, L3)')
+  except (LookupError, KeyError, ValueError, IndexError) as err:
+    GOODBAD = None
+    ISSUES.append(('SKIP', 'NB28b', f'Mục 6 SKIP: {type(err).__name__}: {str(err)[:600]}'))
 print('mục 6:', 'xong' if GOODBAD else 'SKIP')
 '''))
 
