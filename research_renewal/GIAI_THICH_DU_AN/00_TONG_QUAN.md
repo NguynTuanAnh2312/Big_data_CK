@@ -146,8 +146,8 @@ Kiểm tra độ vững chốt trước (NB29–NB36) → gói bằng chứng (N
 | 09a | 09a_seed_stability | Seed 142/242 | NB08 | — | — | [KHÔNG CÓ BẰNG CHỨNG TRONG REPO] | — |
 | 09 diag | 09_your_model_v2_paired_diagnostics_cpu | Phân tích ghép cặp | Dự báo V2 | — | — | [KHÔNG CÓ BẰNG CHỨNG TRONG REPO] | — |
 | 10 | 10_final_test_and_report_results | TEST cuối 14 phương pháp | Mô hình autumn | test_metrics.csv | 54,7 | Bộ phối hợp: MAE 0,073953 | 1.5, Bảng 1.11 |
-| 11 | 11_exploratory_data_analysis / 11_silver_… | EDA trên Silver | Silver | Hình 1.3–1.5 | — | Run `RENEWAL_11_EDA_20261107T173421Z` (báo cáo, Bảng A.2); kết quả [KHÔNG CÓ BẰNG CHỨNG TRONG REPO] | 1.4.1 |
-| 12–16 | 12_…, 13_…, 14_…, 15_…, 16_… | Phân tích bổ sung V1 | Gói RENEWAL_12_16_ANALYSIS_INPUTS.zip | — | — | Đầu ra [KHÔNG CÓ BẰNG CHỨNG TRONG REPO]; chỉ có notebook và gói đầu vào | Báo cáo giai đoạn 1 |
+| 11 | 11_exploratory_data_analysis / 11_silver_… | EDA trên Silver | Silver | Hình 1.3–1.5 | — | Run `RENEWAL_11_EDA_20261107T173421Z`, thư mục bằng chứng có trong repo (bổ sung 19/11/2026); 22 tệp, đọc đủ 167.811.461 dòng Silver | 1.4.1 |
+| 12–16 | 12_…, 13_…, 14_…, 15_…, 16_… | Phân tích bổ sung V1 | Gói RENEWAL_12_16_ANALYSIS_INPUTS.zip | — | — | Đầu ra [KHÔNG CÓ BẰNG CHỨNG TRONG REPO]; chỉ có notebook và gói đầu vào. Riêng NB13: số 0,18 → 0,55 được nhóm xác nhận và có trong báo cáo cũ (Hình 1.20b), tệp `RENEWAL_13_20261107T192432_902149Z_EVIDENCE.zip` chưa đưa vào repo | Báo cáo giai đoạn 1 |
 | 16b | 16b_combiner_leakage_and_significance_cpu | Sửa rò rỉ của bộ phối hợp, kiểm định có phụ thuộc | NB10 | — | — | [KHÔNG CÓ BẰNG CHỨNG TRONG REPO] | — |
 | 17 | 17_audit_panel_protocol_cpu | Kiểm toán, chọn tập hộ | Silver + tệp phụ | Tập 4.367 hộ | 9,0 | F0 = 3.931 → F1 = 4.367 | 1.4.2 |
 | 18 | 18_hierarchy_build_cpu | Lưới + ROLLUP 5 cấp | Silver, tập hộ | DATA (196a0b01…) | 21,2 | 1/2/8/89/4.367 chuỗi; lệch cộng khớp ≤ 1,36·10⁻¹² | Bảng 1.4 |

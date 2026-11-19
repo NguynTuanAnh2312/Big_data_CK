@@ -16,3 +16,7 @@ outputs/
 
 # NB28 output (copies of committed evidence; regenerate with 28_report_pack.ipynb)
 report_pack/
+
+# NB11 tables with raw meter IDs (kept only inside the evidence zip)
+RENEWAL_11_EDA_20261107T173421Z/tables/meter_level_summary.csv
+RENEWAL_11_EDA_20261107T173421Z/tables/H5_acf_sample_meters.csv

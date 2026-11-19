@@ -1,0 +1,624 @@
+{
+  "run_id": "V2_19_BACKTEST_20261110T154501Z",
+  "notebook": "19_backtest_harness_cpu.ipynb",
+  "checks": [
+    {
+      "check": "DATA_MANIFEST_HASH",
+      "status": "PASS",
+      "detail": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5"
+    },
+    {
+      "check": "DATA_FILES_INTACT",
+      "status": "PASS",
+      "detail": "32 tệp, lệch: []"
+    },
+    {
+      "check": "SERIES_IN_DIMS",
+      "status": "PASS",
+      "detail": "{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+    },
+    {
+      "check": "MASE_ELIGIBLE",
+      "status": "PASS",
+      "detail": "4465"
+    },
+    {
+      "check": "CALENDAR",
+      "status": "PASS",
+      "detail": "{'EVAL': {'min': '2013-11-01', 'max': '2014-02-27', 'size': '119'}, 'SEL': {'min': '2013-09-01', 'max': '2013-10-31', 'size': '61'}}"
+    },
+    {
+      "check": "TEST_LOCK",
+      "status": "PASS",
+      "detail": "v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622"
+    },
+    {
+      "check": "FORECAST_ROWS",
+      "status": "PASS",
+      "detail": "{'SN336': 38594880, 'SN48': 38594880, 'SWA7': 38594880}"
+    },
+    {
+      "check": "FORECAST_KEY_UNIQUE",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "NO_LOOKAHEAD",
+      "status": "PASS",
+      "detail": "{'lookahead': 0, 'bad_ds': 0, 'bad_h': 0}"
+    },
+    {
+      "check": "NO_MISSING_STATUS",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "RESCALED_INPUTS_ONLY_EARLY_SEL",
+      "status": "PASS",
+      "detail": "{'rows': 2035, 'last_origin': '2013-09-07 00:00:00'}"
+    },
+    {
+      "check": "FALLBACK_SHARE_BELOW_2PCT",
+      "status": "PASS",
+      "detail": "{('SN336', 'EVAL'): 0.0084, ('SN336', 'SEL'): 1e-05, ('SN48', 'EVAL'): 0.0084, ('SN48', 'SEL'): 0.0}"
+    },
+    {
+      "check": "REFERENCE_EQUIVALENCE",
+      "status": "PASS",
+      "detail": "{'compared': 35712, 'mismatches': 0, 'max_abs_diff': 0.0, 'statuses': {'ok': 29760, 'partial_6of7': 2976, 'fallback_sn336': 1488, 'fallback_sn48': 1488}}"
+    },
+    {
+      "check": "STATSFORECAST_EQUIVALENCE",
+      "status": "PASS",
+      "detail": "{'compared': 2736, 'max_abs_diff': 6.0976339227636345e-05, 'statsforecast': '2.1.1'}"
+    },
+    {
+      "check": "EVAL_ROWS",
+      "status": "PASS",
+      "detail": "[{'horizon_type': 'intraday', 'model': 'Persistence', 'rows': 4020300}, {'horizon_type': 'intraday', 'model': 'SN48', 'rows': 4020300}, {'horizon_type': 'dayahead', 'model': 'SWA7', 'rows': 4020300}, {'horizon_type': 'dayahead', 'model': 'SN48', 'rows': 4020300}, {'horizon_type': 'dayahead', 'model': 'SN336', 'rows': 4020300}]"
+    },
+    {
+      "check": "BUCKETS_SUM_TO_ALL",
+      "status": "PASS",
+      "detail": "[{'model': 'Persistence', 'n': 306990108, 'n_all': 153495054}, {'model': 'SN48', 'n': 306990108, 'n_all': 153495054}, {'model': 'SWA7', 'n': 76760928, 'n_all': 38380464}, {'model': 'SN48', 'n': 76760928, 'n_all': 38380464}, {'model': 'SN336', 'n': 76760928, 'n_all': 38380464}]"
+    },
+    {
+      "check": "NO_MISSING_FORECASTS",
+      "status": "PASS",
+      "detail": "[{'horizon_type': 'intraday', 'model': 'Persistence', 'missing_all': 0, 'not_ok_all': 44670}, {'horizon_type': 'intraday', 'model': 'SN48', 'missing_all': 0, 'not_ok_all': 857708}, {'horizon_type': 'dayahead', 'model': 'SWA7', 'missing_all': 0, 'not_ok_all': 1501445}, {'horizon_type': 'dayahead', 'model': 'SN48', 'missing_all': 0, 'not_ok_all': 214427}, {'horizon_type': 'dayahead', 'model': 'SN336', 'missing_all': 0, 'not_ok_all': 214555}]"
+    },
+    {
+      "check": "MASKED_ORIGIN_UNSCORED",
+      "status": "PASS",
+      "detail": "{'masked_origin': {'rows': 67005, 'n': 0}, 'effective_origins': {('SN336', 'EVAL'): 118, ('SN336', 'SEL'): 61, ('SN48', 'EVAL'): 118, ('SN48', 'SEL'): 61, ('SWA7', 'EVAL'): 118, ('SWA7', 'SEL'): 61}}"
+    },
+    {
+      "check": "METRICS_RECOMPUTE_L0_L2",
+      "status": "PASS",
+      "detail": "{'rows': 66, 'max_rel_err': 3.895887923311443e-16}"
+    }
+  ],
+  "query_seconds": {
+    "J2_dayahead_baselines": 593.77,
+    "J2_audit": 38.72,
+    "J2_unique": 136.99,
+    "T_reference_fetch": 11.74,
+    "J3_metrics_dayahead": 574.42,
+    "J4_intraday_baselines_eval": 365.4,
+    "J3_audit": 3.28,
+    "T_series_metrics": 97.32,
+    "T_masked": 0.66
+  },
+  "forecast_rows": 115784640,
+  "eval_counts": [
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "rows": 4020300,
+      "n": 306990108,
+      "n_missing_fc": 0,
+      "n_not_ok": 89340,
+      "n_all": 153495054,
+      "missing_all": 0,
+      "not_ok_all": 44670
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "rows": 4020300,
+      "n": 306990108,
+      "n_missing_fc": 0,
+      "n_not_ok": 1715416,
+      "n_all": 153495054,
+      "missing_all": 0,
+      "not_ok_all": 857708
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "rows": 4020300,
+      "n": 76760928,
+      "n_missing_fc": 0,
+      "n_not_ok": 3002890,
+      "n_all": 38380464,
+      "missing_all": 0,
+      "not_ok_all": 1501445
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "rows": 4020300,
+      "n": 76760928,
+      "n_missing_fc": 0,
+      "n_not_ok": 428854,
+      "n_all": 38380464,
+      "missing_all": 0,
+      "not_ok_all": 214427
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "rows": 4020300,
+      "n": 76760928,
+      "n_missing_fc": 0,
+      "n_not_ok": 429110,
+      "n_all": 38380464,
+      "missing_all": 0,
+      "not_ok_all": 214555
+    }
+  ],
+  "store_files_manifest_sha256": "63a0487bb787d20b3bdbb0622c4708d91e3e75b8a12cb148839e6b5712c4cd3b",
+  "store_bytes": 936670926,
+  "headline": [
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2040009572669472,
+      "nMAE": 0.052077832660998996,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.18846195891461,
+      "nMAE": 0.05470697869292169,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.1877892670978767,
+      "nMAE": 0.06321237303068969,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.1959088376489901,
+      "nMAE": 0.13877016965127542,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2632120100932491,
+      "nMAE": 0.5793293831159809,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.1257546021950562,
+      "nMAE": 0.06081044881020584,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0592491068809484,
+      "nMAE": 0.06330215722713203,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.0391814104988608,
+      "nMAE": 0.07177417640683363,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.0081263929796698,
+      "nMAE": 0.14601257549715468,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN336",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0443589516489147,
+      "nMAE": 0.5959839346540784,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2755376039253807,
+      "nMAE": 0.055172077305341814,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.2561217072883881,
+      "nMAE": 0.057861399229445214,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.2323008861180036,
+      "nMAE": 0.066785033407161,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.2072157333660456,
+      "nMAE": 0.13975227186319064,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2436376688599002,
+      "nMAE": 0.5693828834168826,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.0955405795283935,
+      "nMAE": 0.059178362851917105,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0858357852458194,
+      "nMAE": 0.06256167544145544,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.062473432724661,
+      "nMAE": 0.07148391655937787,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.0097477355513769,
+      "nMAE": 0.1456695237989999,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0276218430646324,
+      "nMAE": 0.5885387151016682,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.2561607966616646,
+      "nMAE": 0.05433395328218915,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.1746997640988215,
+      "nMAE": 0.05576717269562355,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.0848790966037294,
+      "nMAE": 0.06153153196012905,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 0.9829237014829258,
+      "nMAE": 0.11391576959578463,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.0488487509846705,
+      "nMAE": 0.47807714218911246,
+      "n_origins": 118
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.1522631047879726,
+      "nMAE": 0.06224237183927329,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0605314657181717,
+      "nMAE": 0.0636644415608425,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 0.9597676057307812,
+      "nMAE": 0.06935993343211311,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 0.8341661816340745,
+      "nMAE": 0.12058231009987944,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "dayahead",
+      "model": "SWA7",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.8624504029547015,
+      "nMAE": 0.49318252751535385,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 2.864062112122714,
+      "nMAE": 0.12387063078651546,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 2.6522319795389575,
+      "nMAE": 0.12498769045952471,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 2.0712031121610455,
+      "nMAE": 0.1296948465864345,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.5228971921998575,
+      "nMAE": 0.17671841716269546,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.160763231970479,
+      "nMAE": 0.5219623012326376,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 2.3569538866449133,
+      "nMAE": 0.12730444822243028,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 2.1600537773782627,
+      "nMAE": 0.12861102854129614,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.7109537065810863,
+      "nMAE": 0.13386954393716882,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.2714124712304544,
+      "nMAE": 0.18418976461509148,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "Persistence",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 0.9731533227734249,
+      "nMAE": 0.5463662752668806,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 0,
+      "MASE48": 1.275830555604897,
+      "nMAE": 0.05517964677880482,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 1,
+      "MASE48": 1.2563902832133191,
+      "nMAE": 0.057868292201763316,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 2,
+      "MASE48": 1.232510604636656,
+      "nMAE": 0.06679194888267391,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 3,
+      "MASE48": 1.2073507857887906,
+      "nMAE": 0.1397549875568455,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "EVAL",
+      "level": 4,
+      "MASE48": 1.2437995643070308,
+      "nMAE": 0.5694044815781187,
+      "n_origins": 119
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 0,
+      "MASE48": 1.0955321813543057,
+      "nMAE": 0.05917218858097946,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 1,
+      "MASE48": 1.0858524013461324,
+      "nMAE": 0.0625567570858205,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 2,
+      "MASE48": 1.0625003229931786,
+      "nMAE": 0.0714787439345704,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 3,
+      "MASE48": 1.009848698150695,
+      "nMAE": 0.1456699213550488,
+      "n_origins": 61
+    },
+    {
+      "horizon_type": "intraday",
+      "model": "SN48",
+      "window": "SEL",
+      "level": 4,
+      "MASE48": 1.0277038699597096,
+      "nMAE": 0.588531508825263,
+      "n_origins": 61
+    }
+  ]
+}

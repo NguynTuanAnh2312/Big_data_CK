@@ -1,0 +1,20 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "silver_root": "",
+  "expected_silver_rows": 167811461,
+  "spark_master": "local[4]",
+  "driver_memory": "12g",
+  "shuffle_partitions": 64,
+  "percentile_accuracy": 100000,
+  "hist_min_kwh": 0.001,
+  "hist_bins_per_decade": 20,
+  "acf_window": [
+    "2013-01-01",
+    "2013-09-01"
+  ],
+  "acf_min_coverage": 0.95,
+  "acf_meters": 100,
+  "acf_max_lag": 336,
+  "seed": 42
+}

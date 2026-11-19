@@ -1,0 +1,20 @@
+check,status,detail
+DATA_MANIFEST_HASH,PASS,196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5
+DATA_FILES_INTACT,PASS,"32 tệp, lệch: []"
+SERIES_IN_DIMS,PASS,"{0: 1, 1: 2, 2: 8, 3: 89, 4: 4367}"
+MASE_ELIGIBLE,PASS,4465
+CALENDAR,PASS,"{'EVAL': {'min': '2013-11-01', 'max': '2014-02-27', 'size': '119'}, 'SEL': {'min': '2013-09-01', 'max': '2013-10-31', 'size': '61'}}"
+TEST_LOCK,PASS,v2-protocol = 5fb38d782b9eb63b814884b9985b1e128a9a6622
+FORECAST_ROWS,PASS,"{'SN336': 38594880, 'SN48': 38594880, 'SWA7': 38594880}"
+FORECAST_KEY_UNIQUE,PASS,0
+NO_LOOKAHEAD,PASS,"{'lookahead': 0, 'bad_ds': 0, 'bad_h': 0}"
+NO_MISSING_STATUS,PASS,0
+RESCALED_INPUTS_ONLY_EARLY_SEL,PASS,"{'rows': 2035, 'last_origin': '2013-09-07 00:00:00'}"
+FALLBACK_SHARE_BELOW_2PCT,PASS,"{('SN336', 'EVAL'): 0.0084, ('SN336', 'SEL'): 1e-05, ('SN48', 'EVAL'): 0.0084, ('SN48', 'SEL'): 0.0}"
+REFERENCE_EQUIVALENCE,PASS,"{'compared': 35712, 'mismatches': 0, 'max_abs_diff': 0.0, 'statuses': {'ok': 29760, 'partial_6of7': 2976, 'fallback_sn336': 1488, 'fallback_sn48': 1488}}"
+STATSFORECAST_EQUIVALENCE,PASS,"{'compared': 2736, 'max_abs_diff': 6.0976339227636345e-05, 'statsforecast': '2.1.1'}"
+EVAL_ROWS,PASS,"[{'horizon_type': 'intraday', 'model': 'Persistence', 'rows': 4020300}, {'horizon_type': 'intraday', 'model': 'SN48', 'rows': 4020300}, {'horizon_type': 'dayahead', 'model': 'SWA7', 'rows': 4020300}, {'horizon_type': 'dayahead', 'model': 'SN48', 'rows': 4020300}, {'horizon_type': 'dayahead', 'model': 'SN336', 'rows': 4020300}]"
+BUCKETS_SUM_TO_ALL,PASS,"[{'model': 'Persistence', 'n': 306990108, 'n_all': 153495054}, {'model': 'SN48', 'n': 306990108, 'n_all': 153495054}, {'model': 'SWA7', 'n': 76760928, 'n_all': 38380464}, {'model': 'SN48', 'n': 76760928, 'n_all': 38380464}, {'model': 'SN336', 'n': 76760928, 'n_all': 38380464}]"
+NO_MISSING_FORECASTS,PASS,"[{'horizon_type': 'intraday', 'model': 'Persistence', 'missing_all': 0, 'not_ok_all': 44670}, {'horizon_type': 'intraday', 'model': 'SN48', 'missing_all': 0, 'not_ok_all': 857708}, {'horizon_type': 'dayahead', 'model': 'SWA7', 'missing_all': 0, 'not_ok_all': 1501445}, {'horizon_type': 'dayahead', 'model': 'SN48', 'missing_all': 0, 'not_ok_all': 214427}, {'horizon_type': 'dayahead', 'model': 'SN336', 'missing_all': 0, 'not_ok_all': 214555}]"
+MASKED_ORIGIN_UNSCORED,PASS,"{'masked_origin': {'rows': 67005, 'n': 0}, 'effective_origins': {('SN336', 'EVAL'): 118, ('SN336', 'SEL'): 61, ('SN48', 'EVAL'): 118, ('SN48', 'SEL'): 61, ('SWA7', 'EVAL'): 118, ('SWA7', 'SEL'): 61}}"
+METRICS_RECOMPUTE_L0_L2,PASS,"{'rows': 66, 'max_rel_err': 3.895887923311443e-16}"

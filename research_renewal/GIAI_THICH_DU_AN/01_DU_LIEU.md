@@ -140,11 +140,21 @@ Tỷ số s48/ν giảm mạnh khi gộp nhiều hộ:
 
 ### 5.3. Chu kỳ ngày, tuần, mùa và tự tương quan
 
-- **Theo báo cáo Word (mục 1.4.1, Hình 1.3–1.5):**
-  - tải cao nhất vào mùa đông, thấp nhất vào mùa hè;
-  - trong ngày có đáy rạng sáng, đỉnh khoảng 19:00, cuối tuần khác ngày thường;
-  - tự tương quan có đỉnh ở độ trễ 1 ngày (48 khe) và 1 tuần (336 khe).
-- **Giá trị tự tương quan cụ thể ở độ trễ 48 và 336:** [KHÔNG CÓ BẰNG CHỨNG TRONG REPO]. Đầu ra của NB11 (`RENEWAL_11_EDA_20261107T173421Z`) không có trong repo. Cách kiểm: chạy lại `11_silver_exploratory_data_analysis.ipynb` trên Silver, hoặc lấy thư mục output từ Kaggle.
+Báo cáo Word (mục 1.4.1, Hình 1.3–1.5) nêu ba tính chất. Cả ba khớp với run NB11 `RENEWAL_11_EDA_20261107T173421Z`, tính trên toàn bộ 167.811.461 dòng Silver của 5.561 công tơ [nguồn: NB11 = `RENEWAL_11_EDA_20261107T173421Z/summary.json → key_numbers` và `tables/`]:
+
+| Tính chất (báo cáo) | Số đo của NB11 | Tệp |
+|---|---|---|
+| Mùa đông cao nhất, mùa hè thấp nhất (Hình 1.3) | Tháng cao nhất 02/2012: 0,2807 kWh/nửa giờ; tháng thấp nhất 08/2013: 0,1641. Mùa đông 2013–2014: 0,2307–0,2441 | H4_monthly_mean.csv |
+| Đáy rạng sáng, đỉnh khoảng 19:00 (Hình 1.4) | Đáy 04:00 (0,1129 ngày thường; 0,1141 cuối tuần). Đỉnh 19:30 ngày thường (0,3215), 19:00 cuối tuần (0,3214) | H2_profile_weekday_weekend.csv |
+| Cuối tuần khác ngày thường (Hình 1.4) | Đỉnh tối gần như bằng nhau; khác ở buổi sáng và trưa: 07:00 cuối tuần thấp hơn (0,1589 so với 0,1952), 13:00 cuối tuần cao hơn (0,2458 so với 0,2034) | như trên |
+| Đỉnh tự tương quan ở 1 ngày và 1 tuần (Hình 1.5) | Trung vị ACF của 100 công tơ mẫu, cửa sổ 01–08/2013: độ trễ 1 khe 0,609; 48 khe 0,319; 336 khe 0,311. Ở các độ trễ giữa (24 khe: 0,023; 168 khe: −0,002) gần bằng 0 | H5_acf_key_lags.csv |
+
+- **Thêm từ NB11:**
+  - Tải trung bình của TEST (0,2375) cao hơn TRAIN (0,2084) 14,0%; trên nhóm 5.191 công tơ có mặt ở cả ba tập, chênh 14,6% [T1_kwh_by_split.csv; T2_common_meter_cohort.csv].
+  - Trung bình gấp 1,81 lần trung vị trên toàn Silver (phân phối lệch phải); 1,19% số dòng bằng 0 [key_numbers].
+  - Tải trung bình theo công tơ: P95/P5 = 8,2 lần [H6_meter_mean_quantiles.csv].
+- **Giới hạn ghi trong chính run NB11:** thống kê trên mọi dòng Silver theo nhãn giờ nguồn, chưa xác nhận UTC/BST; trung vị và phân vị dùng `percentile_approx` [summary.json → scope].
+- **Riêng tư:** hai bảng `meter_level_summary.csv` và `H5_acf_sample_meters.csv` của run này chứa mã công tơ thô nên không được commit; chúng vẫn nằm trong tệp zip gốc.
 - **Bằng chứng gián tiếp cho chu kỳ ngày và tuần, có trong repo:**
   - Độ quan trọng (gain) của GBM_L4: `sw_mean` (trung bình cùng khe 7 ngày) 41,9%; `lag1` (cùng khe hôm qua) 18,1%; `lag7` (cùng khe tuần trước) 7,6%.
   - Của GBM_agg: `sw_mean` 50,1%; `lag1` 26,6%; `lag7` 6,9%; `slot_local` 6,4%.

@@ -67,5 +67,6 @@ Nguồn của các con số xem trong các tệp 03, 04 và mục "20 con số" 
 ## 5. Mẹo khi trả lời
 
 - Câu hỏi về con số: nói con số, rồi nói nguồn ("trong bảng NB23…").
-- Câu hỏi về điều không có bằng chứng (NB13, NB16b, NB09a): nói thẳng "kết quả đó không có trong repo".
+- Câu hỏi về điều không có bằng chứng (NB16b, NB09a): nói thẳng "hai kiểm tra này đã thiết kế nhưng chưa chạy".
+- Câu hỏi về số 0,18 → 0,55: "từ NB13, nhóm theo tải thực tế, Hình 1.20b của báo cáo giai đoạn 1; nhóm theo tải 48 khe trước mốc dự báo thì 0,14 → 0,47".
 - Câu hỏi bẫy: xem nhóm 15 trong `08_HOI_DAP_VAN_DAP.md`.

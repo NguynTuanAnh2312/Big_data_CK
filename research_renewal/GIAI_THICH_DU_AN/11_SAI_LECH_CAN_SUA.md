@@ -17,7 +17,7 @@
 
 | # | Ưu tiên | Vị trí trong báo cáo | Nội dung hiện tại | Giá trị / nội dung đúng | Nguồn |
 |---|---|---|---|---|---|
-| 1 | Cao | Mục 1.3.2 (đoạn bộ phối hợp V1) | "tầng này tăng trọng số của LightGBM từ khoảng 0,18 ở các cửa sổ có tải bằng 0 lên 0,55 ở các cửa sổ có tải trên 0,5 kWh" | Con số đến từ NB13, mà đầu ra NB13 **[KHÔNG CÓ BẰNG CHỨNG TRONG REPO]**. Hai cách xử lý: (a) đưa output Kaggle của `13_hybrid_model_analysis_cpu.ipynb` vào repo; hoặc (b) bỏ câu này, thay bằng bằng chứng có sẵn: LightGBM tốt hơn LSTM ở tải > 0,5 kWh (MAE 0,32575 so với 0,32940), kém hơn ở tải (0; 0,1] (0,01971 so với 0,01855) | R/10_final_test_20261107/test_errors_by_observed_load.csv |
+| 1 | Trung bình | Mục 1.3.2 (đoạn bộ phối hợp V1) | "Trên giai đoạn kiểm tra, tầng này tăng trọng số của LightGBM từ khoảng 0,18 ở các cửa sổ có tải bằng 0 lên 0,55 ở các cửa sổ có tải trên 0,5 kWh" | **Số đúng** (nhóm đã xác nhận 19/11/2026; khớp Hình 1.20b của báo cáo giai đoạn 1). Thiếu một chi tiết: các cửa sổ được nhóm theo **tải thực tế**, tức thông tin chưa biết lúc dự báo. Nên viết: "…khi nhóm các cửa sổ theo tải thực tế, trọng số của LightGBM tăng từ khoảng 0,18 … lên 0,55 …; nhóm theo tải trung bình 48 khe trước mốc dự báo thì tăng từ 0,14 lên 0,47." Nên đưa `RENEWAL_13_20261107T192432_902149Z_EVIDENCE.zip` (output Kaggle của NB13) vào repo để có tệp kiểm | BAO_CAO_BIG_DATA.docx, Hình 1.20a–b; NB13 trên Kaggle (chưa có trong repo) |
 | 2 | Cao | Mục 1.3.2 và mục 1.5 (V1), Bảng 1.11 | Không nói mô hình V1 được chấm TEST là bản fit theo fold nào | Thêm một câu: "Các mô hình V1 được chấm TEST là bản fit theo fold autumn (TRAIN đến hết 31/08/2013, mỗi mô hình 5 triệu cửa sổ mẫu; dừng sớm trên tháng 9, chọn trên tháng 10/2013); không fit lại theo lượt cuối" | R/10_final_test_20261107/pre_test_freeze.json → actual_base_train; your_model_plan.json → final_scope_proposal ("do not claim that refit was performed") |
 | 3 | Cao | Mục 1.3.2 / 1.5 (V1) | Không nhắc rằng tầng phối hợp không đạt ngưỡng 1% đã chốt trên validation | Thêm: "Trên validation 10/2013, tầng phối hợp giảm MAE 0,75% so với trung bình đều, dưới ngưỡng 1% đã đặt trước (`eligible_to_freeze_as_candidate = false`), nhưng vẫn được chấm trên TEST như một trong 14 phương pháp" | R/09_v2_hybrid_20261107/summary.json → decision |
 | 4 | Trung bình | Mục 1.3.2 / 1.5 (V1) | Không nhắc tháng 9/2013 được dùng hai lần | Thêm: "Tháng 9/2013 vừa dùng để dừng sớm mô hình thành phần, vừa dùng để hiệu chỉnh tầng phối hợp; kiểm tra loại bỏ ảnh hưởng này (NB16b) chưa có kết quả" | pre_test_freeze.json → gate_calibration.scope; NB16b **[KHÔNG CÓ BẰNG CHỨNG TRONG REPO]** |
@@ -27,10 +27,8 @@
 | 8 | Trung bình | Bảng A.3, dòng NB01–NB06 | Liệt kê NB01, NB02, NB04, NB06; ghi "độ phủ và chia tập (NB04)" | Thêm **NB03** (hợp đồng chia tập thời gian, `SPLIT_CONTRACT.json`) và **NB05** (chạy thử tài nguyên, khóa ngân sách 5 triệu cửa sổ/fold). Việc chia tập thuộc NB03, không thuộc NB04 | R/03_splits_20261104/summary.json; R/05_*/summary.json; training_budget.json |
 | 9 | Thấp | Bảng A.3, dòng NB09 và NB12–NB16 | Không có NB09a, NB16b | Thêm NB09a (kiểm tra nhiều seed) và NB16b (kiểm tra rò rỉ của tầng phối hợp), cả hai ghi "chưa có kết quả trong repo" | seed_confirmation_plan.json; **[KHÔNG CÓ BẰNG CHỨNG TRONG REPO]** cho kết quả |
 | 10 | Thấp | Bảng A.2, dòng NB18 | `V2_18_HIERARCHY_20261109T141121Z` | Đây là run chính thức trên Kaggle. Thư mục bằng chứng trong repo là `V2_18_HIERARCHY_20261109T130633Z`, cùng nội dung (DATA `196a0b01…`). Nên thêm chú thích | RP1/00_INDEX.md, dòng 25–26 |
-| 11 | Thấp | Bảng A.2, dòng NB19 | `V2_19_BACKTEST_20261110T154501Z` | Run chính thức (STORE `63a0487b…`) **không có thư mục bằng chứng trong repo**. Bảng và hình NB19 trong pack lấy từ run `143019Z` (cùng DATA). Nên thêm chú thích, hoặc đưa output 154501Z vào repo | RP1/00_INDEX.md, dòng 36–37; RP1/04_OPEN_ISSUES.md |
-| 12 | Thấp | Bảng A.2, dòng NB11 | `RENEWAL_11_EDA_20261107T173421Z` | Thư mục run này **[KHÔNG CÓ BẰNG CHỨNG TRONG REPO]**, mà Hình 1.3–1.5 lấy từ NB11. Cách kiểm: tải output Kaggle của run này vào `results/` | Không có thư mục tương ứng trong `research_renewal/` |
-| 13 | Thấp | Mục 1.5, đoạn giải thích GBM ("đặc biệt là ảnh hưởng của lịch và ngày lễ") | Ngụ ý GBM học được nhiều từ lịch và ngày lễ | Theo gain của GBM_L4, đặc trưng lịch đóng góp ít: `slot_local` 1,3%, trong khi `sw_mean` 41,9% và `lag1` 18,1%. Nên viết "chủ yếu từ cấu trúc chung của các độ trễ cùng khe", hoặc ghi rõ đây là [SUY LUẬN] | RP1/tables/NB21_feature_importance_gain.csv |
-| 14 | Thấp | Bảng B.2, dòng "Cỡ và cách chia lộ" | "biến thể 50 hộ tái lập kết quả gốc trong 0,3%" | Đúng nhưng chưa đủ: BU, MinT-ols, MinT-wls khớp tới khoảng 10⁻⁸; chỉ MinT-shrink lệch tối đa 0,29%. Có thể ghi "trong 10⁻⁸ (MinT-shrink: 0,3%)" | RP2/05_CHECKS.csv → NB34 S50_VS_NB23 |
+| 11 | Thấp | Mục 1.5, đoạn giải thích GBM ("đặc biệt là ảnh hưởng của lịch và ngày lễ") | Ngụ ý GBM học được nhiều từ lịch và ngày lễ | Theo gain của GBM_L4, đặc trưng lịch đóng góp ít: `slot_local` 1,3%, trong khi `sw_mean` 41,9% và `lag1` 18,1%. Nên viết "chủ yếu từ cấu trúc chung của các độ trễ cùng khe", hoặc ghi rõ đây là [SUY LUẬN] | RP1/tables/NB21_feature_importance_gain.csv |
+| 12 | Thấp | Bảng B.2, dòng "Cỡ và cách chia lộ" | "biến thể 50 hộ tái lập kết quả gốc trong 0,3%" | Đúng nhưng chưa đủ: BU, MinT-ols, MinT-wls khớp tới khoảng 10⁻⁸; chỉ MinT-shrink lệch tối đa 0,29%. Có thể ghi "trong 10⁻⁸ (MinT-shrink: 0,3%)" | RP2/05_CHECKS.csv → NB34 S50_VS_NB23 |
 
 ## Các điểm đã kiểm và khớp (không cần sửa)
 
@@ -48,9 +46,13 @@
 | Karp–Flatt J2 khoảng 0,08 | 0,08 | 0,078 | RP1/tables/NB25_scaling_strong_karp_flatt.csv |
 | Fold 2: GBM tính theo NB29a dùng đúng tỷ lệ P1 | Không nêu | 100% / 100% / 30% | RP2/summaries/NB29a_summary.json → gbm.fractions |
 | Phân công, số buổi họp | 13 buổi, 28 giờ; 50/50 | — (chỉ có trong báo cáo) | Báo cáo, Bảng 1.12 |
+| Bảng A.2, run NB11 `RENEWAL_11_EDA_20261107T173421Z` (bổ sung 19/11/2026) | Hình 1.3–1.5: mùa đông cao nhất, đáy rạng sáng, đỉnh khoảng 19:00, ACF có đỉnh ở 1 ngày và 1 tuần | Tháng cao nhất 02/2012 (0,2807), thấp nhất 08/2013 (0,1641); đáy 04:00, đỉnh 19:30 / 19:00; ACF trung vị: 48 khe 0,319, 336 khe 0,311, 24 khe 0,023 | `RENEWAL_11_EDA_20261107T173421Z/summary.json → key_numbers`; tables/H2, H4, H5 |
+| Bảng A.2, run NB19 chính thức `V2_19_BACKTEST_20261110T154501Z` (bổ sung 19/11/2026) | Là run chính thức | STORE `63a0487b…`, DATA `196a0b01…`, cùng build `25add6fc` với run 143019Z. So với 143019Z: 19/19 kiểm tra cùng trạng thái PASS; `mase48_by_level.csv`, `nmae_by_level.csv` trùng từng byte; `eval_level_wide.csv` lệch tối đa 6·10⁻¹⁴; `total_daily_dayahead.csv` trùng sau khi sắp lại thứ tự dòng. Bảng và hình NB19 trong pack vì vậy đúng với run chính thức | `V2_19_BACKTEST_20261110T154501Z/` so với `V2_19_BACKTEST_20261110T143019Z/` |
 
 ## Gợi ý thứ tự sửa
 
-1. Sửa mục 1, 2, 3 trước khi bảo vệ: đây là các câu hội đồng dễ hỏi vặn ("số 0,18 lấy đâu ra?", "mô hình V1 học đến tháng nào?", "tầng phối hợp có qua ngưỡng không?").
-2. Sửa mục 5, 6, 7, 8: chỉ cần bổ sung vào bảng, không đổi kết luận.
-3. Mục 9–14: chú thích thêm nếu còn thời gian.
+1. Sửa mục 2 và 3 trước khi bảo vệ: đây là các câu hội đồng dễ hỏi vặn ("mô hình V1 học đến tháng nào?", "tầng phối hợp có qua ngưỡng không?").
+2. Sửa mục 1 (thêm "nhóm theo tải thực tế") và các mục 4–8: chỉ cần bổ sung, không đổi kết luận.
+3. Mục 9–12: chú thích thêm nếu còn thời gian.
+
+**Cập nhật 19/11/2026:** đã đưa vào repo hai run còn thiếu (NB11 `173421Z`, NB19 `154501Z`) và đối chiếu khớp (xem bảng trên), nên bỏ hai mục sai lệch cũ về chúng; các mục sau được đánh số lại. Số 0,18 → 0,55 được nhóm xác nhận là đúng.

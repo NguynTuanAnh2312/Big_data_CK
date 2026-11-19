@@ -726,8 +726,8 @@ Ký hiệu nguồn xem ở `00_TONG_QUAN.md`.
 
 **Q124. V1 còn vấn đề gì chưa giải quyết?**
 - **Ngắn:** Bộ phối hợp dùng tháng 9/2013 để hiệu chỉnh, trong khi tháng này cũng dùng để dừng sớm mô hình thành phần. Kết quả kiểm tra sửa lỗi này (NB16b) không có trong repo.
-- **Mở rộng:** [KHÔNG CÓ BẰNG CHỨNG TRONG REPO] cho kết quả NB16b, NB09a (nhiều seed) và NB11–16. Cách kiểm: lấy output Kaggle của các notebook này.
-- **Hỏi vặn:** "Con số 0,18 → 0,55 trong báo cáo lấy ở đâu?" → Từ NB13, mà đầu ra NB13 không có trong repo. Cần bổ sung bằng chứng hoặc ghi chú trong báo cáo.
+- **Mở rộng:** [KHÔNG CÓ BẰNG CHỨNG TRONG REPO] cho kết quả NB16b và NB09a (nhiều seed): hai notebook này đã thiết kế nhưng chưa chạy. NB11 đã có đầu ra trong repo (`RENEWAL_11_EDA_20261107T173421Z`). NB12, NB14–16 chưa có đầu ra trong repo.
+- **Hỏi vặn:** "Con số 0,18 → 0,55 trong báo cáo lấy ở đâu?" → Từ NB13, phân tích bộ phối hợp trên toàn bộ 27.697.598 khóa TEST, nhóm theo tải thực tế (Hình 1.20b của báo cáo giai đoạn 1). Run `RENEWAL_13_20261107T192432_902149Z` trên Kaggle. Nếu hỏi tiếp "tải thực tế đâu có biết lúc dự báo?" → Đúng, đây là số mô tả. Nhóm theo trung bình 48 khe trước mốc dự báo (thông tin có sẵn) thì LightGBM tăng 0,14 → 0,47 (Hình 1.20a), cùng xu hướng.
 
 **Q125. Giới hạn của khoảng dự báo?**
 - **Ngắn:** Coverage95 ở L4 là 0,9375, dưới mức 0,95. Khoảng không cộng khớp giữa các cấp.

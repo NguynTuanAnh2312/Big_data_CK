@@ -1,0 +1,45 @@
+{
+  "input_root": "/kaggle/input",
+  "output_root": "/kaggle/working",
+  "data_root": "/kaggle/input/datasets/nguyentuananh2312/v2-hierarchy-data/V2_18_HIERARCHY_20261109T141121Z/DATA",
+  "verify_data_hashes": true,
+  "expected_data_manifest_sha256": "196a0b014bbbad8b092f115a30100962be8e34028c063bf7d26b3a3d7f958ac5",
+  "expected_series": 4467,
+  "expected_households": 4367,
+  "expected_mase_eligible": 4465,
+  "spark_master": "local[4]",
+  "driver_memory": "12g",
+  "shuffle_partitions": 64,
+  "forecast_write_partitions": 24,
+  "eval_write_partitions": 8,
+  "windows": [
+    "SEL",
+    "EVAL"
+  ],
+  "dayahead_models": [
+    "SN48",
+    "SN336",
+    "SWA7"
+  ],
+  "intraday_horizon": 4,
+  "input_min_present_share": 0.95,
+  "masked_origin": "2014-01-19",
+  "reference_seed": 20131101,
+  "reference_l3": 8,
+  "reference_l4": 12,
+  "reference_origins": [
+    "2013-09-01",
+    "2013-09-03",
+    "2013-10-15",
+    "2013-12-10",
+    "2014-01-19",
+    "2014-01-20",
+    "2014-01-26",
+    "2014-02-27"
+  ],
+  "statsforecast_origin": "2013-12-10",
+  "protocol_tag": "v2-protocol",
+  "protocol_commit": "5fb38d782b9eb63b814884b9985b1e128a9a6622",
+  "build_commit": "25add6fc3e754aff08fc73218e8ca531c52cfc5d",
+  "protocol_sha256": "5296477278d92a20afc670c74536726ce0662dc79d79c16721da1f0d2c74c115"
+}

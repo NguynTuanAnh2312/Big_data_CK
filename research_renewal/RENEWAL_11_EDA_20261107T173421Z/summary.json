@@ -1,0 +1,140 @@
+{
+  "run_id": "RENEWAL_11_EDA_20261107T173421Z",
+  "notebook": "11_exploratory_data_analysis.ipynb",
+  "report_section": "1.4.1",
+  "silver_path": "/kaggle/input/datasets/nguyentuananh2312/01-official-london/RENEWAL_01_20261104T105259_961086Z_DATA/silver",
+  "splits": [
+    [
+      "TRAIN",
+      "TRAIN",
+      "2011-11-01",
+      "2013-09-01"
+    ],
+    [
+      "VALIDATION_STOP",
+      "VALIDATION",
+      "2013-09-01",
+      "2013-10-01"
+    ],
+    [
+      "VALIDATION_SELECT",
+      "VALIDATION",
+      "2013-10-01",
+      "2013-11-01"
+    ],
+    [
+      "TEST",
+      "TEST",
+      "2013-11-01",
+      "2014-03-01"
+    ]
+  ],
+  "checks": {
+    "rows": "167811461",
+    "meters": "5561",
+    "rows_outside_splits": "0",
+    "off_grid_rows": "0",
+    "invalid_kwh": "0",
+    "first_ts": "2011-11-23 09:00:00",
+    "last_ts": "2014-02-28 00:00:00"
+  },
+  "query_seconds": {
+    "Q0 kiểm tra Silver": 47.87,
+    "Q1 thống kê theo tập": 951.46,
+    "Q2 bảng theo công tơ": 123.13,
+    "Q3 bảng tổng hợp mịn": 39.59,
+    "Q4 histogram log": 15.99,
+    "Q5 theo tháng, nhóm công tơ cố định": 35.7,
+    "Q6 số công tơ theo tháng": 16.11,
+    "Q7 chuỗi mẫu ACF": 13.55
+  },
+  "key_numbers": {
+    "silver_rows": 167811461,
+    "meters": 5561,
+    "first_ts": "2011-11-23 09:00:00",
+    "last_ts": "2014-02-28 00:00:00",
+    "mean_kwh": {
+      "TRAIN": 0.20835684246436936,
+      "VALIDATION": 0.1905188736366206,
+      "TEST": 0.23751360417285142,
+      "ALL": 0.21178424342771918
+    },
+    "median_kwh": {
+      "TRAIN": 0.116,
+      "VALIDATION": 0.11,
+      "TEST": 0.127,
+      "ALL": 0.117
+    },
+    "p99_kwh": {
+      "TRAIN": 1.473,
+      "VALIDATION": 1.283,
+      "TEST": 1.636,
+      "ALL": 1.489
+    },
+    "zero_pct": {
+      "TRAIN": 1.1564178901832758,
+      "VALIDATION": 1.2858514057330779,
+      "TEST": 1.2982329532461243,
+      "ALL": 1.1927385579462895
+    },
+    "test_vs_train_mean_pct": 13.993666521159764,
+    "test_vs_validation_mean_pct": 24.66670605341943,
+    "common_cohort_meters": 5191,
+    "common_cohort_test_vs_train_pct": 14.631004595178677,
+    "mean_over_median_all": 1.8101217386984545,
+    "tariff_meters": {
+      "Std": 4438,
+      "ToU": 1123
+    },
+    "tariff_switch_meters": 0,
+    "peak_weekday": {
+      "time": "19:30",
+      "mean_kwh": 0.32145876268835943
+    },
+    "peak_weekend": {
+      "time": "19:00",
+      "mean_kwh": 0.32144869239703006
+    },
+    "monthly_max": {
+      "year_month": "2012-02",
+      "mean_kwh": 0.2806888681182275
+    },
+    "monthly_min": {
+      "year_month": "2013-08",
+      "mean_kwh": 0.16410815664043507
+    },
+    "acf_median": {
+      "1": 0.6093676159052583,
+      "2": 0.4332960286356881,
+      "48": 0.3186589269997104,
+      "336": 0.3111537480463051
+    },
+    "acf_sample_meters": 100,
+    "acf_window": [
+      "2013-01-01",
+      "2013-09-01"
+    ],
+    "meter_mean_quantiles_kwh": {
+      "P1": 0.031380992021801175,
+      "P5": 0.05911299812052081,
+      "P25": 0.11238069146457312,
+      "P50": 0.1737533639185556,
+      "P75": 0.2681951031584408,
+      "P95": 0.4848622636828563,
+      "P99": 0.7788533429443535,
+      "P95/P5": 8.202295249757237,
+      "Số công tơ": 5560.0,
+      "Công tơ có TB = 0": 1.0
+    }
+  },
+  "scope": "Thống kê trên mọi dòng Silver theo nhãn thời gian nguồn; không phải tập khóa đủ lịch sử 336 bước. Nhãn giờ chưa xác nhận UTC/BST. Trung vị, P90, P99 dùng percentile_approx.",
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "spark": "4.0.4",
+    "pyspark": "4.0.4",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3",
+    "matplotlib": "3.10.0",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+  }
+}

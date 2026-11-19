@@ -1,0 +1,109 @@
+{
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 444,
+      "sha256": "01f4066e0ae604a88a8b278c7e66faac2eea9105c12d45299784841980223eeb"
+    },
+    {
+      "path": "figures/H1_kwh_histogram_log.png",
+      "bytes": 88303,
+      "sha256": "29f221d3e950d58be9a09b28ad37f22ec1688d9216b1b97d511a724dcbfc6670"
+    },
+    {
+      "path": "figures/H2_profile_weekday_weekend.png",
+      "bytes": 134309,
+      "sha256": "2106e299079e5deaf047d2b684f580c790f8eb6f90d567bc3b594ae87e03dcde"
+    },
+    {
+      "path": "figures/H3_heatmap_dow_slot.png",
+      "bytes": 81085,
+      "sha256": "8908bd374ee099939d2c28b987907b41d0a2ed6034242d2cff6633765a8929a9"
+    },
+    {
+      "path": "figures/H4_monthly_mean.png",
+      "bytes": 115965,
+      "sha256": "7773acb0f5bf89628da098a1bbcb040e5b75435ca0a295f48b116b431e18ba07"
+    },
+    {
+      "path": "figures/H5_acf_lag336.png",
+      "bytes": 178243,
+      "sha256": "a9d2bdb8ca395fd19cb2b70b9c1d0cfe0668c3a6c8f0ae86ba76810e4589cc9e"
+    },
+    {
+      "path": "figures/H6_meter_mean_distribution.png",
+      "bytes": 87682,
+      "sha256": "b74db80aaf81945ccfb687d7857c34092a29f89716cea0b790f9b0db90577d5a"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3753,
+      "sha256": "ce7a5f7f6d20c83bb15261d1d1c9c1d837659fc1d323761bd8578ea7e0d1d93f"
+    },
+    {
+      "path": "tables/H1_histogram_log_bins.csv",
+      "bytes": 11303,
+      "sha256": "34120d6cf1a406e9d91ce5d8351f4f6d06a7510d0ef8ada4cca7302bcabe7369"
+    },
+    {
+      "path": "tables/H2_profile_weekday_weekend.csv",
+      "bytes": 5784,
+      "sha256": "813d54a0532f0fb3d3beb2cdf4e2d854073a89bd5754d77367b217c059d26ef7"
+    },
+    {
+      "path": "tables/H3_heatmap_dow_slot.csv",
+      "bytes": 16766,
+      "sha256": "80b4f55edc89f6f97dc79fd97871539360d34e7fcc627bf59ea1148db641b994"
+    },
+    {
+      "path": "tables/H4_monthly_mean.csv",
+      "bytes": 3327,
+      "sha256": "f5d4f95b9745eaac9ad51e9c5a95ab585e88bb8817016e5db92d324ce1625ef4"
+    },
+    {
+      "path": "tables/H5_acf_key_lags.csv",
+      "bytes": 639,
+      "sha256": "3c9488d119b7e8eb317a69040eeca9e182d2912bbbcd9040ddb2489921436f72"
+    },
+    {
+      "path": "tables/H5_acf_lag0_336.csv",
+      "bytes": 22025,
+      "sha256": "76d90f499b439b3f00affb3d15be7bd260c8024b7acdd4cd906daa7cf9a950d3"
+    },
+    {
+      "path": "tables/H5_acf_sample_meters.csv",
+      "bytes": 1009,
+      "sha256": "3a61f06c06f912092ad6354c0e81d14d80811201f2293de3917bda6a85f3a4fa"
+    },
+    {
+      "path": "tables/H6_meter_mean_quantiles.csv",
+      "bytes": 259,
+      "sha256": "2254197feb2a4a655c475acdd86aad2d4b65b18acdd09559939e7c13552a7f1b"
+    },
+    {
+      "path": "tables/T1_kwh_by_split.csv",
+      "bytes": 1269,
+      "sha256": "0361ec83d90e0bffdc5d01eea30360c9bd47d6a74db17392908135691344d4bc"
+    },
+    {
+      "path": "tables/T2_common_meter_cohort.csv",
+      "bytes": 370,
+      "sha256": "31fe8a3caf8c6ec87e2305e3b9ea19880cff15e069e11c2d1f49d040e6073e63"
+    },
+    {
+      "path": "tables/T3_tariff_groups.csv",
+      "bytes": 545,
+      "sha256": "ed10445193c3f960caf7867a728b14650df0485cd567e2d2f439a6836f7f3634"
+    },
+    {
+      "path": "tables/grid_month_split_tariff_dow_slot.csv",
+      "bytes": 1045461,
+      "sha256": "4fd9deacc345f73ef4c85a72d8a4ddcf2ae1e401197f94a21faa56f7662e896a"
+    },
+    {
+      "path": "tables/meter_level_summary.csv",
+      "bytes": 1040414,
+      "sha256": "a653d223b7edf06d76a3ac190751801ac4dc4197296e02e240106689f98e02e5"
+    }
+  ]
+}
