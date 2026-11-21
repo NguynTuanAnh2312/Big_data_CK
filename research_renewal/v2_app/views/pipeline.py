@@ -116,7 +116,7 @@ with c4:
 | Structured Streaming | NB27: chấm số thực theo ngày, có checkpoint |
 """)
 
-with st.container(border=True):
+with ui.card(st):
     st.markdown(f"{ui.tag('Câu hỏi thường gặp', 'gray', ':material/help:')} **Dữ liệu này vừa một máy, sao phải dùng Spark?**")
     per_hh = lib.fact('hier.rows.L4') / 4367
     st.markdown(f"""

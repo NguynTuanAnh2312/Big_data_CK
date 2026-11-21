@@ -1,0 +1,88 @@
+/* Motion layer of the V2 dashboard. Injected by ui.motion(); every rule that moves something sits under
+   prefers-reduced-motion: no-preference, so a viewer who asked the OS for less motion gets a static page.
+   States are set by assets/motion.js:
+     html.v2-enter                  page just opened -> top-level blocks rise in, staggered
+     [data-v2="armed"]              chart/diagram waiting to scroll into view (its marks are hidden)
+     [data-v2="play"]               chart/diagram entering: lines wipe in left->right, bars grow from their base,
+                                    treemap tiles and diagram nodes fade in, diagram edges draw
+     [data-v2="done"]               finished; later Plotly redraws (zoom, legend toggle, play frames) do not re-animate
+   Colours come from the --v2-* tokens ui.motion() writes from the light/dark palette. */
+
+/* ------------------------------------------------------------------ always on (no movement) */
+[data-testid="stMetric"],
+.stVerticalBlock[class*="st-key-v2card"] {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+[data-testid="stSidebarNavLink"] { transition: background-color .15s ease, padding-left .15s ease; }
+[data-testid="stHeader"]::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--v2-accent), transparent) no-repeat;
+  background-size: 35% 100%; transition: opacity .2s ease;
+}
+.stApp:has([data-testid="stStatusWidget"]) [data-testid="stHeader"]::after { opacity: 1; background-position: 50% 0; }
+
+@media print {
+  [data-v2] .overplot, [data-v2] .treemaplayer, [data-v2] g.node, [data-v2] g.edge { opacity: 1 !important; animation: none !important; }
+}
+@keyframes v2-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes v2-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes v2-wipe { from { clip-path: inset(-10% 100% -10% -2%); } to { clip-path: inset(-10% -2% -10% -2%); } }
+@keyframes v2-gx { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes v2-gy { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes v2-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes v2-load { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+/* ==== MOTION ==== (ui.motion drops everything below when the viewer turns motion off) */
+@media (prefers-reduced-motion: no-preference) {
+  /* -------------------------------------------------------------- hover: cards and KPI tiles lift */
+  [data-testid="stMetric"]:hover,
+  .stVerticalBlock[class*="st-key-v2card"]:hover {
+    transform: translateY(-3px); box-shadow: var(--v2-shadow); border-color: var(--v2-accent-soft);
+  }
+  [data-testid="stSidebarNavLink"]:hover { padding-left: 1rem; }
+
+  /* -------------------------------------------------------------- loading bar while the script reruns */
+  .stApp:has([data-testid="stStatusWidget"]) [data-testid="stHeader"]::after { animation: v2-load 1.1s linear infinite; }
+
+  /* -------------------------------------------------------------- page entrance */
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > * {
+    animation: v2-rise .5s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(2) { animation-delay: 40ms; }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(3) { animation-delay: 80ms; }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(4) { animation-delay: 120ms; }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(5) { animation-delay: 160ms; }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(6) { animation-delay: 200ms; }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(7) { animation-delay: 240ms; }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(8) { animation-delay: 280ms; }
+  html.v2-enter [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > :nth-child(n+9) { animation-delay: 320ms; }
+  /* cards in one row arrive one after another */
+  html.v2-enter [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { animation: v2-fade .45s ease-out both; }
+  html.v2-enter [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) { animation-delay: 70ms; }
+  html.v2-enter [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) { animation-delay: 140ms; }
+  html.v2-enter [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(n+4) { animation-delay: 210ms; }
+
+  /* tabs and expanders: new content slides in */
+  [data-testid="stTabPanel"] > * { animation: v2-rise .35s cubic-bezier(.2, .7, .2, 1) both; }
+  [data-testid="stExpanderDetails"] { animation: v2-rise .3s cubic-bezier(.2, .7, .2, 1) both; }
+
+  /* -------------------------------------------------------------- Plotly charts */
+  [data-v2="armed"] .overplot, [data-v2="armed"] .treemaplayer { opacity: 0; }
+  /* lines, areas, markers, heatmaps: wipe left -> right, like the day being drawn */
+  [data-v2="play"] .overplot > g > g:not(.barlayer) { animation: v2-wipe 1.1s cubic-bezier(.25, .8, .25, 1) both; }
+  /* bars: grow from their base (motion.js sets transform-origin per bar and --v2-d for the stagger) */
+  [data-v2="play"] .barlayer .point path.v2-gx,
+  [data-v2="play"] .barlayer .point path.v2-gy {
+    transform-box: fill-box; animation: v2-gx .75s cubic-bezier(.2, .8, .2, 1) var(--v2-d, 0ms) both;
+  }
+  [data-v2="play"] .barlayer .point path.v2-gy { animation-name: v2-gy; }
+  [data-v2="play"] .barlayer .point text { animation: v2-fade .4s ease-out calc(var(--v2-d, 0ms) + .45s) both; }
+  /* treemap tiles: fade in, larger tiles first (motion.js orders --v2-d) */
+  [data-v2="play"] .treemaplayer .slice { animation: v2-fade .5s ease-out var(--v2-d, 0ms) both; }
+
+  /* -------------------------------------------------------------- graphviz diagrams */
+  svg[data-v2="armed"] g.node, svg[data-v2="armed"] g.edge { opacity: 0; }
+  svg[data-v2="play"] g.node { animation: v2-fade .45s ease-out var(--v2-d, 0ms) both; }
+  svg[data-v2="play"] g.edge path { stroke-dasharray: 1; animation: v2-draw .6s ease-out var(--v2-d, 0ms) both; }
+  svg[data-v2="play"] g.edge polygon, svg[data-v2="play"] g.edge text { animation: v2-fade .3s ease-out calc(var(--v2-d, 0ms) + .45s) both; }
+}

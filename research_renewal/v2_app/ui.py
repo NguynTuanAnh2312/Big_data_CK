@@ -6,6 +6,10 @@ gates in light and dark, slots 1-3 also pass all-pairs; light slots 3-5 sit belo
 ships a table view (table_view) and direct labels where it has more than one series. Entities keep their colour across
 pages: the final system is always slot 1, D14g slot 2, the GBM base slot 3, BU slot 5; baselines are the muted grey.
 """
+import functools
+import re
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -147,7 +151,54 @@ def style(fig, height=380, legend=True, xtitle=None, ytitle=None, hover='x unifi
         fig.update_xaxes(title_text=xtitle)
     if ytitle is not None:
         fig.update_yaxes(title_text=ytitle)
+    if hover == 'x unified':   # crosshair: a thin vertical guide follows the cursor across the plot
+        fig.update_xaxes(showspikes=True, spikemode='across', spikesnap='cursor', spikethickness=1, spikedash='solid', spikecolor=t['axis'])
     fig.for_each_annotation(lambda a: a.update(font=dict(color=t['ink2'])))
+    return fig
+
+
+def _span(values, log=False):
+    v = pd.to_numeric(pd.Series(values), errors='coerce').dropna()
+    v = v[v > 0] if log else v
+    if v.empty:
+        return None
+    lo, hi = (np.log10(v.min()), np.log10(v.max())) if log else (v.min(), v.max())
+    pad = (hi - lo) * (0.04 if log else 0.05) or 0.5
+    return [lo - pad, hi + pad]
+
+
+def player(fig, frames, labels, frame_ms=90, play='▶ Phát lại', pad_top=48, fix_x=True):
+    """Plotly frames with a play/pause button and a scrubber, in the mode's tokens. The static figure keeps its full state
+    (the last frame); pressing play replays it from the first frame. Each label is shown above the scrubber while its frame
+    plays, so the running numbers need no annotation over the data. Axis ranges are pinned so the frame does not rescale."""
+    t = T()
+    xs = [x for tr in fig.data for x in (tr.x if tr.x is not None else [])]
+    ys = [y for tr in fig.data for y in (tr.y if tr.y is not None else [])]
+    xlog, ylog = fig.layout.xaxis.type == 'log', fig.layout.yaxis.type == 'log'
+    if fix_x and xs:
+        if isinstance(xs[0], (pd.Timestamp, np.datetime64)) or hasattr(xs[0], 'year'):
+            dts = pd.to_datetime(pd.Series(xs))
+            fig.update_xaxes(range=[dts.min(), dts.max()], autorange=False)
+        elif (r := _span(xs, xlog)) is not None:
+            fig.update_xaxes(range=r, autorange=False)
+    if ys and (r := _span(ys, ylog)) is not None:
+        fig.update_yaxes(range=r, autorange=False)
+    # redraw=True: a partial frame (only the traces that change) with redraw=False makes Plotly drop the other traces
+    still = dict(frame=dict(duration=0, redraw=True), mode='immediate', transition=dict(duration=0))
+    fig.frames = frames
+    fig.update_layout(
+        updatemenus=[dict(type='buttons', direction='left', showactive=False, x=0, xanchor='left', y=0, yanchor='top', pad=dict(t=pad_top + 58, r=6),
+                          bgcolor=t['surface'], bordercolor=t['axis'], borderwidth=1, font=dict(color=t['ink'], size=12),
+                          buttons=[dict(label=play, method='animate',
+                                        args=[None, dict(frame=dict(duration=frame_ms, redraw=True), mode='immediate', fromcurrent=False,
+                                                         transition=dict(duration=0))]),
+                                   dict(label='❚❚ Dừng', method='animate', args=[[None], dict(still, frame=dict(duration=0, redraw=False))])])],
+        sliders=[dict(active=len(frames) - 1, x=0, len=1, y=0, yanchor='top', pad=dict(t=pad_top, b=0), ticklen=0, minorticklen=0,
+                      bgcolor=t['neutral'], activebgcolor=t['series'][0], bordercolor=t['axis'], borderwidth=1,
+                      font=dict(size=1, color='rgba(0,0,0,0)'), transition=dict(duration=0),
+                      currentvalue=dict(visible=True, prefix='', xanchor='left', offset=6, font=dict(color=t['ink2'], size=12)),
+                      steps=[dict(label=lab, method='animate', args=[[fr.name], still]) for fr, lab in zip(frames, labels)])])
+    fig.update_layout(margin=dict(b=pad_top + 100))   # scrubber (with its running label) on one row, buttons below: fits a phone too
     return fig
 
 
@@ -184,6 +235,47 @@ def end_label(fig, x, y, text, color, xshift=6):
     fig.add_annotation(x=x, y=y, text=text, showarrow=False, xanchor='left', xshift=xshift, font=dict(color=T()['ink2'], size=12),
                        bgcolor='rgba(0,0,0,0)')
     return fig
+
+
+# ---------------------------------------------------------------- motion
+ASSETS = Path(__file__).with_name('assets')
+
+
+@functools.lru_cache(maxsize=None)
+def _asset(name):
+    return (ASSETS / name).read_text(encoding='utf-8')
+
+
+def motion():
+    """Inject the motion layer once per run (assets/motion.css + motion.js): page entrance, charts that draw in when they
+    scroll into view, KPI numbers that count up, cards that lift on hover. The sidebar toggle `motion_on` turns it off;
+    viewers whose OS asks for reduced motion never get it. Also resets the per-run card counter used by card()."""
+    st.session_state['_v2card'] = 0
+    on = st.session_state.get('motion_on', True)
+    t = T()
+    shadow = '0 12px 26px -14px rgba(11,11,11,.38)' if t['mode'] == 'light' else '0 12px 28px -12px rgba(0,0,0,.85)'
+    css = _asset('motion.css')
+    if not on:
+        css = css.split('/* ==== MOTION ====')[0]
+    tokens = (f":root{{--v2-motion:{1 if on else 0};--v2-accent:{t['series'][0]};--v2-accent-soft:{rgba(t['series'][0], 0.6)};"
+              f"--v2-shadow:{shadow};}}")
+    st.html(f'<style>{tokens}\n{css}</style>')
+    return on
+
+
+def motion_script():
+    """The script half of motion(); placed in the sidebar because an element that runs JavaScript takes a slot in its container."""
+    js = _asset('motion.js')
+    if re.search(r'<[/\w!]', js):   # DOMPurify (inside st.html) silently drops a script containing markup-like "<x", "</", "<!"
+        raise ValueError('assets/motion.js contains "<" followed by a letter, "/" or "!"; rewrite that expression')
+    st.html(f'<script>{js}</script>', unsafe_allow_javascript=True)
+
+
+def card(where=None, **kw):
+    """A bordered container that lifts on hover (motion.css matches the st-key-v2card* class Streamlit gives a keyed container)."""
+    n = st.session_state.get('_v2card', 0)
+    st.session_state['_v2card'] = n + 1
+    return (where or st).container(border=True, key=f'v2card_{n}', **kw)
 
 
 # ---------------------------------------------------------------- page furniture
@@ -239,7 +331,7 @@ def steps(items, per_row=4):
         cols = st.columns(per_row)
         for j, item in enumerate(items[start:start + per_row]):
             title, value, note = (list(item) + [None, None])[:3]
-            with cols[j].container(border=True, height='stretch'):
+            with card(cols[j], height='stretch'):
                 st.markdown(f'<span style="color:{T()["muted"]};font-size:0.8rem">BƯỚC {start + j + 1}</span>', unsafe_allow_html=True)
                 st.markdown(f'**{title}**')
                 if value:

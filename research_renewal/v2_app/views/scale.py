@@ -68,6 +68,19 @@ ui.style(fig, height=580, hover='closest', xtitle='Tải trung bình W của nh�
          ytitle=('CV(RMSE)' if metric == 'cv_rmse' else 'nMAE') + ' ngày tới (%, thang log)')
 fig.update_xaxes(type='log', showgrid=True, dtick=1)
 fig.update_yaxes(type='log', tickvals=[1, 2, 5, 10, 20, 50, 100, 200], ticktext=['1', '2', '5', '10', '20', '50', '100', '200'])
+# replay: households are pooled step by step; the median walks down the power law and flattens on the floor
+mname = 'CV(RMSE)' if metric == 'cv_rmse' else 'nMAE'
+frames, labels = [], []
+for k, n in enumerate(b['N']):
+    r, bb, bd = rnd[rnd['N'] <= n], b.iloc[:k + 1], band.iloc[:k + 1]
+    frames.append(go.Frame(name=str(k), traces=[0, 1, 2, 3], data=[
+        go.Scatter(x=2 * r['W'], y=100 * r['v'], customdata=r['N']),
+        go.Scatter(x=2 * bd['W_median'], y=100 * bd[0.95]),
+        go.Scatter(x=2 * bd['W_median'], y=100 * bd[0.05]),
+        go.Scatter(x=2 * bb['W_median'], y=100 * bb['med'], customdata=bb['N'])]))
+    labels.append(f"N = {vn(n, 0)} hộ · {mname} trung vị {pct(float(bb['med'].iloc[-1]), 1)} · sàn {pct(f['sqrt_a1'], 2)}")
+ui.player(fig, frames, labels, frame_ms=380, play='▶ Gộp dần hộ', pad_top=78)
+fig.update_layout(height=720)
 ui.chart(fig, b.merge(band[['N', 0.05, 0.95]], on='N').rename(columns={0.05: 'p05', 0.95: 'p95'}), name=f'duong_cong_quy_mo_{model}_{metric}',
          note='Ở N ≥ 1.000 các nhóm lấy từ cùng 4.367 hộ nên chồng lấn nhiều; dải ở đầu lớn vì vậy đánh giá thấp biến thiên thật. NB32 đã kiểm '
               'lại H1 với nhóm không chồng lấn và bootstrap theo tuần (trang "Kiểm tra độ vững").')

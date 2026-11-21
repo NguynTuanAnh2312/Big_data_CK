@@ -85,6 +85,23 @@ fig.add_annotation(x=pk['ds'], y=pk['hi80'], text=f"Đỉnh {vn(pk['yhat'], 1)} 
                    arrowcolor=t['axis'], font=dict(size=12, color=t['ink2']))
 ui.style(fig, height=440, ytitle='kWh mỗi nửa giờ')
 fig.update_xaxes(tickformat='%H:%M\n%d/%m')
+# replay: the actual load of the forecast day arrives half-hour by half-hour against the bands issued at 00:00
+jj = f[['ds', 'yhat', 'lo80', 'hi80']].merge(act_day, on='ds').dropna(subset=['y']).sort_values('ds').reset_index(drop=True)
+if evaluation and len(jj):
+    frames, labels = [], []
+    for k in range(len(jj) + 1):
+        part = jj.iloc[:k]
+        frames.append(go.Frame(name=str(k), data=[go.Scatter(x=part['ds'], y=part['y'])], traces=[len(fig.data) - 1]))
+        if k == 0:
+            labels.append('00:00 · chưa có số thực của ngày này')
+            continue
+        end = part['ds'].iloc[-1] + pd.Timedelta(minutes=30)
+        err = float((part['y'] - part['yhat']).abs().sum() / part['y'].abs().sum())
+        hit = int(((part['y'] >= part['lo80']) & (part['y'] <= part['hi80'])).sum())
+        labels.append(f"Đến {'24:00' if end.normalize() > o else f'{end:%H:%M}'} · nMAE lũy kế {pct(err, 1)} · "
+                      f"{hit}/{k} trong khoảng 80%")
+    ui.player(fig, frames, labels, frame_ms=80, pad_top=46)
+    fig.update_layout(height=570)
 tab = f[['ds', 'yhat', 'lo80', 'hi80', 'lo95', 'hi95']].merge(act_day, on='ds', how='left') if evaluation else f[['ds', 'yhat', 'lo80', 'hi80', 'lo95', 'hi95']]
 tab = tab.assign(khung=tab['ds'].map(ui.slot_label)).rename(columns={'yhat': 'P50', 'y': 'thực tế'})
 st.markdown(f"**{ui.LEVEL_NAMES[int(row['level'])]} · {ui.node_label(uid)}** · {vn(row['n_households'], 0)} hộ")

@@ -6,6 +6,7 @@ st.set_page_config(page_title='Dự báo điện phân cấp · V2', page_icon='
                    menu_items={'About': 'Nhà máy dự báo điện năng phân cấp trên Spark (London LCL 2011–2014). '
                                         'Mọi số trên app truy về một run có mã hash; xem trang "Nguồn gốc dữ liệu".'})
 
+import ui  # noqa: E402
 from lib import PrivacyError, db, facts, lineage  # noqa: E402
 
 try:
@@ -35,6 +36,7 @@ pages = {
                              P('views/lineage.py', title='Nguồn gốc dữ liệu', icon=':material/fingerprint:')],
 }
 nav = st.navigation(pages, expanded=True)
+ui.motion()
 
 with st.sidebar:
     lin = lineage()
@@ -48,5 +50,10 @@ with st.sidebar:
 - Mỗi biểu đồ có **Bảng số liệu** và nút **Tải CSV**; biểu tượng máy ảnh trên biểu đồ lưu ảnh PNG.
 - Đổi sáng/tối: menu ⋮ → Settings.
 - Dấu ⓘ cạnh mỗi chỉ số cho biết định nghĩa và nguồn.
+- Nút **▶ Phát lại** (trang Dự báo ngày mai, Quy mô và sàn sai số) chạy lại diễn biến theo thời gian.
 """)
+    st.toggle('Hiệu ứng chuyển động', value=True, key='motion_on',
+              help='Biểu đồ vẽ dần khi cuộn tới, số liệu đếm lên, thẻ nổi khi rê chuột. Tắt nếu máy chậm hoặc khi chụp màn hình. '
+                   'Nếu hệ điều hành đặt chế độ giảm chuyển động thì hiệu ứng luôn tắt.')
+    ui.motion_script()
 nav.run()

@@ -13,11 +13,11 @@ ui.header('Nguồn gốc dữ liệu',
           lead='Mọi số trên app truy về một run có mã hash. Phần này liệt kê nguồn dữ liệu, giao thức, các run đã dựng bản trích, các tệp bằng chứng '
                'của số liệu tổng hợp và quy tắc riêng tư mà app tự kiểm lúc khởi động.')
 c1, c2 = st.columns(2)
-with c1.container(border=True, height='stretch'):
+with ui.card(c1, height='stretch'):
     st.markdown('**Nguồn dữ liệu**')
     st.markdown(f"{L['source']['name']}  \n{L['source']['note']}")
     st.markdown(f"**Tập hộ và phân cấp:** {L['panel']}")
-with c2.container(border=True, height='stretch'):
+with ui.card(c2, height='stretch'):
     st.markdown('**Giao thức và bản dựng**')
     st.markdown(f"- Thẻ giao thức `{L['protocol_tag']}` = commit `{L['protocol_commit'][:12]}`\n"
                 f"- Bản trích dựng bởi run `{L['run_id']}` (build `{L['build_commit'][:12]}`)\n"

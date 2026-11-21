@@ -18,7 +18,7 @@ t = ui.T()
 
 # ---------------------------------------------------------------- side by side
 c1, c2 = st.columns(2)
-with c1.container(border=True, height='stretch'):
+with ui.card(c1, height='stretch'):
     st.markdown('#### V1 · Dự báo ngắn hạn cấp hộ')
     st.markdown(f"""
 - **Bài toán:** 30 phút tới (1 bước), từng hộ.
@@ -29,7 +29,7 @@ with c1.container(border=True, height='stretch'):
   Không huấn luyện lại trước TEST.
 - **Đầu ra:** dự báo kiểu trung vị (tối ưu sai số tuyệt đối), nên **không cộng lên** được.
 """)
-with c2.container(border=True, height='stretch'):
+with ui.card(c2, height='stretch'):
     st.markdown('#### V2 · Nhà máy dự báo phân cấp')
     st.markdown(f"""
 - **Bài toán:** ngày tới (48 bước) **và** trong ngày, cho **4.467 chuỗi ở 5 cấp**.
@@ -96,7 +96,7 @@ lessons = [('Dự báo trung vị không cộng lên được', f"Bộ phối h�
            ('Cấp quyết định độ khó', f"Ở cấp hộ, dù mô hình tốt nhất vẫn sai lớn; V2 đo được sai số giảm theo luật lũy thừa khi gộp, tới sàn khoảng "
                                      f"{pct(lib.fact('h1.sqrt_a1'), 1)}.")]
 for col, (title, body) in zip(c, lessons):
-    with col.container(border=True, height='stretch'):
+    with ui.card(col, height='stretch'):
         st.markdown(f'**{title}**')
         st.markdown(body)
 st.markdown(f"Trong V2, bộ phối hợp V1 vẫn được chấm lại ở cấp hộ, bài toán trong ngày bước 1: MASE48 {vn(lib.fact('v1.l4h1.gate.mase48'), 3)}, so với "

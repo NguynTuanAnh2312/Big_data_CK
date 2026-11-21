@@ -124,7 +124,7 @@ msgs = [(':material/stacked_bar_chart:', 'Cấp tổng hợp quyết định đ�
          'Mọi tiêu chí có trước kết quả (thẻ Git v2-protocol, v2-ext-protocol). Kết quả xác nhận tách khỏi kết quả khám phá, và 4/7 '
          'kiểm tra độ vững không như kỳ vọng vẫn được báo đúng như vậy.', 'views/robustness.py')]
 for col, (icon, title, body, page) in zip(m, msgs):
-    with col.container(border=True, height='stretch'):
+    with ui.card(col, height='stretch'):
         st.markdown(f'#### {icon} {title}')
         st.markdown(body)
         st.page_link(page, label='Xem chi tiết', icon=':material/arrow_forward:')

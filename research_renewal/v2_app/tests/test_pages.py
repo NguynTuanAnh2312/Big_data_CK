@@ -28,6 +28,14 @@ def main():
         ok = not exc and n > 0
         failures += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {page:28s} {dt:6.2f}s  elements={n}" + (f'  {exc}' if exc else ''))
+    # the motion layer switched off from the sidebar: pages must still render (static CSS only, no animation rules)
+    at.toggle(key='motion_on').set_value(False).run()
+    at.switch_page('views/overview.py')
+    at.run()
+    exc = [str(e.value)[:400] for e in at.exception]
+    ok = not exc and len(list(at.main)) > 0 and at.session_state['motion_on'] is False
+    failures += not ok
+    print(f"{'OK  ' if ok else 'FAIL'} motion off -> overview" + (f'  {exc}' if exc else ''))
     print('all pages passed' if not failures else f'{failures} page(s) failed')
     return failures
 

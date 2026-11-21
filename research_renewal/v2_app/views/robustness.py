@@ -41,7 +41,7 @@ ui.kpi(k[3], 'Kiểm tra tự động PASS', f"{sum(r.get('PASS', 0) for r in R[
 
 grid = st.columns(2)
 for i, (nb, question, branch) in enumerate(PLAN):
-    with grid[i % 2].container(border=True):
+    with ui.card(grid[i % 2]):
         st.markdown(f'**{nb}** · {question}')
         st.markdown(ui.verdict(branch))
         if nb == 'NB30':
@@ -231,7 +231,7 @@ with tabs[6]:
                                 'sn48_mase48_median': st.column_config.NumberColumn('MASE48 SN48 (trung vị)', format='%.3f'),
                                 'share_gbm_better': st.column_config.ProgressColumn('tỷ lệ hộ GBM tốt hơn', format='percent', min_value=0, max_value=1)})
     ph = R['nb36_post_hoc']
-    with st.container(border=True):
+    with ui.card(st):
         st.markdown(f"{ui.tag('Phân tích khám phá', 'violet', ':material/explore:')} **Vì sao khoảng tin cậy chứa 0?**")
         st.caption(ph['label'] + f" Tính từ bảng từng hộ (mã băm) của NB36, {ph['n']} hộ, bootstrap B = 2.000.")
         rows = pd.DataFrame([{'thống kê': r['statistic'], 'giá trị': r['value'], 'cận dưới': r['ci'][0], 'cận trên': r['ci'][1]} for r in ph['rows']])

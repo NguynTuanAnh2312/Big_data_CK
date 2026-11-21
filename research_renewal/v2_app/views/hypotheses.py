@@ -16,7 +16,7 @@ H = {r['test']: r for _, r in tests.iterrows()}
 t = ui.T()
 
 c = st.columns(3)
-with c[0].container(border=True, height='stretch'):
+with ui.card(c[0], height='stretch'):
     st.markdown('#### H1 · Luật lũy thừa có sàn')
     st.markdown(ui.verdict('yes' if lib.fact('h1.supported') else 'no'))
     st.markdown('**Câu hỏi:** sai số tương đối giảm thế nào khi gộp hộ?  \n**Tiêu chí:** cận trên CI95 của p < 1 **và** cận dưới của sàn √α₁ > 0.')
@@ -24,7 +24,7 @@ with c[0].container(border=True, height='stretch'):
                 f"√α₁ = {pct(lib.fact('h1.sqrt_a1'), 2)} [{pct(lib.fact('h1.sqrt_a1_lo'), 2)}; {pct(lib.fact('h1.sqrt_a1_hi'), 2)}].")
     st.caption('NB24, GBM cấp hộ cộng lên, CV(RMSE), EVAL, 950 nhóm.')
     st.page_link('views/scale.py', label='Xem đường cong', icon=':material/arrow_forward:')
-with c[1].container(border=True, height='stretch'):
+with ui.card(c[1], height='stretch'):
     st.markdown('#### H2 · GBM toàn cục thắng ở cấp hộ')
     st.markdown(ui.verdict('yes'))
     st.markdown('**Câu hỏi:** một GBM chung có tốt hơn SN48 cho từng hộ?  \n**Tiêu chí:** sign test có ý nghĩa **và** CI95 (theo hộ và theo tuần) của chênh lệch MASE48 < 0.')
@@ -32,7 +32,7 @@ with c[1].container(border=True, height='stretch'):
                 f"{vn(lib.fact('test.H2.mean_diff'), 3)}, theo hộ [{vn(lib.fact('test.H2.boot_lo'), 3)}; {vn(lib.fact('test.H2.boot_hi'), 3)}], "
                 f"theo tuần [{vn(lib.fact('test.H2.week_lo'), 3)}; {vn(lib.fact('test.H2.week_hi'), 3)}].")
     st.caption('NB23, GBM_L4 so với SN48, L4, EVAL. Trên 824 hộ bị loại khỏi tập cố định thì không đạt tiêu chí (NB36).')
-with c[2].container(border=True, height='stretch'):
+with ui.card(c[2], height='stretch'):
     st.markdown('#### H3 · MinT cải thiện cấp lộ')
     st.markdown(ui.verdict('yes'))
     st.markdown('**Câu hỏi:** điều hòa có làm dự báo lộ tốt hơn?  \n**Tiêu chí:** sign test có ý nghĩa **và** CI95 của chênh lệch MASE48 (MinT-wls − gốc) < 0.')
