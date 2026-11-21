@@ -10,19 +10,20 @@ from ui import pct, vn
 L = lib.lineage()
 FINAL = L['variants']['final']
 ui.header('Dự báo ngày mai',
-          lead='Dự báo 48 nửa giờ của một ngày cho một nút trong phân cấp, kèm khoảng dự báo 80% và 95%. Chế độ **Vận hành** chỉ hiện '
+          lead='Dự báo 48 nửa giờ của một ngày cho một nhóm trong phân cấp, kèm khoảng dự báo 80% và 95%. Chế độ **Vận hành** chỉ hiện '
                'những gì đã biết lúc phát hành; chế độ **Đánh giá** hiện thêm số thực của ngày được dự báo.',
-          tags=[ui.tag('Hệ thống cuối D18: MinT-shrink cộng khớp, khoảng trượt 28 ngày', 'blue', ':material/bolt:')])
+          tags=[ui.tag('Mô hình đề xuất: GBM + điều hòa MinT, khoảng dự báo cập nhật mỗi ngày', 'blue', ':material/bolt:')])
 
 ps = lib.public_series()
-c1, c2, c3, c4 = st.columns([2, 3, 2, 2], vertical_alignment='bottom')
+c1, c2, c3, c4 = st.columns([2, 3, 2, 3], vertical_alignment='bottom')
 origin = ui.origin_picker(c1)
 options = ps['unique_id'].tolist()
-uid = c2.selectbox('Nút trong phân cấp', options, index=options.index(st.session_state.get('node_shared', 'Total')),
-                   format_func=lambda u: f"{ui.LEVEL_SHORT[int(ps.loc[ps['unique_id'] == u, 'level'].iloc[0])]} · {ui.node_label(u)}")
+uid = c2.selectbox('Nhóm trong phân cấp', options, index=options.index(st.session_state.get('node_shared', 'Total')),
+                   format_func=ui.node_option(ps))
 st.session_state['node_shared'] = uid
 mode = c3.segmented_control('Chế độ', ['Vận hành', 'Đánh giá'], default='Đánh giá', help='Vận hành: không hiện số thực sau thời điểm phát hành.')
-extras = c4.pills('Hiện thêm', ['SN48', 'Tuần trước'], selection_mode='multi', help='SN48: baseline cùng giờ hôm qua. Tuần trước: tải thực cùng ngày tuần trước.')
+extras = c4.pills('Hiện thêm', ['Lặp lại hôm qua', 'Tuần trước'], selection_mode='multi',
+                  help='Lặp lại hôm qua: cách dự báo đơn giản nhất, dùng làm mốc so sánh. Tuần trước: tải thực cùng ngày tuần trước.')
 evaluation = mode != 'Vận hành'
 o = pd.Timestamp(origin)
 row = lib.node(uid)
@@ -46,19 +47,20 @@ def trailing(days=7):
 pk = f.loc[f['yhat'].idxmax()]
 k = st.columns(4)
 ui.kpi(k[0], 'Đỉnh dự báo', f"{vn(pk['yhat'], 1)} kWh", delta=f"lúc {ui.slot_label(pk['ds'])}", delta_color='off',
-       help=f"P50 của nửa giờ cao nhất, khung {ui.slot_label(pk['ds'])}; khoảng 80%: {vn(pk['lo80'], 1)} – {vn(pk['hi80'], 1)} kWh.")
+       help=f"Dự báo của nửa giờ cao nhất, khung {ui.slot_label(pk['ds'])}; khoảng 80%: {vn(pk['lo80'], 1)} – {vn(pk['hi80'], 1)} kWh.")
 ui.kpi(k[1], 'Điện năng cả ngày', f"{vn(f['yhat'].sum() / 1000, 2)} MWh" if f['yhat'].sum() >= 1000 else f"{vn(f['yhat'].sum(), 0)} kWh",
-       help='Tổng 48 giá trị P50. Khoảng của tổng ngày không bằng tổng các khoảng nửa giờ nên không hiển thị.')
+       help='Tổng 48 giá trị dự báo. Khoảng của tổng ngày không bằng tổng các khoảng nửa giờ nên không hiển thị.')
 tr = trailing()
-ui.kpi(k[2], 'nMAE 7 ngày trước', pct(tr, 1) if tr is not None else '—', help='Sai số của 7 lần phát hành trước ngày này (đã biết số thực lúc phát hành).')
+ui.kpi(k[2], 'Sai số 7 ngày trước', pct(tr, 1) if tr is not None else '—',
+       help='Sai số nMAE (tổng |sai số| / tổng tải) của 7 lần phát hành trước ngày này, đã biết số thực lúc phát hành.')
 if evaluation and act_day['y'].notna().any():
     j = f.merge(act_day, on='ds')
     nmae = float((j['y'] - j['yhat']).abs().sum() / j['y'].abs().sum())
     inside = float(((j['y'] >= j['lo80']) & (j['y'] <= j['hi80'])).mean())
-    ui.kpi(k[3], 'Sai số ngày này (nMAE)', pct(nmae, 1), delta=f'{pct(inside, 0)} trong khoảng 80%', delta_color='off',
+    ui.kpi(k[3], 'Sai số ngày này', pct(nmae, 1), delta=f'{pct(inside, 0)} trong khoảng 80%', delta_color='off',
            help='Chỉ có ở chế độ Đánh giá: so dự báo với số thực của chính ngày được dự báo.')
 else:
-    ui.kpi(k[3], 'Sai số ngày này (nMAE)', '—', help='Chuyển sang chế độ Đánh giá để so với số thực.')
+    ui.kpi(k[3], 'Sai số ngày này', '—', help='Chuyển sang chế độ Đánh giá để so với số thực.')
 
 # ---------------------------------------------------------------- main chart
 t = ui.T()
@@ -69,10 +71,10 @@ ui.add_band(fig, f['ds'], f['lo80'], f['hi80'], ui.rgba(col, 0.26), 'Khoảng 80
 if 'Tuần trước' in (extras or []) and len(week):
     fig.add_trace(go.Scatter(x=week['ds'] + pd.Timedelta(days=7), y=week['y'], mode='lines', name='Thực tế cùng ngày tuần trước',
                              line=dict(color=t['muted'], width=1.5, dash='dot'), hovertemplate='%{y:.1f} kWh'))
-if 'SN48' in (extras or []):
-    fig.add_trace(go.Scatter(x=sn['ds'], y=sn['yhat'], mode='lines', name='SN48 (cùng giờ hôm qua)', line=dict(color=t['muted'], width=2, dash='dash'),
+if 'Lặp lại hôm qua' in (extras or []):
+    fig.add_trace(go.Scatter(x=sn['ds'], y=sn['yhat'], mode='lines', name='Lặp lại hôm qua', line=dict(color=t['muted'], width=2, dash='dash'),
                              hovertemplate='%{y:.1f} kWh'))
-fig.add_trace(go.Scatter(x=f['ds'], y=f['yhat'], mode='lines', name='Dự báo P50', line=dict(color=col, width=2.5), hovertemplate='%{y:.1f} kWh'))
+fig.add_trace(go.Scatter(x=f['ds'], y=f['yhat'], mode='lines', name='Dự báo', line=dict(color=col, width=2.5), hovertemplate='%{y:.1f} kWh'))
 fig.add_trace(go.Scatter(x=hist['ds'], y=hist['y'], mode='lines', name='Thực tế (đã biết)', line=dict(color=t['ink'], width=1.6),
                          hovertemplate='%{y:.1f} kWh'))
 if evaluation:
@@ -98,34 +100,34 @@ if evaluation and len(jj):
         end = part['ds'].iloc[-1] + pd.Timedelta(minutes=30)
         err = float((part['y'] - part['yhat']).abs().sum() / part['y'].abs().sum())
         hit = int(((part['y'] >= part['lo80']) & (part['y'] <= part['hi80'])).sum())
-        labels.append(f"Đến {'24:00' if end.normalize() > o else f'{end:%H:%M}'} · nMAE lũy kế {pct(err, 1)} · "
+        labels.append(f"Đến {'24:00' if end.normalize() > o else f'{end:%H:%M}'} · sai số lũy kế {pct(err, 1)} · "
                       f"{hit}/{k} trong khoảng 80%")
     ui.player(fig, frames, labels, frame_ms=80, pad_top=46)
     fig.update_layout(height=570)
 tab = f[['ds', 'yhat', 'lo80', 'hi80', 'lo95', 'hi95']].merge(act_day, on='ds', how='left') if evaluation else f[['ds', 'yhat', 'lo80', 'hi80', 'lo95', 'hi95']]
-tab = tab.assign(khung=tab['ds'].map(ui.slot_label)).rename(columns={'yhat': 'P50', 'y': 'thực tế'})
+tab = tab.assign(khung=tab['ds'].map(ui.slot_label)).rename(columns={'yhat': 'dự báo', 'y': 'thực tế'})
 st.markdown(f"**{ui.LEVEL_NAMES[int(row['level'])]} · {ui.node_label(uid)}** · {vn(row['n_households'], 0)} hộ")
 ui.chart(fig, tab, name=f"du_bao_{uid.replace('/', '_')}_{o:%Y%m%d}", note=lib.origin_caption(o))
 
 # ---------------------------------------------------------------- the node's children
 kids = lib.children(uid)
 if len(kids):
-    st.subheader('Các nút con trong ngày này')
+    st.subheader('Các nhóm con trong ngày này')
     kf = lib.q("SELECT unique_id, sum(yhat) AS p50, max(yhat) AS peak FROM agg_forecasts WHERE variant = 'final' AND origin = ? "
                "AND list_contains(?, unique_id) GROUP BY unique_id", [o, kids['unique_id'].tolist()])
     kf = kf.merge(kids[['unique_id', 'n_households']], on='unique_id').sort_values('p50', ascending=True)
-    kf['tên'] = kf['unique_id'].map(lambda u: u.split('/')[-1])
+    kf['tên'] = kf['unique_id'].map(ui.short_label)
     cf = go.Figure(go.Bar(y=kf['tên'], x=kf['p50'], orientation='h', marker=dict(color=col, cornerradius=4), width=0.55,
                           text=[vn(v, 0) + ' kWh' for v in kf['p50']], textposition='outside', cliponaxis=False,
                           customdata=np.stack([kf['n_households'], kf['peak']], axis=1),
                           hovertemplate='%{y}: %{x:,.0f} kWh/ngày · %{customdata[0]} hộ · đỉnh %{customdata[1]:.1f} kWh<extra></extra>'))
     total = float(f['yhat'].sum())
-    ui.style(cf, height=max(180, 34 * len(kf) + 70), legend=False, xtitle='Điện năng dự báo cả ngày (kWh, P50)', hover='closest')
+    ui.style(cf, height=max(180, 34 * len(kf) + 70), legend=False, xtitle='Điện năng dự báo cả ngày (kWh)', hover='closest')
     cf.update_xaxes(showgrid=True, tickformat=',.0f', range=[0, float(kf['p50'].max()) * 1.3])
     cf.update_yaxes(showgrid=False)
-    ui.chart(cf, kf[['unique_id', 'n_households', 'p50', 'peak']].rename(columns={'p50': 'kwh_ngay_p50', 'peak': 'dinh_p50'}),
+    ui.chart(cf, kf[['unique_id', 'n_households', 'p50', 'peak']].rename(columns={'p50': 'điện năng cả ngày (kWh)', 'peak': 'đỉnh (kWh)'}),
              name=f"nut_con_{uid.replace('/', '_')}",
-             note=f"Tổng các nút con = {vn(kf['p50'].sum(), 0)} kWh; nút cha = {vn(total, 0)} kWh (cộng khớp). "
-                  'Chọn một nút con ở ô "Nút trong phân cấp" phía trên để xem dự báo chi tiết.')
+             note=f"Tổng các nhóm con = {vn(kf['p50'].sum(), 0)} kWh; nhóm cha = {vn(total, 0)} kWh (cộng khớp). "
+                  'Chọn một nhóm con ở ô "Nhóm trong phân cấp" phía trên để xem dự báo chi tiết.')
 elif int(row['level']) == 3:
-    st.info('Nút con của một lộ là từng hộ (cấp L4), không được công bố theo quy tắc riêng tư k ≥ 5.', icon=':material/lock:')
+    st.info('Bên dưới một lộ là từng hộ; số liệu từng hộ không được công bố (chỉ công bố nhóm từ 5 hộ trở lên).', icon=':material/lock:')

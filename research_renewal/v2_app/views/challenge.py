@@ -1,6 +1,6 @@
 """A small game on real data: the viewer sees what the model saw at 00:00 (three days of actual load), guesses the next day's
-peak, then the actual EVAL day is revealed and the guess is scored against the final system D18. Nothing is stored beyond the
-browser session."""
+peak, then the actual evaluation day is revealed and the guess is scored against the final system. Nothing is stored beyond
+the browser session."""
 import random
 
 import pandas as pd
@@ -13,15 +13,15 @@ from ui import pct, vn
 
 WEEKDAY = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật']
 LEVELS = {'Dễ': (0, 1), 'Vừa': (2,), 'Khó': (3,)}
-LEVEL_HELP = 'Dễ: toàn hệ thống hoặc một biểu giá (hàng nghìn hộ, tải đều). Vừa: một nhóm biểu giá × ACORN (vài trăm hộ). ' \
-             'Khó: một lộ giả lập khoảng 50 hộ (tải dao động mạnh).'
+LEVEL_HELP = 'Dễ: toàn hệ thống hoặc một biểu giá (hàng nghìn hộ, tải đều). Vừa: một nhóm dân cư (vài trăm hộ). ' \
+             'Khó: một lộ khoảng 50 hộ (tải dao động mạnh).'
 SLOTS = [f'{h:02d}:{m:02d}' for h in range(24) for m in (0, 30)]
 TIE = 0.005   # within half a percentage point of peak error: a draw
 
-ui.header('Thử thách: bạn đấu với mô hình',
+ui.header('Thử thách: đoán đỉnh tải cùng mô hình',
           lead='Bạn thấy đúng những gì mô hình thấy lúc phát hành 00:00: **tải thực của ba ngày trước**. Hãy đoán **đỉnh tải** của ngày '
-               'hôm sau (độ lớn và giờ). Khi bạn chốt, app mở số thực của một ngày thật trong EVAL và chấm bạn cùng hệ thống cuối D18.',
-          tags=[ui.tag('Dữ liệu thật · EVAL 2013–2014', 'blue', ':material/bolt:'), ui.tag('Không lưu gì ngoài phiên trình duyệt', 'gray', ':material/lock:')])
+               'hôm sau (độ lớn và giờ). Khi bạn chốt, trang mở số thực của một ngày thật trong giai đoạn đánh giá và chấm bạn cùng mô hình đề xuất.',
+          tags=[ui.tag('Dữ liệu thật · mùa đông 2013–2014', 'blue', ':material/bolt:'), ui.tag('Không lưu gì ngoài phiên trình duyệt', 'gray', ':material/lock:')])
 
 S = st.session_state
 S.setdefault('ch_score', [])
@@ -90,7 +90,7 @@ if R['guess'] is None:
             m = fc.loc[fc['yhat'].idxmax()]
             ue, me = abs(gv - a['y']) / a['y'], abs(m['yhat'] - a['y']) / a['y']
             winner = 'Hòa' if abs(ue - me) < TIE else ('Bạn' if ue < me else 'Mô hình')
-            S['ch_score'].append({'ván': len(S['ch_score']) + 1, 'độ khó': level, 'nút': ui.node_label(uid), 'ngày': f'{o:%d/%m/%Y}',
+            S['ch_score'].append({'ván': len(S['ch_score']) + 1, 'độ khó': level, 'nhóm': ui.node_label(uid), 'ngày': f'{o:%d/%m/%Y}',
                                   'đỉnh thực tế': round(float(a['y']), 1), 'bạn đoán': round(float(gv), 1),
                                   'mô hình': round(float(m['yhat']), 1), 'sai số bạn': ue, 'sai số mô hình': me, 'thắng': winner})
             R['celebrate'] = winner == 'Bạn'
@@ -104,7 +104,7 @@ else:
     winner = 'Hòa' if abs(ue - me) < TIE else ('Bạn' if ue < me else 'Mô hình')
     col = ui.variant_color('final')
     ui.add_band(fig, fc['ds'], fc['lo80'], fc['hi80'], ui.rgba(col, 0.22), 'Khoảng 80% của mô hình', 'b80')
-    fig.add_trace(go.Scatter(x=fc['ds'], y=fc['yhat'], mode='lines', name='Mô hình D18 (P50, phát hành 00:00)', line=dict(color=col, width=2.4),
+    fig.add_trace(go.Scatter(x=fc['ds'], y=fc['yhat'], mode='lines', name='Mô hình (phát hành 00:00)', line=dict(color=col, width=2.4),
                              hovertemplate='%{y:.1f} kWh'))
     fig.add_trace(go.Scatter(x=day['ds'], y=day['y'], mode='lines+markers', name='Thực tế ngày được đoán', line=dict(color=t['ink'], width=1.7),
                              marker=dict(size=4, color=t['ink']), hovertemplate='%{y:.1f} kWh'))
@@ -130,9 +130,9 @@ else:
             f"lúc {m['ds']:%H:%M}.</div>")
     if R.pop('celebrate', False):
         st.balloons()
-    tab = fc[['ds', 'yhat', 'lo80', 'hi80']].merge(day, on='ds', how='left').rename(columns={'yhat': 'mô hình P50', 'y': 'thực tế'})
+    tab = fc[['ds', 'yhat', 'lo80', 'hi80']].merge(day, on='ds', how='left').rename(columns={'ds': 'cuối nửa giờ', 'yhat': 'mô hình', 'lo80': 'cận dưới 80%', 'hi80': 'cận trên 80%', 'y': 'thực tế'})
     ui.chart(fig, tab, name=f"thu_thach_{o:%Y%m%d}",
-             note='Ngôi sao: đỉnh bạn đoán; hình thoi: đỉnh của dự báo P50 (giá trị lớn nhất trong 48 nửa giờ); hình tròn: đỉnh thực tế. '
+             note='Ngôi sao: đỉnh bạn đoán; hình thoi: đỉnh của dự báo (giá trị lớn nhất trong 48 nửa giờ); hình tròn: đỉnh thực tế. '
                   'Thắng thua chấm theo sai số độ lớn của đỉnh; lệch dưới 0,5 điểm phần trăm là hòa. Giờ đỉnh chỉ để tham khảo.')
     st.button('Chơi ván mới', icon=':material/casino:', on_click=new_round, args=(level,), type='primary', key='again')
 
@@ -151,9 +151,9 @@ if n:
                                 'sai số mô hình': log['sai số mô hình'].map(lambda x: pct(x, 1))}),
                   'thu_thach_ty_so', label='Các ván đã chơi')
 with st.expander('Mô hình đoán thế nào? Có công bằng không?', icon=':material/help:'):
-    st.markdown('- Mô hình là **hệ thống cuối D18**: một GBM toàn cục cho mọi chuỗi rồi điều hòa MinT-shrink, phát hành lúc 00:00 với dữ liệu '
+    st.markdown('- Đối thủ của bạn là **mô hình đề xuất**: một GBM chung cho mọi chuỗi rồi điều hòa MinT, phát hành lúc 00:00 với dữ liệu '
                 'đến hết ngày hôm trước, giống hệt phần bạn được xem.\n'
                 '- Mô hình còn biết lịch (thứ, ngày lễ) và lịch sử dài hơn ba ngày; bạn có thể dùng hiểu biết của mình (Giáng sinh, cuối tuần).\n'
-                '- "Đỉnh của mô hình" là giá trị lớn nhất trong 48 dự báo P50 của ngày; mô hình không được tối ưu riêng cho bài toán đoán đỉnh.\n'
-                f'- Ngày và nút được bốc ngẫu nhiên trong {len(origins)} ngày EVAL và {len(ps)} chuỗi công khai (riêng tư: không có chuỗi hộ).')
-ui.source('Bản trích NB26: agg_actuals (số thực), agg_forecasts variant final (D18). Kết quả các ván chỉ nằm trong phiên trình duyệt này.')
+                '- "Đỉnh của mô hình" là giá trị lớn nhất trong 48 dự báo của ngày; mô hình không được tối ưu riêng cho bài toán đoán đỉnh.\n'
+                f'- Ngày và nhóm được bốc ngẫu nhiên trong {len(origins)} ngày đánh giá và {len(ps)} nhóm công khai (không có số liệu từng hộ).')
+ui.source('số thực và dự báo của mô hình đề xuất trong giai đoạn đánh giá. Kết quả các ván chỉ nằm trong phiên trình duyệt này.')

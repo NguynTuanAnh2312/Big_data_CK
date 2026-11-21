@@ -33,37 +33,71 @@ DARK = dict(mode='dark', series=['#3987e5', '#d95926', '#199e70', '#c98500', '#d
                  '#9ec5f4', '#b7d3f6', '#cde2fb'],
             red='#e66767')
 
-LEVEL_NAMES = {0: 'L0 Toàn hệ thống', 1: 'L1 Biểu giá', 2: 'L2 Biểu giá × ACORN', 3: 'L3 Lộ giả lập', 4: 'L4 Hộ'}
-LEVEL_SHORT = {0: 'L0', 1: 'L1', 2: 'L2', 3: 'L3', 4: 'L4'}
+# ---------------------------------------------------------------- public vocabulary
+# The dashboard speaks to readers who have not seen the notebooks: no internal codes (notebook numbers, decision ids, model
+# codes, window names) on the pages. Every code keeps one plain name here; the "Minh bạch và tái lập" page maps the plain
+# names back to the codes used in the report and notebooks.
+EVAL_SPAN = '01/11/2013 – 27/02/2014'
+SEL_SPAN = '01/09 – 31/10/2013'
+PERIOD = {'EVAL': 'Giai đoạn đánh giá', 'SEL': 'Giai đoạn chọn mô hình'}
+HORIZON = {'dayahead': 'Ngày tới', 'intraday': 'Trong ngày'}
+LEVEL_NAMES = {0: 'Toàn hệ thống', 1: 'Biểu giá', 2: 'Nhóm dân cư', 3: 'Lộ', 4: 'Hộ'}
+LEVEL_SHORT = LEVEL_NAMES   # axis ticks and labels use the same plain names
+LEVEL_ABOUT = {0: 'tổng của 4.367 hộ', 1: 'giá cố định và giá theo giờ', 2: 'biểu giá × nhóm dân cư ACORN, 8 nhóm',
+               3: '89 lộ, mỗi lộ khoảng 50 hộ', 4: '4.367 hộ, không công bố'}
+TARIFF = {'Std': 'Giá cố định', 'ToU': 'Giá theo giờ'}
+ACORN = {'Affluent': 'Khá giả', 'Comfortable': 'Ổn định', 'Adversity': 'Khó khăn', 'Other-U': 'Chưa phân loại'}
 VARIANT_SLOT = {'final': 0, 'd14g': 1, 'rbgbm': 2, 'bu': 4}
-VARIANT_SHORT = {'final': 'Hệ thống cuối (D18)', 'd14g': 'D14g (xác nhận)', 'rbgbm': 'GBM gốc', 'bu': 'Cộng từ dưới lên (BU)',
-                 'sn48': 'SN48 (cùng giờ hôm qua)'}
-MODEL_NAMES = {'GBM_L4_kwh_BU': 'GBM hộ (kỳ vọng), cộng lên', 'GBM_agg': 'GBM cấp tổng hợp', 'GBM_L4': 'GBM hộ (trung vị)',
-               'GBM_L4_kwh': 'GBM hộ (kỳ vọng)', 'GBM_ID_agg': 'GBM trong ngày, cấp tổng hợp', 'GBM_ID_kwh_BU': 'GBM trong ngày, cộng lên',
-               'GBM_ID': 'GBM trong ngày, cấp hộ', 'GBM_ID_kwh': 'GBM trong ngày, hộ (kỳ vọng)', 'SN48': 'SN48', 'SN336': 'SN336 (cùng giờ tuần trước)',
-               'SWA7': 'TB cùng giờ 7 ngày', 'Persistence': 'Persistence', 'Khác': 'Khác'}
-CONFIG_BASE = {'FINAL': 'Hệ thống cuối D18', 'FINAL_static': 'D18 với khoảng tĩnh', 'FINAL_r28level': 'D18 với khoảng trượt theo cấp',
-               'RB_SEL': 'Lựa chọn theo chuỗi (D14g)', 'RB_GBM': 'GBM gốc', 'SEL_DA': 'Lựa chọn theo chuỗi', 'SEL_level_DA': 'Lựa chọn theo cấp',
-               'SEL_online_DA': 'Lựa chọn trực tuyến', 'SEL_ID': 'Lựa chọn theo chuỗi', 'SEL_level_ID': 'Lựa chọn theo cấp',
-               'SEL_online_ID': 'Lựa chọn trực tuyến', 'AutoETS_ZZA': 'AutoETS (local)', 'AutoTheta': 'AutoTheta (local)',
-               'V1_gate': 'Bộ phối hợp V1', 'V1_gate_BU': 'Bộ phối hợp V1, cộng lên', 'V1_LSTM': 'LSTM V1', 'V1_LSTM_BU': 'LSTM V1, cộng lên',
-               'V1_LightGBM': 'LightGBM V1', 'GBM_L4_kwh_BU': 'GBM hộ (kỳ vọng), cộng lên'}
-RECON_NAMES = {'BU': 'cộng từ dưới lên', 'TD': 'chia từ trên xuống', 'two_product': ''}
+VARIANT_SHORT = {'final': 'Mô hình đề xuất', 'd14g': 'Chọn mô hình theo chuỗi', 'rbgbm': 'GBM chưa điều hòa', 'bu': 'Cộng từ hộ lên',
+                 'sn48': 'Lặp lại hôm qua'}
+MODEL_NAMES = {'GBM_L4_kwh_BU': 'GBM cấp hộ, cộng lên', 'GBM_agg': 'GBM cấp tổng hợp', 'GBM_L4': 'GBM cấp hộ (trung vị)',
+               'GBM_L4_kwh': 'GBM cấp hộ (kỳ vọng)', 'GBM_ID_agg': 'GBM trong ngày, cấp tổng hợp', 'GBM_ID_kwh_BU': 'GBM trong ngày, cộng lên',
+               'GBM_ID': 'GBM trong ngày, cấp hộ (trung vị)', 'GBM_ID_kwh': 'GBM trong ngày, cấp hộ (kỳ vọng)', 'SN48': 'Lặp lại hôm qua',
+               'SN336': 'Lặp lại tuần trước', 'SWA7': 'TB cùng giờ 7 ngày', 'Persistence': 'Giữ giá trị vừa đo', 'Khác': 'Khác'}
+CONFIG_BASE = {'FINAL': 'Mô hình đề xuất', 'FINAL_static': 'Mô hình đề xuất, khoảng tĩnh', 'FINAL_r28level': 'Mô hình đề xuất, khoảng trượt theo cấp',
+               'RB_SEL': 'Chọn mô hình theo chuỗi', 'RB_GBM': 'GBM', 'SEL_DA': 'Chọn mô hình theo chuỗi', 'SEL_level_DA': 'Chọn mô hình theo cấp',
+               'SEL_online_DA': 'Chọn mô hình trực tuyến', 'SEL_ID': 'Chọn mô hình theo chuỗi', 'SEL_level_ID': 'Chọn mô hình theo cấp',
+               'SEL_online_ID': 'Chọn mô hình trực tuyến', 'AutoETS_ZZA': 'AutoETS (riêng từng chuỗi)', 'AutoTheta': 'AutoTheta (riêng từng chuỗi)',
+               'V1_gate': 'Bộ phối hợp giai đoạn 1', 'V1_gate_BU': 'Bộ phối hợp giai đoạn 1, cộng lên', 'V1_LSTM': 'LSTM giai đoạn 1',
+               'V1_LSTM_BU': 'LSTM giai đoạn 1, cộng lên', 'V1_LightGBM': 'LightGBM giai đoạn 1'}
+RECON_NAMES = {'BU': 'cộng từ hộ lên', 'TD': 'chia từ tổng xuống', 'two_product': '', 'base': ''}
+# claims that come from data files (robustness conclusions, labels) were written for the report: say them in plain words
+_PLAIN = [(re.compile(r'\(W1: T\(A\)/T\(C\) = ([\d,]+) < ([\d,]+)\)'), r'(với ETL, chạy hai luồng trên cùng một lõi chỉ nhanh hơn \1 lần, dưới ngưỡng \2)'),
+          (re.compile(r'fold mùa đông'), 'mùa đông'), (re.compile(r'hệ thống hai sản phẩm'), 'mô hình đề xuất'),
+          (re.compile(r'\bD18\b'), 'mô hình đề xuất'), (re.compile(r'\bD14g\b'), 'phương án chọn mô hình theo chuỗi'),
+          (re.compile(r'MinT-wls đều cải thiện cấp L3'), 'điều hòa MinT đều cải thiện cấp lộ'), (re.compile(r'\bMASE48\b'), 'MASE'),
+          (re.compile(r'\bH([123])\b'), r'giả thuyết \1'), (re.compile(r' \(A[12]\)'), ''), (re.compile(r'\bcấp L3\b'), 'cấp lộ'),
+          (re.compile(r'\bNB36\b'), 'kiểm tra này'), (re.compile(r'hạt giống'), 'lần khởi tạo ngẫu nhiên'),
+          (re.compile(r'[Ss]àn √α₁'), 'sàn sai số')]
+
+
+def plain(text):
+    """Report wording -> dashboard wording, then a capital letter at the start of each sentence (not after ';')."""
+    for pattern, repl in _PLAIN:
+        text = pattern.sub(repl, text)
+    return re.sub(r'(^|[.!?]\s+)([a-zà-ỹđ])', lambda m: m.group(1) + m.group(2).upper(), text)
+
+
+def tariff_name(v):
+    return TARIFF.get(v, v)
+
+
+def acorn_name(v):
+    return ACORN.get(v, v)
 
 
 def config_label(code):
-    """'RB_GBM/MinT-shrink' -> 'GBM gốc + MinT-shrink · RB_GBM/MinT-shrink' (the code stays for cross-reference with the report)."""
+    """'RB_GBM/MinT-shrink' -> 'GBM + MinT-shrink'. The codes themselves are listed on the transparency page."""
     model, _, rec = code.partition('/')
     name = CONFIG_BASE.get(model) or MODEL_NAMES.get(model, model)
     rec_name = RECON_NAMES.get(rec, rec)
-    full = f'{name} + {rec_name}' if rec_name else name
-    return f'{full} · {code}' if full != code else code
+    return f'{name} + {rec_name}' if rec_name else name
 
 
-VERDICT = {'yes': ('Ủng hộ', 'green', ':material/check_circle:'),
-           'no': ('Không xác nhận', 'orange', ':material/do_not_disturb_on:'),
-           'one': ('Mô tả (không phân nhánh)', 'gray', ':material/info:'),
-           'notrun': ('Không chạy', 'gray', ':material/block:')}
+VERDICT = {'yes': ('Đạt tiêu chí', 'green', ':material/check_circle:'),
+           'no': ('Không đạt tiêu chí', 'orange', ':material/do_not_disturb_on:'),
+           'one': ('Chỉ mô tả', 'gray', ':material/info:'),
+           'notrun': ('Chưa chạy', 'gray', ':material/block:')}
 
 
 def mode():
@@ -219,7 +253,43 @@ def chart(fig, data=None, name=None, note=None, key=None, column_config=None, al
         table_view(data, name or key or 'bang', column_config=column_config)
 
 
+JOBS = {'J6': 'Dự báo hằng ngày', 'J6_L4': 'Dự báo cấp hộ', 'J2': 'Huấn luyện 100 mô hình riêng (Spark)',
+        'J2_pandas': 'Huấn luyện 100 mô hình riêng (pandas)'}
+COLS = {'job': 'công việc', 'k': 'số lõi', 'partitions': 'số phân vùng', 'unique_id': 'nhóm', 'level': 'cấp', 'n_households': 'số hộ', 'origin': 'ngày phát hành', 'ds': 'cuối nửa giờ', 'yhat': 'dự báo',
+        'y': 'thực tế', 'lo80': 'cận dưới 80%', 'hi80': 'cận trên 80%', 'lo95': 'cận dưới 95%', 'hi95': 'cận trên 95%', 'variant': 'phương án',
+        'model': 'mô hình', 'reconciler': 'cách điều hòa', 'window': 'giai đoạn', 'horizon_type': 'bài toán', 'h_bucket': 'nhóm bước',
+        'MASE48': 'MASE', 'MASE48_median': 'MASE (trung vị)', 'RMSSE48': 'RMSSE', 'WMASE48': 'MASE có trọng số', 'nmae': 'nMAE',
+        'CV_RMSE': 'CV(RMSE)', 'Coverage80': 'tỷ lệ phủ 80%', 'Coverage95': 'tỷ lệ phủ 95%', 'coverage80': 'tỷ lệ phủ 80%',
+        'coverage95': 'tỷ lệ phủ 95%', 'Winkler80_s48': 'Winkler 80% (chuẩn hóa)', 'Pinball_s48': 'Pinball (chuẩn hóa)',
+        'Skill_MAE_vs_SN48': 'cải thiện MAE so với lặp lại hôm qua', 'Skill_MASE48_vs_SN48': 'cải thiện MASE so với lặp lại hôm qua',
+        'n_series': 'số chuỗi', 'n_series_mase': 'số chuỗi tính được MASE', 'n_origins': 'số ngày', 'n': 'số điểm', 'n_missing_fc': 'thiếu dự báo',
+        'n_not_ok': 'điểm lỗi', 'mean_load_scale': 'tải TB (kWh/nửa giờ)', 'sae': 'tổng |sai số|', 'say': 'tổng tải', 'median_s': 'giây (trung vị)',
+        'min_s': 'giây (nhỏ nhất)', 'max_s': 'giây (lớn nhất)', 'chosen_model': 'mô hình được chọn', 'share': 'tỷ lệ', 'max_rel': 'lệch tương đối lớn nhất',
+        'mean_rel': 'lệch tương đối TB', 'max_abs': 'lệch lớn nhất (kWh)', 'parent': 'nút cha (kWh)', 'child_sum': 'tổng nút con (kWh)',
+        'month': 'tháng', 'N': 'số hộ mỗi nhóm', 'W_median': 'tải TB của nhóm (kWh/nửa giờ, trung vị)', 'med': 'trung vị', 'p05': 'phân vị 5%',
+        'p95': 'phân vị 95%', 'delta_mase48_pct': 'thay đổi MASE (%)', 'mean_diff': 'chênh lệch TB', 'boot_lo': 'cận dưới 95%',
+        'boot_hi': 'cận trên 95%', 'share_a_better': 'tỷ lệ tốt hơn', 'p_holm': 'p (Holm)', 'series': 'số chuỗi', 'A': 'phương án A', 'B': 'so với B'}
+_VALUE_MAPS = {'variant': lambda v: VARIANT_SHORT.get(v, v), 'unique_id': lambda v: node_label(v) if isinstance(v, str) else v,
+               'model': lambda v: config_label(v) if isinstance(v, str) else v, 'window': lambda v: PERIOD.get(v, v),
+               'horizon_type': lambda v: HORIZON.get(v, v), 'A': lambda v: config_label(v) if isinstance(v, str) else v,
+               'job': lambda v: JOBS.get(v, v),
+               'reconciler': lambda v: {'base': 'không điều hòa', 'two_product': 'MinT (mô hình đề xuất)'}.get(v, RECON_NAMES.get(v, v)),
+               'B': lambda v: config_label(v) if isinstance(v, str) else v,
+               'level': lambda v: LEVEL_NAMES.get(int(v), v) if isinstance(v, (int, float, np.integer, np.floating)) and pd.notna(v)
+               and float(v).is_integer() else v}
+
+
+def friendly(df):
+    """Raw extract columns and codes -> the dashboard's words, for the table views and their CSV downloads."""
+    df = df.copy()
+    for c, f in _VALUE_MAPS.items():
+        if c in df.columns and (df[c].dtype == object or pd.api.types.is_string_dtype(df[c]) or c == 'level'):
+            df[c] = df[c].map(f)
+    return df.rename(columns={c: COLS[c] for c in df.columns if c in COLS})
+
+
 def table_view(df, name, label='Bảng số liệu của biểu đồ', column_config=None, expanded=False):
+    df = friendly(df)
     with st.expander(label, icon=':material/table_view:', expanded=expanded):
         st.dataframe(df, hide_index=True, width='stretch', column_config=column_config)
         st.download_button('Tải CSV', df.to_csv(index=False).encode('utf-8-sig'), file_name=f'{name}.csv', mime='text/csv',
@@ -377,7 +447,8 @@ def source(text):
 
 
 def kpi(col, label, value, help=None, delta=None, delta_color='normal'):
-    col.metric(label, value, delta=delta, delta_color=delta_color, help=help, border=True)
+    # an informational delta ("lúc 18:00", "trên 4.365 hộ") is not a change: no up/down arrow
+    col.metric(label, value, delta=delta, delta_color=delta_color, help=help, border=True, delta_arrow='off' if delta_color == 'off' else 'auto')
 
 
 def origin_picker(container, label='Ngày phát hành dự báo'):
@@ -385,8 +456,8 @@ def origin_picker(container, label='Ngày phát hành dự báo'):
     origins = lib.eval_origins()
     current = st.session_state.get('origin_shared') or lib.default_origin()
     d = container.date_input(label, value=pd.Timestamp(current).date(), min_value=origins[0].date(), max_value=origins[-1].date(),
-                             format='DD/MM/YYYY', help='Dự báo phát hành lúc 00:00 (UTC = giờ London mùa đông) cho 48 nửa giờ của ngày đó, '
-                                                      'chỉ dùng dữ liệu đến hết ngày hôm trước. Cửa sổ EVAL: 01/11/2013 – 27/02/2014.')
+                             format='DD/MM/YYYY', help='Dự báo phát hành lúc 00:00 (giờ London mùa đông) cho 48 nửa giờ của ngày đó, '
+                                                      f'chỉ dùng dữ liệu đến hết ngày hôm trước. Chọn một ngày trong giai đoạn đánh giá {EVAL_SPAN}.')
     o = pd.Timestamp(d)
     if o not in origins:
         o = min(origins, key=lambda x: abs(x - o))
@@ -394,11 +465,34 @@ def origin_picker(container, label='Ngày phát hành dự báo'):
     return o
 
 
+def _part(i, p):
+    """One step of a series path: tariff, ACORN group, then feeder F000 -> 'Lộ 01'."""
+    if i == 0:
+        return tariff_name(p)
+    if i == 1:
+        return acorn_name(p)
+    return f'Lộ {int(p[1:]) + 1:02d}' if re.fullmatch(r'F\d+', p) else p
+
+
 def node_label(uid):
+    """'Total/Std/Affluent/F003' -> 'Giá cố định › Khá giả › Lộ 04'."""
+    if uid == 'Total':
+        return 'Toàn hệ thống'
+    return ' › '.join(_part(i, p) for i, p in enumerate(uid.split('/')[1:]))
+
+
+def short_label(uid):
+    """The last step of the path only (children of one node, sunburst rings)."""
     if uid == 'Total':
         return 'Toàn hệ thống'
     parts = uid.split('/')[1:]
-    return ' › '.join(parts)
+    return _part(len(parts) - 1, parts[-1])
+
+
+def node_option(ps):
+    """format_func for a node selectbox: 'Lộ · Giá cố định › Khá giả › Lộ 04'."""
+    lv = dict(zip(ps['unique_id'], ps['level']))
+    return lambda u: f'{LEVEL_NAMES[int(lv[u])]} · {node_label(u)}' if u != 'Total' else 'Toàn hệ thống'
 
 
 def steps(items, per_row=4):

@@ -25,10 +25,10 @@ SELECT count(*) AS n, avg(flag::INT) AS flag_rate, avg(event::INT) AS event_rate
 """
 
 ui.header('Cảnh báo đỉnh theo lộ',
-          lead='Một lộ bị cảnh báo khi **P90 của nửa giờ cao nhất** ngày mai vượt **ngưỡng lịch sử** của chính lộ đó: phân vị của **28 đỉnh '
+          lead='Một lộ bị cảnh báo khi **mức cao P90 của nửa giờ cao nhất** ngày mai vượt **ngưỡng lịch sử** của chính lộ đó: phân vị của **28 đỉnh '
                'ngày** gần nhất. Nghĩa là ngày mai có khả năng là một trong những ngày tải đỉnh cao nhất của bốn tuần qua. Quy tắc chỉ dùng '
                'dữ liệu đã biết lúc phát hành.',
-          tags=[ui.tag('Quy tắc D17d (đã sửa)', 'gray', ':material/edit_note:')])
+          )
 c1, c2, c3 = st.columns([2, 2, 2], vertical_alignment='bottom')
 origin = ui.origin_picker(c1)
 qt = c2.slider('Phân vị ngưỡng', 0.80, 0.99, 0.95, 0.01, help='Ngưỡng càng cao thì càng ít cảnh báo, nhưng mỗi cảnh báo đáng tin hơn.')
@@ -47,7 +47,7 @@ al['flag'] = al['margin'] > 0
 n_l3 = len(al)
 flagged = al[al['flag']].copy()
 k = st.columns(3)
-ui.kpi(k[0], 'Lộ bị cảnh báo', f'{len(flagged)} / {n_l3}', help='Số lộ có P90 đỉnh ngày mai vượt ngưỡng.')
+ui.kpi(k[0], 'Lộ bị cảnh báo', f'{len(flagged)} / {n_l3}', help='Số lộ có mức cao P90 (cận trên khoảng 80%) của đỉnh ngày mai vượt ngưỡng.')
 if evaluation:
     hit = int((flagged['y_peak'] > flagged['thr']).sum())
     ui.kpi(k[1], 'Cảnh báo đúng (ngày này)', f'{hit} / {len(flagged)}' if len(flagged) else '—', help='Lộ bị cảnh báo mà đỉnh thực tế vượt ngưỡng.')
@@ -69,7 +69,7 @@ if len(flagged):
                                  hoverinfo='skip'))
     fig.add_trace(go.Scatter(x=d['thr'], y=d['lộ'], mode='markers', name='Ngưỡng (28 đỉnh gần nhất)', marker=dict(color=t['muted'], size=10),
                              hovertemplate='%{y}: ngưỡng %{x:.1f} kWh<extra></extra>'))
-    fig.add_trace(go.Scatter(x=d['p90'], y=d['lộ'], mode='markers', name='P90 đỉnh dự báo', marker=dict(color=t['serious'], size=11, symbol='diamond',
+    fig.add_trace(go.Scatter(x=d['p90'], y=d['lộ'], mode='markers', name='Mức cao P90 của đỉnh dự báo', marker=dict(color=t['serious'], size=11, symbol='diamond',
                              line=dict(color=t['surface'], width=2)), hovertemplate='%{y}: P90 %{x:.1f} kWh<extra></extra>'))
     if evaluation:
         fig.add_trace(go.Scatter(x=d['y_peak'], y=d['lộ'], mode='markers', name='Đỉnh thực tế', marker=dict(color=t['ink'], size=8, symbol='x-thin',
@@ -81,13 +81,13 @@ if len(flagged):
                 + (' (hiển thị 20 lộ vượt nhiều nhất)' if len(flagged) > 20 else ''))
     cols = ['lộ', 'khung đỉnh', 'p50', 'p90', 'thr', 'vượt ngưỡng'] + (['y_peak'] if evaluation else [])
     ui.chart(fig, flagged[cols].rename(columns={'p50': 'P50 tại đỉnh', 'p90': 'P90 đỉnh', 'thr': 'ngưỡng', 'y_peak': 'đỉnh thực tế'}),
-             name=f'canh_bao_{o:%Y%m%d}', note=lib.origin_caption(o) + ' P90 = cận trên khoảng 80% của hệ thống cuối.')
-    st.page_link('views/drilldown.py', label='Mở "Theo phân cấp" để xem chi tiết một lộ', icon=':material/account_tree:')
+             name=f'canh_bao_{o:%Y%m%d}', note=lib.origin_caption(o) + ' P90 = cận trên khoảng 80% của mô hình đề xuất.')
+    st.page_link('views/drilldown.py', label='Mở "Khám phá theo cấp" để xem chi tiết một lộ', icon=':material/account_tree:')
 else:
     st.success('Không có lộ nào vượt ngưỡng ở ngày và phân vị đang chọn.', icon=':material/check_circle:')
 
 # ---------------------------------------------------------------- how reliable is the rule
-st.subheader('Quy tắc này đáng tin đến đâu? (toàn bộ EVAL)')
+st.subheader('Quy tắc này đáng tin đến đâu? (cả giai đoạn đánh giá)')
 ev = lib.q(EVAL_SQL, [qt])
 if len(ev) and ev['n'].iloc[0]:
     r = ev.iloc[0]
@@ -96,7 +96,7 @@ if len(ev) and ev['n'].iloc[0]:
     ui.kpi(k[1], 'Tỷ lệ nền', pct(r['event_rate'], 1), help='Tỷ lệ lộ-ngày mà đỉnh thật vượt ngưỡng. Nếu cảnh báo ngẫu nhiên thì precision sẽ bằng tỷ lệ này.')
     ui.kpi(k[2], 'Precision', vn(r['precision'], 2), help='Trong các cảnh báo, bao nhiêu phần ngày đó đỉnh thật vượt ngưỡng.')
     ui.kpi(k[3], 'Recall', vn(r['recall'], 2), help='Trong các ngày đỉnh thật vượt ngưỡng, bao nhiêu phần đã được cảnh báo.')
-    st.caption(f"{vn(r['n'], 0)} cặp lộ × ngày trên EVAL. Precision cao hơn tỷ lệ nền nghĩa là cảnh báo mang thông tin.")
+    st.caption(f"{vn(r['n'], 0)} cặp lộ × ngày trong giai đoạn đánh giá. Precision cao hơn tỷ lệ nền nghĩa là cảnh báo mang thông tin, không phải đoán bừa.")
 
 grid = pd.DataFrame([{'phân vị': g, **lib.q(EVAL_SQL, [g]).iloc[0].to_dict()} for g in (0.80, 0.85, 0.90, 0.95, 0.99)])
 fig = go.Figure()
@@ -109,3 +109,5 @@ fig.add_vline(x=qt, line=dict(color=t['axis'], width=1))
 ui.style(fig, height=320, xtitle='Phân vị ngưỡng', ytitle='Tỷ lệ')
 fig.update_xaxes(range=[0.78, 1.03])
 ui.chart(fig, grid, name='canh_bao_danh_doi', note='Đánh đổi khi chọn ngưỡng: ngưỡng cao hơn thì ít cảnh báo hơn (recall giảm). Vạch dọc là ngưỡng đang chọn.')
+st.caption('Phiên bản đầu của quy tắc so dự báo với phân vị của mọi nửa giờ, nên đỉnh tối gần như ngày nào cũng vượt và khoảng 98% '
+           'lộ-ngày bị cảnh báo, không còn mang thông tin. Phiên bản đang dùng so với các đỉnh ngày.')

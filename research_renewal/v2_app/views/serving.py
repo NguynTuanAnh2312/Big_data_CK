@@ -9,19 +9,20 @@ from ui import vn
 
 L = lib.lineage()
 ui.header('Phục vụ: dashboard, API và streaming',
-          lead='Kết quả dự báo được phục vụ theo ba cách, cùng đọc một **bản trích công khai** (`serve/`, chỉ chuỗi L0–L3 có ít nhất 5 hộ): '
-               'dashboard này (DuckDB nhúng), một **API FastAPI**, và một **monitor Spark Structured Streaming** chấm số thực theo từng ngày.')
+          lead='Kết quả dự báo được phục vụ theo ba cách, cùng đọc một **bộ dữ liệu công khai** (chỉ các nhóm có từ 5 hộ trở lên): trang web này '
+               '(DuckDB nhúng), một **API FastAPI**, và một **bộ giám sát Spark Structured Streaming** chấm số thực theo từng ngày.')
 k = st.columns(4)
-ui.kpi(k[0], 'Độ trễ API (trung vị)', f"{vn(lib.fact('api.p50_ms'), 1)} ms", help=f"p95: {vn(lib.fact('api.p95_ms'), 1)} ms; {vn(lib.fact('api.requests'), 0)} request đo trong tiến trình (NB27).")
-ui.kpi(k[1], 'Bản trích serve/', f"{vn(lib.fact('serve.mb'), 1)} MB", help=f"{vn(lib.fact('serve.public'), 0)} chuỗi công khai. DuckDB tính lại sai số khớp NB23b tới {ui.sci(lib.fact('serve.recompute_rel'))}.")
+ui.kpi(k[0], 'Độ trễ API (trung vị)', f"{vn(lib.fact('api.p50_ms'), 1)} ms", help=f"Phân vị 95%: {vn(lib.fact('api.p95_ms'), 1)} ms; đo trên {vn(lib.fact('api.requests'), 0)} request.")
+ui.kpi(k[1], 'Dữ liệu công khai', f"{vn(lib.fact('serve.mb'), 1)} MB",
+       help=f"{vn(lib.fact('serve.public'), 0)} nhóm công khai. DuckDB tính lại sai số khớp kết quả đánh giá gốc tới {ui.sci(lib.fact('serve.recompute_rel'))}.")
 ui.kpi(k[2], 'Streaming so với batch', ui.sci(lib.fact('stream.match_rel')), help=f"Sai lệch tương đối lớn nhất trên {vn(lib.fact('stream.rows'), 0)} cặp chuỗi × ngày.")
 ui.kpi(k[3], 'Trùng khi khởi động lại', f"{vn(lib.fact('stream.duplicates'), 0)} dòng",
-       help=f"Checkpoint giúp query tiếp tục đúng chỗ; {vn(lib.fact('stream.alerts'), 0)} lần vượt P90 được ghi, bằng đúng bản batch.")
+       help=f"Checkpoint giúp truy vấn chạy tiếp đúng chỗ; {vn(lib.fact('stream.alerts'), 0)} lần vượt cận trên được ghi, bằng đúng bản batch.")
 
-ui.flow([('store', 'Kết quả NB23/NB23b\\n(Spark, Parquet)'), ('serve', 'Bản trích serve/\\nkiểm tra riêng tư k ≥ 5', True),
-         ('duck', 'DuckDB nhúng'), ('app', 'Dashboard Streamlit\\n17 trang'), ('api', 'FastAPI\\n/health · /series · /forecast'),
+ui.flow([('store', 'Kết quả dự báo\\n(Spark, Parquet)'), ('serve', 'Dữ liệu công khai\\nkiểm tra riêng tư: ≥ 5 hộ', True),
+         ('duck', 'DuckDB nhúng'), ('app', 'Trang web Streamlit\\n18 trang'), ('api', 'FastAPI\\n/health · /series · /forecast'),
          ('files', 'Số thực từng ngày\\n(1 tệp Parquet / ngày)'), ('ss', 'Spark Structured Streaming\\nforeachBatch + checkpoint'),
-         ('mon', 'monitor/\\nsai số ngày · cảnh báo · nMAE 7 ngày')],
+         ('mon', 'Giám sát\\nsai số ngày · cảnh báo · sai số 7 ngày')],
         [('store', 'serve'), ('serve', 'duck'), ('duck', 'app'), ('serve', 'api'), ('files', 'ss'), ('serve', 'ss', 'dự báo'), ('ss', 'mon')],
         flowing=True)
 
@@ -29,11 +30,11 @@ st.subheader('API')
 st.markdown("""
 | Endpoint | Tham số | Trả về |
 |---|---|---|
-| `GET /health` | — | trạng thái, run của bản trích, mô tả hệ thống cuối |
-| `GET /series` | `level` (0–3) | danh sách chuỗi công khai; `level=4` bị từ chối (403) |
+| `GET /health` | — | trạng thái, phiên bản dữ liệu, mô tả mô hình đề xuất |
+| `GET /series` | `level` (0–3) | danh sách nhóm công khai; `level=4` (từng hộ) bị từ chối (403) |
 | `GET /forecast` | `series`, `origin`, `variant`, `quantiles` | 48 nửa giờ: P50 và khoảng 80%/95% |
 """)
-st.markdown('**Xem thử phản hồi** (dựng từ cùng truy vấn với API, trên bản trích đang mở):')
+st.markdown('**Xem thử phản hồi** (dựng từ cùng truy vấn với API, trên dữ liệu công khai đang mở):')
 ps = lib.public_series()
 c1, c2, c3 = st.columns(3, vertical_alignment='bottom')
 uid = c1.selectbox('series', ps['unique_id'].tolist(), index=0)
@@ -61,8 +62,8 @@ with tab3:
 st.subheader('Streaming')
 st.markdown("""
 - **Nguồn:** mỗi ngày số thực được ghi thành **một tệp Parquet** (ghi ra tệp tạm rồi đổi tên, nên query không bao giờ đọc tệp ghi dở).
-- **Query:** `readStream.parquet` với `maxFilesPerTrigger = 1`; mỗi micro-batch được chấm trong `foreachBatch` so với dự báo ngày tới của bản trích.
-- **Đầu ra:** sai số theo chuỗi × ngày, các nửa giờ vượt P90 (cảnh báo), nMAE trượt 7 ngày.
-- **Chịu lỗi:** dừng query giữa chừng rồi chạy lại từ checkpoint: không mất ngày nào, không trùng dòng nào, kết quả khớp bản batch.
+- **Truy vấn:** `readStream.parquet` với `maxFilesPerTrigger = 1`; mỗi micro-batch được chấm trong `foreachBatch` so với dự báo ngày tới.
+- **Đầu ra:** sai số theo nhóm × ngày, các nửa giờ vượt cận trên của khoảng 80% (cảnh báo), sai số trung bình 7 ngày.
+- **Chịu lỗi:** dừng truy vấn giữa chừng rồi chạy lại từ checkpoint: không mất ngày nào, không trùng dòng nào, kết quả khớp bản batch.
 """)
-ui.source('NB27 (api.*, stream.*), NB26 (serve.*); RP1/03_NUMBERS.json. Mã: v2_app/api/main.py, v2_app/stream/monitor.py, v2_app/stream/replay.py.')
+ui.source('số đo API và streaming trên dữ liệu công khai. Mã nguồn: v2_app/api/main.py, v2_app/stream/monitor.py, v2_app/stream/replay.py.')
