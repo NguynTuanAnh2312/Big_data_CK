@@ -1,10 +1,12 @@
-"""Shared data access for the V2 dashboard: one in-process DuckDB over serve/*.parquet, with a privacy guard at load time.
+"""Shared data access for the V2 dashboard: one in-process DuckDB over serve/*.parquet, with a privacy guard at load time,
+plus serve/facts.json (project-level numbers copied from committed evidence by build_facts.py).
 
 Every page reads through q(); the connection is a process-wide singleton (st.cache_resource) and every query opens its own
 cursor, so concurrent sessions never share a cursor. Query results are cached for an hour (st.cache_data).
 """
 import json
 import os
+import re
 from pathlib import Path
 
 import duckdb
@@ -18,10 +20,7 @@ REQUIRED = ['dim_public', 'agg_actuals', 'agg_forecasts', 'eval_daily_level', 'e
             'selection_share', 'tests', 'recon_delta', 'curve_groups', 'curve_fit', 'curve_by_N']
 OPTIONAL = ['scaling_summary', 'scaling_strong', 'sizeup', 'scaling_weak', 'partition_sweep', 'runs', 'interval_calibration']
 SERIES_TABLES = ['agg_actuals', 'agg_forecasts', 'eval_daily_series', 'selection_public']
-COLORS = {'actual': '#1f2328', 'forecast': '#2a78d6', 'sn48': '#d4a017', 'd14g': '#2f9e6e', 'bu': '#8a5cd1', 'rbgbm': '#c2408a',
-          'alert': '#e0662f', 'muted': '#59636e'}
-VARIANT_COLORS = {'final': COLORS['forecast'], 'd14g': COLORS['d14g'], 'rbgbm': COLORS['rbgbm'], 'bu': COLORS['bu'], 'sn48': COLORS['sn48']}
-LEVEL_NAMES = {0: 'L0 Tổng', 1: 'L1 Tariff', 2: 'L2 Tariff×ACORN', 3: 'L3 Pseudo-feeder (proxy)', 4: 'L4 Hộ (chỉ thống kê gộp)'}
+METER_ID = re.compile(r'MAC\d{6}')
 
 
 class PrivacyError(RuntimeError):
@@ -45,7 +44,11 @@ def privacy_guard(con, present):
 
 def open_db(serve=None):
     serve = Path(serve or SERVE)
-    con = duckdb.connect(database=':memory:')
+    # Bounded resources: the extract is 80 MB, but DuckDB's defaults (80% of RAM, one thread per logical CPU) over-allocate on a
+    # busy laptop or a 1 GB cloud container and fail with "Allocation failure". Spill to a temp dir instead of failing.
+    con = duckdb.connect(database=':memory:', config={'memory_limit': os.environ.get('V2_DUCKDB_MEMORY', '1GB'),
+                                                       'threads': int(os.environ.get('V2_DUCKDB_THREADS', '2')),
+                                                       'preserve_insertion_order': False})
     present = []
     for t in REQUIRED + OPTIONAL:
         p = serve / f'{t}.parquet'
@@ -64,7 +67,7 @@ def db():
     return open_db()
 
 
-@st.cache_data(ttl='1h', max_entries=200, show_spinner=False)
+@st.cache_data(ttl='1h', max_entries=300, show_spinner=False)
 def q(sql, params=None):
     con = db()[0]
     cur = con.cursor()
@@ -82,31 +85,62 @@ def lineage():
     return db()[2]
 
 
+# ---------------------------------------------------------------- facts.json (project numbers with sources)
+@st.cache_resource
+def facts():
+    p = SERVE / 'facts.json'
+    if not p.exists():
+        return None
+    text = p.read_text(encoding='utf-8')
+    if METER_ID.search(text):
+        raise PrivacyError('facts.json contains a raw meter id')
+    return json.loads(text)
+
+
+def fact(key, default=None):
+    f = facts()
+    return f['numbers'].get(key, {}).get('value', default) if f else default
+
+
+def fact_source(*keys):
+    f = facts()
+    if not f:
+        return ''
+    srcs = []
+    for k in keys:
+        s = f['numbers'].get(k, {}).get('source', '')
+        s = s.split(' → ')[0].split(':row=')[0]
+        if s and s not in srcs:
+            srcs.append(s)
+    return '; '.join(srcs)
+
+
+def frame(*path):
+    f = facts()
+    node = f
+    for p in path:
+        node = node[p]
+    return pd.DataFrame(node)
+
+
+# ---------------------------------------------------------------- hierarchy and forecasts
 def variant_label(v):
     return lineage()['variants'].get(v, {}).get('label', v)
-
-
-def origin_caption(origin):
-    o = pd.Timestamp(origin)
-    return (f'Phát hành 00:00 UTC ngày {o:%d/%m/%Y}; dữ liệu đến hết {o - pd.Timedelta(days=1):%d/%m/%Y}; '
-            f'dự báo 48 nửa giờ {o:%d/%m} 00:30 → {o + pd.Timedelta(days=1):%d/%m} 00:00. Đơn vị: kWh mỗi nửa giờ.')
-
-
-def add_band(fig, x, lo, hi, rgba, name):
-    """Uncertainty band the Plotly way: an invisible upper trace, then the lower one filled to it."""
-    import plotly.graph_objects as go
-    fig.add_trace(go.Scatter(x=x, y=hi, mode='lines', line=dict(width=0), hoverinfo='skip', showlegend=False))
-    fig.add_trace(go.Scatter(x=x, y=lo, mode='lines', line=dict(width=0), fill='tonexty', fillcolor=rgba, hoverinfo='skip', name=name))
-
-
-def rgba(hex_color, alpha):
-    h = hex_color.lstrip('#')
-    return f'rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{alpha})'
 
 
 def public_series():
     return q('SELECT unique_id, level, parent_id, tariff, acorn_grp, feeder_id, n_households, mean_load_scale, s48_mae '
              'FROM dim_public ORDER BY level, unique_id')
+
+
+def node(uid):
+    ps = public_series()
+    return ps[ps['unique_id'] == uid].iloc[0]
+
+
+def children(uid):
+    ps = public_series()
+    return ps[ps['parent_id'] == uid]
 
 
 def eval_origins():
@@ -131,28 +165,8 @@ def actuals(unique_id, start, end):
              [unique_id, pd.Timestamp(start), pd.Timestamp(end)])
 
 
-def forecast_figure(unique_id, origin, variants, evaluation_mode, history_days=2, title=None):
-    """Actuals (history only in operations mode), P50 of each variant, 80/95% bands of the first variant that has them."""
-    import plotly.graph_objects as go
+def origin_caption(origin):
     o = pd.Timestamp(origin)
-    end = o + pd.Timedelta(days=1) if evaluation_mode else o
-    act = actuals(unique_id, o - pd.Timedelta(days=history_days), end)
-    fc = forecast(unique_id, o, variants)
-    fig = go.Figure()
-    banded = False
-    for v in variants:
-        f = fc[fc['variant'] == v]
-        if f.empty:
-            continue
-        col = VARIANT_COLORS.get(v, COLORS['forecast'])
-        if not banded and f['hi95'].notna().all():
-            add_band(fig, f['ds'], f['lo95'], f['hi95'], rgba(col, 0.10), f'Dải 95% ({variant_label(v)})')
-            add_band(fig, f['ds'], f['lo80'], f['hi80'], rgba(col, 0.22), f'Dải 80% ({variant_label(v)})')
-            banded = True
-        fig.add_trace(go.Scatter(x=f['ds'], y=f['yhat'], mode='lines', line=dict(color=col, width=2,
-                                 dash='dot' if v == 'sn48' else 'solid'), name=f'P50 {variant_label(v)}'))
-    fig.add_trace(go.Scatter(x=act['ds'], y=act['y'], mode='lines', line=dict(color=COLORS['actual'], width=1.6), name='Thực tế'))
-    fig.add_vline(x=o, line=dict(color=COLORS['muted'], width=1, dash='dash'))
-    fig.update_layout(height=420, margin=dict(l=10, r=10, t=40 if title else 10, b=10), title=title,
-                      legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0), yaxis_title='kWh / nửa giờ', hovermode='x unified')
-    return fig
+    return (f'Phát hành 00:00 UTC ngày {o:%d/%m/%Y}, chỉ dùng dữ liệu đến hết {o - pd.Timedelta(days=1):%d/%m/%Y}; '
+            f'dự báo 48 nửa giờ từ {o:%d/%m} 00:00 đến {o + pd.Timedelta(days=1):%d/%m} 00:00. Đơn vị: kWh mỗi nửa giờ. '
+            'Giờ London mùa đông trùng UTC.')

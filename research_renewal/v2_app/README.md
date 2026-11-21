@@ -1,0 +1,59 @@
+# Dashboard V2: nhà máy dự báo điện năng phân cấp
+
+Ứng dụng Streamlit trình bày toàn bộ dự án bằng **dữ liệu dự báo thật**. App đọc hai nguồn:
+
+- `serve/*.parquet`: bản trích do NB26 dựng (100 chuỗi công khai L0–L3, mỗi chuỗi ≥ 5 hộ), truy vấn bằng DuckDB nhúng.
+- `serve/facts.json`: các con số cấp dự án (ETL, kiểm định, độ vững NB29–NB36, V1), sao chép nguyên văn từ bằng chứng đã commit bởi `build_facts.py`.
+
+## Chạy
+
+```bash
+cd research_renewal/v2_app
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt      # Linux/macOS: .venv/bin/pip
+.venv/Scripts/streamlit run streamlit_app.py       # mở http://localhost:8501
+```
+
+Hoặc dùng Docker: `docker build -t v2-app . && docker run -p 8501:8501 v2-app`.
+
+Giao diện có hai chế độ sáng và tối (menu ⋮ → Settings).
+
+DuckDB được giới hạn ở 1 GB RAM và 2 luồng. Nếu máy dư tài nguyên, đổi bằng biến môi trường `V2_DUCKDB_MEMORY` và `V2_DUCKDB_THREADS`. Trên máy ít RAM, đặt thêm `OPENBLAS_NUM_THREADS=1`.
+
+## Các trang
+
+| Nhóm | Trang | Nội dung |
+|---|---|---|
+| Giới thiệu | Tổng quan dự án | Quy mô dữ liệu, 8 bước pipeline, phân cấp 5 tầng, kết quả chính, ba thông điệp |
+| Vận hành | Dự báo ngày mai | Dự báo 48 nửa giờ của một nút, khoảng 80%/95%, chế độ Vận hành/Đánh giá, các nút con |
+| | Theo phân cấp | Chọn nút từng tầng, so các phương án, đo cộng khớp cha – con, bản đồ sai số các lộ |
+| | Cảnh báo đỉnh | Lộ có P90 đỉnh vượt ngưỡng 28 ngày; precision/recall trên toàn EVAL |
+| | Bản đồ nhiệt | 48 nửa giờ × 119 ngày: tải, sai số, vượt P90 |
+| Đánh giá mô hình | Độ chính xác theo cấp | Hệ thống chính theo cấp, bảng xếp hạng đầy đủ, sai số trượt, mô hình được chọn |
+| | Điều hòa MinT | Mức thay đổi sai số theo phương pháp × cấp; đo trực tiếp tính cộng khớp |
+| | Khoảng dự báo | Coverage theo cấp, theo tháng, theo ngày; khoảng trượt so với khoảng tĩnh |
+| | Quy mô và sàn sai số | Đường cong luật lũy thừa (H1), sàn √α₁, W* |
+| | Kiểm định giả thuyết | H1–H3 (xác nhận), D14g và D18, các phép thử F1 |
+| | Kiểm tra độ vững | NB29–NB36: kết luận đăng ký trước và biểu đồ cho từng kiểm tra |
+| | Từ V1 đến V2 | 14 phương pháp V1 trên TEST, lợi thế theo mức tải, bài học cho V2 |
+| Hệ thống dữ liệu lớn | Pipeline Spark | Dung lượng từng tầng, thời gian từng bước ETL, tăng tốc, sổ cái dòng |
+| | Hiệu năng dự báo | Job J6 theo bước, strong scaling, Amdahl, size-up, số phân vùng |
+| | API và streaming | Số đo API và streaming, xem thử phản hồi `/forecast` |
+| | Nguồn gốc dữ liệu | Run và hash, quy tắc riêng tư, tra cứu 158 con số có nguồn |
+
+## Quy ước thiết kế
+
+- **Màu:** bảng màu phân loại đã kiểm định cho người mù màu, cả chế độ sáng lẫn tối (`ui.py`). Mỗi thực thể giữ một màu trên mọi trang: hệ thống cuối D18 màu xanh dương, D14g màu cam, GBM gốc màu xanh lục, BU màu hồng; baseline màu xám. Tải và sai số dùng thang một sắc độ; chênh lệch dùng thang xanh – đỏ có điểm giữa xám.
+- **Bảng số liệu:** mỗi biểu đồ có bảng số liệu đi kèm và nút tải CSV.
+- **Số liệu:** số viết kiểu Việt Nam (1.234,5). Mỗi trang ghi nguồn (notebook, run, tệp).
+- **Xác nhận và khám phá:** luôn tách bạch. D14g là kết quả xác nhận; D18 là kết quả khám phá, và NB29 không xác nhận được lợi thế của nó.
+- **Riêng tư:** app tự kiểm lúc khởi động và dừng nếu bản trích có chuỗi dưới 5 hộ, có chuỗi hộ, hoặc `facts.json` chứa mã công tơ thô.
+
+## Dựng lại số liệu và kiểm thử
+
+```bash
+cd research_renewal
+python v2_app/build_facts.py          # dựng lại serve/facts.json từ report pack, NB10, NB25b
+cd v2_app
+python tests/test_pages.py            # chạy cả 16 trang bằng streamlit.testing, không cần trình duyệt
+```

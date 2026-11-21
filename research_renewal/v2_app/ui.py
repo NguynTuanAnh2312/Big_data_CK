@@ -1,0 +1,240 @@
+"""Design system of the V2 dashboard: colour tokens per mode, number formatting, figure chrome and the page furniture every
+view shares (header, source line, table view with CSV download, shared origin filter, verdict badges).
+
+Colours are the validated reference palette (dataviz skill): categorical slots 1-5 pass the adjacent CVD / normal-vision
+gates in light and dark, slots 1-3 also pass all-pairs; light slots 3-5 sit below 3:1 on the light surface, so every chart
+ships a table view (table_view) and direct labels where it has more than one series. Entities keep their colour across
+pages: the final system is always slot 1, D14g slot 2, the GBM base slot 3, BU slot 5; baselines are the muted grey.
+"""
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+import lib
+
+FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+LIGHT = dict(mode='light', series=['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'],
+             ink='#0b0b0b', ink2='#52514e', muted='#898781', grid='#e1e0d9', axis='#c3c2b7', surface='#fcfcfb', plane='#f9f9f7',
+             neutral='#f0efec', good='#0ca30c', warning='#fab219', serious='#ec835a', critical='#d03b3b', good_text='#006300',
+             seq=['#cde2fb', '#b7d3f6', '#9ec5f4', '#86b6ef', '#6da7ec', '#5598e7', '#3987e5', '#2a78d6', '#256abf', '#1c5cab',
+                  '#184f95', '#104281', '#0d366b'],
+             red='#e34948')
+DARK = dict(mode='dark', series=['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#0ca30c', '#9085e9', '#e66767'],
+            ink='#f0efec', ink2='#c3c2b7', muted='#898781', grid='#2c2c2a', axis='#383835', surface='#1a1a19', plane='#0d0d0d',
+            neutral='#383835', good='#0ca30c', warning='#fab219', serious='#ec835a', critical='#d03b3b', good_text='#0ca30c',
+            seq=['#0d366b', '#104281', '#184f95', '#1c5cab', '#256abf', '#2a78d6', '#3987e5', '#5598e7', '#6da7ec', '#86b6ef',
+                 '#9ec5f4', '#b7d3f6', '#cde2fb'],
+            red='#e66767')
+
+LEVEL_NAMES = {0: 'L0 Toàn hệ thống', 1: 'L1 Biểu giá', 2: 'L2 Biểu giá × ACORN', 3: 'L3 Lộ giả lập', 4: 'L4 Hộ'}
+LEVEL_SHORT = {0: 'L0', 1: 'L1', 2: 'L2', 3: 'L3', 4: 'L4'}
+VARIANT_SLOT = {'final': 0, 'd14g': 1, 'rbgbm': 2, 'bu': 4}
+VARIANT_SHORT = {'final': 'Hệ thống cuối (D18)', 'd14g': 'D14g (xác nhận)', 'rbgbm': 'GBM gốc', 'bu': 'Cộng từ dưới lên (BU)',
+                 'sn48': 'SN48 (cùng giờ hôm qua)'}
+MODEL_NAMES = {'GBM_L4_kwh_BU': 'GBM hộ (kỳ vọng), cộng lên', 'GBM_agg': 'GBM cấp tổng hợp', 'GBM_L4': 'GBM hộ (trung vị)',
+               'GBM_L4_kwh': 'GBM hộ (kỳ vọng)', 'GBM_ID_agg': 'GBM trong ngày, cấp tổng hợp', 'GBM_ID_kwh_BU': 'GBM trong ngày, cộng lên',
+               'GBM_ID': 'GBM trong ngày, cấp hộ', 'GBM_ID_kwh': 'GBM trong ngày, hộ (kỳ vọng)', 'SN48': 'SN48', 'SN336': 'SN336 (cùng giờ tuần trước)',
+               'SWA7': 'TB cùng giờ 7 ngày', 'Persistence': 'Persistence', 'Khác': 'Khác'}
+VERDICT = {'yes': ('Ủng hộ', 'green', ':material/check_circle:'),
+           'no': ('Không xác nhận', 'orange', ':material/do_not_disturb_on:'),
+           'one': ('Mô tả (không phân nhánh)', 'gray', ':material/info:'),
+           'notrun': ('Không chạy', 'gray', ':material/block:')}
+
+
+def mode():
+    try:
+        t = st.context.theme.type
+    except Exception:  # noqa: BLE001 - bare mode / AppTest
+        t = None
+    return 'dark' if t == 'dark' else 'light'
+
+
+def T():
+    return DARK if mode() == 'dark' else LIGHT
+
+
+def variant_color(v):
+    t = T()
+    return t['muted'] if v == 'sn48' else t['series'][VARIANT_SLOT.get(v, 6)]
+
+
+def level_color(level):
+    return T()['series'][int(level) % 5]
+
+
+def rgba(hex_color, alpha):
+    h = hex_color.lstrip('#')
+    return f'rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{alpha})'
+
+
+# ---------------------------------------------------------------- numbers (Vietnamese: 1.234,5)
+def vn(x, d=2, signed=False):
+    if x is None or (isinstance(x, (float, np.floating)) and not np.isfinite(x)):
+        return '—'
+    s = f'{x:+,.{d}f}' if signed else f'{x:,.{d}f}'
+    return s.replace(',', '\x00').replace('.', ',').replace('\x00', '.')
+
+
+def pct(x, d=1, signed=False):
+    return '—' if x is None or not np.isfinite(x) else vn(100 * x, d, signed) + '%'
+
+
+def sci(x, d=1):
+    """1.36e-12 -> '1,4·10⁻¹²' (readable tiny tolerances)."""
+    if x is None or not np.isfinite(x) or x == 0:
+        return '0' if x == 0 else '—'
+    m, e = f'{x:.{d}e}'.split('e')
+    sup = str.maketrans('-0123456789', '⁻⁰¹²³⁴⁵⁶⁷⁸⁹')
+    return f"{m.replace('.', ',')}·10{str(int(e)).translate(sup)}"
+
+
+def big(n):
+    """Row counts: 167.932.474 -> '167,9 triệu'."""
+    if n is None:
+        return '—'
+    n = float(n)
+    if n >= 1e9:
+        return vn(n / 1e9, 2) + ' tỷ'
+    if n >= 1e6:
+        return vn(n / 1e6, 1) + ' triệu'
+    return vn(n, 0)
+
+
+def gb(b):
+    return vn(b / 1e9, 2) + ' GB' if b >= 1e9 else vn(b / 1e6, 0) + ' MB'
+
+
+def slot_label(ds):
+    """A forecast row is labelled by the END of its half hour; show the interval it covers."""
+    e = pd.Timestamp(ds)
+    s = e - pd.Timedelta(minutes=30)
+    return f'{s:%H:%M}–{e:%H:%M}'
+
+
+# ---------------------------------------------------------------- figure chrome
+def style(fig, height=380, legend=True, xtitle=None, ytitle=None, hover='x unified', top=None):
+    t = T()
+    fig.update_layout(template='none', height=height, separators=',.', hovermode=hover, showlegend=legend,
+                      margin=dict(l=8, r=12, t=top if top is not None else (40 if legend else 14), b=8),
+                      font=dict(family=FONT, size=13, color=t['ink2']), paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
+                      hoverlabel=dict(bgcolor=t['surface'], bordercolor=t['axis'], font=dict(family=FONT, color=t['ink'])),
+                      legend=dict(orientation='h', yanchor='bottom', y=1.0, x=0, title_text='', font=dict(color=t['ink2']),
+                                  bgcolor='rgba(0,0,0,0)'))
+    axis = dict(gridcolor=t['grid'], linecolor=t['axis'], showline=True, zeroline=False, ticks='', automargin=True,
+                tickfont=dict(color=t['muted']), title_font=dict(color=t['ink2']))
+    fig.update_xaxes(showgrid=False, **axis)
+    fig.update_yaxes(showgrid=True, **axis)
+    if xtitle is not None:
+        fig.update_xaxes(title_text=xtitle)
+    if ytitle is not None:
+        fig.update_yaxes(title_text=ytitle)
+    fig.for_each_annotation(lambda a: a.update(font=dict(color=t['ink2'])))
+    return fig
+
+
+def chart(fig, data=None, name=None, note=None, key=None, column_config=None):
+    """Plot + the chart's table-view twin (WCAG-clean equivalent) with a CSV download."""
+    st.plotly_chart(fig, theme=None, key=key, config={'displaylogo': False, 'modeBarButtonsToRemove': ['lasso2d', 'select2d']})
+    if note:
+        st.caption(note)
+    if data is not None:
+        table_view(data, name or key or 'bang', column_config=column_config)
+
+
+def table_view(df, name, label='Bảng số liệu của biểu đồ', column_config=None, expanded=False):
+    with st.expander(label, icon=':material/table_view:', expanded=expanded):
+        st.dataframe(df, hide_index=True, width='stretch', column_config=column_config)
+        st.download_button('Tải CSV', df.to_csv(index=False).encode('utf-8-sig'), file_name=f'{name}.csv', mime='text/csv',
+                           key=f'dl_{name}', icon=':material/download:')
+
+
+def add_band(fig, x, lo, hi, color, name, legendgroup=None):
+    fig.add_trace(go.Scatter(x=x, y=hi, mode='lines', line=dict(width=0), hoverinfo='skip', showlegend=False, legendgroup=legendgroup))
+    fig.add_trace(go.Scatter(x=x, y=lo, mode='lines', line=dict(width=0), fill='tonexty', fillcolor=color, hoverinfo='skip', name=name,
+                             legendgroup=legendgroup))
+
+
+def end_label(fig, x, y, text, color, xshift=6):
+    """Selective direct label at a series end (identity never by colour alone)."""
+    fig.add_annotation(x=x, y=y, text=text, showarrow=False, xanchor='left', xshift=xshift, font=dict(color=T()['ink2'], size=12),
+                       bgcolor='rgba(0,0,0,0)')
+    return fig
+
+
+# ---------------------------------------------------------------- page furniture
+def header(title, lead=None, tags=()):
+    st.title(title)
+    if tags:
+        st.markdown(' '.join(tags))
+    if lead:
+        st.markdown(lead)
+
+
+def tag(text, color='blue', icon=None):
+    return f":{color}-badge[{(icon + ' ') if icon else ''}{text}]"
+
+
+def verdict(branch):
+    label, color, icon = VERDICT.get(branch, VERDICT['one'])
+    return tag(label, color, icon)
+
+
+def source(text):
+    st.caption(f':material/description: Nguồn: {text}')
+
+
+def kpi(col, label, value, help=None, delta=None, delta_color='normal'):
+    col.metric(label, value, delta=delta, delta_color=delta_color, help=help, border=True)
+
+
+def origin_picker(container, label='Ngày phát hành dự báo'):
+    """One origin shared by every operations page (kept in session state across page switches)."""
+    origins = lib.eval_origins()
+    current = st.session_state.get('origin_shared') or lib.default_origin()
+    d = container.date_input(label, value=pd.Timestamp(current).date(), min_value=origins[0].date(), max_value=origins[-1].date(),
+                             format='DD/MM/YYYY', help='Dự báo phát hành lúc 00:00 (UTC = giờ London mùa đông) cho 48 nửa giờ của ngày đó, '
+                                                      'chỉ dùng dữ liệu đến hết ngày hôm trước. Cửa sổ EVAL: 01/11/2013 – 27/02/2014.')
+    o = pd.Timestamp(d)
+    if o not in origins:
+        o = min(origins, key=lambda x: abs(x - o))
+    st.session_state['origin_shared'] = o
+    return o
+
+
+def node_label(uid):
+    if uid == 'Total':
+        return 'Toàn hệ thống'
+    parts = uid.split('/')[1:]
+    return ' › '.join(parts)
+
+
+def steps(items, per_row=4):
+    """A pipeline as numbered step cards (legible at any width, unlike a long horizontal diagram)."""
+    for start in range(0, len(items), per_row):
+        cols = st.columns(per_row)
+        for j, item in enumerate(items[start:start + per_row]):
+            title, value, note = (list(item) + [None, None])[:3]
+            with cols[j].container(border=True, height='stretch'):
+                st.markdown(f'<span style="color:{T()["muted"]};font-size:0.8rem">BƯỚC {start + j + 1}</span>', unsafe_allow_html=True)
+                st.markdown(f'**{title}**')
+                if value:
+                    st.markdown(value)
+                if note:
+                    st.caption(note)
+
+
+def flow(nodes, edges, rankdir='LR', height=None, fontsize=11):
+    """Small pipeline / hierarchy diagram (graphviz rendered in the browser) in the current mode's tokens."""
+    t = T()
+    lines = [f'digraph G {{ rankdir={rankdir}; bgcolor="transparent"; pad=0.2; nodesep=0.35; ranksep=0.45;',
+             f'node [shape=box, style="rounded,filled", fillcolor="{t["surface"]}", color="{t["axis"]}", fontcolor="{t["ink"]}", '
+             f'fontname="Segoe UI", fontsize={fontsize}, penwidth=1.2, margin="0.18,0.08"];',
+             f'edge [color="{t["muted"]}", arrowsize=0.7, penwidth=1.1, fontname="Segoe UI", fontsize=10, fontcolor="{t["ink2"]}"];']
+    for n, label, *accent in nodes:
+        extra = f', color="{t["series"][0]}", penwidth=2' if accent and accent[0] else ''
+        lines.append(f'"{n}" [label="{label}"{extra}];')
+    for a, b, *lab in edges:
+        lines.append(f'"{a}" -> "{b}"' + (f' [label="{lab[0]}"]' if lab else '') + ';')
+    lines.append('}')
+    st.graphviz_chart('\n'.join(lines), width='stretch')

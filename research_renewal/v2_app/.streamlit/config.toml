@@ -1,0 +1,37 @@
+# Theme of the V2 dashboard. Both modes are defined so the viewer can switch Light / Dark / System in the app menu;
+# chart colours follow the same mode through ui.T() (validated categorical steps per mode, see ui.py).
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "sans-serif"
+baseRadius = "0.5rem"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#2a78d6"
+backgroundColor = "#f9f9f7"
+secondaryBackgroundColor = "#f0efec"
+textColor = "#0b0b0b"
+borderColor = "#e1e0d9"
+linkColor = "#256abf"
+
+[theme.light.sidebar]
+backgroundColor = "#f0efec"
+
+[theme.dark]
+primaryColor = "#3987e5"
+backgroundColor = "#0d0d0d"
+secondaryBackgroundColor = "#1a1a19"
+textColor = "#f0efec"
+borderColor = "#2c2c2a"
+linkColor = "#6da7ec"
+
+[theme.dark.sidebar]
+backgroundColor = "#1a1a19"
