@@ -15,14 +15,24 @@ ui.header('Theo phân cấp',
 ps = lib.public_series()
 ALL = '(tất cả)'
 c1, c2, c3, c4 = st.columns(4, vertical_alignment='bottom')
-tariffs = sorted(ps.loc[ps['level'] == 1, 'tariff'].dropna().unique())
-tariff = c1.selectbox('Biểu giá (L1)', [ALL] + tariffs, help='Std: giá cố định; ToU: giá theo thời điểm (dToU 2013).')
-acorns = sorted(ps.loc[(ps['level'] == 2) & (ps['tariff'] == tariff), 'acorn_grp'].dropna().unique()) if tariff != ALL else []
-acorn = c2.selectbox('Nhóm ACORN (L2)', [ALL] + acorns, disabled=tariff == ALL, help='Phân loại kinh tế – xã hội của khu dân cư.')
-feeders = (ps.loc[(ps['level'] == 3) & (ps['tariff'] == tariff) & (ps['acorn_grp'] == acorn), 'unique_id'].tolist() if acorn != ALL else [])
-feeder = c3.selectbox('Lộ giả lập (L3)', [ALL] + feeders, disabled=acorn == ALL, format_func=lambda u: u if u == ALL else u.split('/')[-1])
+# start from the node chosen on another page (overview, heatmap, intervals), then write the choice back
+start = st.session_state.get('node_shared', 'Total').split('/')[1:] + [None, None, None]
+
+
+def idx(options, value):
+    return options.index(value) if value in options else 0
+
+
+tariffs = [ALL] + sorted(ps.loc[ps['level'] == 1, 'tariff'].dropna().unique())
+tariff = c1.selectbox('Biểu giá (L1)', tariffs, index=idx(tariffs, start[0]), help='Std: giá cố định; ToU: giá theo thời điểm (dToU 2013).')
+acorns = [ALL] + (sorted(ps.loc[(ps['level'] == 2) & (ps['tariff'] == tariff), 'acorn_grp'].dropna().unique()) if tariff != ALL else [])
+acorn = c2.selectbox('Nhóm ACORN (L2)', acorns, index=idx(acorns, start[1]), disabled=tariff == ALL, help='Phân loại kinh tế – xã hội của khu dân cư.')
+feeders = [ALL] + (ps.loc[(ps['level'] == 3) & (ps['tariff'] == tariff) & (ps['acorn_grp'] == acorn), 'unique_id'].tolist() if acorn != ALL else [])
+feeder = c3.selectbox('Lộ giả lập (L3)', feeders, index=idx(feeders, f'Total/{tariff}/{acorn}/{start[2]}'), disabled=acorn == ALL,
+                      format_func=lambda u: u if u == ALL else u.split('/')[-1])
 origin = ui.origin_picker(c4)
 uid = feeder if feeder != ALL else f'Total/{tariff}/{acorn}' if acorn != ALL else f'Total/{tariff}' if tariff != ALL else 'Total'
+st.session_state['node_shared'] = uid
 row = lib.node(uid)
 o = pd.Timestamp(origin)
 
@@ -86,10 +96,11 @@ if len(kids):
     co['Phương án'] = co['variant'].map(lambda v: ui.VARIANT_SHORT.get(v, v))
     co['ok'] = co['max_rel'] < 1e-4
     co['Lệch lớn nhất'] = [ui.pct(x, 2) if x >= 1e-4 else f'< 0,01% ({ui.sci(x)})' for x in co['max_rel']]
-    co['Kết luận'] = np.where(co['ok'], '✓ cộng khớp', '✗ không cộng khớp')
-    cc = st.columns([2, 3])
+    co['Kết luận'] = np.where(co['ok'], '✓ khớp', '✗ lệch')
+    cc = st.columns([5, 6])
     with cc[0]:
-        st.dataframe(co[['Phương án', 'Lệch lớn nhất', 'Kết luận']], hide_index=True, width='stretch')
+        st.dataframe(co[['Phương án', 'Lệch lớn nhất', 'Kết luận']], hide_index=True, width='stretch',
+                     column_config={'Phương án': st.column_config.TextColumn(width='medium'), 'Kết luận': st.column_config.TextColumn(width='small')})
         good = ', '.join(co.loc[co['ok'], 'Phương án'])
         bad = ', '.join(co.loc[~co['ok'], 'Phương án'])
         st.caption(f'So nút cha với tổng {len(kids)} nút con tại từng nửa giờ của ngày {o:%d/%m/%Y}; sai lệch dưới 0,01% là do bản trích lưu số thực '

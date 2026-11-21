@@ -45,9 +45,8 @@ def trailing(days=7):
 # ---------------------------------------------------------------- KPI row
 pk = f.loc[f['yhat'].idxmax()]
 k = st.columns(4)
-ui.kpi(k[0], 'Đỉnh dự báo', f"{vn(pk['yhat'], 1)} kWh",
+ui.kpi(k[0], 'Đỉnh dự báo', f"{vn(pk['yhat'], 1)} kWh", delta=f"lúc {ui.slot_label(pk['ds'])}", delta_color='off',
        help=f"P50 của nửa giờ cao nhất, khung {ui.slot_label(pk['ds'])}; khoảng 80%: {vn(pk['lo80'], 1)} – {vn(pk['hi80'], 1)} kWh.")
-k[0].caption(f"Khung {ui.slot_label(pk['ds'])}")
 ui.kpi(k[1], 'Điện năng cả ngày (P50)', f"{vn(f['yhat'].sum() / 1000, 2)} MWh" if f['yhat'].sum() >= 1000 else f"{vn(f['yhat'].sum(), 0)} kWh",
        help='Tổng 48 giá trị P50. Khoảng của tổng ngày không bằng tổng các khoảng nửa giờ nên không hiển thị.')
 tr = trailing()
@@ -105,7 +104,7 @@ if len(kids):
                           hovertemplate='%{y}: %{x:,.0f} kWh/ngày · %{customdata[0]} hộ · đỉnh %{customdata[1]:.1f} kWh<extra></extra>'))
     total = float(f['yhat'].sum())
     ui.style(cf, height=max(180, 34 * len(kf) + 70), legend=False, xtitle='Điện năng dự báo cả ngày (kWh, P50)', hover='closest')
-    cf.update_xaxes(showgrid=True, tickformat=',.0f', range=[0, float(kf['p50'].max()) * 1.15])
+    cf.update_xaxes(showgrid=True, tickformat=',.0f', range=[0, float(kf['p50'].max()) * 1.3])
     cf.update_yaxes(showgrid=False)
     ui.chart(cf, kf[['unique_id', 'n_households', 'p50', 'peak']].rename(columns={'p50': 'kwh_ngay_p50', 'peak': 'dinh_p50'}),
              name=f"nut_con_{uid.replace('/', '_')}",

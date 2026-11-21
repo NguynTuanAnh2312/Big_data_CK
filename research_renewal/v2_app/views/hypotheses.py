@@ -61,7 +61,7 @@ ui.chart(fp, fd, name='h2_h3_ci', note='Cả ba khoảng nằm hoàn toàn bên 
 
 # ---------------------------------------------------------------- D14g vs D18
 st.subheader('Hệ thống được chọn: D14g (xác nhận) và D18 (khám phá)')
-c1, c2 = st.columns([3, 2])
+c1, c2 = st.container(), st.container()
 with c1:
     sysdf = pd.DataFrame([
         {'hệ thống': 'D14g = RB_SEL/base (quy tắc đăng ký trước)', 'cộng khớp': 'Không (lệch 15,1%)', 'SEL': lib.fact('sys.d14g.sel_nb23'), 'EVAL': lib.fact('sys.d14g.EVAL')},

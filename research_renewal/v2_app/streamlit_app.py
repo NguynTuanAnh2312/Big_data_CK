@@ -41,4 +41,12 @@ with st.sidebar:
     st.markdown('**Nhà máy dự báo điện V2**  \nLondon LCL · 4.367 hộ · 5 cấp')
     st.caption(f"Bản trích `{lin['run_id']}` · giao thức `{lin['protocol_tag']}` (`{lin['protocol_commit'][:7]}`). "
                'Chỉ công bố chuỗi L0–L3 có ít nhất 5 hộ.')
+    with st.expander('Cách dùng nhanh', icon=':material/help:'):
+        st.markdown("""
+- **Ngày phát hành** và **nút** đã chọn được giữ khi chuyển trang.
+- Rê chuột lên biểu đồ để xem số; kéo để phóng to, nhấp đúp để về như cũ.
+- Mỗi biểu đồ có **Bảng số liệu** và nút **Tải CSV**; biểu tượng máy ảnh trên biểu đồ lưu ảnh PNG.
+- Đổi sáng/tối: menu ⋮ → Settings.
+- Dấu ⓘ cạnh mỗi chỉ số cho biết định nghĩa và nguồn.
+""")
 nav.run()

@@ -36,6 +36,24 @@ MODEL_NAMES = {'GBM_L4_kwh_BU': 'GBM hộ (kỳ vọng), cộng lên', 'GBM_agg'
                'GBM_L4_kwh': 'GBM hộ (kỳ vọng)', 'GBM_ID_agg': 'GBM trong ngày, cấp tổng hợp', 'GBM_ID_kwh_BU': 'GBM trong ngày, cộng lên',
                'GBM_ID': 'GBM trong ngày, cấp hộ', 'GBM_ID_kwh': 'GBM trong ngày, hộ (kỳ vọng)', 'SN48': 'SN48', 'SN336': 'SN336 (cùng giờ tuần trước)',
                'SWA7': 'TB cùng giờ 7 ngày', 'Persistence': 'Persistence', 'Khác': 'Khác'}
+CONFIG_BASE = {'FINAL': 'Hệ thống cuối D18', 'FINAL_static': 'D18 với khoảng tĩnh', 'FINAL_r28level': 'D18 với khoảng trượt theo cấp',
+               'RB_SEL': 'Lựa chọn theo chuỗi (D14g)', 'RB_GBM': 'GBM gốc', 'SEL_DA': 'Lựa chọn theo chuỗi', 'SEL_level_DA': 'Lựa chọn theo cấp',
+               'SEL_online_DA': 'Lựa chọn trực tuyến', 'SEL_ID': 'Lựa chọn theo chuỗi', 'SEL_level_ID': 'Lựa chọn theo cấp',
+               'SEL_online_ID': 'Lựa chọn trực tuyến', 'AutoETS_ZZA': 'AutoETS (local)', 'AutoTheta': 'AutoTheta (local)',
+               'V1_gate': 'Bộ phối hợp V1', 'V1_gate_BU': 'Bộ phối hợp V1, cộng lên', 'V1_LSTM': 'LSTM V1', 'V1_LSTM_BU': 'LSTM V1, cộng lên',
+               'V1_LightGBM': 'LightGBM V1', 'GBM_L4_kwh_BU': 'GBM hộ (kỳ vọng), cộng lên'}
+RECON_NAMES = {'BU': 'cộng từ dưới lên', 'TD': 'chia từ trên xuống', 'two_product': ''}
+
+
+def config_label(code):
+    """'RB_GBM/MinT-shrink' -> 'GBM gốc + MinT-shrink · RB_GBM/MinT-shrink' (the code stays for cross-reference with the report)."""
+    model, _, rec = code.partition('/')
+    name = CONFIG_BASE.get(model) or MODEL_NAMES.get(model, model)
+    rec_name = RECON_NAMES.get(rec, rec)
+    full = f'{name} + {rec_name}' if rec_name else name
+    return f'{full} · {code}' if full != code else code
+
+
 VERDICT = {'yes': ('Ủng hộ', 'green', ':material/check_circle:'),
            'no': ('Không xác nhận', 'orange', ':material/do_not_disturb_on:'),
            'one': ('Mô tả (không phân nhánh)', 'gray', ':material/info:'),
@@ -133,9 +151,15 @@ def style(fig, height=380, legend=True, xtitle=None, ytitle=None, hover='x unifi
     return fig
 
 
-def chart(fig, data=None, name=None, note=None, key=None, column_config=None):
-    """Plot + the chart's table-view twin (WCAG-clean equivalent) with a CSV download."""
-    st.plotly_chart(fig, theme=None, key=key, config={'displaylogo': False, 'modeBarButtonsToRemove': ['lasso2d', 'select2d']})
+def chart(fig, data=None, name=None, note=None, key=None, column_config=None, alt=None):
+    """Plot + the chart's table-view twin (WCAG-clean equivalent) with a CSV download. The alt text (for screen readers)
+    defaults to the y-axis title and the note."""
+    if alt is None:
+        ytitle = getattr(getattr(fig.layout.yaxis, 'title', None), 'text', None) or ''
+        alt = ' — '.join(x for x in (ytitle, note) if x) or (name or 'Biểu đồ')
+    st.plotly_chart(fig, theme=None, key=key, alt=alt[:400],
+                    config={'displaylogo': False, 'modeBarButtonsToRemove': ['lasso2d', 'select2d'],
+                            'toImageButtonOptions': {'format': 'png', 'filename': name or 'bieu_do', 'scale': 2}})
     if note:
         st.caption(note)
     if data is not None:

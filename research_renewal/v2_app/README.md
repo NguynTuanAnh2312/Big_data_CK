@@ -7,18 +7,63 @@
 
 ## Chạy
 
+**Yêu cầu:**
+- Python 3.10 trở lên;
+- khoảng 600 MB đĩa cho môi trường ảo;
+- thư mục `serve/` (bản trích NB26) nằm trong `v2_app/`.
+
+### Cách 1: Windows, nhấp đúp (dễ nhất)
+
+Nhấp đúp `run_app.bat`.
+- **Lần đầu:** script tự tạo môi trường ảo `.venv` và cài thư viện (vài phút).
+- **Các lần sau:** app mở ngay; trình duyệt tự bật `http://localhost:8501`.
+- **Dừng:** đóng cửa sổ đen hoặc nhấn `Ctrl+C`.
+
+### Cách 2: PowerShell
+
+```powershell
+cd D:\Big_data_project\energy_forecasting\research_renewal\v2_app
+.\run_app.ps1                 # mở ở cổng 8501
+.\run_app.ps1 -Port 8600      # đổi cổng nếu 8501 đang bận
+.\run_app.ps1 -NoBrowser      # không tự mở trình duyệt
+.\run_app.ps1 -Reinstall      # xóa .venv và cài lại thư viện
+```
+
+### Cách 3: thủ công (mọi hệ điều hành)
+
 ```bash
 cd research_renewal/v2_app
 python -m venv .venv
-.venv/Scripts/pip install -r requirements.txt      # Linux/macOS: .venv/bin/pip
-.venv/Scripts/streamlit run streamlit_app.py       # mở http://localhost:8501
+.venv/Scripts/pip install -r requirements.txt          # Linux/macOS: .venv/bin/pip
+.venv/Scripts/streamlit run streamlit_app.py           # Linux/macOS: .venv/bin/streamlit
 ```
 
-Hoặc dùng Docker: `docker build -t v2-app . && docker run -p 8501:8501 v2-app`.
+### Cách 4: Docker
 
-Giao diện có hai chế độ sáng và tối (menu ⋮ → Settings).
+```bash
+docker build -t v2-app .
+docker run -p 8501:8501 v2-app
+```
 
-DuckDB được giới hạn ở 1 GB RAM và 2 luồng. Nếu máy dư tài nguyên, đổi bằng biến môi trường `V2_DUCKDB_MEMORY` và `V2_DUCKDB_THREADS`. Trên máy ít RAM, đặt thêm `OPENBLAS_NUM_THREADS=1`.
+### Đưa lên Streamlit Community Cloud
+
+1. Commit thư mục `serve/` cùng app (khoảng 80 MB).
+2. Chọn repo, đặt main file là `research_renewal/v2_app/streamlit_app.py`.
+3. Cloud tự cài theo `requirements.txt`.
+
+DuckDB đã được giới hạn 1 GB RAM nên chạy được trong gói miễn phí.
+
+### Xử lý sự cố
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| `Port 8501 is already in use` | Chạy `.\run_app.ps1 -Port 8600`, hoặc tắt app cũ |
+| `Allocation failure`, `OpenBLAS ... Memory allocation failed` | Máy thiếu RAM hoặc ổ C: đầy. Đóng bớt ứng dụng; script đã đặt `OPENBLAS_NUM_THREADS=1`. Có thể giảm thêm: `$env:V2_DUCKDB_MEMORY='512MB'` |
+| `Missing serve/ extract` | Chép thư mục `serve/` của run NB26 vào `v2_app/serve/` |
+| Thiếu `serve/facts.json` | Script tự dựng lại; hoặc chạy `python v2_app/build_facts.py` từ `research_renewal/` |
+| `pip install` báo hết dung lượng | Ổ C: đầy. Đặt `$env:TMP='D:\tmp'; $env:TEMP='D:\tmp'` rồi chạy `.\run_app.ps1 -Reinstall` |
+
+Giao diện có hai chế độ sáng và tối (menu ⋮ → Settings). DuckDB mặc định dùng 1 GB RAM và 2 luồng; có thể đổi bằng biến môi trường `V2_DUCKDB_MEMORY` và `V2_DUCKDB_THREADS`.
 
 ## Các trang
 

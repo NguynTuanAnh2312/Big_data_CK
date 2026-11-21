@@ -61,6 +61,8 @@ st.subheader('Bảng xếp hạng đầy đủ')
 tb = lv.pivot_table(index='mô hình', columns='level', values=metric).rename(columns=ui.LEVEL_SHORT).dropna(how='all')
 tb['Trung bình các cấp'] = tb.mean(axis=1, skipna=False)
 tb = tb.sort_values('Trung bình các cấp', na_position='last')
+tb.index = [ui.config_label(m) for m in tb.index]
+tb.index.name = 'cấu hình'
 fmt = (lambda x: pct(x, 1)) if metric == 'nMAE' else (lambda x: vn(x, 4))
 st.dataframe(tb.style.format(fmt, na_rep='—').highlight_min(axis=0, props=f'font-weight:700; background-color:{ui.rgba(t["series"][0], 0.18)}'),
              width='stretch', height=min(36 * (len(tb) + 1) + 4, 620))
