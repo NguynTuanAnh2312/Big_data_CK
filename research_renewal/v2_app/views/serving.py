@@ -15,14 +15,15 @@ k = st.columns(4)
 ui.kpi(k[0], 'Độ trễ API (trung vị)', f"{vn(lib.fact('api.p50_ms'), 1)} ms", help=f"p95: {vn(lib.fact('api.p95_ms'), 1)} ms; {vn(lib.fact('api.requests'), 0)} request đo trong tiến trình (NB27).")
 ui.kpi(k[1], 'Bản trích serve/', f"{vn(lib.fact('serve.mb'), 1)} MB", help=f"{vn(lib.fact('serve.public'), 0)} chuỗi công khai. DuckDB tính lại sai số khớp NB23b tới {ui.sci(lib.fact('serve.recompute_rel'))}.")
 ui.kpi(k[2], 'Streaming so với batch', ui.sci(lib.fact('stream.match_rel')), help=f"Sai lệch tương đối lớn nhất trên {vn(lib.fact('stream.rows'), 0)} cặp chuỗi × ngày.")
-ui.kpi(k[3], 'Trùng sau khi khởi động lại', f"{vn(lib.fact('stream.duplicates'), 0)} dòng",
+ui.kpi(k[3], 'Trùng khi khởi động lại', f"{vn(lib.fact('stream.duplicates'), 0)} dòng",
        help=f"Checkpoint giúp query tiếp tục đúng chỗ; {vn(lib.fact('stream.alerts'), 0)} lần vượt P90 được ghi, bằng đúng bản batch.")
 
 ui.flow([('store', 'Kết quả NB23/NB23b\\n(Spark, Parquet)'), ('serve', 'Bản trích serve/\\nkiểm tra riêng tư k ≥ 5', True),
-         ('duck', 'DuckDB nhúng'), ('app', 'Dashboard Streamlit\\n16 trang'), ('api', 'FastAPI\\n/health · /series · /forecast'),
+         ('duck', 'DuckDB nhúng'), ('app', 'Dashboard Streamlit\\n17 trang'), ('api', 'FastAPI\\n/health · /series · /forecast'),
          ('files', 'Số thực từng ngày\\n(1 tệp Parquet / ngày)'), ('ss', 'Spark Structured Streaming\\nforeachBatch + checkpoint'),
          ('mon', 'monitor/\\nsai số ngày · cảnh báo · nMAE 7 ngày')],
-        [('store', 'serve'), ('serve', 'duck'), ('duck', 'app'), ('serve', 'api'), ('files', 'ss'), ('serve', 'ss', 'dự báo'), ('ss', 'mon')])
+        [('store', 'serve'), ('serve', 'duck'), ('duck', 'app'), ('serve', 'api'), ('files', 'ss'), ('serve', 'ss', 'dự báo'), ('ss', 'mon')],
+        flowing=True)
 
 st.subheader('API')
 st.markdown("""

@@ -13,7 +13,7 @@ ui.header('Điều hòa MinT: làm cho các cấp cộng khớp',
                f"(trung vị {vn(lib.fact('j.J6_k4_p8.median_S5_reconcile'), 0)} giây trong job J6).")
 
 k = st.columns(4)
-ui.kpi(k[0], 'Lệch cộng khớp của D14g', pct(lib.fact('recon.d14g.incoherence'), 1),
+ui.kpi(k[0], 'Lệch cộng khớp D14g', pct(lib.fact('recon.d14g.incoherence'), 1),
        help='D14g chọn mô hình riêng cho từng chuỗi nên tổng cấp con lệch cấp cha. Nguồn: ' + lib.fact_source('recon.d14g.incoherence'))
 ui.kpi(k[1], 'Hệ số co λ (MinT-shrink)', vn(lib.fact('recon.shrink.lambda'), 3),
        help='Trung vị λ Schäfer–Strimmer: ma trận hiệp phương sai sai số được co về đường chéo theo tỷ lệ này.')

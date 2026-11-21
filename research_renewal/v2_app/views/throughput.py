@@ -29,7 +29,7 @@ if len(j6_strong):
     ui.kpi(k[0], 'J6 "ngày mai" (trung vị)', f"{vn(best['median_s'], 1)} giây", help=f"{int(best['n_series'])} chuỗi; local[{int(best['k'])}], {p_strong} phân vùng shuffle.")
     ui.kpi(k[1], 'Số dự báo mỗi ngày', vn(best['n_forecasts'], 0), help='4.467 chuỗi × 48 nửa giờ.')
     ui.kpi(k[2], 'Thông lượng (dự báo/giây)', vn(best['forecasts_per_s'], 0))
-    ui.kpi(k[3], 'Core-giây / 1.000 dự báo', vn(best['core_s_per_1000_forecasts'], 2), help='Chi phí tính toán: số lõi × thời gian, chia cho số nghìn dự báo.')
+    ui.kpi(k[3], 'Core-giây/1.000 dự báo', vn(best['core_s_per_1000_forecasts'], 2), help='Chi phí tính toán: số lõi × thời gian, chia cho số nghìn dự báo.')
 st.caption(f"Máy đo: {env.get('cpu_model', '?')} · {env.get('cores_logical', '?')} lõi logic, {phys or '?'} lõi vật lý · {vn(env.get('ram_kb', 0) / 1024 ** 2, 0)} GB RAM · "
            f"Spark {env.get('pyspark', '?')} · XGBoost {env.get('xgboost', '?')} · run `{L['runs'].get('NB25', '?')}`")
 

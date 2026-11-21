@@ -59,7 +59,7 @@ k = st.columns(4)
 ui.kpi(k[0], 'MAE bộ phối hợp (kWh)', vn(per[gate], 5), help=f'{vn(per[gate], 6)} kWh mỗi nửa giờ, TEST.')
 ui.kpi(k[1], 'So với Persistence', pct(per[gate] / per['Persistence'] - 1, 1), help='Persistence: giá trị nửa giờ vừa qua.')
 ui.kpi(k[2], 'So với trung bình đều', pct(per[gate] / per['Trung bình đều'] - 1, 2), help='Trung bình đều của LSTM, LSTM attention và LightGBM.')
-ui.kpi(k[3], 'Mức giảm trên validation', f"{vn(gd['relative_MAE_reduction_pct'], 2)}%", delta=f"ngưỡng chốt: {vn(gd['min_required_reduction_pct'], 0)}%",
+ui.kpi(k[3], 'Giảm trên validation', f"{vn(gd['relative_MAE_reduction_pct'], 2)}%", delta=f"ngưỡng chốt: {vn(gd['min_required_reduction_pct'], 0)}%",
        delta_color='off', help='Trên tháng 10/2013, tầng phối hợp giảm MAE 0,75% so với trung bình đều, dưới ngưỡng 1% đặt trước, nên không đủ điều kiện '
                                'chốt làm ứng viên; vẫn được chấm trên TEST như một trong 14 phương pháp.')
 st.caption('Tháng 9/2013 vừa dùng để dừng sớm mô hình thành phần, vừa dùng để hiệu chỉnh tầng phối hợp; kiểm tra loại bỏ ảnh hưởng này (NB16b) chưa chạy.')

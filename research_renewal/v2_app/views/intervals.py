@@ -14,11 +14,11 @@ ui.header('Khoảng dự báo có đáng tin không?',
 k = st.columns(4)
 ui.kpi(k[0], 'Coverage80 cấp L0', pct(lib.fact('cov.FINAL.EVAL.L0.c80'), 1),
        delta=f"khoảng tĩnh: {pct(lib.fact('cov.FINAL_static.EVAL.L0.c80'), 1)}", delta_color='off', help='Khoảng trượt của hệ thống cuối, danh định 80%, EVAL.')
-ui.kpi(k[1], 'Lệch coverage80 (L0–L3)', f"{vn(100 * lib.fact('calib.FINAL.L0-L3.err80'), 1)} điểm %",
+ui.kpi(k[1], 'Lệch coverage80 L0–L3', f"{vn(100 * lib.fact('calib.FINAL.L0-L3.err80'), 1)} điểm %",
        delta=f"khoảng tĩnh: {vn(100 * lib.fact('calib.FINAL_static.L0-L3.err80'), 1)} điểm %", delta_color='off',
        help='Trung bình |coverage − 0,80| trên các ô cấp × tháng của EVAL.')
-ui.kpi(k[2], 'Coverage80 L0, tháng 01/2014', pct(lib.fact('cov.FINAL.2014-01.L0'), 1),
-       delta=f"khoảng tĩnh: {pct(lib.fact('cov.FINAL_static.2014-01.L0'), 1)}", delta_color='off', help='Tháng lạnh nhất: khoảng tĩnh hụt rõ.')
+ui.kpi(k[2], 'Coverage80 L0, T1/14', pct(lib.fact('cov.FINAL.2014-01.L0'), 1),
+       delta=f"khoảng tĩnh: {pct(lib.fact('cov.FINAL_static.2014-01.L0'), 1)}", delta_color='off', help='Tháng 01/2014, tháng lạnh nhất: khoảng tĩnh hụt rõ.')
 ui.kpi(k[3], 'Coverage95 cấp hộ', pct(lib.fact('cov.FINAL.EVAL.L4.c95'), 1), help='Danh định 95%, L4, EVAL.')
 
 t = ui.T()

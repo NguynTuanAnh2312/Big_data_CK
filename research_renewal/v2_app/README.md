@@ -63,6 +63,8 @@ DuckDB đã được giới hạn 1 GB RAM nên chạy được trong gói miễ
 | Thiếu `serve/facts.json` | Script tự dựng lại; hoặc chạy `python v2_app/build_facts.py` từ `research_renewal/` |
 | `pip install` báo hết dung lượng | Ổ C: đầy. Đặt `$env:TMP='D:\tmp'; $env:TEMP='D:\tmp'` rồi chạy `.\run_app.ps1 -Reinstall` |
 | Máy chậm, hoặc cần chụp màn hình tĩnh | Tắt công tắc **Hiệu ứng chuyển động** ở cuối thanh bên |
+| `module 'ui' has no attribute ...` sau khi cập nhật code | Bản mới tự nạp lại `ui.py`/`lib.py` khi tệp đổi; chỉ cần tải lại trang. Đổi `.streamlit/config.toml` (font, theme) thì phải tắt và chạy lại app |
+| Chữ hiện bằng font hệ thống, không phải Be Vietnam Pro | App chạy từ thư mục khác nên không đọc được `.streamlit/config.toml`. Chạy từ `v2_app/` (script đã làm sẵn) |
 
 Giao diện có hai chế độ sáng và tối (menu ⋮ → Settings). DuckDB mặc định dùng 1 GB RAM và 2 luồng; có thể đổi bằng biến môi trường `V2_DUCKDB_MEMORY` và `V2_DUCKDB_THREADS`.
 
@@ -70,7 +72,8 @@ Giao diện có hai chế độ sáng và tối (menu ⋮ → Settings). DuckDB 
 
 | Nhóm | Trang | Nội dung |
 |---|---|---|
-| Giới thiệu | Tổng quan dự án | Quy mô dữ liệu, 8 bước pipeline, phân cấp 5 tầng, kết quả chính, ba thông điệp |
+| Giới thiệu | Tổng quan dự án | Khối mở đầu với đường tải thật của toàn hệ thống và 4 con số chính, 8 bước pipeline, phân cấp dạng sunburst bấm để đi sâu (màu = nMAE), kết quả chính, ba thông điệp |
+| | Thử thách: bạn đấu mô hình | Trò chơi trên dữ liệu thật: xem 3 ngày tải, đoán đỉnh ngày hôm sau, so với hệ thống D18; ba độ khó, bảng tỉ số trong phiên |
 | Vận hành | Dự báo ngày mai | Dự báo 48 nửa giờ của một nút, khoảng 80%/95%, chế độ Vận hành/Đánh giá, nút **▶ Phát lại** (số thực đến dần từng nửa giờ, kèm nMAE lũy kế), các nút con |
 | | Theo phân cấp | Chọn nút từng tầng, so các phương án, đo cộng khớp cha – con, bản đồ sai số các lộ |
 | | Cảnh báo đỉnh | Lộ có P90 đỉnh vượt ngưỡng 28 ngày; precision/recall trên toàn EVAL |
@@ -93,11 +96,18 @@ Giao diện có hai chế độ sáng và tối (menu ⋮ → Settings). DuckDB 
 - **Bảng số liệu:** mỗi biểu đồ có bảng số liệu đi kèm và nút tải CSV.
 - **Số liệu:** số viết kiểu Việt Nam (1.234,5). Mỗi trang ghi nguồn (notebook, run, tệp).
 - **Xác nhận và khám phá:** luôn tách bạch. D14g là kết quả xác nhận; D18 là kết quả khám phá, và NB29 không xác nhận được lợi thế của nó.
-- **Chuyển động** (`assets/motion.css`, `assets/motion.js`, nạp bởi `ui.motion()`):
+- **Nhận diện:**
+  - font Be Vietnam Pro (giấy phép SIL OFL 1.1, `static/fonts/OFL.txt`), lưu ngay trong app nên không cần mạng khi trình chiếu;
+  - logo `assets/logo.svg`;
+  - dòng nhãn trên tiêu đề cho biết nhóm và vị trí của trang;
+  - vạch nhấn xanh dương sang xanh lục trên thẻ KPI và cạnh tiêu đề mục;
+  - khối hero luôn nền tối ở cả hai chế độ.
+- **Chuyển động** (`assets/app.css`, `assets/motion.js`, nạp bởi `ui.motion()`):
   - trang mới mở thì các khối trượt lên lần lượt;
   - biểu đồ chỉ vẽ khi cuộn tới: đường quét từ trái sang phải, cột mọc từ gốc, ô treemap và nút sơ đồ hiện dần;
   - số KPI đếm lên, và chạy từ giá trị cũ sang giá trị mới khi đổi bộ lọc; chữ cuối cùng luôn đúng nguyên văn số Streamlit gửi;
   - thẻ nổi lên khi rê chuột; đường dóng dọc theo con trỏ trên biểu đồ đường; thanh mảnh ở đỉnh trang khi app đang tính;
+  - đường tải trong khối hero tự vẽ và đỉnh tối nhấp nháy; vòng sunburst nở dần; cạnh sơ đồ phục vụ có dòng dữ liệu chạy;
   - tắt được ở thanh bên, và tự tắt khi hệ điều hành đặt chế độ giảm chuyển động.
 
   Streamlit dựng lại biểu đồ mỗi khi dữ liệu đổi, nên hiệu ứng chuyển tiếp có sẵn của Plotly không chạy được; vì vậy chuyển động làm ở phía trình duyệt. Streamlit lọc script qua DOMPurify, mà DOMPurify bỏ cả script nếu gặp `<` đứng trước chữ cái, `/` hoặc `!`. `ui.motion_script()` sẽ báo lỗi nếu `motion.js` chứa chuỗi như vậy.
@@ -109,5 +119,5 @@ Giao diện có hai chế độ sáng và tối (menu ⋮ → Settings). DuckDB 
 cd research_renewal
 python v2_app/build_facts.py          # dựng lại serve/facts.json từ report pack, NB10, NB25b
 cd v2_app
-python tests/test_pages.py            # chạy cả 16 trang bằng streamlit.testing, không cần trình duyệt
+python tests/test_pages.py            # chạy cả 17 trang, một ván Thử thách và chế độ tắt hiệu ứng, không cần trình duyệt
 ```

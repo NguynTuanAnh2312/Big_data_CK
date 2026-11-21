@@ -47,7 +47,7 @@ pk = f.loc[f['yhat'].idxmax()]
 k = st.columns(4)
 ui.kpi(k[0], 'Đỉnh dự báo', f"{vn(pk['yhat'], 1)} kWh", delta=f"lúc {ui.slot_label(pk['ds'])}", delta_color='off',
        help=f"P50 của nửa giờ cao nhất, khung {ui.slot_label(pk['ds'])}; khoảng 80%: {vn(pk['lo80'], 1)} – {vn(pk['hi80'], 1)} kWh.")
-ui.kpi(k[1], 'Điện năng cả ngày (P50)', f"{vn(f['yhat'].sum() / 1000, 2)} MWh" if f['yhat'].sum() >= 1000 else f"{vn(f['yhat'].sum(), 0)} kWh",
+ui.kpi(k[1], 'Điện năng cả ngày', f"{vn(f['yhat'].sum() / 1000, 2)} MWh" if f['yhat'].sum() >= 1000 else f"{vn(f['yhat'].sum(), 0)} kWh",
        help='Tổng 48 giá trị P50. Khoảng của tổng ngày không bằng tổng các khoảng nửa giờ nên không hiển thị.')
 tr = trailing()
 ui.kpi(k[2], 'nMAE 7 ngày trước', pct(tr, 1) if tr is not None else '—', help='Sai số của 7 lần phát hành trước ngày này (đã biết số thực lúc phát hành).')

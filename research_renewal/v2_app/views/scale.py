@@ -32,7 +32,7 @@ k[1].caption(ci(f.get('sqrt_a1_lo', np.nan), f.get('sqrt_a1_hi', np.nan), lambda
 ui.kpi(k[2], 'Điểm cân bằng W*', f"≈ {vn(f['W_star_households'], 0)} hộ",
        help=f"Tải {vn(f['W_star_kwh_per_h'], 0)} kWh/h: tại đây phần sai số riêng của hộ bằng phần sàn chung. Trên mức này, gộp thêm hộ ít tác dụng.")
 k[2].caption(ci(f.get('households_lo', np.nan), f.get('households_hi', np.nan), lambda x: vn(x, 0)) or '')
-ui.kpi(k[3], 'CV(RMSE): 1 hộ → 4.000 hộ', f"{pct(lib.fact('curve.gbm.cv.N1'), 0)} → {pct(lib.fact('curve.gbm.cv.N4000'), 1)}",
+ui.kpi(k[3], 'CV(RMSE) 1 → 4.000 hộ', f"{pct(lib.fact('curve.gbm.cv.N1'), 0)} → {pct(lib.fact('curve.gbm.cv.N4000'), 1)}",
        help='Trung vị các nhóm ngẫu nhiên, GBM cấp hộ cộng lên, EVAL.')
 
 t = ui.T()

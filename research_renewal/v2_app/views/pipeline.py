@@ -21,7 +21,7 @@ sizes = pd.DataFrame(E['sizes'])
 k = st.columns(4)
 ui.kpi(k[0], 'ETL đầu-cuối, local[4]', f"{vn(lib.fact('etl.total_s.k4') / 60, 1)} phút", help='Trung vị: CSV → Silver → lưới L4 → ROLLUP L0–L3. NB25b.')
 ui.kpi(k[1], 'Tăng tốc so với local[1]', f"{vn(lib.fact('etl.speedup.k4'), 2)} lần", help=f"local[1]: {vn(lib.fact('etl.total_s.k1') / 60, 1)} phút.")
-ui.kpi(k[2], 'Thông lượng (dòng/giây)', vn(lib.fact('etl.k4.raw_rows_per_s_total'), 0), help=f"E1 đọc CSV {vn(lib.fact('etl.k4.csv_MB_per_s_E1'), 1)} MB/giây.")
+ui.kpi(k[2], 'Dòng mỗi giây', vn(lib.fact('etl.k4.raw_rows_per_s_total'), 0), help=f"E1 đọc CSV {vn(lib.fact('etl.k4.csv_MB_per_s_E1'), 1)} MB/giây.")
 ui.kpi(k[3], 'Dòng bị mất', '0', delta='bảo toàn từng dòng', delta_color='off',
        help=f"{vn(lib.fact('etl.ledger.raw_rows'), 0)} dòng CSV = {vn(lib.fact('etl.ledger.silver_rows'), 0)} dòng Silver + "
             f"{vn(lib.fact('etl.ledger.rejected_rows'), 0)} dòng lỗi (cách ly) + {vn(lib.fact('etl.ledger.collapsed_duplicate_rows'), 0)} dòng trùng (gộp). NB25b khớp NB01.")

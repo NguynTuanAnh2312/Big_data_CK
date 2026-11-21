@@ -7,7 +7,7 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parents[1]
-PAGES = ['views/home.py', 'views/overview.py', 'views/drilldown.py', 'views/alerts.py', 'views/heatmap.py', 'views/accuracy.py',
+PAGES = ['views/home.py', 'views/challenge.py', 'views/overview.py', 'views/drilldown.py', 'views/alerts.py', 'views/heatmap.py', 'views/accuracy.py',
          'views/reconcile.py', 'views/intervals.py', 'views/scale.py', 'views/hypotheses.py', 'views/robustness.py', 'views/v1v2.py',
          'views/pipeline.py', 'views/throughput.py', 'views/serving.py', 'views/lineage.py']
 
@@ -28,6 +28,17 @@ def main():
         ok = not exc and n > 0
         failures += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {page:28s} {dt:6.2f}s  elements={n}" + (f'  {exc}' if exc else ''))
+    # the challenge game: lock a guess, the actual day is revealed and scored; then a new round starts clean
+    at.switch_page('views/challenge.py')
+    at.run()
+    next(b for b in at.button if b.label == 'Chốt dự đoán').click().run()
+    exc = [str(e.value)[:400] for e in at.exception]
+    scored = len(at.session_state['ch_score']) == 1 and at.session_state['ch_round']['guess'] is not None
+    next(b for b in at.button if b.label == 'Chơi ván mới').click().run()
+    exc += [str(e.value)[:400] for e in at.exception]
+    ok = not exc and scored and at.session_state['ch_round']['guess'] is None
+    failures += not ok
+    print(f"{'OK  ' if ok else 'FAIL'} challenge: guess -> reveal -> new round" + (f'  {exc}' if exc else ''))
     # the motion layer switched off from the sidebar: pages must still render (static CSS only, no animation rules)
     at.toggle(key='motion_on').set_value(False).run()
     at.switch_page('views/overview.py')

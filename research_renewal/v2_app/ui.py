@@ -6,7 +6,7 @@ gates in light and dark, slots 1-3 also pass all-pairs; light slots 3-5 sit belo
 ships a table view (table_view) and direct labels where it has more than one series. Entities keep their colour across
 pages: the final system is always slot 1, D14g slot 2, the GBM base slot 3, BU slot 5; baselines are the muted grey.
 """
-import functools
+import os
 import re
 from pathlib import Path
 
@@ -17,7 +17,9 @@ import streamlit as st
 
 import lib
 
-FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+_LOADED_MTIME = os.path.getmtime(__file__)   # streamlit_app.py reloads this module when the file is newer
+
+FONT = '"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'   # served from static/fonts (OFL)
 LIGHT = dict(mode='light', series=['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'],
              ink='#0b0b0b', ink2='#52514e', muted='#898781', grid='#e1e0d9', axis='#c3c2b7', surface='#fcfcfb', plane='#f9f9f7',
              neutral='#f0efec', good='#0ca30c', warning='#fab219', serious='#ec835a', critical='#d03b3b', good_text='#006300',
@@ -241,24 +243,24 @@ def end_label(fig, x, y, text, color, xshift=6):
 ASSETS = Path(__file__).with_name('assets')
 
 
-@functools.lru_cache(maxsize=None)
 def _asset(name):
+    # read on every run (a few KB): an edited asset shows up without restarting the server
     return (ASSETS / name).read_text(encoding='utf-8')
 
 
 def motion():
-    """Inject the motion layer once per run (assets/motion.css + motion.js): page entrance, charts that draw in when they
-    scroll into view, KPI numbers that count up, cards that lift on hover. The sidebar toggle `motion_on` turns it off;
-    viewers whose OS asks for reduced motion never get it. Also resets the per-run card counter used by card()."""
+    """Inject look + motion once per run (assets/app.css + motion.js): accents, hero, page entrance, charts that draw in
+    when they scroll into view, KPI numbers that count up, cards that lift on hover. The sidebar toggle `motion_on` turns
+    the moving part off; viewers whose OS asks for reduced motion never get it. Resets the per-run key counters."""
     st.session_state['_v2card'] = 0
     on = st.session_state.get('motion_on', True)
     t = T()
     shadow = '0 12px 26px -14px rgba(11,11,11,.38)' if t['mode'] == 'light' else '0 12px 28px -12px rgba(0,0,0,.85)'
-    css = _asset('motion.css')
+    css = _asset('app.css')
     if not on:
         css = css.split('/* ==== MOTION ====')[0]
-    tokens = (f":root{{--v2-motion:{1 if on else 0};--v2-accent:{t['series'][0]};--v2-accent-soft:{rgba(t['series'][0], 0.6)};"
-              f"--v2-shadow:{shadow};}}")
+    tokens = (f":root{{--v2-motion:{1 if on else 0};--v2-accent:{t['series'][0]};--v2-accent2:{t['series'][2]};"
+              f"--v2-accent-soft:{rgba(t['series'][0], 0.6)};--v2-muted:{t['muted']};--v2-track:{t['neutral']};--v2-shadow:{shadow};}}")
     st.html(f'<style>{tokens}\n{css}</style>')
     return on
 
@@ -271,20 +273,94 @@ def motion_script():
     st.html(f'<script>{js}</script>', unsafe_allow_javascript=True)
 
 
-def card(where=None, **kw):
-    """A bordered container that lifts on hover (motion.css matches the st-key-v2card* class Streamlit gives a keyed container)."""
+def _key(prefix):
     n = st.session_state.get('_v2card', 0)
     st.session_state['_v2card'] = n + 1
-    return (where or st).container(border=True, key=f'v2card_{n}', **kw)
+    return f'{prefix}_{n}'
+
+
+def card(where=None, **kw):
+    """A bordered container that lifts on hover (app.css matches the st-key-v2card* class Streamlit gives a keyed container)."""
+    return (where or st).container(border=True, key=_key('v2card'), **kw)
+
+
+def cta(links):
+    """A row of call-to-action pills (page, label, icon); the first one is filled."""
+    with st.container(key=_key('v2cta'), horizontal=True, gap='small'):
+        for page, label, icon in links:
+            st.page_link(page, label=label, icon=icon)
 
 
 # ---------------------------------------------------------------- page furniture
+def eyebrow():
+    """Section name and the page's place in it, above the title (set by streamlit_app.py before the page runs)."""
+    where = st.session_state.get('_v2_where')
+    if not where:
+        return
+    section, i, n = where
+    st.html(f'<div class="v2-eyebrow"><span class="dot"></span>{section}<span class="step">· {i}/{n}</span>'
+            f'<span class="bar"><i style="width:{100 * i / n:.0f}%"></i></span></div>')
+
+
 def header(title, lead=None, tags=()):
+    eyebrow()
     st.title(title)
     if tags:
         st.markdown(' '.join(tags))
     if lead:
         st.markdown(lead)
+
+
+def _smooth_path(xs, ys):
+    """Catmull-Rom spline through the points as SVG cubic Béziers (a smooth load curve for the hero)."""
+    pts = list(zip(xs, ys))
+    d = [f'M{pts[0][0]:.1f},{pts[0][1]:.1f}']
+    for i in range(len(pts) - 1):
+        p0, p1, p2 = pts[max(i - 1, 0)], pts[i], pts[i + 1]
+        p3 = pts[min(i + 2, len(pts) - 1)]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d.append(f'C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}')
+    return ' '.join(d)
+
+
+def curve_svg(mean, lo, hi, animate=True, w=960, h=210):
+    """The hero's glowing load curve as a self-contained SVG (data URI for an <img>: st.html keeps only HTML elements).
+    mean/lo/hi: 48 half-hourly values. The line draws itself and the peak pulses (CSS inside the SVG, so it runs in an
+    <img> too); both stop for viewers who prefer reduced motion or switched motion off."""
+    import base64
+    top, bot = 14, h - 10
+    vmin, vmax = float(min(lo)), float(max(hi))
+    sx = lambda i: 6 + i * (w - 12) / (len(mean) - 1)
+    sy = lambda v: bot - (v - vmin) / (vmax - vmin) * (bot - top)
+    xs = [sx(i) for i in range(len(mean))]
+    line = _smooth_path(xs, [sy(v) for v in mean])
+    upper = _smooth_path(xs, [sy(v) for v in hi])
+    lower = _smooth_path(xs[::-1], [sy(v) for v in lo[::-1]])
+    band = upper + ' L' + lower[1:] + ' Z'
+    k = int(np.argmax(mean))
+    px, py = sx(k), sy(mean[k])
+    grid = ''.join(f'<line x1="{sx(i):.1f}" y1="{top}" x2="{sx(i):.1f}" y2="{bot}" stroke="#ffffff" stroke-opacity=".08"/>' for i in (0, 12, 24, 36, 47))
+    motion_css = ('.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s cubic-bezier(.4,.1,.2,1) .2s forwards}'
+                  '.bd{opacity:0;animation:fade 1.2s ease-out 1.2s forwards}'
+                  '.pk{opacity:0;animation:fade .4s ease-out 2.1s forwards}'
+                  '.ring{transform-origin:%.1fpx %.1fpx;animation:pulse 2.4s ease-out 2.3s infinite}'
+                  '@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}'
+                  '@keyframes pulse{0%%{transform:scale(1);opacity:.9}100%%{transform:scale(3.2);opacity:0}}'
+                  '@media (prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}.bd,.pk{animation:none;opacity:1}.ring{animation:none}}'
+                  % (px, py)) if animate else '.ring{opacity:0}'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="none">'
+           f'<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#86b6ef"/><stop offset="1" stop-color="#5fd3a6"/></linearGradient>'
+           f'<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3987e5" stop-opacity=".45"/>'
+           f'<stop offset="1" stop-color="#3987e5" stop-opacity=".05"/></linearGradient>'
+           f'<filter id="glow" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/>'
+           f'<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+           f'<style>{motion_css}</style></defs>{grid}'
+           f'<path class="bd" d="{band}" fill="url(#b)"/>'
+           f'<path class="ln" d="{line}" pathLength="1" fill="none" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" filter="url(#glow)"/>'
+           f'<g class="pk"><circle class="ring" cx="{px:.1f}" cy="{py:.1f}" r="6" fill="none" stroke="#fab219" stroke-width="2"/>'
+           f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5.5" fill="#fab219" stroke="#0d1f3c" stroke-width="2"/></g></svg>')
+    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode('utf-8')).decode('ascii'), k
 
 
 def tag(text, color='blue', icon=None):
@@ -340,8 +416,9 @@ def steps(items, per_row=4):
                     st.caption(note)
 
 
-def flow(nodes, edges, rankdir='LR', height=None, fontsize=11):
-    """Small pipeline / hierarchy diagram (graphviz rendered in the browser) in the current mode's tokens."""
+def flow(nodes, edges, rankdir='LR', height=None, fontsize=11, flowing=False):
+    """Small pipeline / hierarchy diagram (graphviz rendered in the browser) in the current mode's tokens. flowing=True: once
+    drawn, dashes run along the edges like data moving through the pipeline (app.css, motion on only)."""
     t = T()
     lines = [f'digraph G {{ rankdir={rankdir}; bgcolor="transparent"; pad=0.2; nodesep=0.35; ranksep=0.45;',
              f'node [shape=box, style="rounded,filled", fillcolor="{t["surface"]}", color="{t["axis"]}", fontcolor="{t["ink"]}", '
@@ -353,4 +430,8 @@ def flow(nodes, edges, rankdir='LR', height=None, fontsize=11):
     for a, b, *lab in edges:
         lines.append(f'"{a}" -> "{b}"' + (f' [label="{lab[0]}"]' if lab else '') + ';')
     lines.append('}')
-    st.graphviz_chart('\n'.join(lines), width='stretch')
+    if flowing:
+        with st.container(key=_key('v2flow')):
+            st.graphviz_chart('\n'.join(lines), width='stretch')
+    else:
+        st.graphviz_chart('\n'.join(lines), width='stretch')

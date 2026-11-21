@@ -8,28 +8,42 @@ from ui import big, gb, pct, vn
 
 L = lib.lineage()
 F = lib.facts()
-ui.header('Nhà máy dự báo điện năng phân cấp',
-          lead='Mỗi ngày lúc 00:00, hệ thống dự báo điện năng của **48 nửa giờ** tiếp theo cho **4.467 chuỗi** ở **năm cấp**, từ toàn hệ thống '
-               'tới từng hộ, sao cho các cấp **cộng khớp** với nhau. Toàn bộ pipeline chạy trên Apache Spark; dashboard này đọc trực tiếp '
-               'dự báo thật trên cửa sổ đánh giá **EVAL** (01/11/2013 – 27/02/2014).',
-          tags=[ui.tag('Spark 4.0 · XGBoost · MinT', 'blue', ':material/memory:'), ui.tag('London LCL 2011–2014', 'gray', ':material/location_city:'),
-                ui.tag('Tiêu chí đăng ký trước bằng thẻ Git', 'green', ':material/lock:')])
-
-# ---------------------------------------------------------------- scale of the data and the system
-st.subheader('Quy mô dữ liệu và hệ thống')
+t = ui.T()
 sizes = {r['layer']: r['bytes'] for r in F['etl']['sizes']} if F else {}
-c = st.columns(4)
-ui.kpi(c[0], 'Dòng dữ liệu nguồn', big(lib.fact('etl.ledger.raw_rows')),
-       help=f"CSV công tơ nửa giờ, {gb(sizes.get('CSV nguồn (LCL)', 0))}, 5.561 công tơ. Nguồn: {lib.fact_source('etl.ledger.raw_rows')}")
-ui.kpi(c[1], 'Tầng Silver (Parquet)', gb(sizes.get('Silver Parquet', 0)),
-       help=f"{vn(lib.fact('etl.ledger.silver_rows'), 0)} dòng sau khi bỏ {vn(lib.fact('etl.ledger.rejected_rows'), 0)} dòng lỗi và gộp "
-            f"{vn(lib.fact('etl.ledger.collapsed_duplicate_rows'), 0)} dòng trùng; bảo toàn từng dòng.")
-ui.kpi(c[2], 'Chuỗi được dự báo', vn(L['n_series_total'], 0),
-       help='1 tổng + 2 biểu giá + 8 biểu giá × ACORN + 89 lộ giả lập + 4.367 hộ. Mỗi ngày 214.416 dự báo.')
-ui.kpi(c[3], 'Dự báo cả hệ thống', f"{vn(lib.fact('j.J6_k4_p8.median_s'), 0)} giây",
-       help=f"Trung vị thời gian job J6 (đặc trưng → GBM → baseline → MinT) trên local[4]; "
-            f"{vn(lib.fact('j.J6_k4_p8.forecasts_per_s'), 0)} dự báo/giây.")
 
+# ---------------------------------------------------------------- hero: the real system load curve behind the headline numbers
+origins = lib.eval_origins()
+prof = lib.q('SELECT hour(ds) * 2 + minute(ds) // 30 AS slot, avg(y) AS y, quantile_cont(y, 0.1) AS lo, quantile_cont(y, 0.9) AS hi '
+             "FROM agg_actuals WHERE unique_id = 'Total' AND ds >= ? AND ds < ? GROUP BY 1 ORDER BY 1",
+             [origins[0], origins[-1] + pd.Timedelta(days=1)])
+img, k = ui.curve_svg(prof['y'].tolist(), prof['lo'].tolist(), prof['hi'].tolist(), animate=st.session_state.get('motion_on', True))
+peak_at = f'{k // 2:02d}:{30 * (k % 2):02d}'
+mase = lib.q("SELECT model, MASE48 FROM eval_level WHERE horizon_type = 'dayahead' AND \"window\" = 'EVAL' AND h_bucket = 'all' AND level = 0 "
+             "AND ((model = 'SN48' AND reconciler = 'base') OR (model = 'FINAL' AND reconciler = 'two_product'))").set_index('model')['MASE48']
+stats = [(big(lib.fact('etl.ledger.raw_rows')), 'dòng công tơ nửa giờ đi qua pipeline Spark'),
+         (vn(L['n_series_total'], 0), 'chuỗi được dự báo mỗi ngày, ở năm cấp'),
+         (f"{vn(lib.fact('j.J6_k4_p8.median_s'), 0)} giây", 'cho cả hệ thống mỗi ngày (job J6, trung vị)'),
+         (pct(mase['FINAL'] / mase['SN48'] - 1, 1), 'sai số MASE48 toàn hệ thống so với baseline SN48')]
+stat_html = ''.join(f'<div class="stat"><b data-v2-count>{v}</b><span>{label}</span></div>' for v, label in stats)
+st.html(f"""<section class="v2-hero">
+  <div class="eyebrow">Đồ án dữ liệu lớn · London smart meters (LCL) 2011–2014</div>
+  <h1>Dự báo điện cho cả lưới, <span class="hl">từ từng hộ tới toàn hệ thống</span></h1>
+  <p class="lead">Mỗi ngày lúc 00:00, một job Spark dự báo 48 nửa giờ tiếp theo cho {vn(L['n_series_total'], 0)} chuỗi ở năm cấp, rồi điều hòa
+  MinT để mọi cấp cộng khớp với nhau. Mọi con số trong dashboard là dự báo thật trên {len(origins)} ngày đánh giá (EVAL, 01/11/2013 – 27/02/2014).</p>
+  <div class="curve"><img src="{img}" alt="Tải trung bình của toàn hệ thống theo 48 nửa giờ trên EVAL; đỉnh lúc {peak_at}"></div>
+  <div class="ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:30</span></div>
+  <div class="note">Đường sáng: tải trung bình mỗi nửa giờ của toàn hệ thống ({vn(int(prof['y'].sum()), 0)} kWh mỗi ngày) trên EVAL;
+  dải mờ: 10–90% các ngày; chấm cam: đỉnh tối lúc {peak_at} (≈ {vn(prof['y'].max(), 0)} kWh mỗi nửa giờ).</div>
+  <div class="stats">{stat_html}</div>
+</section>""")
+ui.cta([('views/overview.py', 'Xem dự báo ngày mai', ':material/play_arrow:'),
+        ('views/challenge.py', 'Thử đấu với mô hình', ':material/sports_esports:'),
+        ('views/hypotheses.py', 'Kết quả kiểm định', ':material/rule:')])
+ui.source(f"{lib.fact_source('etl.ledger.raw_rows')}; NB25 (J6, local[4]); NB23 (MASE48 L0, EVAL); bản trích NB26 (đường tải). "
+          f"CSV nguồn {gb(sizes.get('CSV nguồn (LCL)', 0))}, Silver Parquet {gb(sizes.get('Silver Parquet', 0))}.")
+
+# ---------------------------------------------------------------- from raw data to forecasts
+st.subheader('Từ dữ liệu thô tới dự báo')
 ui.steps([('CSV nguồn', f"{big(lib.fact('etl.ledger.raw_rows'))} dòng · {gb(sizes.get('CSV nguồn (LCL)', 0))}", 'London LCL, 5.561 công tơ'),
           ('Silver Parquet', f"{big(lib.fact('etl.ledger.silver_rows'))} dòng · {gb(sizes.get('Silver Parquet', 0))}", 'làm sạch, bảo toàn từng dòng'),
           ('Lưới hộ × nửa giờ', f"{big(lib.fact('hier.rows.L4'))} dòng", '4.367 hộ đủ dữ liệu (L4)'),
@@ -41,25 +55,32 @@ ui.steps([('CSV nguồn', f"{big(lib.fact('etl.ledger.raw_rows'))} dòng · {gb(
 ui.source('NB01, NB18, NB25b (ETL), NB21/NB23 (mô hình), NB25 (J6), NB26 (bản trích). Chi tiết ở trang "Pipeline Spark".')
 
 # ---------------------------------------------------------------- the hierarchy
-st.subheader('Phân cấp năm tầng')
+st.subheader('Phân cấp năm tầng: bấm vào một vòng để đi sâu')
 left, right = st.columns([3, 2], vertical_alignment='center')
 with left:
     ps = lib.public_series()
-    l1, l2, l3 = ps[ps['level'] == 1], ps[ps['level'] == 2], ps[ps['level'] == 3]
-    nodes = [('Total', f"Toàn hệ thống (L0)\\n{vn(int(ps.loc[ps['level'] == 0, 'n_households'].iloc[0]), 0)} hộ", True)]
-    edges = []
-    for _, r in l1.iterrows():
-        nodes.append((r['unique_id'], f"{r['tariff']} (L1)\\n{vn(r['n_households'], 0)} hộ"))
-        edges.append(('Total', r['unique_id']))
-    for _, r in l2.iterrows():
-        nodes.append((r['unique_id'], f"{r['acorn_grp']}\\n{vn(r['n_households'], 0)} hộ"))
-        edges.append((r['parent_id'], r['unique_id']))
-    nodes.append(('L3', f"{len(l3)} lộ giả lập (L3)\\n{int(l3['n_households'].min())}–{int(l3['n_households'].max())} hộ mỗi lộ"))
-    for _, r in l2.iterrows():
-        edges.append((r['unique_id'], 'L3'))
-    nodes.append(('L4', '4.367 hộ (L4)\\nchỉ công bố số liệu gộp'))
-    edges.append(('L3', 'L4'))
-    ui.flow(nodes, edges, rankdir='TB', fontsize=15)
+    err = lib.q("SELECT unique_id, sum(sae) / nullif(sum(say), 0) AS nmae FROM eval_daily_series WHERE variant = 'final' GROUP BY unique_id")
+    hd = ps.merge(err, on='unique_id', how='left')
+    hd['nhãn'] = [('Toàn hệ thống' if lv == 0 else tf if lv == 1 else ag if lv == 2 else u.split('/')[-1])
+                  for lv, tf, ag, u in zip(hd['level'], hd['tariff'], hd['acorn_grp'], hd['unique_id'])]
+    hd['cấp'] = hd['level'].map(ui.LEVEL_NAMES)
+    # households add up exactly level by level (4.367 at every level), so each ring is the total of the ring outside it
+    exact = all(hd.loc[hd['level'] == lv, 'n_households'].sum() == hd.loc[hd['level'] == 0, 'n_households'].iloc[0] for lv in (1, 2, 3))
+    sb = go.Figure(go.Sunburst(
+        ids=hd['unique_id'], labels=hd['nhãn'], parents=hd['parent_id'].fillna(''), values=hd['n_households'],
+        branchvalues='total' if exact else 'remainder', sort=False, rotation=90, insidetextorientation='horizontal',
+        marker=dict(colors=100 * hd['nmae'], colorscale=[[i / (len(t['seq']) - 1), c] for i, c in enumerate(t['seq'])],
+                    line=dict(color=t['surface'], width=1.5),
+                    colorbar=dict(title=dict(text='nMAE %', font=dict(color=t['ink2'])), thickness=12, len=0.75, outlinewidth=0,
+                                  tickfont=dict(color=t['muted']), ticksuffix='%')),
+        customdata=hd[['cấp', 'n_households']].assign(e=100 * hd['nmae']).to_numpy(),
+        hovertemplate='<b>%{label}</b> · %{customdata[0]}<br>%{customdata[1]:,.0f} hộ · nMAE %{customdata[2]:.1f}%<extra></extra>'))
+    ui.style(sb, height=520, legend=False, hover='closest')
+    sb.update_layout(margin=dict(l=4, r=4, t=4, b=4))
+    ui.chart(sb, hd[['unique_id', 'cấp', 'n_households', 'nmae']].rename(columns={'nmae': 'nMAE hệ thống cuối, EVAL'}), name='phan_cap_sunburst',
+             note='Vòng trong cùng là toàn hệ thống; ra ngoài lần lượt: biểu giá (L1), biểu giá × ACORN (L2), 89 lộ giả lập (L3). Diện tích = số hộ; '
+                  'màu = nMAE của hệ thống cuối trên EVAL (đậm hơn = sai số tương đối lớn hơn). Bấm một vòng để phóng to nhánh đó, bấm tâm để quay lại. '
+                  'Cấp L4 (4.367 hộ) không hiển thị theo quy tắc riêng tư.')
 with right:
     st.markdown('**Vì sao phải dự báo nhiều cấp?** Đơn vị vận hành cần biết tải của toàn hệ thống (mua điện), của từng nhóm biểu giá '
                 '(kinh doanh) và của từng lộ (vận hành lưới). Dự báo riêng từng cấp thì các số không cộng khớp; hệ thống này dự báo '
@@ -98,7 +119,7 @@ with right:
     c1, c2 = st.columns(2)
     ui.kpi(c1, 'MASE48 cấp L0', vn(fi, 3), delta=f'{pct(fi / sn - 1, 1)} so với SN48', delta_color='inverse',
            help='Hệ thống cuối D18 (MinT-shrink) so với SN48, L0, EVAL.')
-    ui.kpi(c2, 'Hộ GBM thắng SN48', vn(lib.fact('test.H2.a_better'), 0), delta=f"trên {vn(lib.fact('test.H2.series'), 0)} hộ", delta_color='off',
+    ui.kpi(c2, 'GBM thắng SN48', vn(lib.fact('test.H2.a_better'), 0), delta=f"trên {vn(lib.fact('test.H2.series'), 0)} hộ", delta_color='off',
            help='Giả thuyết H2 (xác nhận): sign test và bootstrap theo hộ và theo tuần đều ủng hộ.')
     c3, c4 = st.columns(2)
     ui.kpi(c3, 'Lộ MinT cải thiện', vn(lib.fact('test.H3.a_better'), 0), delta=f"trên {vn(lib.fact('test.H3.series'), 0)} lộ", delta_color='off',

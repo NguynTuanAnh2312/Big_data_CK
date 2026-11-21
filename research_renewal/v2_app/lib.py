@@ -13,6 +13,8 @@ import duckdb
 import pandas as pd
 import streamlit as st
 
+_LOADED_MTIME = os.path.getmtime(__file__)   # streamlit_app.py reloads this module when the file is newer
+
 HERE = Path(__file__).resolve().parent
 SERVE = Path(os.environ.get('V2_SERVE_DIR', HERE / 'serve'))
 K_MIN = 5

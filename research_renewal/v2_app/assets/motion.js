@@ -1,4 +1,4 @@
-// Motion layer of the V2 dashboard (see assets/motion.css). Installed once per browser tab by ui.motion().
+// Motion layer of the V2 dashboard (see assets/app.css). Installed once per browser tab by ui.motion().
 // - page entrance: html.v2-enter for ~1.2 s on first load and on every page switch;
 // - charts and diagrams: hidden until they scroll into view, then animated once (data-v2 armed -> play -> done);
 // - KPI tiles: numbers count up when first seen, and roll from the old to the new value when a filter changes.
@@ -44,7 +44,8 @@
 
   function play(el, tries = 0) {
     const isChart = el.classList.contains('stPlotlyChart');
-    const ready = isChart ? el.querySelector('svg.main-svg .overplot, svg.main-svg .treemaplayer .slice') : el.querySelector('g.node');
+    const ready = isChart ? el.querySelector('svg.main-svg .overplot, svg.main-svg .treemaplayer .slice, svg.main-svg .sunburstlayer .slice')
+                          : el.querySelector('g.node');
     if (!ready) {                      // Plotly draws asynchronously after the element mounts
       if (tries < 100) requestAnimationFrame(() => play(el, tries + 1));
       else el.dataset.v2 = 'done';
@@ -52,7 +53,11 @@
     }
     try { isChart ? prepareChart(el) : prepareDiagram(el); } catch (err) { /* animation is decoration: never block the chart */ }
     el.dataset.v2 = 'play';
-    setTimeout(() => { el.dataset.v2 = 'done'; }, 2600);
+    setTimeout(() => {
+      el.dataset.v2 = 'done';
+      // edges were drawn with pathLength=1; restore real lengths so a flowing dash pattern (app.css v2flow) has its pixel size
+      if (!isChart) el.querySelectorAll('g.edge path[pathLength]').forEach(p => p.removeAttribute('pathLength'));
+    }, 2600);
   }
 
   function prepareChart(pc) {
@@ -76,6 +81,8 @@
     });
     const slices = pc.querySelectorAll('.treemaplayer .slice');
     slices.forEach((s, j) => s.style.setProperty('--v2-d', Math.round(Math.min(j * 12, 500)) + 'ms'));
+    const rings = pc.querySelectorAll('.sunburstlayer .slice');
+    rings.forEach((s, j) => s.style.setProperty('--v2-d', Math.round(Math.min(j * 7, 700)) + 'ms'));
   }
 
   function prepareDiagram(svg) {
@@ -156,7 +163,8 @@
   }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
 
   function scanKpis() {
-    document.querySelectorAll('[data-testid="stMetricValue"]').forEach(mv => {
+    // st.metric values, and numbers marked data-v2-count in hand-written HTML (home hero)
+    document.querySelectorAll('[data-testid="stMetricValue"], [data-v2-count]').forEach(mv => {
       const text = mv.textContent;
       if (text === mv.__v2last) return;                // our own frame, or nothing changed
       const shown = mv.__v2last;
