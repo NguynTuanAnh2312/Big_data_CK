@@ -58,8 +58,9 @@ if R:
     limits.append(f"**Giả thuyết 2 có phạm vi hẹp.** Kết luận chỉ áp dụng cho hộ có dữ liệu gần đầy đủ; với {vn(R['nb36_test'][0]['series'], 0)} hộ "
                   'bị loại thì không đạt tiêu chí.')
 limits += ['**Thời tiết chưa giúp được.** Thêm dữ liệu thời tiết không hạ được sàn sai số một cách có ý nghĩa.',
-           '**Chưa đánh dấu ngày đổi giá.** Nhóm giá theo giờ nhận giá điện thay đổi theo thời điểm trong năm 2013, nhưng các ngày đổi giá chưa được '
-           'đưa vào mô hình vì thiếu bảng sự kiện đủ sạch.']
+           '**Chưa dùng lịch giá điện động.** Năm 2013 nhóm giá theo giờ nhận giá thay đổi theo thời điểm, báo trước một ngày. Tệp lịch giá có sẵn '
+           'nhưng ghi theo giờ London nên phải đổi giờ trước khi dùng, và chưa được đưa vào mô hình. Phép kiểm định đặc trưng này đã khóa tiêu chí '
+           'trên Git và đang chờ chạy.']
 with ui.card(st):
     st.markdown('\n'.join(f'- {x}' for x in limits))
 

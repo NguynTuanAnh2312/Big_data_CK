@@ -176,5 +176,5 @@ with tab2:
         fig.update_yaxes(tickformat='.0%')
         fig.update_xaxes(tickformat='%d/%m/%y')
         ui.chart(fig, tt[['origin', 'Biểu giá', 'nMAE 7 ngày']], name='gia_theo_gio_va_co_dinh',
-                 note='Năm 2013 nhóm giá theo giờ nhận giá điện thay đổi theo thời điểm, báo trước một ngày; các ngày đổi giá chưa được đánh dấu vì dữ liệu '
-                      'không có bảng sự kiện giá đủ sạch.')
+                 note='Năm 2013 nhóm giá theo giờ nhận giá điện thay đổi theo thời điểm, báo trước một ngày. Các ngày đổi giá chưa được đánh dấu '
+                      'trên biểu đồ, và mô hình hiện tại chưa dùng lịch giá.')
